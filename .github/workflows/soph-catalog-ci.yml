@@ -36,4 +36,17 @@ jobs:
       - run: deno check supabase/functions/soph-erp-catalog/index.ts
       - run: npm test -- src/features/soph-gestao
       - run: bash tests/soph-gestao/integration/run-local.sh
+      # Safe no-login smoke checks against the isolated ERP Edge endpoint.
+      # They never write ERP data and require no secret.
+      - name: Edge ERP endpoint denies unauthenticated requests
+        shell: bash
+        run: |
+          set -euo pipefail
+          endpoint="https://qdfjujkfclfoojjofgpq.supabase.co/functions/v1/soph-erp-catalog"
+          code=$(curl --silent --show-error --max-time 15 --output /tmp/erp-denied.json \
+            --write-out '%{http_code}' --request POST \
+            --header 'Content-Type: application/json' \
+            --data '{"resource":"scope","action":"GET"}' "$endpoint")
+          test "$code" = "401"
+          python3 -c 'import json; d=json.load(open("/tmp/erp-denied.json")); assert d.get("error") == "UNAUTHORIZED"'
       - run: npm run build
