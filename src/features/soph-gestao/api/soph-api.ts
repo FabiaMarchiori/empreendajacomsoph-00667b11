@@ -11,15 +11,21 @@ export async function sophRequest<T>(
   const { data: { session }, error: sessionError } = await supabase.auth.getSession();
   if (sessionError || !session?.access_token) throw new Error("Faça login novamente no EmpreendaJá.");
 
-  const { data, error } = await supabase.functions.invoke("soph-catalog", {
+  // ERP's own Edge Functions endpoint: no host dependency and no shared DB password.
+  // Key is a PUBLIC publishable key (never a database or service-role credential).
+  const response = await fetch("https://qdfjujkfclfoojjofgpq.supabase.co/functions/v1/soph-erp-catalog", {
     method: "POST",
-    headers: { Authorization: `Bearer ${session.access_token}` },
-    body: { resource, action, ...(input ? { input } : {}), ...(params ?? {}) },
+    headers: {
+      Authorization: `Bearer ${session.access_token}`,
+      apikey: "sb_publishable_w5Gn4PisjRkWoUgJdL-2AA_55C2iPwB",
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({ resource, action, ...(input ? { input } : {}), ...(params ?? {}) }),
+    cache: "no-store",
   });
-
-  if (error) {
-    const response = "context" in error ? error.context as Response | undefined : undefined;
-    const status = response?.status;
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok) {
+    const status = response.status;
     throw new Error(status === 409
       ? "O vínculo da sua conta com a empresa ainda precisa de aprovação."
       : status === 403 ? "Seu acesso ao Soph Gestão não está autorizado."
