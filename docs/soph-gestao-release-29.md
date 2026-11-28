@@ -1,3 +1,16 @@
+## Compras e Movimentações — entrega de 28/11/2026
+
+**Implementação na prévia, ainda sem merge em produção:**
+- `src/features/soph-gestao/server/erp-inventory.ts` inclui o registro de compras no esquema legado `estoque_compras` / `estoque_compra_itens`, aumenta estoque, recalcula custo médio ponderado, insere despesa no `financeiro` e grava uma movimentação para cada produto em **uma única transação**. Bloqueio `FOR UPDATE` evita concorrência destrutiva; produto e fornecedor são conferidos no escopo da empresa.
+- Ajuste manual define nova quantidade absoluta (não delta informado pelo navegador), exige motivo (5–250 caracteres), confirma estoque anterior sob bloqueio e grava histórico de antes/depois e identidade no servidor. Estoque negativo e ajuste com leitura antiga são recusados. Não implementados cancelamento/estorno de compras para evitar rota destrutiva sem testes específicos.
+- `src/features/soph-gestao/screens/StockOperations.tsx` adiciona formulários com visual premium no botão **Registrar compra** e **Ajustar estoque** da tela Produtos, além de histórico de compras e auditoria; sem mudança do visual principal.
+- `release/soph-gestao-catalogo/11_compras_estoque_auditavel.sql` aplicada no ERP (`soph_gestao_compras_movimentacoes_auditadas`). **Aditiva:** grants de colunas e políticas RLS específicas para as tabelas legadas de compras e nova tabela privada `soph_catalogo_privado.movimentacoes_estoque`, sem modificar registros ou políticas dos usuários legados.
+- `soph-erp-catalog` **v4 ACTIVE** no Supabase ERP, com recursos autenticados `purchases` e `stock`; v1–v3 substituídas pela v4 no mesmo endpoint.
+- CI verde: [run 46170238360](https://github.com/FabiaMarchiori/empreendajacomsoph-00667b11/actions/runs/46170238360) após o ajuste de tipagem, com TypeScript, Deno, Vitest, teste integrado isolado Postgres/GoTrue, fumaça 401 e build. Testes unitários adicionais cobrem fornecedor de outra empresa, produto fora do escopo, preço/custo, histórico e concorrência.
+- Verificação RLS no banco real: usuário aprovado pode consultar 5 compras e 5 itens legados da Empresa Principal, identidade sintética sem vínculo vê 0. Foram executados **ensaios transacionais reversíveis** com compras + estoque + histórico + financeiro e ajustes, todos concluídos com `ROLLBACK`. Contagens após ensaio: 5 compras, 5 itens, 13 vendas, 28 lançamentos e 0 movimentações novas permanentes. Não foi criado dado de teste persistente.
+- **Pendência de aprovação:** validar na prévia autenticada que Registrar compra e Ajustar estoque salvam e permanecem após recarregar; testar com registros de teste designados, e conferir impacto na visão geral. O ERP antigo continua funcionando de forma independente, mas ainda requer teste final.
+- Segurança pendente: 14 funções SECURITY DEFINER ainda executáveis por `authenticated` no ERP legado; manter revisão controlada antes da publicação. PR continua draft.
+
 ## Dashboard real — entrega de 28/11/2026
 
 **Integração concluída no PR draft e na API de testes:**
