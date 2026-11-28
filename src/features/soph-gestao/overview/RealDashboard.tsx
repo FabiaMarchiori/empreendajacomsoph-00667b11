@@ -98,7 +98,7 @@ export function RealDashboard({ previous = false }: { previous?: boolean }) {
           <h2 id="sg-real-categories-title"><PieChart/> Vendas por Categoria</h2>
           {categoryTotal===0?<p className="sg-empty">Nenhuma venda por categoria neste período.</p>
             :<div className="sg-category-body"><div className="sg-donut"
-              style={{"--category-gradient":`conic-gradient(${gradient})`} as CSSProperties}>
+              style={{"--category-gradient":gradient} as CSSProperties}>
               <div><strong>{amount(categoryTotal)}</strong><span>Produtos vendidos</span></div>
             </div>
             <ul>{categories.map((item,i)=><li key={item.label}>
