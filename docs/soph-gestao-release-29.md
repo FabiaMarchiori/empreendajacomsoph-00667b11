@@ -1,3 +1,14 @@
+## Dashboard real — entrega de 28/11/2026
+
+**Integração concluída no PR draft e na API de testes:**
+- `src/features/soph-gestao/overview/RealDashboard.tsx` reaproveita a identidade premium e o layout original: quatro cards, ações rápidas, gráficos, receitas/despesas, categorias, resumo e estoque em atenção.
+- `src/features/soph-gestao/server/erp-dashboard.ts` agrega valores no servidor com consultas parametrizadas de `vendas`, `itens_venda`, `financeiro` e `produtos` sob a role RLS da empresa. Período contábil usa calendário `America/Sao_Paulo`. Vendas concluídas alimentam faturamento e itens vendidos; despesas pagas alimentam despesa do período; resultado estimado é faturamento menos despesas pagas. Fluxo mensal usa recebimentos e despesas liquidados de `financeiro`, não duplica vendas.
+- O Dashboard **não usa mais números da demonstração**. Métricas sem registros mostram zero, e falhas de API geram mensagem de erro, nunca números inventados. Compras ainda indisponíveis levam à tela de Estoque onde a limitação aparece.
+- `soph-erp-catalog` **v2 ACTIVE** implantada no Supabase ERP `qdfjujkfclfoojjofgpq`; inclui `dashboard` somente GET, autenticação na origem EmpreendaJá e escopo por empresa. Não fez merge do site.
+- CI do PR em [run 46168957886](https://github.com/FabiaMarchiori/empreendajacomsoph-00667b11/actions/runs/46168957886) **SUCCESS**: TypeScript, Deno, testes unitários, integração descartável, HTTP anônimo rejeitado, build. Teste agregado manual SQL na empresa autorizada: novembro com 3 vendas, faturamento R$ 54,00, 3 itens. Sob identidade não autorizada, agregados de vendas/finanças e contagem de produtos/itens foram zero. Nenhum registro de negócio foi modificado nesta etapa.
+- PR #29 continua rascunho, Netlify Deploy Preview #29 é ambiente de avaliação. Verificar visual, filtros, exatidão de valores e responsividade com a conta piloto antes de qualquer merge.
+- Próximas entregas: registrar compras, ajustar estoque de modo auditável, revisão de permissões de funções legadas para usuários autenticados e testes finais do ERP antigo.
+
 ## Atualização — ponte interna sem senha compartilhada (28/11/2026)
 
 - Foi criada e **implantada** a Edge Function `soph-erp-catalog` v1 no **Supabase do ERP** (`qdfjujkfclfoojjofgpq`), com `verify_jwt=false` **deliberado** porque o JWT pertence ao projeto Auth separado, do EmpreendaJá. A função valida o Bearer token com `auth.getUser(token)` na origem correta, confirma issuer, audience, expiração, e-mail e direito ERP antes de qualquer consulta; chamadas sem Bearer recebem 401.
