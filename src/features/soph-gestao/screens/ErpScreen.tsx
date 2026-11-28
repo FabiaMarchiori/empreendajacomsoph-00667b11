@@ -19,13 +19,13 @@ export const screenConfig = {
 };
 
 export type ScreenName = keyof typeof screenConfig;
-type Metric = [label: string, value: string, icon: LucideIcon, color: string, change?: string];
-type Action = [label: string, icon: LucideIcon, color: string, run: () => void];
+export type Metric = [label: string, value: string, icon: LucideIcon, color: string, change?: string];
+export type Action = [label: string, icon: LucideIcon, color: string, run: () => void];
 type Field = string | { name: string; options?: string[]; type?: "date" | "tel"; optional?: boolean };
 type Detail = { title: string; content?: ReactNode; submit?: (data: FormData) => void; fields?: Field[]; values?: Record<string, string | undefined>; edit?: () => void };
 type Open = (detail: Detail) => void;
 
-function Metrics({ items }: { items: Metric[] }) {
+export function Metrics({ items }: { items: Metric[] }) {
   return <section className={`sg-metrics${items.length === 2 ? " sg-two-metrics" : ""}`} aria-label="Indicadores do período">
     {items.map(([label, value, Icon, color, change]) => <article className={`sg-metric sg-${color}`} key={label}>
       <Icon className="sg-metric-icon" aria-hidden="true" /><div><h2>{label}</h2><strong>{value}</strong>
@@ -35,7 +35,7 @@ function Metrics({ items }: { items: Metric[] }) {
   </section>;
 }
 
-function QuickActions({ items }: { items: Action[] }) {
+export function QuickActions({ items }: { items: Action[] }) {
   return <section className="sg-actions sg-screen-actions sg-panel" aria-label="Ações rápidas">
     <h2><Zap /> Ações rápidas:</h2>
     {items.map(([label, Icon, color, run]) =>
@@ -43,7 +43,7 @@ function QuickActions({ items }: { items: Action[] }) {
   </section>;
 }
 
-function SelectFilter({ label, value, onChange, options, icon: Icon = Filter }: {
+export function SelectFilter({ label, value, onChange, options, icon: Icon = Filter }: {
   label: string; value: string; onChange: (value: string) => void; options: string[]; icon?: LucideIcon;
 }) {
   return <label className="sg-filter"><Icon aria-hidden="true" />
@@ -53,26 +53,26 @@ function SelectFilter({ label, value, onChange, options, icon: Icon = Filter }: 
   </label>;
 }
 
-function SearchField({ value, onChange, placeholder }: { value: string; onChange: (value: string) => void; placeholder: string }) {
+export function SearchField({ value, onChange, placeholder }: { value: string; onChange: (value: string) => void; placeholder: string }) {
   return <label className="sg-filter sg-search"><Search aria-hidden="true" />
     <input type="search" aria-label="Buscar" placeholder={placeholder} value={value} onChange={(event) => onChange(event.target.value)} />
   </label>;
 }
 
-function Badge({ label, color }: { label: string; color?: string }) {
+export function Badge({ label, color }: { label: string; color?: string }) {
   const tone = color ?? (/^(Ativo|Conclu|Pago|Em estoque)/.test(label) ? "green"
     : /andamento|negociação|Pendente|baixo|amanhã/.test(label) ? "gold"
       : /Aguardando|Sem estoque/.test(label) ? "coral" : "blue");
   return <span className={`sg-badge sg-${tone}`}>{label}</span>;
 }
 
-function Avatar({ name }: { name: string }) {
+export function Avatar({ name }: { name: string }) {
   const colors = ["cyan", "purple", "coral", "blue"];
   const initials = name.split(" ").slice(0, 2).map((part) => part[0]).join("");
   return <span className={`sg-avatar sg-${colors[name.length % colors.length]}`} aria-hidden="true">{initials}</span>;
 }
 
-function RowActions({ name, view, edit, remove }: { name: string; view: () => void; edit?: () => void; remove?: () => void }) {
+export function RowActions({ name, view, edit, remove }: { name: string; view: () => void; edit?: () => void; remove?: () => void }) {
   return <div className="sg-row-actions">
     <button aria-label={`Ver ${name}`} onClick={view}><Eye /></button>
     {edit && <button aria-label={`Editar ${name}`} onClick={edit}><Pencil /></button>}
@@ -80,8 +80,8 @@ function RowActions({ name, view, edit, remove }: { name: string; view: () => vo
   </div>;
 }
 
-type Row = { id: string; cells: ReactNode[]; mobile: ReactNode };
-function Records({ name, headers, rows }: { name: string; headers: string[]; rows: Row[] }) {
+export type Row = { id: string; cells: ReactNode[]; mobile: ReactNode };
+export function Records({ name, headers, rows }: { name: string; headers: string[]; rows: Row[] }) {
   const [page, setPage] = useState(0);
   const last = Math.max(0, Math.ceil(rows.length / 5) - 1);
   const active = Math.min(page, last);

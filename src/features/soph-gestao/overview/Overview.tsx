@@ -13,6 +13,9 @@ import brushesImage from "@/assets/importadoras/categories/08-maquiagem.png";
 import "./overview.css";
 import { financeDelta, seedSales, useDemoState } from "../screens/demo-state";
 import { ErpScreen, screenConfig, type ScreenName } from "../screens/ErpScreen";
+import { RealCatalog } from "../screens/RealCatalog";
+import { RealOperations } from "../screens/RealOperations";
+import { RealDashboard } from "./RealDashboard";
 
 const money = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
 const metrics = [
@@ -155,52 +158,12 @@ export default function Overview() {
           <Link className="sg-round" aria-label="Minha conta do EmpreendaJá" to="/conta"><UserRound /></Link>
         </div>
       </header>
-      <p className="sg-demo-notice">Modo demonstração. Os dados são fictícios e os cadastros e alterações são descartados ao sair ou recarregar.</p>
 
-      {area ? <ErpScreen key={area} area={area} empty={empty} onPeriodChange={setEmpty} demo={demo} /> : <>
-      <section className="sg-metrics" aria-label="Indicadores do período">
-        {metrics.map(({ label, change, icon: Icon, color }, index) => <article key={label} className={`sg-metric sg-${color}`}>
-          <Icon className="sg-metric-icon" aria-hidden="true" />
-          <div><h2>{label}</h2><strong>{money.format(empty ? 0 : demoMetricValues[index])}</strong>
-            {change ? <p>{empty ? "Sem movimentações" : <><b>▲ {change}</b> vs. mês anterior</>}</p>
-              : <p>{empty ? "0" : 8 + receivableCount} recebimentos pendentes</p>}
-          </div>
-          {change && !empty && <svg className="sg-sparkline" viewBox="0 0 72 47" aria-hidden="true"><path d="M0 45 24 18Q27 14 30 16L42 24Q45 27 48 22L64 2H72" /></svg>}
-        </article>)}
-      </section>
-
-      <section className="sg-actions sg-panel" aria-labelledby="sg-actions-title">
-        <h2 id="sg-actions-title"><Zap /> Ações rápidas:</h2>
-        {actions.map(({ label, icon: Icon, color }) => <button key={label} className={`sg-action sg-${color}`} onClick={() => setDetail(label)}><Icon /><span>{label}</span><ChevronRight /></button>)}
-      </section>
-
-      <div className="sg-dashboard">
-        <CashChart empty={empty} />
-        <CategoryChart empty={empty} />
-
-        <section className="sg-panel sg-receivables" aria-labelledby="sg-receivables-title">
-          <h2 id="sg-receivables-title"><CalendarDays /> Recebimentos</h2>
-          {empty ? <p className="sg-empty">Nenhum recebimento pendente no período.</p> : <div className="sg-receivable-list">
-            {receivables.map(({ label, value, count, icon: Icon, color }) => <button key={label} className={`sg-receivable sg-${color}`} onClick={() => setDetail(label)}><Icon /><b>{label}</b><strong>{money.format(value)}</strong><small>{count} contas</small><ChevronRight /></button>)}
-          </div>}
-        </section>
-
-        <section className="sg-panel sg-summary" aria-labelledby="sg-summary-title">
-          <h2 id="sg-summary-title"><Target /><span>Resumo<br /> do período</span></h2>
-          {[["Vendas", empty ? "0" : String(128 + demo.orders.length - seedSales.length)], ["Ticket médio", money.format(empty ? 0 : 488.67 + (62450 + revenueDelta) / (128 + demo.orders.length - seedSales.length) - 62450 / 128)], ["Produtos vendidos", empty ? "0" : String(384 + demo.orders.reduce((sum, sale) => sum + sale.items, 0) - seedSales.reduce((sum, sale) => sum + sale.items, 0))]].map(([label, value]) =>
-            <div key={label}><span>{label}</span><strong>{value}</strong></div>)}
-        </section>
-
-        <section className="sg-panel sg-inventory" aria-labelledby="sg-inventory-title">
-          <div className="sg-inventory-title"><h2 id="sg-inventory-title"><Package /> Estoque em atenção</h2><button onClick={() => setDetail("Estoque")}>Ver estoque <ArrowRight /></button></div>
-          <div className="sg-stock-list">
-            {products.map(({ name, sku, stock, image }) => <button key={sku} onClick={() => setDetail(name)}>
-              <span className="sg-product-icon"><img src={image} alt="" width="48" height="48" /></span><span><b>{name}</b><small>SKU: {sku}</small></span><strong>{stock} un.</strong><ChevronRight />
-            </button>)}
-          </div>
-        </section>
-      </div>
-      </>}
+      {area
+        ? (area === "contatos" || area === "produtos-estoque"
+            ? <RealCatalog key={area} area={area} />
+            : <RealOperations key={area} area={area} />)
+        : <RealDashboard previous={empty} />}
     </main>
     <OverviewNav mobile current={area ?? ""} />
     <Dialog open={detail !== null} onOpenChange={(open) => { if (!open) setDetail(null); }}>
