@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState, type FormEvent } from "react";
 import { sophRequest } from "../api/soph-api";
+import { StockOperations } from "./StockOperations";
 import { Badge, Metrics, QuickActions, Records, SearchField, SelectFilter, RowActions, type Metric, type Action, type ScreenName } from "./ErpScreen";
 import { Boxes, Package, PackageMinus, Plus, ShoppingCart, SlidersHorizontal, Tag, TriangleAlert, UsersRound, Wallet } from "lucide-react";
 
@@ -78,6 +79,7 @@ export function RealCatalog({ area }: { area: Extract<ScreenName, "contatos" | "
   const [statusFilter, setStatusFilter] = useState("Todos os status");
   const [kindFilter, setKindFilter] = useState("Cliente");
   const [sort, setSort] = useState("Mais recentes");
+  const [stockMode, setStockMode] = useState<"purchase" | "adjust" | null>(null);
 
   const load = useCallback(async (after?: string) => {
     setLoading(true); setError("");
@@ -91,7 +93,7 @@ export function RealCatalog({ area }: { area: Extract<ScreenName, "contatos" | "
     finally { setLoading(false); }
   }, [resource]);
 
-  useEffect(() => { setCompany(""); setRows([]); setNext(null); setEditing(null); setCreating(false); void load(); }, [load]);
+  useEffect(() => { setCompany(""); setRows([]); setNext(null); setEditing(null); setCreating(false); setStockMode(null); void load(); }, [load]);
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -120,7 +122,7 @@ export function RealCatalog({ area }: { area: Extract<ScreenName, "contatos" | "
     ["Clientes", String(allContacts.filter(c => c.tipo === "cliente").length), UsersRound, "cyan"],
     ["Fornecedores", String(allContacts.filter(c => c.tipo === "fornecedor").length), Wallet, "purple"],
   ];
-  const createNew = () => { setEditing(null); setCreating(true); };
+  const createNew = () => { setStockMode(null); setEditing(null); setCreating(true); };
   const categories = Array.from(new Set(allProducts.map(p => p.categoria || "Sem categoria")));
   const visible = rows.filter(row => {
     const content = [row.nome, isContacts ? (row as Contact).email : (row as Product).sku,
@@ -139,8 +141,8 @@ export function RealCatalog({ area }: { area: Extract<ScreenName, "contatos" | "
     : (sort === "Nome Z–A" ? b.nome.localeCompare(a.nome,"pt-BR") : 0));
   const actions: Action[] = [
       ["Novo produto", Plus, "cyan sg-bright", createNew],
-      ["Registrar compra", ShoppingCart, "blue", () => setError("Registro de compras ainda não está disponível neste módulo real. Nenhum dado foi alterado.")],
-      ["Ajustar estoque", SlidersHorizontal, "purple", () => setError("O ajuste direto de estoque exige movimentação auditável e ainda não está habilitado.")],
+      ["Registrar compra", ShoppingCart, "blue", () => { setCreating(false); setEditing(null); setStockMode("purchase"); }],
+      ["Ajustar estoque", SlidersHorizontal, "purple", () => { setCreating(false); setEditing(null); setStockMode("adjust"); }],
       ["Categorias", Tag, "outline", () => setCategoryFilter("Todas as categorias")],
     ];
   const openEdit = (item: CatalogRow) => { setEditing(item); setCreating(true); };
@@ -180,6 +182,7 @@ export function RealCatalog({ area }: { area: Extract<ScreenName, "contatos" | "
         <button type="button" className="sg-action sg-cyan sg-bright" onClick={createNew}><Plus/>Novo contato</button>
       </div>}
       {!isContacts && <QuickActions items={actions}/>}
+      {!isContacts && stockMode && <StockOperations mode={stockMode} products={allProducts} onClose={()=>setStockMode(null)} onSaved={()=>load()}/>}
       <div className="sg-filters">
         <SearchField value={search} onChange={setSearch} placeholder={isContacts ? "Buscar por nome, telefone, e-mail ou CPF/CNPJ..." : "Buscar por nome, SKU ou categoria..."}/>
         {!isContacts && <SelectFilter label="Categoria" icon={Tag} value={categoryFilter} onChange={setCategoryFilter} options={["Todas as categorias",...categories]}/>}
