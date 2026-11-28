@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState, type FormEvent } from "react";
 import { sophRequest } from "../api/soph-api";
-import type { ScreenName } from "./ErpScreen";
+import { Badge, Metrics, QuickActions, Records, SearchField, SelectFilter, RowActions, type Metric, type Action, type ScreenName } from "./ErpScreen";
+import { Boxes, Package, PackageMinus, Plus, ShoppingCart, SlidersHorizontal, Tag, TriangleAlert, UsersRound, Wallet } from "lucide-react";
 
 type Contact = {
   id: string; empresa_id: string; nome: string; tipo: string; telefone: string | null;
@@ -73,6 +74,10 @@ export function RealCatalog({ area }: { area: Extract<ScreenName, "contatos" | "
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [search, setSearch] = useState("");
+  const [categoryFilter, setCategoryFilter] = useState("Todas as categorias");
+  const [statusFilter, setStatusFilter] = useState("Todos os status");
+  const [kindFilter, setKindFilter] = useState("Cliente");
+  const [sort, setSort] = useState("Mais recentes");
 
   const load = useCallback(async (after?: string) => {
     setLoading(true); setError("");
@@ -101,35 +106,92 @@ export function RealCatalog({ area }: { area: Extract<ScreenName, "contatos" | "
     } catch (e) { setError(e instanceof Error ? e.message : "Erro ao salvar."); }
     finally { setBusy(false); }
   }
-  const visible = rows.filter((row) => [row.nome, isContacts ? (row as Contact).email : (row as Product).sku]
-    .some((value) => String(value ?? "").toLocaleLowerCase("pt-BR").includes(search.toLocaleLowerCase("pt-BR"))));
-  return <section className="sg-panel p-5 md:p-7 space-y-5" aria-label={isContacts ? "Contatos reais" : "Produtos reais"}>
-    <div className="flex flex-wrap items-center justify-between gap-3">
-      <div><h2 className="text-xl font-bold text-white">{isContacts ? "Contatos" : "Produtos e estoque"}</h2>
-        <p className="text-sm text-cyan-100">Empresa: {company || "Aguardando autorização"}</p></div>
-      <button className="rounded-xl bg-cyan-400 px-5 py-3 font-semibold text-slate-950 disabled:opacity-50"
-        type="button" disabled={!company || loading} onClick={() => { setEditing(null); setCreating(true); }}>
-        {isContacts ? "Novo contato" : "Novo produto"}
-      </button>
-    </div>
-    <p className="text-sm text-slate-200">Dados reais do ERP. Acesso protegido por empresa. Vendas, financeiro e alterações de estoque serão integrados separadamente.</p>
-    {error && <p role="alert" className="rounded-xl border border-amber-400/50 p-4 text-amber-100">{error}</p>}
-    {loading && <p role="status" className="text-cyan-100">Consultando dados reais…</p>}
-    {company && <input aria-label="Buscar" type="search" placeholder="Buscar por nome, e-mail ou SKU"
-      className="w-full rounded-xl border border-white/20 bg-slate-900 p-3 text-white"
-      value={search} onChange={(e) => setSearch(e.target.value)} />}
-    {!loading && company && visible.length === 0 && <p className="text-slate-200">Nenhum registro encontrado.</p>}
-    <div className="space-y-3">
-      {visible.map((row) => <article key={row.id} className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-white/15 p-4">
-        <div><strong className="block text-white">{row.nome}</strong><span className="text-sm text-slate-200">
-          {isContacts ? `${(row as Contact).tipo} · ${(row as Contact).email ?? (row as Contact).telefone ?? "Sem contato"}`
-            : `${(row as Product).sku ?? "Sem SKU"} · ${(row as Product).categoria ?? "Sem categoria"} · R$ ${(row as Product).preco ?? "0"} · Estoque: ${(row as Product).quantidade ?? 0}`}
-        </span></div>
-        <button type="button" className="rounded-lg border border-cyan-400/60 px-4 py-2 text-cyan-100" onClick={() => { setEditing(row); setCreating(true); }}>Editar</button>
-      </article>)}
-    </div>
+  const allProducts = isContacts ? [] : rows as Product[];
+  const allContacts = isContacts ? rows as Contact[] : [];
+  const stockStatus = (p: Product) => (p.quantidade ?? 0) <= 0 ? "Sem estoque"
+    : (p.quantidade ?? 0) <= (p.estoque_minimo ?? 0) ? "Estoque baixo" : "Em estoque";
+  const inventoryMetrics: Metric[] = [
+    ["Total de Produtos", String(allProducts.length), Package, "cyan"],
+    ["Em Estoque", String(allProducts.filter(p => stockStatus(p) === "Em estoque").length), Boxes, "green"],
+    ["Estoque Baixo", String(allProducts.filter(p => stockStatus(p) === "Estoque baixo").length), TriangleAlert, "gold"],
+    ["Sem Estoque", String(allProducts.filter(p => stockStatus(p) === "Sem estoque").length), PackageMinus, "coral"],
+  ];
+  const contactsMetrics: Metric[] = [
+    ["Clientes", String(allContacts.filter(c => c.tipo === "cliente").length), UsersRound, "cyan"],
+    ["Fornecedores", String(allContacts.filter(c => c.tipo === "fornecedor").length), Wallet, "purple"],
+  ];
+  const createNew = () => { setEditing(null); setCreating(true); };
+  const categories = Array.from(new Set(allProducts.map(p => p.categoria || "Sem categoria")));
+  const visible = rows.filter(row => {
+    const content = [row.nome, isContacts ? (row as Contact).email : (row as Product).sku,
+      isContacts ? (row as Contact).telefone : (row as Product).categoria].join(" ").toLocaleLowerCase("pt-BR");
+    if (!content.includes(search.toLocaleLowerCase("pt-BR"))) return false;
+    if (isContacts) {
+      const c = row as Contact;
+      return c.tipo === (kindFilter === "Cliente" ? "cliente" : "fornecedor")
+        && (statusFilter === "Todos os status" || (statusFilter === "Ativo" ? c.status === "ativo" : c.status === "em_negociacao"));
+    }
+    const p = row as Product;
+    return (categoryFilter === "Todas as categorias" || (p.categoria || "Sem categoria") === categoryFilter)
+      && (statusFilter === "Todos os status" || stockStatus(p) === statusFilter);
+  }).sort((a,b) => sort === "Nome A–Z"
+    ? a.nome.localeCompare(b.nome,"pt-BR")
+    : (sort === "Nome Z–A" ? b.nome.localeCompare(a.nome,"pt-BR") : 0));
+  const actions: Action[] = [
+      ["Novo produto", Plus, "cyan sg-bright", createNew],
+      ["Registrar compra", ShoppingCart, "blue", () => setError("Registro de compras ainda não está disponível neste módulo real. Nenhum dado foi alterado.")],
+      ["Ajustar estoque", SlidersHorizontal, "purple", () => setError("O ajuste direto de estoque exige movimentação auditável e ainda não está habilitado.")],
+      ["Categorias", Tag, "outline", () => setCategoryFilter("Todas as categorias")],
+    ];
+  const openEdit = (item: CatalogRow) => { setEditing(item); setCreating(true); };
+  const rowsUI = visible.map(item => {
+    if(isContacts) {
+      const c=item as Contact;
+      return { id:c.id,
+        cells:[<b className="sg-person">{c.nome}</b>, <span>{c.telefone || c.email || "—"}</span>,
+          <Badge label={c.tipo === "cliente" ? "Cliente" : "Fornecedor"} color="cyan"/>,
+          <Badge label={c.status === "ativo" ? "Ativo" : "Em negociação"}/>,
+          <RowActions name={c.nome} view={()=>openEdit(c)} edit={()=>openEdit(c)}/>],
+        mobile:<div className="sg-mobile-contact"><b>{c.nome}</b><span>{c.email || c.telefone || "—"}</span>
+          <Badge label={c.tipo}/><button type="button" onClick={()=>openEdit(c)}>Editar</button></div> };
+    }
+    const p=item as Product;
+    return {id:p.id, cells:[
+      <b className="sg-person">{p.nome}</b>,p.sku||"—",
+      <Badge label={p.categoria||"Sem categoria"} color="cyan"/>,
+      <Badge label={String(p.quantidade ?? 0)+" un."} color="cyan"/>,
+      <Badge label={stockStatus(p)}/>,
+      <b>{new Intl.NumberFormat("pt-BR",{style:"currency",currency:"BRL"}).format(Number(p.preco||0))}</b>,
+      <RowActions name={p.nome} view={()=>openEdit(p)} edit={()=>openEdit(p)}/>
+    ],mobile:<div className="sg-mobile-record"><Package/><span><b>{p.nome}</b><small>{p.sku||"Sem SKU"} · {p.quantidade??0} un.</small></span>
+      <Badge label={stockStatus(p)}/><button type="button" onClick={()=>openEdit(p)}>Editar</button></div>};
+  });
+  return <section className="space-y-5" aria-label={isContacts ? "Contatos reais" : "Produtos reais"}>
+    <p className="text-sm text-cyan-100">Empresa: <strong>{company || "Aguardando autorização"}</strong> · Dados reais do ERP.</p>
+    {error && <p role="alert" className="sg-panel rounded-xl border border-amber-400/50 p-4 text-amber-100">{error}</p>}
+    {loading && <p role="status" className="sg-panel p-4 text-cyan-100">Consultando dados reais…</p>}
+    {company && !loading && <>
+      <Metrics items={isContacts?contactsMetrics:inventoryMetrics}/>
+      {isContacts && <div className="sg-contact-tabrow">
+        <div className="sg-panel sg-contact-tabs" aria-label="Tipo de contato">
+          <button aria-pressed={kindFilter==="Cliente"} onClick={()=>setKindFilter("Cliente")}><UsersRound/>Clientes ({allContacts.filter(c=>c.tipo==="cliente").length})</button>
+          <button aria-pressed={kindFilter==="Fornecedor"} onClick={()=>setKindFilter("Fornecedor")}><Wallet/>Fornecedores ({allContacts.filter(c=>c.tipo==="fornecedor").length})</button>
+        </div>
+        <button type="button" className="sg-action sg-cyan sg-bright" onClick={createNew}><Plus/>Novo contato</button>
+      </div>}
+      {!isContacts && <QuickActions items={actions}/>}
+      <div className="sg-filters">
+        <SearchField value={search} onChange={setSearch} placeholder={isContacts ? "Buscar por nome, telefone, e-mail ou CPF/CNPJ..." : "Buscar por nome, SKU ou categoria..."}/>
+        {!isContacts && <SelectFilter label="Categoria" icon={Tag} value={categoryFilter} onChange={setCategoryFilter} options={["Todas as categorias",...categories]}/>}
+        <SelectFilter label="Status" value={statusFilter} onChange={setStatusFilter}
+          options={isContacts?["Todos os status","Ativo","Em negociação"]:["Todos os status","Em estoque","Estoque baixo","Sem estoque"]}/>
+      </div>
+      <div className="sg-sortline"><SelectFilter label="Ordenar" icon={SlidersHorizontal} value={sort} onChange={setSort} options={["Mais recentes","Nome A–Z","Nome Z–A"]}/></div>
+      <Records key={search+categoryFilter+statusFilter+kindFilter+sort} name={isContacts?"Contatos":"Produtos"}
+        headers={isContacts?["Nome","Contato","Tipo","Status","Ações"]:["Produto","SKU","Categoria","Estoque","Situação","Valor de venda","Ações"]} rows={rowsUI}/>
+    </>}
     {next && company && <button type="button" disabled={loading} onClick={() => void load(next)}
-      className="rounded-xl border border-white/30 px-5 py-3 text-white">Carregar mais</button>}
+      className="sg-action sg-outline">Carregar mais</button>}
     {creating && <div className="rounded-2xl border border-cyan-400/30 bg-slate-900/70 p-5">
       <h3 className="mb-4 font-semibold text-white">{editing ? "Editar registro" : "Novo cadastro"}</h3>
       <form onSubmit={(e) => void submit(e)} className="grid gap-4 md:grid-cols-2">
