@@ -199,20 +199,26 @@ export async function handler(req: Request): Promise<Response> {
       const run = authorizeErpOperation({ ...dependencies, data: dataAdapter() });
       const request = { authorization: `Bearer ${token}`, companyId };
       if (action === "GET") {
+        if (resource === "purchases") {
+          const result = await run(request, "read", reader =>
+            operations.purchasesList(reader, companyId, typeof body.after === "string" ? body.after : undefined));
+          return reply(result.status, result);
+        }
         const result = await run(request, "read", reader =>
-          resource === "purchases"
-            ? operations.purchasesList(reader, companyId, typeof body.after === "string" ? body.after : undefined)
-            : operations.movementsList(reader, companyId, typeof body.after === "string" ? body.after : undefined));
+          operations.movementsList(reader, companyId, typeof body.after === "string" ? body.after : undefined));
         return reply(result.status, result);
       }
       if (action !== "POST") return reply(405, {error:"METHOD_NOT_ALLOWED"});
       if (!body.input || typeof body.input !== "object" || Array.isArray(body.input)) {
         return reply(400, {error:"INVALID_INPUT"});
       }
+      if (resource === "purchases") {
+        const result = await run(request, "write", reader =>
+          operations.purchase(reader, companyId, body.input));
+        return reply(result.status, result);
+      }
       const result = await run(request, "write", reader =>
-        resource === "purchases"
-          ? operations.purchase(reader, companyId, body.input)
-          : operations.adjust(reader, companyId, body.input));
+        operations.adjust(reader, companyId, body.input));
       return reply(result.status, result);
     }
     if (resource === "dashboard") {
