@@ -1,3 +1,15 @@
+## Atualização — ponte interna sem senha compartilhada (28/11/2026)
+
+- Foi criada e **implantada** a Edge Function `soph-erp-catalog` v1 no **Supabase do ERP** (`qdfjujkfclfoojjofgpq`), com `verify_jwt=false` **deliberado** porque o JWT pertence ao projeto Auth separado, do EmpreendaJá. A função valida o Bearer token com `auth.getUser(token)` na origem correta, confirma issuer, audience, expiração, e-mail e direito ERP antes de qualquer consulta; chamadas sem Bearer recebem 401.
+- A conexão Postgres usa exclusivamente `SUPABASE_DB_URL` **injetada automaticamente pelo Supabase no projeto ERP**; não exige `SOPH_ERP_CATALOG_DATABASE_URL` nem criar senha para `soph_catalogo_transport`. Isso elimina compartilhamento de credencial entre dois projetos. A função exige host e usuário `postgres` do projeto ERP e força `SET LOCAL ROLE soph_catalogo_discovery` ou `soph_catalogo_backend` no começo de **cada transação**, conferindo `current_user`. As consultas operacionais rodam sob políticas RLS do papel restrito, nunca sob o papel `postgres` diretamente.
+- A tela usa a **chave publicável** do ERP, não `service_role`, para chamar `/functions/v1/soph-erp-catalog` com o JWT da sessão do EmpreendaJá; a senha do banco nunca aparece no navegador. O frontend permanece na branch, **não foi publicado**.
+- A função antiga `soph-catalog` permanece instalada no Supabase **EmpreendaJá**, mas o novo frontend não a chama e ela continua **inoperante sem `SOPH_ERP_CATALOG_DATABASE_URL`**. Não implantar secrets antigos.
+- **Nenhum vínculo proprietário foi aprovado automaticamente**. Pesquisa por UUID encontrou uma conta da tabela de ecossistema correspondente ao Auth, mas sem `empresa_id`; não é prova de titularidade. O acesso real não poderá ser habilitado antes de aprovar esse vínculo.
+- Segurança do ERP legado: os 14 avisos de execução anônima foram corrigidos pela migração 08. Restam alertas de `authenticated` (14 funções), que exigem revisão sem afetar funções antigas.
+- O CI verifica TypeScript, Deno das duas variantes, testes unitários/integração, build e resposta 401 ao endpoint ERP sem token. Um CI verde **não prova operações autenticadas de ponta a ponta**; ainda é obrigatório testar contas e empresas diferentes.
+
+**Pendências atuais de liberação:** vincular conta Auth verificada à empresa confirmada; ensaio ponta a ponta com duas contas e dados fictícios; revisão dos grants `authenticated` das funções legadas; autorização de merge/publicação.
+
 # Soph Gestão 2.0 — entrega do catálogo real (PR #29)
 
 ## Estado confirmado em 28/11/2026
