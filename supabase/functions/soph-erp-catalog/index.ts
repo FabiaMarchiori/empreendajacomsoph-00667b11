@@ -13,6 +13,7 @@ import { createErpCatalogDataAdapter, type ErpCatalogScope } from "../../../src/
 import type { ErpDataAdapter, ErpIdentity } from "../../../src/features/soph-gestao/server/erp-data.ts";
 import { authorizeErpOperation, type VerifiedSession } from "../../../src/features/soph-gestao/server/erp-backend.ts";
 import { createSalesFinanceBackend } from "../../../src/features/soph-gestao/server/erp-sales-finance.ts";
+import { loadDashboard } from "../../../src/features/soph-gestao/server/erp-dashboard.ts";
 
 const APP_URL = "https://ospnuclymrxjoqwyolfn.supabase.co";
 const ISSUER = APP_URL + "/auth/v1";
@@ -156,9 +157,9 @@ export async function handler(req: Request): Promise<Response> {
   } catch { return reply(400,{error:"INVALID_BODY"}); }
   const resource = body.resource;
   const action = body.action;
-  if (resource !== "scope" && resource !== "contacts" && resource !== "products" && resource !== "sales" && resource !== "finance") return reply(400,{error:"INVALID_RESOURCE"});
+  if (resource !== "scope" && resource !== "contacts" && resource !== "products" && resource !== "sales" && resource !== "finance" && resource !== "dashboard") return reply(400,{error:"INVALID_RESOURCE"});
   if (!["GET","POST","PATCH"].includes(String(action))) return reply(400,{error:"INVALID_ACTION"});
-  if (resource === "scope" && action !== "GET") return reply(405,{error:"METHOD_NOT_ALLOWED"});
+  if ((resource === "scope" || resource === "dashboard") && action !== "GET") return reply(405,{error:"METHOD_NOT_ALLOWED"});
 
   if (!Deno.env.get("SUPABASE_DB_URL")) return reply(503, { error: "ERP_DB_NOT_AVAILABLE" });
   try {
@@ -192,6 +193,19 @@ export async function handler(req: Request): Promise<Response> {
         : null,
       data: createErpCatalogDataAdapter(dataAdapter()),
     };
+    if (resource === "dashboard") {
+      const period = body.period;
+      if (typeof period !== "string" || !/^\\d{4}-(0[1-9]|1[0-2])$/.test(period)) {
+        return reply(400, {error:"INVALID_PERIOD"});
+      }
+      const run = authorizeErpOperation({ ...dependencies, data: dataAdapter() });
+      const result = await run(
+        {authorization: `Bearer ${token}`, companyId},
+        "read",
+        async reader => loadDashboard(reader, companyId, period),
+      );
+      return reply(result.status, result);
+    }
     if (resource === "sales" || resource === "finance") {
       const operations = createSalesFinanceBackend();
       const run = authorizeErpOperation({ ...dependencies, data: dataAdapter() });
