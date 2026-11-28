@@ -20,6 +20,12 @@ function currentMonth(offset = 0): string {
   return d.toISOString().slice(0,7);
 }
 function amount(value: number): string { return money.format(value); }
+function axisAmount(value: number): string {
+  if (value === 0) return "0";
+  if (value >= 1000000) return `${(value / 1000000).toFixed(1).replace(".0", "")}M`;
+  if (value >= 1000) return `${(value / 1000).toFixed(1).replace(".0", "")}K`;
+  return String(Math.round(value));
+}
 
 export function RealDashboard({ previous = false }: { previous?: boolean }) {
   const navigate=useNavigate();
@@ -84,7 +90,7 @@ export function RealDashboard({ previous = false }: { previous?: boolean }) {
             <div className="sg-chart-key"><span><i/>Entradas (R$)</span><span><i/>Saídas (R$)</span></div>
           </div>
           <figure className="sg-bars" aria-label="Recebimentos e despesas pagos nos últimos seis meses">
-            <div className="sg-axis" aria-hidden="true">{[100,80,60,40,20,0].map(percent=><span key={percent}>{amount(max*percent/100)}</span>)}</div>
+            <div className="sg-axis" aria-hidden="true">{[100,80,60,40,20,0].map(percent=><span key={percent}>{axisAmount(max*percent/100)}</span>)}</div>
             <div className="sg-plot">
               {report.months.map(m=><div key={m.month} className="sg-month" role="group"
                 aria-label={`${m.label}: entradas ${amount(m.income)}; saídas ${amount(m.expense)}`}>
