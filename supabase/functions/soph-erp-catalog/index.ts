@@ -13,7 +13,7 @@ import { createErpCatalogDataAdapter, type ErpCatalogScope } from "../../../src/
 import type { ErpDataAdapter, ErpIdentity } from "../../../src/features/soph-gestao/server/erp-data.ts";
 import { authorizeErpOperation, type VerifiedSession } from "../../../src/features/soph-gestao/server/erp-backend.ts";
 import { createSalesFinanceBackend } from "../../../src/features/soph-gestao/server/erp-sales-finance.ts";
-import { loadDashboard } from "../../../src/features/soph-gestao/server/erp-dashboard.ts";
+import { loadDashboard, validDashboardMonth } from "../../../src/features/soph-gestao/server/erp-dashboard.ts";
 
 const APP_URL = "https://ospnuclymrxjoqwyolfn.supabase.co";
 const ISSUER = APP_URL + "/auth/v1";
@@ -195,7 +195,7 @@ export async function handler(req: Request): Promise<Response> {
     };
     if (resource === "dashboard") {
       const period = body.period;
-      if (typeof period !== "string" || !/^\\d{4}-(0[1-9]|1[0-2])$/.test(period)) {
+      if (!validDashboardMonth(period)) {
         return reply(400, {error:"INVALID_PERIOD"});
       }
       const run = authorizeErpOperation({ ...dependencies, data: dataAdapter() });
