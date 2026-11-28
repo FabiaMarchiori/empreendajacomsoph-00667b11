@@ -79,7 +79,11 @@ export async function loadDashboard(db: ErpCatalogScope, companyId: string, peri
       count(*) filter (where type='receita' and status='Pendente' and date >= $4)::text upcoming_count,
       coalesce(sum(value) filter (where type='receita' and status='Pendente' and date >= $4),0)::text upcoming_value
     from public.financeiro where empresa_id=$1::uuid`,
-    [companyId,startDate,endDate,new Intl.DateTimeFormat("en-CA",{timeZone:"America/Sao_Paulo",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date())])).rows[0];
+    [companyId,startDate,endDate,(() => {
+      const parts = new Intl.DateTimeFormat("en-US", {timeZone:"America/Sao_Paulo",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date());
+      const part = (type: string) => parts.find(p=>p.type===type)?.value ?? "";
+      return `${part("year")}-${part("month")}-${part("day")}`;
+    })()])).rows[0];
   const sequence=monthSequence(period,6);
   const seriesStart=sequence[0]+"-01";
   const moneySeries=(await db.query<SeriesRow>(`
