@@ -28,7 +28,6 @@ export type DashboardReport = {
 };
 export type DashboardResult = { status: number; dashboard?: DashboardReport; error?: string };
 
-type AmountRow = { value: string };
 type TotalsRow = { sales_count: string; revenue: string; items_sold: string };
 type CashRow = { income: string; expense: string; receivable: string; payable: string;
   overdue_count: string; overdue_value: string; upcoming_count: string; upcoming_value: string };
@@ -57,7 +56,6 @@ const monthName = (month: string) =>
 
 export async function loadDashboard(db: ErpCatalogScope, companyId: string, period: unknown): Promise<DashboardResult> {
   if (!validDashboardMonth(period)) return {status:400,error:"INVALID_PERIOD"};
-  const [monthEndExclusive] = monthSequence(period,2).slice(-1);
   // Filter by São Paulo calendar dates; the legacy finance.date field is YYYY-MM-DD text.
   const endDate = new Date(Date.UTC(Number(period.slice(0,4)),Number(period.slice(5,7)),1)).toISOString().slice(0,10);
   const startDate = period+"-01";
@@ -116,7 +114,7 @@ export async function loadDashboard(db: ErpCatalogScope, companyId: string, peri
     return {month,label:monthName(month),income:sums("receita"),expense:sums("despesa")};
   });
   return {status:200,dashboard:{
-    companyId,period,revenue,expenses,result:numberFromSql(finance.income)-expenses,
+    companyId,period,revenue,expenses,result:revenue-expenses,
     receivable:numberFromSql(finance.receivable),payable:numberFromSql(finance.payable),
     salesCount,itemsSold:numberFromSql(sales.items_sold),
     ticketAverage:salesCount?revenue/salesCount:0,
