@@ -14,6 +14,7 @@ import type { ErpDataAdapter, ErpIdentity } from "../../../src/features/soph-ges
 import { authorizeErpOperation, type VerifiedSession } from "../../../src/features/soph-gestao/server/erp-backend.ts";
 import { createSalesFinanceBackend } from "../../../src/features/soph-gestao/server/erp-sales-finance.ts";
 import { loadDashboard, validDashboardMonth } from "../../../src/features/soph-gestao/server/erp-dashboard.ts";
+import { createInventoryBackend } from "../../../src/features/soph-gestao/server/erp-inventory.ts";
 
 const APP_URL = "https://ospnuclymrxjoqwyolfn.supabase.co";
 const ISSUER = APP_URL + "/auth/v1";
@@ -157,7 +158,7 @@ export async function handler(req: Request): Promise<Response> {
   } catch { return reply(400,{error:"INVALID_BODY"}); }
   const resource = body.resource;
   const action = body.action;
-  if (resource !== "scope" && resource !== "contacts" && resource !== "products" && resource !== "sales" && resource !== "finance" && resource !== "dashboard") return reply(400,{error:"INVALID_RESOURCE"});
+  if (resource !== "scope" && resource !== "contacts" && resource !== "products" && resource !== "sales" && resource !== "finance" && resource !== "dashboard" && resource !== "purchases" && resource !== "stock") return reply(400,{error:"INVALID_RESOURCE"});
   if (!["GET","POST","PATCH"].includes(String(action))) return reply(400,{error:"INVALID_ACTION"});
   if ((resource === "scope" || resource === "dashboard") && action !== "GET") return reply(405,{error:"METHOD_NOT_ALLOWED"});
 
@@ -193,6 +194,27 @@ export async function handler(req: Request): Promise<Response> {
         : null,
       data: createErpCatalogDataAdapter(dataAdapter()),
     };
+    if (resource === "purchases" || resource === "stock") {
+      const operations = createInventoryBackend();
+      const run = authorizeErpOperation({ ...dependencies, data: dataAdapter() });
+      const request = { authorization: `Bearer ${token}`, companyId };
+      if (action === "GET") {
+        const result = await run(request, "read", reader =>
+          resource === "purchases"
+            ? operations.purchasesList(reader, companyId, typeof body.after === "string" ? body.after : undefined)
+            : operations.movementsList(reader, companyId, typeof body.after === "string" ? body.after : undefined));
+        return reply(result.status, result);
+      }
+      if (action !== "POST") return reply(405, {error:"METHOD_NOT_ALLOWED"});
+      if (!body.input || typeof body.input !== "object" || Array.isArray(body.input)) {
+        return reply(400, {error:"INVALID_INPUT"});
+      }
+      const result = await run(request, "write", reader =>
+        resource === "purchases"
+          ? operations.purchase(reader, companyId, body.input)
+          : operations.adjust(reader, companyId, body.input));
+      return reply(result.status, result);
+    }
     if (resource === "dashboard") {
       const period = body.period;
       if (!validDashboardMonth(period)) {
