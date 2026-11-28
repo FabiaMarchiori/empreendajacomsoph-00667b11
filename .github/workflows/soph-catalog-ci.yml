@@ -3,6 +3,7 @@ on:
   pull_request:
     paths:
       - 'supabase/functions/soph-catalog/**'
+      - 'supabase/functions/soph-erp-catalog/**'
       - 'src/features/soph-gestao/**'
       - 'tsconfig.soph-catalog.json'
       - '.github/workflows/soph-catalog-ci.yml'
@@ -31,6 +32,8 @@ jobs:
           deno-version: v2.x
       - run: deno install --entrypoint supabase/functions/soph-catalog/index.ts
       - run: deno check supabase/functions/soph-catalog/index.ts
+      - run: deno install --entrypoint supabase/functions/soph-erp-catalog/index.ts
+      - run: deno check supabase/functions/soph-erp-catalog/index.ts
       - run: npm test -- src/features/soph-gestao
       - run: bash tests/soph-gestao/integration/run-local.sh
       - run: npm run build
