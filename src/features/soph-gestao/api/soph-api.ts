@@ -27,13 +27,14 @@ export async function sophRequest<T>(
   if (!response.ok) {
     const status = response.status;
     throw new Error(status === 409
-      ? "O vínculo da sua conta com a empresa ainda precisa de aprovação."
+      ? (data?.error === "STOCK_CHANGED_RELOAD"
+          ? "O estoque mudou durante a operação. Atualize a página e confira novamente."
+          : "O vínculo da sua conta com a empresa ainda precisa de aprovação.")
       : status === 403 ? "Seu acesso ao Soph Gestão não está autorizado."
       : status === 503 ? "A conexão segura do Soph Gestão ainda não está disponível."
       : status === 401 ? "Sua sessão expirou. Entre novamente."
-      : status === 422 ? "Confira fornecedor, produtos, quantidades e valores informados." 
+      : status === 422 ? "Confira fornecedor, produtos, quantidades e valores informados."
       : status === 400 ? "Verifique os campos obrigatórios e valores da operação."
-      : status === 409 ? "O estoque foi alterado por outra operação. Atualize a página e confira novamente." 
       : "Não foi possível concluir a operação.");
   }
   return data as T;
