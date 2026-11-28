@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useState, type FormEvent } from "react";
 import { sophRequest } from "../api/soph-api";
 import { Badge, Metrics, QuickActions, Records, RowActions, SearchField, SelectFilter, type Action, type Metric, type ScreenName } from "./ErpScreen";
-import { ArrowDown, ArrowUp, CalendarDays, ChartNoAxesColumnIncreasing, CreditCard, Database, Eye, List, Plus, Search, ShoppingCart, SlidersHorizontal, Tag, UsersRound, Wallet } from "lucide-react";
+import { ArrowDown, ArrowUp, CalendarDays, ChartNoAxesColumnIncreasing, CreditCard, Database, List, Plus, ShoppingCart, SlidersHorizontal, Tag, UsersRound, Wallet } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 
 type Scope = { company: { id: string; name: string } };
