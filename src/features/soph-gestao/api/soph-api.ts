@@ -1,6 +1,6 @@
 import { supabase } from "@/integrations/supabase/client";
 
-export type SophResource = "scope" | "contacts" | "products" | "sales" | "finance";
+export type SophResource = "scope" | "contacts" | "products" | "sales" | "finance" | "dashboard";
 
 export async function sophRequest<T>(
   resource: SophResource,
