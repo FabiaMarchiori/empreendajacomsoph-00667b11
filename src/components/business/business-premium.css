@@ -1538,15 +1538,14 @@
 .business-management-card--erp .business-metric:nth-child(3) :is(strong, svg) {
   color: #ffa9ad;
 }
-.business-management-card--pricing
-  .business-metric:first-child
-  .business-metric-icon svg {
-  color: #92f0ae;
+.business-management-card--pricing .business-metric:first-child {
+  --pricing-metric-accent: #92f0ae;
 }
-.business-management-card--pricing
-  .business-metric:last-child
-  .business-metric-icon svg {
-  color: #8fe9ff;
+.business-management-card--pricing .business-metric:last-child {
+  --pricing-metric-accent: #8fe9ff;
+}
+.business-management-card--pricing .business-metric .business-metric-icon svg {
+  color: var(--pricing-metric-accent);
 }
 .business-management .business-metric strong {
   background-image: none;
@@ -1789,7 +1788,7 @@
   }
 }
 
-/* Pricing indicators: aligned content, pure-white bold text and premium icon badges. */
+/* Pricing indicators: aligned content, matching icon and text colors and premium icon badges. */
 .business-management-card--pricing .business-metric {
   display: flex;
   flex-direction: column;
@@ -1822,7 +1821,7 @@
   stroke-width: 2.15;
 }
 .business-management-card--pricing .business-metric strong {
-  color: #fff;
+  color: var(--pricing-metric-accent);
   font-size: 19px;
   font-weight: 800;
   line-height: 1.35;
@@ -1830,7 +1829,7 @@
 }
 .business-management-card--pricing .business-metric p {
   margin-top: 0;
-  color: #fff;
+  color: var(--pricing-metric-accent);
   font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.006em;
