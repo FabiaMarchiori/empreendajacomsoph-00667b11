@@ -236,13 +236,17 @@ export default function GestaoPage() {
           <div className="business-management-body">
             <div className="business-metric-grid business-metric-grid--two">
               <div className="business-metric">
-                <Percent aria-hidden="true" />
+                <span className="business-metric-icon" aria-hidden="true">
+                  <Percent />
+                </span>
                 <strong>—</strong>
                 <p>Markup médio</p>
-                <p>Consulte suas simulações</p>
+                <p className="business-metric-hint">Consulte suas simulações</p>
               </div>
               <div className="business-metric">
-                <TrendingUp aria-hidden="true" />
+                <span className="business-metric-icon" aria-hidden="true">
+                  <TrendingUp />
+                </span>
                 <strong>
                   {hasSimulations
                     ? `${avgMargin.toLocaleString("pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 1 })}%`

@@ -1540,8 +1540,13 @@
 }
 .business-management-card--pricing
   .business-metric:first-child
-  :is(strong, svg, p:first-of-type) {
+  .business-metric-icon svg {
   color: #92f0ae;
+}
+.business-management-card--pricing
+  .business-metric:last-child
+  .business-metric-icon svg {
+  color: #8fe9ff;
 }
 .business-management .business-metric strong {
   background-image: none;
@@ -1781,5 +1786,122 @@
   .business-sales .business-tip-icon {
     width: 110px;
     height: 140px;
+  }
+}
+
+/* Pricing indicators: aligned content, pure-white bold text and premium icon badges. */
+.business-management-card--pricing .business-metric {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 6px;
+  padding: 20px 16px;
+  text-align: center;
+  border-color: #d8c4f059;
+  background: linear-gradient(168deg, #ffffff14, #08263e6b 58%, #061c3491);
+}
+.business-metric-icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 54px;
+  height: 54px;
+  margin-bottom: 4px;
+  border: 1px solid #ffffff3d;
+  border-radius: 17px;
+  background: linear-gradient(150deg, #ffffff2e, #ffffff0a);
+  box-shadow:
+    inset 0 1px 0 #ffffff42,
+    0 8px 18px #04132959;
+}
+.business-metric-icon svg {
+  width: 29px;
+  height: 29px;
+  margin: 0;
+  stroke-width: 2.15;
+}
+.business-management-card--pricing .business-metric strong {
+  color: #fff;
+  font-size: 19px;
+  font-weight: 800;
+  line-height: 1.35;
+  letter-spacing: -0.012em;
+}
+.business-management-card--pricing .business-metric p {
+  margin-top: 0;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.006em;
+}
+.business-management-card--pricing .business-metric .business-metric-hint {
+  font-size: 12px;
+}
+@container business (max-width: 560px) {
+  .business-management-card--pricing .business-metric {
+    gap: 5px;
+    padding: 16px 12px;
+  }
+  .business-metric-icon {
+    width: 46px;
+    height: 46px;
+    margin-bottom: 2px;
+    border-radius: 15px;
+  }
+  .business-metric-icon svg {
+    width: 25px;
+    height: 25px;
+  }
+  .business-management-card--pricing .business-metric strong {
+    font-size: 17px;
+  }
+  .business-management-card--pricing .business-metric p {
+    font-size: 12px;
+  }
+  .business-management-card--pricing .business-metric .business-metric-hint {
+    font-size: 11px;
+  }
+}
+
+/* Give the ERP illustration more presence on every screen. */
+.business-management-heading .business-tool-art {
+  width: 230px;
+  height: 174px;
+}
+@media (max-width: 767px) {
+  .business-management-heading {
+    grid-template-columns: 166px minmax(0, 1fr);
+  }
+  .business-management-heading .business-tool-art {
+    width: 166px;
+    height: 126px;
+  }
+}
+@container business (max-width: 560px) {
+  .business-management-heading {
+    grid-template-columns: 148px minmax(0, 1fr);
+  }
+  .business-management-heading .business-tool-art {
+    width: 148px;
+    height: 112px;
+  }
+}
+@container business (max-width: 400px) {
+  .business-management-card--pricing .business-metric strong {
+    font-size: 15px;
+    white-space: nowrap;
+  }
+  .business-management-card--pricing .business-metric p {
+    font-size: 11.5px;
+  }
+}
+@container business (max-width: 400px) {
+  .business-management-heading {
+    grid-template-columns: 126px minmax(0, 1fr);
+  }
+  .business-management-heading .business-tool-art {
+    width: 126px;
+    height: 96px;
   }
 }
