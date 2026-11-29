@@ -239,9 +239,8 @@ export default function GestaoPage() {
                 <span className="business-metric-icon" aria-hidden="true">
                   <Percent />
                 </span>
-                <strong>—</strong>
-                <p>Markup médio</p>
-                <p className="business-metric-hint">Consulte suas simulações</p>
+                <strong>Markup médio</strong>
+                <p>Consulte suas simulações</p>
               </div>
               <div className="business-metric">
                 <span className="business-metric-icon" aria-hidden="true">
