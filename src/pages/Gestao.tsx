@@ -206,18 +206,15 @@ export default function GestaoPage() {
               type="button"
               onClick={handleErpClick}
               disabled={erpLoading}
-              className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-primary/30 px-4 py-2 text-sm font-semibold text-primary hover:bg-primary/10 disabled:opacity-60"
+              className="business-erp-legacy-action inline-flex min-h-11 items-center gap-2 rounded-xl border border-primary/30 px-4 py-2 text-sm font-semibold text-primary hover:bg-primary/10 disabled:opacity-60"
             >
               {erpLoading ? (
                 <><Loader2 size={18} className="animate-spin" /> Conectando ao ERP…</>
               ) : (
-                <>Acessar ERP Anterior <ArrowRight size={18} /></>
+                <>Acessar ERP Antigo <ArrowRight size={18} /></>
               )}
             </button>
           )}
-          <p className="business-data-note">
-            <Info size={15} /> Soph Gestão 2.0 é uma demonstração. Os dados operacionais continuam disponíveis no ERP anterior.
-          </p>
         </section>
         <section
           className="business-management-card business-management-card--pricing business-panel"

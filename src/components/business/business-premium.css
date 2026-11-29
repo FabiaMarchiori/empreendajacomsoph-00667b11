@@ -1515,6 +1515,9 @@
 }
 
 /* Approved indicator colours and desktop rows, scoped to these three pages. */
+.business-erp-legacy-action {
+  margin-top: 16px;
+}
 .business-management-card--erp .business-title-line > span {
   padding: 6px 12px;
   border: 1px solid #91eced;
