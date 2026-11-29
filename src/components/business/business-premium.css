@@ -1835,9 +1835,6 @@
   font-weight: 700;
   letter-spacing: 0.006em;
 }
-.business-management-card--pricing .business-metric .business-metric-hint {
-  font-size: 12px;
-}
 @container business (max-width: 560px) {
   .business-management-card--pricing .business-metric {
     gap: 5px;
@@ -1858,9 +1855,6 @@
   }
   .business-management-card--pricing .business-metric p {
     font-size: 12px;
-  }
-  .business-management-card--pricing .business-metric .business-metric-hint {
-    font-size: 11px;
   }
 }
 
