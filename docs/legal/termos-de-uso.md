@@ -1,6 +1,6 @@
 # Termos de Uso
 
-Versão 1.0 · Atualização: 11 de novembro de 2026.
+Versão 1.1 · Atualização: 30 de novembro de 2026.
 
 ## 1. Plataforma e atendimento
 
@@ -37,6 +37,9 @@ A plataforma reúne conteúdos de organização do negócio, acesso a informaç�
 A **Soph IA é uma ferramenta integrada aos planos acima, não uma assinatura independente**. Precificação e demais funcionalidades exclusivas do Ecossistema não são benefícios automáticos do plano Bolsas. A validade e o alcance de uma promoção individual devem ser informados no ato da concessão. Módulos anunciados como futuros não são tratados como funcionalidades já disponíveis.
 
 ## 4. Cadastro, autenticação e segurança
+
+A plataforma é destinada a **pessoas com 18 anos ou mais**. Novos cadastros por e-mail devem declarar a maioridade e concordar com estes Termos, após oportunidade de leitura da Política de Privacidade. Essa concordância não representa autorização genérica para qualquer uso de dados pessoais. A inscrição em comunicações promocionais, quando oferecida, é separada, opcional e desmarcada por padrão; sua ausência não impede a contratação ou o cadastro. O canal de privacidade permite solicitar revogação de eventual autorização de marketing.
+
 
 Utilize informações corretas e, para identificação da compra, o mesmo e-mail informado no checkout. O aplicativo utiliza autenticação e confirmação de e-mail. Guarde a senha e os demais fatores de acesso, evite compartilhar credenciais e informe suspeitas de uso indevido ao atendimento.
 
