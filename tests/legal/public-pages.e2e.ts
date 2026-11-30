@@ -189,7 +189,21 @@ test("login/signup legal links and the existing password recovery navigation rem
     page.getByRole("heading", { name: "Crie sua conta" }),
   ).toBeVisible();
   await expect(nav.getByRole("link")).toHaveCount(5);
-  await expect(page.getByRole("checkbox")).toHaveCount(0);
+  await expect(page.getByRole("checkbox")).toHaveCount(3);
+  const createAccount = page.getByRole("button", { name: "Criar conta" });
+  await expect(createAccount).toBeDisabled();
+  const adult = page.getByRole("checkbox", { name: /18 anos ou mais/i });
+  const terms = page.getByRole("checkbox", { name: /Li e concordo com os/i });
+  const marketing = page.getByRole("checkbox", { name: /Opcional.*receber e-mails/i });
+  await expect(adult).not.toBeChecked();
+  await expect(terms).not.toBeChecked();
+  await expect(marketing).not.toBeChecked();
+  await adult.check();
+  await terms.check();
+  await expect(createAccount).toBeEnabled();
+  await expect(marketing).not.toBeChecked();
+  await expect(page.locator('a[href="/termos"]')).toHaveCount(2);
+  await expect(page.locator('a[href="/privacidade"]')).toHaveCount(2);
   await page.getByRole("button", { name: "Já tem conta? Entrar" }).click();
   await page.getByRole("button", { name: "Esqueci minha senha" }).click();
   await expect(page).toHaveURL(/\/forgot-password$/);

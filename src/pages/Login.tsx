@@ -6,6 +6,8 @@ import { Mail, Lock, ArrowRight, Eye, EyeOff } from "lucide-react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { LegalLinks } from "@/legal/LegalLinks";
+import { canCreateAccount, type RegistrationChoices } from "@/legal/registrationPolicy";
+import { Link } from "react-router-dom";
 import logoOficial from "@/assets/logo-oficial-cropped.png";
 
 export default function LoginPage() {
@@ -19,6 +21,8 @@ export default function LoginPage() {
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [googleLoading, setGoogleLoading] = useState(false);
+  const [choices, setChoices] = useState<RegistrationChoices>({termsAccepted:false,adultConfirmed:false,marketingOptIn:false});
+  const setChoice = (key: keyof RegistrationChoices, value: boolean) => setChoices(prev=>({...prev,[key]:value}));
 
   const handleGoogleLogin = async () => {
     setGoogleLoading(true);
@@ -39,7 +43,12 @@ export default function LoginPage() {
     setLoading(true);
 
     if (isSignUp) {
-      const { error } = await signUp(email, password, firstName, lastName);
+      if (!canCreateAccount(choices)) {
+        toast.error("Confirme que é maior de 18 anos e aceite os Termos de Uso.");
+        setLoading(false);
+        return;
+      }
+      const { error } = await signUp(email, password, firstName, lastName, choices);
       if (error) {
         toast.error(error.message);
       } else {
@@ -138,9 +147,37 @@ export default function LoginPage() {
               </div>
             </div>
 
+            {isSignUp && (
+              <fieldset className="space-y-3 rounded-xl border border-white/15 bg-white/5 p-4 text-sm text-white">
+                <legend className="px-1 text-xs font-semibold uppercase tracking-wide text-cyan-200">Cadastro e privacidade</legend>
+                <label className="flex cursor-pointer items-start gap-3">
+                  <input type="checkbox" required checked={choices.adultConfirmed}
+                    onChange={event=>setChoice("adultConfirmed",event.target.checked)}
+                    className="mt-1 h-4 w-4 shrink-0 accent-cyan-400" />
+                  <span>Declaro que tenho <strong>18 anos ou mais</strong>.</span>
+                </label>
+                <label className="flex cursor-pointer items-start gap-3">
+                  <input type="checkbox" required checked={choices.termsAccepted}
+                    onChange={event=>setChoice("termsAccepted",event.target.checked)}
+                    className="mt-1 h-4 w-4 shrink-0 accent-cyan-400" />
+                  <span>Li e concordo com os <Link to="/termos" target="_blank" rel="noopener noreferrer"
+                    className="font-semibold text-cyan-200 underline underline-offset-2">Termos de Uso</Link> e estou ciente da
+                    <Link to="/privacidade" target="_blank" rel="noopener noreferrer"
+                    className="font-semibold text-cyan-200 underline underline-offset-2"> Política de Privacidade</Link>.</span>
+                </label>
+                <label className="flex cursor-pointer items-start gap-3">
+                  <input type="checkbox" checked={choices.marketingOptIn}
+                    onChange={event=>setChoice("marketingOptIn",event.target.checked)}
+                    className="mt-1 h-4 w-4 shrink-0 accent-cyan-400" />
+                  <span><strong>Opcional:</strong> quero receber e-mails com novidades, conteúdos e ofertas do EmpreendaJá com Soph.
+                    Posso retirar essa autorização a qualquer momento.</span>
+                </label>
+              </fieldset>
+            )}
+
             <button
               type="submit"
-              disabled={loading}
+              disabled={loading || (isSignUp && !canCreateAccount(choices))}
               className="w-full py-3 rounded-xl font-bold text-sm flex items-center justify-center gap-2 hover:brightness-110 transition-all disabled:opacity-50"
               style={{ backgroundImage: "linear-gradient(90deg, #F2FBFF 0%, #9EEBFF 40%, #00EFFF 100%)", color: "#0A192F" }}
             >
@@ -178,7 +215,7 @@ export default function LoginPage() {
 
           <div className="mt-4 text-center space-y-2">
             <button
-              onClick={() => setIsSignUp(!isSignUp)}
+              onClick={() => { setIsSignUp(!isSignUp); setChoices({termsAccepted:false,adultConfirmed:false,marketingOptIn:false}); }}
               className="text-sm text-primary hover:underline block w-full"
             >
               {isSignUp ? "Já tem conta? Entrar" : "Não tem conta? Criar agora"}

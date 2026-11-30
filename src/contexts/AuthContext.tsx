@@ -1,13 +1,14 @@
 import { createContext, useContext, useEffect, useState, useRef, type ReactNode } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import type { User, Session } from "@supabase/supabase-js";
+import { legalRegistrationMetadata, type RegistrationChoices } from "@/legal/registrationPolicy";
 
 interface AuthContextType {
   user: User | null;
   session: Session | null;
   loading: boolean;
   signIn: (email: string, password: string) => Promise<{ error: Error | null }>;
-  signUp: (email: string, password: string, firstName?: string, lastName?: string) => Promise<{ error: Error | null }>;
+  signUp: (email: string, password: string, firstName: string, lastName: string, choices: RegistrationChoices) => Promise<{ error: Error | null }>;
   signOut: () => Promise<void>;
 }
 
@@ -45,12 +46,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     return { error: error as Error | null };
   };
 
-  const signUp = async (email: string, password: string, firstName?: string, lastName?: string) => {
+  const signUp = async (email: string, password: string, firstName: string, lastName: string, choices: RegistrationChoices) => {
     const { error } = await supabase.auth.signUp({
       email,
       password,
       options: {
-        data: { first_name: firstName, last_name: lastName },
+        data: { first_name: firstName, last_name: lastName, ...legalRegistrationMetadata(choices) },
         emailRedirectTo: window.location.origin,
       },
     });

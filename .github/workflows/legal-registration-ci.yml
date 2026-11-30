@@ -1,0 +1,33 @@
+name: Legal Registration CI
+on:
+  pull_request:
+    paths:
+      - 'src/pages/Login.tsx'
+      - 'src/contexts/AuthContext.tsx'
+      - 'src/legal/**'
+      - 'docs/legal/**'
+      - 'supabase/migrations/*registration_legal*'
+      - 'tests/legal/**'
+      - '.github/workflows/legal-registration-ci.yml'
+  workflow_dispatch:
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - name: TypeScript
+        run: npx tsc --noEmit -p tsconfig.app.json
+      - name: Registration choices
+        run: npm test -- src/legal/registrationPolicy.test.ts
+      - name: Disposable PostgreSQL migration and RLS tests
+        run: bash tests/legal/run-postgres.sh
+      - name: Production bundle
+        run: npm run build

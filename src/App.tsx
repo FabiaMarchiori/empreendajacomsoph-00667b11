@@ -46,6 +46,8 @@ import PrivacidadePage from "./pages/Privacidade";
 import CookiesPage from "./pages/Cookies";
 import CancelamentoReembolsoPage from "./pages/CancelamentoReembolso";
 import AvisoSophIaPage from "./pages/AvisoSophIa";
+import LegalRegistrationConfirmation from "./pages/LegalRegistrationConfirmation";
+import { LegalRegistrationGate } from "./legal/LegalRegistrationGate";
 import { LegalLayout } from "./legal/LegalLayout";
 import NotFound from "./pages/NotFound";
 import ObrigadoPage from "./pages/Obrigado";
@@ -69,6 +71,7 @@ const App = () => (
             <Route path="/forgot-password" element={<ForgotPasswordPage />} />
             <Route path="/reset-password" element={<ResetPasswordPage />} />
             <Route path="/auth/callback" element={<AuthCallback />} />
+            <Route path="/cadastro/confirmacao" element={<LegalRegistrationConfirmation />} />
             <Route path="/obrigado" element={<ObrigadoPage />} />
             <Route element={<LegalLayout />}>
               <Route path="/termos" element={<TermosPage />} />
@@ -78,7 +81,7 @@ const App = () => (
               <Route path="/aviso-soph-ia" element={<AvisoSophIaPage />} />
             </Route>
             <Route path="/gestao/soph-gestao/*" element={
-              <SophGestaoPreviewAccess><Suspense fallback={<p role="status">Carregando Visão Geral…</p>}><SophGestaoOverview /></Suspense></SophGestaoPreviewAccess>
+              <LegalRegistrationGate><SophGestaoPreviewAccess><Suspense fallback={<p role="status">Carregando Visão Geral…</p>}><SophGestaoOverview /></Suspense></SophGestaoPreviewAccess></LegalRegistrationGate>
             } />
             <Route element={<AppLayout />}>
               <Route path="/" element={<HomePage />} />

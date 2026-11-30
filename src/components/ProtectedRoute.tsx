@@ -3,6 +3,7 @@ import { useSubscription } from "@/hooks/useSubscription";
 import { Navigate, useNavigate } from "react-router-dom";
 import { LogOut, ShieldX, Mail, ExternalLink } from "lucide-react";
 import logoOficial from "@/assets/logo-oficial-cropped.png";
+import { LegalRegistrationGate } from "@/legal/LegalRegistrationGate";
 
 export function ProtectedRoute({ children }: { children: React.ReactNode }) {
   const { user, loading, signOut } = useAuth();
@@ -76,5 +77,5 @@ export function ProtectedRoute({ children }: { children: React.ReactNode }) {
     );
   }
 
-  return <>{children}</>;
+  return <LegalRegistrationGate>{children}</LegalRegistrationGate>;
 }
