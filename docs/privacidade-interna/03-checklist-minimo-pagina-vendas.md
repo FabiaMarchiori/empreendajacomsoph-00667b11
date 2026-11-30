@@ -28,7 +28,7 @@ Página analisada: https://empreendajacomsoph.com.br/
 ## Pendências dependentes da responsável
 1. Confirmar a **razão social informada (EmpreendaJá com Soph)** com o comprovante de inscrição do CNPJ e informar o **endereço comercial** a divulgar. Não colocar em ambiente público informações que não foram autorizadas para divulgação.
 2. Fornecer capturas atuais da primeira dobra, oferta, rodapé e checkout final da página de vendas para conferir conteúdo efetivo (não enviar dados de clientes ou documentos pessoais).
-3. Confirmar onde o registro restrito de pedidos LGPD e incidentes será mantido e quem ficará responsável por respondê-los.
+3. **Responsável pelo atendimento LGPD confirmado:** a própria responsável pelo EmpreendaJá com Soph, por acesso@empreendajacomsoph.com.br. Ainda falta definir **onde ficará armazenado**, com acesso restrito, o registro de pedidos LGPD e incidentes.
 
 ## Critério de encerramento
 A auditoria documental interna termina quando os procedimentos estiverem atribuídos a responsáveis, os dados da empresa confirmados e a página de vendas/checkout conferidos. Isso não é declaração de conformidade jurídica total nem dispensa revisão de advogado. Não fazer atualização automática do site externo sem autorização.
