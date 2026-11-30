@@ -1,6 +1,6 @@
 # Política de Privacidade e LGPD
 
-Versão 1.0 · Atualização: 11 de novembro de 2026.
+Versão 1.1 · Atualização: 30 de novembro de 2026.
 
 ## 1. Quem atende você
 
@@ -12,12 +12,12 @@ Para privacidade e exercício de direitos, use [acesso@empreendajacomsoph.com.br
 
 Tratamos dados necessários à operação dos recursos utilizados por você:
 
-- **Cadastro e autenticação:** e-mail, nome, dados de autenticação e informações de sessão, para criar e proteger a conta, confirmar o e-mail, permitir login e recuperar o acesso.
+- **Cadastro e autenticação:** e-mail, nome, dados de autenticação e informações de sessão, para criar e proteger a conta, confirmar o e-mail, permitir login e recuperar o acesso. Em novos cadastros por e-mail, o aplicativo solicita declaração de que a pessoa tem 18 anos ou mais, sem exigir data de nascimento, e registra a versão dos termos apresentada, a escolha sobre marketing e a data de recebimento no servidor. A declaração, por si só, não verifica documentalmente a idade.
 - **Compras e assinaturas:** identificadores de cliente, contrato, pedido e produto, e-mail da compra, status, valores e datas recebidos da Kiwify, para reconhecer a contratação, conferir pagamento e disponibilizar o acesso correspondente. Os registros de eventos podem conter outros dados preenchidos no checkout e transmitidos pela Kiwify.
 - **Perfil:** informações fornecidas para identificar a conta e personalizar a experiência, como nome e demais campos que você optar por preencher.
 - **Gestão e precificação:** informações de produtos, custos, margens, canais, simulações e outros dados que você inserir nos módulos disponíveis, para executar cálculos, organizar o negócio e apresentar os resultados solicitados. Conforme o recurso, podem existir registros vinculados à conta no banco de dados ou preferências mantidas no navegador.
 - **Soph IA:** mensagens da conversa e contexto enviado pelo aplicativo, como nome utilizado na interface, módulo e situação de acesso, para elaborar a resposta solicitada.
-- **Operação e atendimento:** registros técnicos, solicitações de suporte e evidências necessárias para diagnosticar erros, prevenir fraudes, conciliar eventos de compra e responder dúvidas ou exercer direitos.
+- **Operação e atendimento:** registros técnicos, solicitações de suporte e evidências necessárias para diagnosticar erros, prevenir fraudes, conciliar eventos de compra e responder dúvidas ou exercer direitos. Comunicações promocionais por e-mail são optativas quando solicitamos consentimento específico, com possibilidade de revogação pelo canal de privacidade; comunicações transacionais necessárias ao contrato não dependem desse aceite de marketing.
 
 Não envie senhas, números completos de cartão ou informações desnecessárias pelos canais de atendimento ou pela Soph. Ao inserir dados de outras pessoas, observe a necessidade, a informação aos titulares e a base legal adequada.
 
