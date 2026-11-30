@@ -27,5 +27,7 @@ jobs:
         run: npx tsc --noEmit -p tsconfig.app.json
       - name: Registration choices
         run: npm test -- src/legal/registrationPolicy.test.ts
+      - name: Disposable PostgreSQL migration and RLS tests
+        run: bash tests/legal/run-postgres.sh
       - name: Production bundle
         run: npm run build
