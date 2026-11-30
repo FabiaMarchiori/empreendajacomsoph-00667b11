@@ -33,14 +33,14 @@ begin
   -- Contas antigas e integrações sem essas declarações não são bloqueadas.
   if new.raw_user_meta_data ->> 'legal_terms_accepted' = 'true'
     and new.raw_user_meta_data ->> 'legal_adult_18_declared' = 'true'
-    and new.raw_user_meta_data ->> 'legal_terms_version' = '1.0'
-    and new.raw_user_meta_data ->> 'legal_privacy_version' = '1.0'
+    and new.raw_user_meta_data ->> 'legal_terms_version' = '1.1'
+    and new.raw_user_meta_data ->> 'legal_privacy_version' = '1.1'
   then
     insert into public.registration_legal_receipts
       (user_id,email_at_registration,terms_version,privacy_version,
        adult_18_declared,marketing_opt_in)
     values
-      (new.id,lower(new.email),'1.0','1.0',true,
+      (new.id,lower(new.email),'1.1','1.1',true,
        new.raw_user_meta_data ->> 'legal_marketing_opt_in' = 'true')
     on conflict (user_id) do nothing;
   end if;
