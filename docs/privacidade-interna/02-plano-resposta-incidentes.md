@@ -6,7 +6,7 @@
 ## 0. Preparação — preencher antes de um incidente
 | Papel | Responsável |
 | --- | --- |
-| Coordenação da resposta / decisão do controlador | A DEFINIR |
+| Coordenação da resposta / decisão do controlador | A própria responsável pelo EmpreendaJá com Soph, conforme confirmação da titular |
 | Suplente e suporte técnico | A DEFINIR |
 | Contato jurídico/privacidade | A DEFINIR |
 | Canal único de contato público | acesso@empreendajacomsoph.com.br |
