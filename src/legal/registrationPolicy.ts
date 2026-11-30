@@ -4,8 +4,8 @@
  * Keep changes to this file reviewed together with the published documents.
  */
 export const REGISTRATION_LEGAL_VERSIONS = Object.freeze({
-  terms: "1.0",
-  privacy: "1.0",
+  terms: "1.1",
+  privacy: "1.1",
   ageThreshold: 18,
 } as const);
 
