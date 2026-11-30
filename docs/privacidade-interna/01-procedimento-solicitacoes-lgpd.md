@@ -1,11 +1,11 @@
 # Procedimento interno — pedidos de privacidade (LGPD)
 **EmpreendaJá com Soph | minuta operacional v1 | 30/11/2026**
 
-> **Uso interno — não publicar este arquivo no site.** Esta minuta complementa a Política de Privacidade v1.1; não é parecer jurídico. Não registrar dados pessoais, tokens ou detalhes de incidentes em issues públicas, no código ou neste documento. A responsável deve definir a pessoa que atenderá o canal e o local restrito de armazenamento das ocorrências.
+> **Uso interno — não publicar este arquivo no site.** Esta minuta complementa a Política de Privacidade v1.1; não é parecer jurídico. Não registrar dados pessoais, tokens ou detalhes de incidentes em issues públicas, no código ou neste documento. A titular do projeto confirmou que ela própria atenderá o canal. O local restrito de armazenamento das ocorrências ainda deve ser definido.
 
 ## Canais e responsáveis
 - Canal público já informado nas políticas: **acesso@empreendajacomsoph.com.br** e WhatsApp **(11) 98334-8749**.
-- Responsável pela triagem e resposta: **A DEFINIR PELA RESPONSÁVEL**. Suplente: **A DEFINIR**.
+- Responsável pela triagem e resposta: **a própria responsável pelo EmpreendaJá com Soph**, conforme confirmação da titular. Suplente: **não definido**. Este registro não representa designação formal de encarregado LGPD.
 - Atendimento LGPD pode ser realizado pelo controlador ou por pessoa designada. Não declarar existência de encarregado formal sem nomeação.
 - Registro restrito: **A DEFINIR** (planilha privada protegida/serviço de tickets; nunca GitHub público).
 
