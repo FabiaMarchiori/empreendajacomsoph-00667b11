@@ -1,4 +1,4 @@
-import { SupplierNews } from "@/components/importadoras/SupplierNews";
+import { SupplierNewsBanner as SupplierNews } from "@/components/importadoras/SupplierNewsBanner";
 import "@/styles/header-artwork.css";
 import { motion } from "framer-motion";
 import { Search, Lock, X } from "lucide-react";
@@ -6,8 +6,7 @@ import { SupplierArtwork } from "@/components/suppliers/SupplierArtwork";
 import "@/components/suppliers/suppliers-central.css";
 import { ProductCard } from "@/components/ProductCard";
 import { useState } from "react";
-import ImportadorasBusca from "@/pages/importadoras/ImportadorasBusca";
-import { useNavigate, useSearchParams } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { usePlanAccess } from "@/hooks/usePlanAccess";
 
 const categories = [
@@ -140,7 +139,6 @@ export default function FornecedoresPage() {
   const [search, setSearch] = useState("");
   const navigate = useNavigate();
   const { hasBolsasOnly, hasEcosystemAccess } = usePlanAccess();
-  const [params, setParams] = useSearchParams();
 
   const filtered = suppliers.filter(
     (s) =>
@@ -200,14 +198,6 @@ export default function FornecedoresPage() {
       </motion.header>
 
       {hasEcosystemAccess && <SupplierNews />}
-      {hasEcosystemAccess && <button type="button" aria-pressed={params.get("novos") === "1"} className="mb-4 min-h-11 rounded-xl border border-primary/30 px-4 py-2 text-sm font-bold text-white" onClick={() => {
-        const next = new URLSearchParams(params);
-        if (next.get("novos") === "1") next.delete("novos"); else next.set("novos", "1");
-        setParams(next, { replace: true });
-      }}>Novos fornecedores</button>}
-      {hasEcosystemAccess && params.get("novos") === "1" && <section aria-label="Novos fornecedores"><h2 className="font-display text-xl font-bold text-white">Novos fornecedores</h2><ImportadorasBusca embedded /></section>}
-
-      <div hidden={hasEcosystemAccess && params.get("novos") === "1"}>
       <div className="suppliers-central-search">
         <Search aria-hidden="true" size={20} />
         <input
@@ -286,7 +276,6 @@ export default function FornecedoresPage() {
           )}
         </>
       )}
-      </div>
     </div>
   );
 }

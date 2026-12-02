@@ -1,4 +1,4 @@
-import { SupplierNews } from "@/components/importadoras/SupplierNews";
+import { SupplierNewsBanner as SupplierNews } from "@/components/importadoras/SupplierNewsBanner";
 import { ArrowRight, Lock } from "lucide-react";
 import { Link } from "react-router-dom";
 import type { CSSProperties } from "react";

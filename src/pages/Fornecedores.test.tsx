@@ -9,15 +9,17 @@ import {
 import { MemoryRouter, useLocation } from "react-router-dom";
 import FornecedoresPage from "./Fornecedores";
 
-const access = vi.hoisted(() => ({ hasBolsasOnly: false }));
+const access = vi.hoisted(() => ({ hasBolsasOnly: false, hasEcosystemAccess: false }));
 vi.mock("@/hooks/usePlanAccess", () => ({ usePlanAccess: () => access }));
+
+vi.mock("@/hooks/useNovidades", () => ({ useNovidades: () => ({ hasNews: false }) }));
 
 function CurrentPath() {
   return <div aria-label="Rota atual">{useLocation().pathname}</div>;
 }
-function setup() {
+function setup(entry = "/fornecedores") {
   return render(
-    <MemoryRouter initialEntries={["/fornecedores"]}>
+    <MemoryRouter initialEntries={[entry]}>
       <FornecedoresPage />
       <CurrentPath />
     </MemoryRouter>,
@@ -26,6 +28,7 @@ function setup() {
 afterEach(() => {
   cleanup();
   access.hasBolsasOnly = false;
+  access.hasEcosystemAccess = false;
 });
 
 function cards() {
@@ -33,6 +36,16 @@ function cards() {
 }
 
 describe("Central de Fornecedores", () => {
+  it("ignora o antigo parâmetro de novidades e preserva a Central normal", () => {
+    access.hasEcosystemAccess = true;
+    setup("/fornecedores?novos=1");
+    expect(cards()).toHaveLength(13);
+    expect(screen.getByRole("region", { name: "Categorias disponíveis" })).toBeVisible();
+    expect(screen.queryByRole("region", { name: "Novos fornecedores" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Novos fornecedores" })).not.toBeInTheDocument();
+    expect(screen.getByRole("searchbox", { name: "Buscar fornecedores" })).toBeVisible();
+  });
+
   it("preserva as duas categorias disponíveis e as onze futuras", () => {
     setup();
     expect(cards()).toHaveLength(13);

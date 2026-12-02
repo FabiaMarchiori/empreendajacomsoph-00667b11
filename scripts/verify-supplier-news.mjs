@@ -43,7 +43,7 @@ try {
  const errors=[];page.on('pageerror',e=>errors.push(e.message));
  for(const width of (process.env.NEWS_WIDTHS || "320,390,768,1440").split(",").map(Number)) {
   await page.setViewportSize({width,height:width<600?900:1000});
-  for(const [slug,path] of [['home','/'],['central','/fornecedores'],['importadoras','/fornecedores/importadoras-25'],['categorias','/fornecedores/importadoras-25/categorias'],['novos','/fornecedores?novos=1']]) {
+  for(const [slug,path] of [['home','/'],['central','/fornecedores'],['importadoras','/fornecedores/importadoras-25'],['categorias','/fornecedores/importadoras-25/categorias'],['central-legado','/fornecedores?novos=1']]) {
    console.log(`Checking ${width}px ${path}`);
    await page.goto(base+path);await page.locator('h1').first().waitFor();
    if(slug==='categorias') {
@@ -52,11 +52,25 @@ try {
     for (const image of await page.locator('.importadoras-category-art img').all()) {
      await image.scrollIntoViewIfNeeded(); await expect.poll(()=>image.evaluate(i=>i.complete&&i.naturalWidth>0)).toBe(true);
     }
+    const columns=await page.locator('.importadoras-categories-grid').evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length);
+    expect(columns).toBe(width<768?1:width<1024?2:3);
+    if(width>=1024) await expect(page.locator('[data-state="expanded"][data-collapsible]').first()).toBeVisible();
     await page.evaluate(()=>window.scrollTo(0,0));
-   } else if(slug==='novos') {
-    await expect(page.getByRole('button',{name:/Ver fornecedor/})).toHaveCount(98);
-    await expect(page.getByText('NOVO',{exact:true})).toHaveCount(98);
+   } else if(slug==='central-legado') {
+    await expect(page.getByRole('button',{name:/Ver fornecedor/})).toHaveCount(0);
+    await expect(page.getByRole('region',{name:'Categorias disponíveis'})).toBeVisible();
+    await expect(page.getByRole('button',{name:'Novos fornecedores',exact:true})).toHaveCount(0);
    } else await expect(page.getByRole('complementary',{name:'Novidades da Central de Fornecedores'})).toBeVisible();
+   if(slug==='home') {
+    const banner=page.locator('.supplier-news-banner');
+    await expect(banner.getByText('98',{exact:true})).toBeVisible();
+    await expect(banner.getByText('8',{exact:true})).toBeVisible();
+    await expect(banner.getByRole('link',{name:'Explorar novidades'})).toHaveAttribute('href','/fornecedores');
+    const order=await page.evaluate(()=>{const b=document.querySelector('.supplier-news-banner').getBoundingClientRect();return {hero:document.querySelector('.premium-hero').getBoundingClientRect().bottom,bannerTop:b.top,bannerBottom:b.bottom,shortcuts:document.querySelector('.premium-categories').getBoundingClientRect().top};});
+    expect(order.bannerTop).toBeGreaterThanOrEqual(order.hero);
+    expect(order.bannerBottom).toBeLessThanOrEqual(order.shortcuts);
+   }
+   if(slug==='central') await expect(page.getByRole('link',{name:'Ver categorias',exact:true})).toHaveAttribute('href','/fornecedores/importadoras-25/categorias');
    await page.waitForTimeout(400);
    const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>window.innerWidth);
    if(overflow) throw new Error(`Horizontal overflow: ${width} ${path}`);
@@ -64,6 +78,15 @@ try {
    results.push({width,path,status:'passed'});
   }
  }
+ await page.goto(base+'/');
+ await page.getByRole('link',{name:'Explorar novidades',exact:true}).click();
+ await expect(page).toHaveURL(new RegExp('/fornecedores$'));
+ await expect(page.getByRole('region',{name:'Categorias disponíveis'})).toBeVisible();
+ await expect(page.getByRole('button',{name:/Ver fornecedor/})).toHaveCount(0);
+ await page.getByRole('link',{name:'Ver categorias',exact:true}).click();
+ await expect(page).toHaveURL(/importadoras-25\/categorias$/);
+ await expect(page.locator('.importadoras-category-card')).toHaveCount(22);
+ results.push({test:'Home -> normal Central -> categories, without a parallel supplier list',status:'passed'});
  // Query parameter and search composition; persisted favorites and correct profile destination.
  await page.goto(base+'/fornecedores/importadoras-25/busca?novos=1&origem=teste');
  await expect(page.getByRole('button',{name:/Ver fornecedor/})).toHaveCount(98);
@@ -78,15 +101,26 @@ try {
  await page.getByRole('button',{name:'Ver fornecedor Loja Teste 001',exact:true}).click();
  await expect(page).toHaveURL(/fornecedor\/1$/);
  results.push({test:'Search + query preservation + favorites + profile navigation',status:'passed'});
- noNews=true;await page.goto(base+'/');await page.locator('h1').first().waitFor();await page.waitForTimeout(500);
- await expect(page.locator('.supplier-news')).toHaveCount(0);
- await page.goto(base+'/fornecedores?novos=1');await expect(page.getByText('Nenhum fornecedor novo no momento.')).toBeVisible();
- await page.getByRole('button',{name:'Novos fornecedores',exact:true}).first().click();
- expect(new URL(page.url()).searchParams.has('novos')).toBe(false);
- results.push({test:'Empty news hides notices and filter can be removed',status:'passed'});
- bolsas=true;noNews=false;await page.goto(base+'/fornecedores?novos=1');await page.locator('h1').first().waitFor();await page.waitForTimeout(500);
- await expect(page.locator('.supplier-news')).toHaveCount(0);await expect(page.getByRole('button',{name:/Ver fornecedor/})).toHaveCount(0);
- results.push({test:'Bolsas-only plan cannot see ecosystem news/results',status:'passed'});
+ // The same suppliers remain in their category after badges/announcements expire.
+ await page.goto(base+'/fornecedores/importadoras-25/categoria/pet-shop');
+ await page.getByRole('button',{name:/Ver fornecedor/}).first().waitFor();
+ const categoryCount=await page.getByRole('button',{name:/Ver fornecedor/}).count();
+ expect(categoryCount).toBeGreaterThan(0);
+ await expect(page.getByText('NOVO',{exact:true}).first()).toBeVisible();
+ noNews=true;await page.reload();
+ await expect(page.getByRole('button',{name:/Ver fornecedor/})).toHaveCount(categoryCount);
+ await expect(page.getByText('NOVO',{exact:true})).toHaveCount(0);
+ await page.goto(base+'/');await page.locator('h1').first().waitFor();await page.waitForTimeout(500);
+ await expect(page.locator('.supplier-news-banner')).toHaveCount(0);
+ await page.goto(base+'/fornecedores?novos=1');await expect(page.getByRole('region',{name:'Categorias disponíveis'})).toBeVisible();
+ await expect(page.locator('.supplier-news-banner')).toHaveCount(0);
+ await page.goto(base+'/fornecedores/importadoras-25/categorias');
+ await expect(page.locator('.importadoras-category-card')).toHaveCount(22);
+ await expect(page.getByText('NOVA',{exact:true})).toHaveCount(0);
+ results.push({test:'Expired records remain in categories; notices/badges disappear; Central stays normal',status:'passed'});
+ bolsas=true;noNews=false;await page.goto(base+'/fornecedores');await page.locator('h1').first().waitFor();await page.waitForTimeout(500);
+ await expect(page.locator('.supplier-news-banner')).toHaveCount(0);await expect(page.getByRole('button',{name:/Ver fornecedor/})).toHaveCount(0);
+ results.push({test:'Bolsas-only plan does not see ecosystem news',status:'passed'});
  expect(errors).toEqual([]);
  await writeFile(`${out}/results.json`,JSON.stringify(results,null,2));
  console.log(JSON.stringify({passed:results.length,artifacts:out},null,2));
