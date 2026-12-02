@@ -17,7 +17,9 @@ const browser = await chromium.launch({executablePath:process.env.CHROMIUM_PATH|
 const results=[];
 try {
  const context=await browser.newContext();
- await context.addInitScript(s=>localStorage.setItem('sb-ospnuclymrxjoqwyolfn-auth-token',JSON.stringify(s)),session);
+ await context.addInitScript(({session,origin})=>{
+  if(location.origin === origin) localStorage.setItem('sb-ospnuclymrxjoqwyolfn-auth-token',JSON.stringify(session));
+ },{session,origin:new URL(base).origin});
  let noNews=false, bolsas=false;
  const favorites=new Set();
  await context.route('**/*.supabase.co/**',async route=>{
