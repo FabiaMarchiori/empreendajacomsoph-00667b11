@@ -30,6 +30,7 @@ export type Database = {
           user_id: string | null
           valor: number | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           data_expiracao?: string | null
@@ -69,6 +70,7 @@ export type Database = {
           id: number
           imagem_url: string | null
         }
+        ComputedFields: never
         Insert: {
           categoria: string
           created_at?: string | null
@@ -93,6 +95,7 @@ export type Database = {
           produto_id: string | null
           status_assinatura: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           customer_id?: string | null
@@ -131,6 +134,7 @@ export type Database = {
           tipo: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           assinatura_id: string
           attempt_count?: number
@@ -182,6 +186,7 @@ export type Database = {
           id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           fornecedor_id: number
@@ -217,6 +222,7 @@ export type Database = {
           nome_loja: string | null
           Whatsapp: string | null
         }
+        ComputedFields: never
         Insert: {
           categoria?: string | null
           codigo_fornecedor?: string | null
@@ -256,6 +262,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           ativo?: boolean
           canal_nome: string
@@ -300,6 +307,7 @@ export type Database = {
           usa_faixa_preco: boolean
           usa_parcelamento: boolean
         }
+        ComputedFields: never
         Insert: {
           ativo?: boolean
           canal_nome: string
@@ -345,6 +353,7 @@ export type Database = {
           user_id: string
           valor: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -375,6 +384,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           custo_compra?: number
@@ -409,6 +419,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           faturamento_avg?: number | null
@@ -443,6 +454,7 @@ export type Database = {
           preco_sugerido: number
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           canal_nome: string
           created_at?: string
@@ -481,6 +493,7 @@ export type Database = {
           last_name: string | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           email?: string | null
@@ -501,6 +514,59 @@ export type Database = {
         }
         Relationships: []
       }
+      registration_legal_receipts: {
+        Row: {
+          adult_18_declared: boolean
+          capture_method: string
+          email_at_registration: string | null
+          id: number
+          marketing_opt_in: boolean
+          privacy_version: string
+          received_at: string
+          terms_version: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          adult_18_declared: boolean
+          capture_method?: string
+          email_at_registration?: string | null
+          id?: never
+          marketing_opt_in?: boolean
+          privacy_version: string
+          received_at?: string
+          terms_version: string
+          user_id: string
+        }
+        Update: {
+          adult_18_declared?: boolean
+          capture_method?: string
+          email_at_registration?: string | null
+          id?: never
+          marketing_opt_in?: boolean
+          privacy_version?: string
+          received_at?: string
+          terms_version?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      registration_legal_rollout: {
+        Row: {
+          effective_at: string
+          id: boolean
+        }
+        ComputedFields: never
+        Insert: {
+          effective_at?: string
+          id?: boolean
+        }
+        Update: {
+          effective_at?: string
+          id?: boolean
+        }
+        Relationships: []
+      }
       soph_access_codes: {
         Row: {
           code: string
@@ -512,6 +578,7 @@ export type Database = {
           used_at: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           code: string
           created_at?: string | null
@@ -542,6 +609,7 @@ export type Database = {
           updated_at: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           id?: string
@@ -564,15 +632,16 @@ export type Database = {
           error_message: string | null
           evento: string
           id: string
-          payload: Json
+          payload: NonNullable<Json>
           status: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           error_message?: string | null
           evento: string
           id?: string
-          payload: Json
+          payload: NonNullable<Json>
           status: string
         }
         Update: {
@@ -580,7 +649,7 @@ export type Database = {
           error_message?: string | null
           evento?: string
           id?: string
-          payload?: Json
+          payload?: NonNullable<Json>
           status?: string
         }
         Relationships: []
@@ -590,9 +659,12 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      claim_subscriptions_for_current_user: { Args: never; Returns: number }
+      claim_subscriptions_for_current_user: {
+        Args: Record<PropertyKey, never>
+        Returns: number
+      }
       get_distinct_fornecedores: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           categoria: string
           created_at: string
@@ -615,7 +687,19 @@ export type Database = {
         Args: { requested_role: Database["public"]["Enums"]["user_role"] }
         Returns: boolean
       }
-      is_admin: { Args: never; Returns: boolean }
+      is_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
+      record_registration_legal_choice: {
+        Args: {
+          p_adult_18_declared: boolean
+          p_marketing_opt_in: boolean
+          p_terms_accepted: boolean
+        }
+        Returns: boolean
+      }
+      registration_legal_status: {
+        Args: Record<PropertyKey, never>
+        Returns: boolean
+      }
     }
     Enums: {
       subscription_status:
