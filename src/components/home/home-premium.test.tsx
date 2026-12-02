@@ -11,6 +11,8 @@ import { getFirstName } from "@/components/home/firstName";
 import HomePage from "@/pages/Home";
 import { MobileNavigation } from "@/components/MobileNavigation";
 
+vi.mock("@/hooks/useNovidades", () => ({ useNovidades: () => ({ hasNews: false }) }));
+
 const profile = vi.hoisted(() => ({ first_name: "Lia" }));
 vi.mock("@/hooks/useProfile", () => ({
   useProfile: () => ({ data: profile }),

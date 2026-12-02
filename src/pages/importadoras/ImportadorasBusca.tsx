@@ -9,11 +9,11 @@ import { matchesSupplier } from "@/lib/supplierSearch";
 import { SupplierCircle } from "@/components/SupplierCircle";
 import { useSupabaseFavorites } from "@/hooks/useSupabaseFavorites";
 
-export default function ImportadorasBusca() {
+export default function ImportadorasBusca({ embedded = false }: { embedded?: boolean }) {
   const navigate = useNavigate();
   const [search, setSearch] = useState("");
   const { toggle, isFavorite } = useSupabaseFavorites();
-  const { data: allSuppliers, isLoading } = useSupabaseSuppliers();
+  const { data: allSuppliers, isLoading, error, refetch } = useSupabaseSuppliers();
   const [params, setParams] = useSearchParams();
   const onlyNew = params.get("novos") === "1";
   const { newSuppliers } = useNovidades();
@@ -52,8 +52,8 @@ export default function ImportadorasBusca() {
   );
 
   return (
-    <div className="importadoras-search p-6 lg:p-10 max-w-5xl mx-auto space-y-8">
-      <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="flex items-center gap-3">
+    <div className={embedded ? "importadoras-search space-y-6 mt-5" : "importadoras-search p-6 lg:p-10 max-w-5xl mx-auto space-y-8"}>
+      {!embedded && <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="flex items-center gap-3">
         <button onClick={() => navigate("/fornecedores/importadoras-25")} className="h-9 w-9 rounded-xl bg-card border border-border/60 flex items-center justify-center text-white/60 hover:text-white hover:border-primary/40 transition-colors">
           <ArrowLeft className="h-4 w-4" />
         </button>
@@ -61,7 +61,7 @@ export default function ImportadorasBusca() {
           <h1 className="font-display text-2xl lg:text-3xl font-extrabold text-white tracking-tight">Buscar Importadoras</h1>
           <p className="text-xs text-white/60">Digite pelo menos 2 letras para buscar</p>
         </div>
-      </motion.div>
+      </motion.div>}
 
       <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.1 }}>
         <div className="relative max-w-lg">
@@ -71,15 +71,20 @@ export default function ImportadorasBusca() {
             placeholder="Nome da loja ou código (ex.: F012)..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            autoFocus
+            autoFocus={!embedded}
+            aria-label="Buscar por nome da loja ou código"
             className="w-full rounded-xl border border-border bg-card pl-11 pr-4 py-3 text-sm text-foreground placeholder:text-white/40 focus:outline-none focus:ring-1 focus:ring-primary/50 focus:border-primary/50"
           />
         </div>
-        {newSuppliers > 0 && (
+        {!embedded && (newSuppliers > 0 || onlyNew) && (
           <button
             type="button"
             aria-pressed={onlyNew}
-            onClick={() => setParams(onlyNew ? {} : { novos: "1" }, { replace: true })}
+            onClick={() => {
+              const next = new URLSearchParams(params);
+              if (onlyNew) next.delete("novos"); else next.set("novos", "1");
+              setParams(next, { replace: true });
+            }}
             className={`mt-3 inline-flex items-center gap-2 rounded-full border px-4 py-2 text-xs font-bold transition-colors ${onlyNew ? "border-[#00EFFF] bg-[#00EFFF]/15 text-[#00EFFF]" : "border-border bg-card text-white/80 hover:border-primary/40"}`}
           >
             <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
@@ -94,7 +99,9 @@ export default function ImportadorasBusca() {
         </div>
       )}
 
-      {!isLoading && filtered.length === 0 && (
+      {error && <div role="alert" className="py-8 text-white/80">Não foi possível carregar os fornecedores. <button type="button" onClick={() => refetch()} className="underline">Tentar novamente</button></div>}
+
+      {!isLoading && !error && filtered.length === 0 && (
         <div className="text-center py-16">
           <p className="text-white/50 text-sm">{onlyNew && !search ? "Nenhum fornecedor novo no momento." : `Nenhuma importadora encontrada para "${search}".`}</p>
         </div>
@@ -107,7 +114,7 @@ export default function ImportadorasBusca() {
               key={s.allIds.join("-")}
               id={String(s.id)}
               name={s.nome_loja}
-              code={(s as any).codigo_fornecedor || undefined}
+              code={s.codigo_fornecedor || undefined}
               isNew={s.isNew}
               logo={s.logo_url || undefined}
               isFavorite={s.allIds.some((id) => isFavorite(id))}

@@ -65,6 +65,7 @@
   gap: 20px;
 }
 .importadoras-category-card {
+  position: relative;
   --category-start: #00d6cf;
   --category-end: #008a92;
   display: grid;

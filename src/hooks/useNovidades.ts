@@ -10,7 +10,7 @@ export function useNovidades() {
   return {
     newSuppliers,
     newCategories,
-    hasNews: newSuppliers > 0 || newCategories > 0,
+    hasNews: cats.isSuccess && sups.isSuccess && (newSuppliers > 0 || newCategories > 0),
     isLoading: cats.isLoading || sups.isLoading,
   };
 }

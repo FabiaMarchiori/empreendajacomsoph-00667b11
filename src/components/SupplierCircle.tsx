@@ -22,6 +22,8 @@ export function SupplierCircle({ id, name, logo, isFavorite, onToggleFavorite, c
     <div className="flex flex-col items-center gap-2 group relative">
       {onToggleFavorite && (
         <button
+          aria-label={`${isFavorite ? "Remover" : "Adicionar"} ${name} ${isFavorite ? "dos" : "aos"} favoritos`}
+          aria-pressed={!!isFavorite}
           onClick={(e) => { e.stopPropagation(); onToggleFavorite(id); }}
           className="absolute -top-1 -right-1 z-10 p-1.5 rounded-full bg-card/80 backdrop-blur-sm border border-border/40 hover:border-primary/40 transition-colors"
         >
@@ -29,6 +31,7 @@ export function SupplierCircle({ id, name, logo, isFavorite, onToggleFavorite, c
         </button>
       )}
       <button
+        aria-label={`Ver fornecedor ${name}`}
         onClick={() => navigate(`${basePath}/fornecedor/${id}`)}
         className="h-20 w-20 sm:h-24 sm:w-24 lg:h-28 lg:w-28 rounded-full border-[3px] border-primary/30 hover:border-primary/60 bg-card flex items-center justify-center overflow-hidden transition-all duration-200 group-hover:shadow-glow-sm group-hover:scale-105"
       >

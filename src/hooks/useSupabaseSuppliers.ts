@@ -1,5 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
+import { useRecentRecords } from "@/hooks/useRecentRecords";
 import { cleanCategory, isRecent } from "@/lib/novidades";
 
 export interface SupabaseSupplier {
@@ -28,7 +29,7 @@ function toSlug(name: string): string {
 }
 
 export function useSupabaseSuppliers(categorySlug?: string) {
-  return useQuery({
+  const result = useQuery({
     queryKey: ["supabase-suppliers", categorySlug],
     queryFn: async () => {
       // Query the table directly to get ALL rows (each row = supplier+category pair)
@@ -41,7 +42,7 @@ export function useSupabaseSuppliers(categorySlug?: string) {
       const { data, error } = await query;
       if (error) throw error;
 
-      const mapped = (data || []).map((s: any) => ({
+      const mapped = (data || []).map((s) => ({
         id: s.id,
         nome_loja: s.nome_loja || "Sem nome",
         categoria: cleanCategory(s.categoria),
@@ -62,6 +63,8 @@ export function useSupabaseSuppliers(categorySlug?: string) {
       return mapped;
     },
   });
+  const data = useRecentRecords(result.data);
+  return { ...result, data };
 }
 
 export function useSupabaseSupplierById(id: string | number | undefined) {
