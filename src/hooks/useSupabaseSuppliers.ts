@@ -1,5 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
+import { cleanCategory, isRecent } from "@/lib/novidades";
 
 export interface SupabaseSupplier {
   id: number;
@@ -12,6 +13,8 @@ export interface SupabaseSupplier {
   logo_url: string | null;
   mockup_url: string | null;
   codigo_fornecedor: string | null;
+  created_at: string | null;
+  isNew: boolean;
 }
 
 function toSlug(name: string): string {
@@ -41,14 +44,16 @@ export function useSupabaseSuppliers(categorySlug?: string) {
       const mapped = (data || []).map((s: any) => ({
         id: s.id,
         nome_loja: s.nome_loja || "Sem nome",
-        categoria: s.categoria || "",
-        categorySlug: toSlug(s.categoria || ""),
+        categoria: cleanCategory(s.categoria),
+        categorySlug: toSlug(cleanCategory(s.categoria)),
         Whatsapp: s.Whatsapp,
         Instagram_url: s.Instagram_url,
         Endereco: s.Endereco,
         logo_url: s.logo_url,
         mockup_url: s.mockup_url,
         codigo_fornecedor: s.codigo_fornecedor ?? null,
+        created_at: s.created_at ?? null,
+        isNew: isRecent(s.created_at),
       })) as SupabaseSupplier[];
 
       if (categorySlug) {

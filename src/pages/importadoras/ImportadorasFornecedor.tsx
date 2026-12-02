@@ -13,6 +13,7 @@ import { useNavigate, useParams } from "react-router-dom";
 import { useSupabaseSupplierById } from "@/hooks/useSupabaseSuppliers";
 import { useSupabaseFavorites } from "@/hooks/useSupabaseFavorites";
 import { cn } from "@/lib/utils";
+import { SupplierLogo } from "@/components/importadoras/SupplierLogo";
 import "./importadoras-fornecedor.css";
 
 export default function ImportadorasFornecedor() {
@@ -45,12 +46,6 @@ export default function ImportadorasFornecedor() {
   }
 
   const name = supplier.nome_loja || "Sem nome";
-  const initials = name
-    .split(" ")
-    .map((w: string) => w[0])
-    .join("")
-    .slice(0, 2)
-    .toUpperCase();
   const fav = isFavorite(supplier.id);
   const numId = supplier.id;
 
@@ -86,19 +81,7 @@ export default function ImportadorasFornecedor() {
         {/* Preserve the existing logo frame, image and favorite presentation. */}
         <div className="relative">
           <div className="h-36 w-36 rounded-full border-[3px] border-primary/40 bg-card flex items-center justify-center overflow-hidden shadow-glow">
-            {supplier.logo_url ? (
-              <div className="h-full w-full rounded-full bg-white flex items-center justify-center overflow-hidden">
-                <img
-                  src={supplier.logo_url}
-                  alt={name}
-                  className="h-full w-full object-cover rounded-full"
-                />
-              </div>
-            ) : (
-              <span className="text-4xl font-bold text-primary">
-                {initials}
-              </span>
-            )}
+            <SupplierLogo name={name} logo={supplier.logo_url} large />
           </div>
           <button
             type="button"

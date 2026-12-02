@@ -1,5 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
+import { cleanCategory, isRecent } from "@/lib/novidades";
 
 export interface SupabaseCategory {
   id: number;
@@ -7,6 +8,7 @@ export interface SupabaseCategory {
   imagem_url: string | null;
   slug: string;
   count: number;
+  isNew: boolean;
 }
 
 function toSlug(name: string): string {
@@ -34,7 +36,7 @@ export function useSupabaseCategories() {
       // Fetch ALL supplier rows to count per category accurately
       const { data: suppliers, error: supError } = await supabase
         .from("fornecedores")
-        .select("categoria")
+        .select("categoria, created_at")
         .not("nome_loja", "is", null);
 
       if (supError) throw supError;
@@ -42,7 +44,7 @@ export function useSupabaseCategories() {
       // Count suppliers per category
       const countMap: Record<string, number> = {};
       (suppliers || []).forEach((s: any) => {
-        const cat = s.categoria || "";
+        const cat = cleanCategory(s.categoria);
         countMap[cat] = (countMap[cat] || 0) + 1;
       });
 
@@ -51,7 +53,8 @@ export function useSupabaseCategories() {
         categoria: c.categoria,
         imagem_url: c.imagem_url,
         slug: toSlug(c.categoria),
-        count: countMap[c.categoria] || 0,
+        count: countMap[cleanCategory(c.categoria)] || 0,
+        isNew: isRecent(c.created_at),
       })) as SupabaseCategory[];
     },
   });

@@ -1,6 +1,8 @@
 import { motion } from "framer-motion";
 import { ArrowLeft, Search, Loader2 } from "lucide-react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
+import { Sparkles } from "lucide-react";
+import { useNovidades } from "@/hooks/useNovidades";
 import { useState } from "react";
 import { useSupabaseSuppliers } from "@/hooks/useSupabaseSuppliers";
 import { matchesSupplier } from "@/lib/supplierSearch";
@@ -12,10 +14,14 @@ export default function ImportadorasBusca() {
   const [search, setSearch] = useState("");
   const { toggle, isFavorite } = useSupabaseFavorites();
   const { data: allSuppliers, isLoading } = useSupabaseSuppliers();
+  const [params, setParams] = useSearchParams();
+  const onlyNew = params.get("novos") === "1";
+  const { newSuppliers } = useNovidades();
+  const pool = onlyNew ? (allSuppliers || []).filter((s) => s.isNew) : (allSuppliers || []);
 
   const base = (search.trim().length >= 2 || /^f?\d+$/i.test(search.trim()))
-    ? (allSuppliers || []).filter((s) => matchesSupplier(s, search))
-    : (allSuppliers || []);
+    ? pool.filter((s) => matchesSupplier(s, search))
+    : pool;
 
   // Normaliza nome para chave de agrupamento (lowercase + sem acentos + trim)
   const normalize = (n: string) =>
@@ -32,6 +38,7 @@ export default function ImportadorasBusca() {
         existing.categorias.push(s.categoria);
       }
       if (!existing.allIds.includes(s.id)) existing.allIds.push(s.id);
+      if (s.isNew) existing.isNew = true;
     } else {
       dedupMap.set(key, {
         ...s,
@@ -68,6 +75,17 @@ export default function ImportadorasBusca() {
             className="w-full rounded-xl border border-border bg-card pl-11 pr-4 py-3 text-sm text-foreground placeholder:text-white/40 focus:outline-none focus:ring-1 focus:ring-primary/50 focus:border-primary/50"
           />
         </div>
+        {newSuppliers > 0 && (
+          <button
+            type="button"
+            aria-pressed={onlyNew}
+            onClick={() => setParams(onlyNew ? {} : { novos: "1" }, { replace: true })}
+            className={`mt-3 inline-flex items-center gap-2 rounded-full border px-4 py-2 text-xs font-bold transition-colors ${onlyNew ? "border-[#00EFFF] bg-[#00EFFF]/15 text-[#00EFFF]" : "border-border bg-card text-white/80 hover:border-primary/40"}`}
+          >
+            <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+            Novos fornecedores
+          </button>
+        )}
       </motion.div>
 
       {isLoading && (
@@ -78,7 +96,7 @@ export default function ImportadorasBusca() {
 
       {!isLoading && filtered.length === 0 && (
         <div className="text-center py-16">
-          <p className="text-white/50 text-sm">Nenhuma importadora encontrada para "{search}".</p>
+          <p className="text-white/50 text-sm">{onlyNew && !search ? "Nenhum fornecedor novo no momento." : `Nenhuma importadora encontrada para "${search}".`}</p>
         </div>
       )}
 
@@ -90,6 +108,7 @@ export default function ImportadorasBusca() {
               id={String(s.id)}
               name={s.nome_loja}
               code={(s as any).codigo_fornecedor || undefined}
+              isNew={s.isNew}
               logo={s.logo_url || undefined}
               isFavorite={s.allIds.some((id) => isFavorite(id))}
               onToggleFavorite={() => toggle(s.id)}

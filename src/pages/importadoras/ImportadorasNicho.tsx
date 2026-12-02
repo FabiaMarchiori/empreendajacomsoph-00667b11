@@ -116,6 +116,7 @@ export default function ImportadorasNicho() {
                 id={String(s.id)}
                 name={s.nome_loja}
                 code={s.codigo_fornecedor || undefined}
+                isNew={s.isNew}
                 logo={s.logo_url || undefined}
                 isFavorite={isFavorite(s.id)}
                 onToggleFavorite={() => toggle(s.id)}
