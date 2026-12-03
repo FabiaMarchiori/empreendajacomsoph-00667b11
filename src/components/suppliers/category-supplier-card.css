@@ -110,7 +110,7 @@
 .category-supplier-card-action { min-width: 116px; padding: 7px 8px; font-size: 11px; }
 .supplier-pilot-grid { grid-template-columns: minmax(0, 1fr); }
 @media (min-width: 768px) { .supplier-pilot-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (min-width: 1024px) { .supplier-pilot-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 1024px), (min-width: 900px) and (hover: hover) and (pointer: fine) { .supplier-pilot-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @container supplier-card (max-width: 250px) {
  .category-supplier-card-main { grid-template-columns: minmax(0, 1fr); gap: 5px; min-height: 162px; }
  .category-supplier-card-logo { width: 68px; height: 68px; }
@@ -141,7 +141,7 @@
   .category-supplier-card { aspect-ratio: auto; min-height: 290px; }
  }
 }
-@media (min-width: 1024px) {
+@media (min-width: 1024px), (min-width: 900px) and (hover: hover) and (pointer: fine) {
  @container supplier-pilot-results (max-width: 790px) {
   .category-supplier-card { aspect-ratio: auto; min-height: 290px; }
  }

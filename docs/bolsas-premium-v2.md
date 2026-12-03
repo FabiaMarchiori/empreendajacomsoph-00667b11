@@ -26,3 +26,11 @@ Build, TypeScript app/node e lint dos arquivos alterados. Suíte pertinente: 195
 Navegador em 320/360/390/430/768/1024/1366/1440, alturas desktop 768/900, ausência de overflow, proporção/logo/posição, imagens distintas nos vizinhos, favoritos após recarregar, busca, ordenação, contatos em janelas independentes, perfil correto, expiração dos selos sem perda de registros e categoria não piloto preservada. Dados fictícios e tráfego Supabase interceptado somente nos testes; nenhuma gravação real.
 
 Sem merge ou publicação desta etapa. O PR #35 anterior continua em Draft e não deve ser publicado em paralelo com esta revisão.
+
+## Correção de notebook com escala de exibição
+
+O breakpoint anterior ativava três colunas somente a partir de 1024 pixels CSS. Reproduzida a prévia anterior em 1008 pixels CSS com escala de 4/3: duas colunas nos dois estados da sidebar, mesmo sem zoom de página. Isso demonstra o mecanismo compatível com a captura; a escala efetiva do Windows da usuária não foi medida.
+
+O piloto agora usa três colunas também a partir de 900 pixels CSS quando há mouse/trackpad (`hover: hover` e `pointer: fine`), mantendo duas em tablets de toque abaixo de 1024. A regra de três colunas a partir de 1024 permanece. A mesma condição adapta os cards estreitos, sem cortar contatos ou CTA. Nenhuma imagem, dado, contato, logo ou outra página foi alterada nesta correção.
+
+Verificação reproduzível: `node scripts/verify-pilot-breakpoints.mjs`; `NEWS_WIDTHS`, `NEWS_TOUCH`, `NEWS_SCALE`, `NEWS_PREVIEW_URL`, `NEWS_ARTIFACTS`. Casos locais: mouse em 390/768/900/1008/1024/1366/1440 e toque em 390/768/900/1008, com sidebar aberta/recolhida nos desktops. Build e TypeScript app/node aprovados.
