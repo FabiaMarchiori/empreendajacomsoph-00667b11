@@ -1,15 +1,21 @@
 import { ArrowRight, Megaphone, Store, Tag } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useNovidades } from "@/hooks/useNovidades";
-import shoppingBag from "@/assets/suppliers/news/shopping-bag-256.webp";
-import shoppingBagRetina from "@/assets/suppliers/news/shopping-bag-512.webp";
-import openBox from "@/assets/suppliers/news/open-box-256.webp";
-import openBoxRetina from "@/assets/suppliers/news/open-box-512.webp";
+import { useId } from "react";
+import homeDesktop320 from "@/assets/suppliers/news/home-desktop-320.webp";
+import homeDesktop640 from "@/assets/suppliers/news/home-desktop-640.webp";
+import homeMobile320 from "@/assets/suppliers/news/home-mobile-320.webp";
+import homeMobile640 from "@/assets/suppliers/news/home-mobile-640.webp";
+import centralDesktop320 from "@/assets/suppliers/news/central-desktop-320.webp";
+import centralDesktop640 from "@/assets/suppliers/news/central-desktop-640.webp";
+import centralMobile320 from "@/assets/suppliers/news/central-mobile-320.webp";
+import centralMobile640 from "@/assets/suppliers/news/central-mobile-640.webp";
 import "./supplier-news-banner.css";
 
 /** Home and Central only; all figures remain derived from the existing catalog. */
 export function SupplierNewsBanner({ home = false }: { home?: boolean }) {
   const { hasNews, newSuppliers, newCategories } = useNovidades();
+  const curveId = `news-${useId().replace(/:/g, "")}`;
   if (!hasNews) return null;
 
   return (
@@ -17,10 +23,38 @@ export function SupplierNewsBanner({ home = false }: { home?: boolean }) {
       className={`supplier-news-banner supplier-news-banner--${home ? "home" : "central"}`}
       aria-label="Novidades da Central de Fornecedores"
     >
-      <div className="supplier-news-banner-art" aria-hidden="true">
-        <img className="supplier-news-banner-box" src={openBox} srcSet={`${openBox} 256w, ${openBoxRetina} 512w`} sizes="(max-width: 767px) 90px, 160px" alt="" width="256" height="171" decoding="async" />
-        <img className="supplier-news-banner-bag" src={shoppingBag} srcSet={`${shoppingBag} 256w, ${shoppingBagRetina} 512w`} sizes="(max-width: 767px) 70px, 120px" alt="" width="256" height="231" decoding="async" />
-      </div>
+      <svg className="supplier-news-banner-curves" viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id={curveId} x1="0" x2="1">
+            <stop offset="0" stopColor="#EC168C" />
+            <stop offset=".4" stopColor="#FF5277" />
+            <stop offset=".7" stopColor="#FFFFFF" />
+            <stop offset="1" stopColor="#00E5D9" />
+          </linearGradient>
+        </defs>
+        <g className="supplier-news-banner-curve-glow" fill="none" strokeWidth="15">
+          <path d="M-20 235 Q110 75 265 -25" stroke="#00E5D9" />
+          <path d="M630 -20 Q875 -15 1020 115" stroke="#EC168C" />
+          <path d="M-30 245 C150 375 325 215 475 262 S780 345 1030 250" stroke={`url(#${curveId})`} />
+        </g>
+        <g fill="none" strokeWidth="1.5">
+          <path d="M-20 235 Q110 75 265 -25" stroke="#00E5D9" />
+          <path d="M630 -20 Q875 -15 1020 115" stroke="#EC168C" />
+          <path d="M-30 245 C150 375 325 215 475 262 S780 345 1030 250" stroke={`url(#${curveId})`} />
+        </g>
+      </svg>
+      <picture className="supplier-news-banner-art" aria-hidden="true">
+        <source media="(max-width: 767px)" srcSet={home ? `${homeMobile320} 320w, ${homeMobile640} 640w` : `${centralMobile320} 320w, ${centralMobile640} 640w`} sizes={home ? "38vw" : "32vw"} />
+        <img
+          src={home ? homeDesktop320 : centralDesktop320}
+          srcSet={home ? `${homeDesktop320} 320w, ${homeDesktop640} 640w` : `${centralDesktop320} 320w, ${centralDesktop640} 640w`}
+          sizes={home ? "30vw" : "20vw"}
+          alt=""
+          width="320"
+          height={home ? 323 : 287}
+          decoding="async"
+        />
+      </picture>
       <div className="supplier-news-banner-copy">
         {home && (
           <div className="supplier-news-banner-eyebrow">
@@ -28,7 +62,7 @@ export function SupplierNewsBanner({ home = false }: { home?: boolean }) {
             <span>NOVIDADES</span>
           </div>
         )}
-        <h2>{home ? <>Novos fornecedores <span>e categorias</span> no ar!</> : "Novidades na Central de Fornecedores"}</h2>
+        <h2>{home ? <>Novos fornecedores <br /><span>e categorias</span> no ar!</> : "Novidades na Central de Fornecedores"}</h2>
         {home ? (
           <dl className="supplier-news-banner-counts">
             <div>
