@@ -56,3 +56,19 @@ Verificação reproduzível: `node scripts/verify-pilot-breakpoints.mjs`; `NEWS_
 - Hero única mantida sem arco/pseudo-elemento; destaque ampliado no desktop e `contrast(1.05) saturate(1.06) brightness(1.03)` com sombra suave, conforme o novo pedido de brilho e presença. Proporção e transparência mantidas, sem filtros nos logos.
 - Grade, dimensões dos logos, dados, textos, rotas, favoritos, filtros, contagens, contatos e permissões preservados. Somente CSS do piloto e roteiro de verificação visual alterados nesta etapa.
 - Verificações: nove testes específicos existentes, build, TypeScript app/node e lint. Navegador confirma seis anéis distintos, ausência de filtro nos logos, produto com drop-shadow/saturação, uma única Hero sem arco, funcionamento dos contatos/favoritos e 3/2/1 colunas. Cenário adicional de 900/1008 pixels CSS com escala 4/3 e sidebar aberta/recolhida preservado.
+
+## Lapidação final do acabamento existente
+
+Etapa iniciada no commit `8ec4a66`, sem replicar os dois PNGs experimentais ou alterar sua seleção. Somente as duas folhas CSS de apresentação dos cards foram ajustadas no aplicativo; nenhum componente, hook, algoritmo de distribuição, imagem ou dado foi modificado.
+
+- Contato ligeiramente mais firme junto à base, sombra difusa mais leve e luz elíptica com transparência gradual, sem base sólida.
+- Acabamento atual e paleta preservados; transições do degradê suavizadas e iluminação alinhada à área de apoio do produto.
+- Contraste/saturação com incrementos pequenos: coleção geral de 1.08/1.12 para 1.09/1.14; os dois PNGs de estúdio usam 1.025/1.035, preservando a sombra nativa e a transparência. Nenhum blur é aplicado à fotografia.
+- Nome com mesma fonte, tamanho e peso; respiro entre nome/código de 5 para 7 px, código com peso 500 e algarismos tabulares. Ajuste de 2 px no alinhamento do bloco textual. Medidas externas, padding do card, logo e produto preservadas.
+- Aros mantidos grandes e com a mesma paleta; halo suavizado. Logos originais sem filtro.
+
+Regressão: comparação de todo o HTML dos 72 cards das fixtures, largura/altura, dimensões do logo, fonte da Hero, filtro da Hero, tracks e gaps da grid antes/depois em 390/430/768/1366/1440. Tudo idêntico, exceto os estilos de acabamento intencionalmente ajustados. Verificados também overflow e contatos/favoritos/perfil. Capturas aproximadas e de página usam somente dados isolados de teste.
+
+O roteiro `verify-two-studio-cards.mjs` continua verificando markup e medidas; `STUDIO_STRICT_SURFACES=1` restaura a comparação histórica estrita de estilos para a etapa inicial de dois cards. O roteiro atual `verify-pilot-final-polish.mjs` recebe `POLISH_BASELINE` com os snapshots anteriores desta revisão e comprova preservação integral da estrutura e da Hero.
+
+PR #36 em Draft, sem merge ou publicação em produção. Aprovação visual ainda necessária.
