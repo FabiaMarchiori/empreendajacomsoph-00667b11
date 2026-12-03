@@ -158,3 +158,9 @@
 .supplier-pilot-hero img { position: absolute; object-fit: contain; pointer-events: none; }
 .supplier-pilot-hero-scene { inset: 0; width: 100%; height: 100%; }
 .supplier-pilot-hero-front { width: 32%; height: 46%; left: 25%; bottom: 3%; }
+/* Keep aspect-ratio sizing inside its grid track when sidebar widths change. */
+.category-supplier-card { width: 100%; }
+.supplier-pilot .importadoras-nicho-back { width: 42px; height: 44px; }
+@media (max-width: 1023px) {
+ .supplier-pilot .importadoras-nicho-back { width: 34px; height: 40px; }
+}

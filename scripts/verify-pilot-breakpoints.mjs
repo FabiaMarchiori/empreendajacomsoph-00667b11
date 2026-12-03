@@ -55,11 +55,14 @@ try {
   await expect.poll(columns).toBe(expected);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
   expect(await page.locator('.category-supplier-card').evaluateAll(cards=>cards.every(c=>c.scrollWidth<=c.clientWidth+1))).toBe(true);
+  const separated=()=>page.locator('.category-supplier-card').evaluateAll(cards=>cards.every((card,index)=>{if(!index)return true;const a=cards[index-1].getBoundingClientRect(),b=card.getBoundingClientRect();return Math.abs(a.top-b.top)>1 || a.right+8<=b.left;}));
+  expect(await separated()).toBe(true);
   for(const image of await page.locator('.category-supplier-card-product img').all()) if(await image.evaluate(i=>i.getBoundingClientRect().top<innerHeight)) await expect.poll(()=>image.evaluate(i=>i.complete&&i.naturalWidth>0)).toBe(true);
   await page.screenshot({path:`${out}/grade-${width}-${touch?'toque':'mouse'}-expandida.png`});
   if(width>=900 && !touch){
    await page.getByRole('button',{name:'Toggle Sidebar',exact:true}).first().click();await page.waitForTimeout(350);
    await expect.poll(columns).toBe(expected);
+   expect(await separated()).toBe(true);
    await page.screenshot({path:`${out}/grade-${width}-mouse-recolhida.png`});
    await page.getByRole('button',{name:'Toggle Sidebar',exact:true}).first().click();
   }
