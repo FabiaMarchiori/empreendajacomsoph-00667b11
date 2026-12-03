@@ -101,3 +101,27 @@ export function distributeSupplierIllustrations(slug: string, displayed: readonl
   }
   return result;
 }
+
+const supplierToneFamilies: Record<SupplierCardTone, string> = {
+  violet: 'violet', turquoise: 'turquoise', magenta: 'pink',
+  emerald: 'emerald', blue: 'blue', coral: 'pink',
+};
+
+/** Balance visible colors and avoid equal families beside/above in 1/2/3 columns. */
+export function distributeSupplierTones(displayed: readonly { id: number }[]) {
+  const usage = supplierCardTones.map(() => 0);
+  const recent: SupplierCardTone[] = [];
+  const result = new Map<number, SupplierCardTone>();
+  for (const supplier of displayed) {
+    const candidates = supplierCardTones.map((_, index) => index).filter(index =>
+      !recent.slice(-3).some(tone => supplierToneFamilies[tone] === supplierToneFamilies[supplierCardTones[index]])
+    );
+    candidates.sort((a, b) => usage[a] - usage[b] || stableScore(supplier.id, a) - stableScore(supplier.id, b));
+    const chosen = candidates[0];
+    const tone = supplierCardTones[chosen];
+    usage[chosen]++;
+    recent.push(tone);
+    result.set(supplier.id, tone);
+  }
+  return result;
+}

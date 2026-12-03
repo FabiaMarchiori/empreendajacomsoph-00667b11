@@ -34,3 +34,15 @@ O breakpoint anterior ativava três colunas somente a partir de 1024 pixels CSS.
 O piloto agora usa três colunas também a partir de 900 pixels CSS quando há mouse/trackpad (`hover: hover` e `pointer: fine`), mantendo duas em tablets de toque abaixo de 1024. A regra de três colunas a partir de 1024 permanece. A mesma condição adapta os cards estreitos, sem cortar contatos ou CTA. Nenhuma imagem, dado, contato, logo ou outra página foi alterada nesta correção.
 
 Verificação reproduzível: `node scripts/verify-pilot-breakpoints.mjs`; `NEWS_WIDTHS`, `NEWS_TOUCH`, `NEWS_SCALE`, `NEWS_PREVIEW_URL`, `NEWS_ARTIFACTS`. Casos locais: mouse em 390/768/900/1008/1024/1366/1440 e toque em 390/768/900/1008, com sidebar aberta/recolhida nos desktops. Build e TypeScript app/node aprovados.
+
+## Revisão de acabamento e alternância das cores
+
+- Gradientes com três camadas, brilho estático discreto e sombras de superfície mais profundas, preservando as seis cores aprovadas.
+- Espaçamento horizontal de 20 px, vertical de 24 px no desktop/tablet e 18 px no mobile. Largura dos cards limitada ao próprio track, mantendo a correção 3/2/1 e notebooks com escala.
+- Produtos de 34% para 37% da largura, área vertical ligeiramente ampliada, alinhamento ao piso da figura, sombra de contato sob a silhueta e sombra difusa. Logos permanecem grandes no topo; imagens originais não foram editadas.
+- Cores distribuídas pela ordem visível, de forma determinística e balanceada. Famílias iguais não podem ocupar os três índices anteriores, evitando vizinhos diretos em uma, duas e três colunas. Magenta e coral pertencem à mesma família rosa. Filtros/ordenação recalculam apenas essa apresentação, nunca os dados. Ordenação de nomes iguais tem desempate pelo ID para manter estabilidade.
+- Testes pertinentes: 196 aprovados, nove ignorados, mantendo a exclusão jurídica preexistente. Novo teste cobre IDs irregulares, filtros e ordenação. Build e TypeScript aprovados.
+
+### Pendência da Hero mais recente
+
+A referência `conjunto_luxuoso_de_malas_e_bolsas.png` apareceu inline na conversa, mas seu binário não foi disponibilizado nos arquivos acessíveis do ambiente. Solicitado envio como PNG ou RAR para usar exatamente a original. Até recebê-lo, permanece a Hero anterior, sem gerar substituições ou recortar capturas. A nova Hero solicitada ainda não está concluída nesta revisão.

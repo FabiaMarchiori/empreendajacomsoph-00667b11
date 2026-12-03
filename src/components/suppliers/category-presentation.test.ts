@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { createSupplierPresentations, isSupplierCardPilot, supplierCardTones, distributeSupplierIllustrations } from './category-presentation';
+import { createSupplierPresentations, isSupplierCardPilot, supplierCardTones, distributeSupplierIllustrations, distributeSupplierTones } from './category-presentation';
 import { supplierContactLinks } from './supplier-contact-links';
 
 describe('isolated supplier category pilot', () => {
@@ -25,6 +25,16 @@ describe('isolated supplier category pilot', () => {
    const paths=shown.map(s=>mapped.get(s.id)?.src);
    for(let i=0;i<paths.length;i++) for(const distance of [1,2,3,4,5,6,7,8]) if(i>=distance) expect(paths[i]).not.toBe(paths[i-distance]);
    if(shown.length>16) expect(new Set(paths).size).toBe(16);
+  }
+ });
+ it('keeps adjacent colors distinct with irregular real-world IDs, filters and sorting', () => {
+  const suppliers=Array.from({length:144},(_,i)=>({id:7+i*31}));
+  for(const shown of [suppliers,[...suppliers].reverse(),suppliers.filter(s=>s.id%4)]) {
+   const tones=distributeSupplierTones(shown);
+   expect(distributeSupplierTones(shown)).toEqual(tones);
+   expect(new Set(tones.values()).size).toBe(6);
+   const families=shown.map(s=>{const tone=tones.get(s.id);return tone==='magenta'||tone==='coral'?'pink':tone;});
+   for(let i=0;i<families.length;i++) for(const distance of [1,2,3]) if(i>=distance) expect(families[i]).not.toBe(families[i-distance]);
   }
  });
  it('does not assign pilot artwork to other categories', () => {

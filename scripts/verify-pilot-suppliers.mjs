@@ -46,7 +46,7 @@ try {
  const errors=[];page.on('pageerror',e=>errors.push(e.message));
 
  const path='/fornecedores/importadoras-25/categoria/bolsas-mochilas-e-malas';
- for(const width of [320,360,390,430,768,1024,1366,1440]) {
+ for(const width of (process.env.NEWS_WIDTHS||'320,360,390,430,768,1024,1366,1440').split(',').map(Number)) {
   await page.setViewportSize({width,height:width===1366?768:900});
   await page.goto(base+path);
   await expect(page.locator('.category-supplier-card')).toHaveCount(72);
@@ -56,14 +56,19 @@ try {
    await expect.poll(()=>image.evaluate(i=>i.complete&&i.naturalWidth>0)).toBe(true);
    expect(await image.evaluate(i=>getComputedStyle(i).objectFit)).toBe('contain');
   }
-  const cards=await page.locator('.category-supplier-card').evaluateAll(cards=>cards.map(c=>({src:c.querySelector('.category-supplier-card-product img').getAttribute('src'),logo:c.querySelector('.category-supplier-card-logo').getBoundingClientRect().width,cardWidth:c.getBoundingClientRect().width,cardHeight:c.getBoundingClientRect().height,mainTop:c.querySelector('.category-supplier-card-logo').getBoundingClientRect().top-c.getBoundingClientRect().top,overflow:c.scrollWidth>c.clientWidth})));
+  const cards=await page.locator('.category-supplier-card').evaluateAll(cards=>cards.map(c=>({tone:c.dataset.tone,src:c.querySelector('.category-supplier-card-product img').getAttribute('src'),logo:c.querySelector('.category-supplier-card-logo').getBoundingClientRect().width,cardWidth:c.getBoundingClientRect().width,cardHeight:c.getBoundingClientRect().height,mainTop:c.querySelector('.category-supplier-card-logo').getBoundingClientRect().top-c.getBoundingClientRect().top,overflow:c.scrollWidth>c.clientWidth})));
+  const family=tone=>tone==='magenta'||tone==='coral'?'pink':tone;
   for(let i=0;i<cards.length;i++){
+   for(const distance of [1,2,3]) if(i>=distance) expect(family(cards[i].tone)).not.toBe(family(cards[i-distance].tone));
    expect(cards[i].logo).toBeGreaterThanOrEqual(68);
    expect(cards[i].mainTop).toBeLessThan(30);
    expect(cards[i].overflow).toBe(false);
    for(const distance of [1,2,3]) if(i>=distance) expect(cards[i].src).not.toBe(cards[i-distance].src);
   }
   expect(new Set(cards.map(c=>c.src)).size).toBe(16);
+  expect(new Set(cards.map(c=>c.tone)).size).toBe(6);
+  const spacing=await page.locator('.supplier-pilot-grid').evaluate(g=>({x:parseFloat(getComputedStyle(g).columnGap),y:parseFloat(getComputedStyle(g).rowGap)}));
+  expect(spacing.x).toBeGreaterThanOrEqual(20);expect(spacing.y).toBeGreaterThanOrEqual(width<768?18:24);
   if(width>=1366) expect(cards[0].cardWidth/cards[0].cardHeight).toBeLessThan(1.65);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
   const columns=await page.locator('.supplier-pilot-grid').evaluate(e=>getComputedStyle(e).gridTemplateColumns.split(' ').length);
