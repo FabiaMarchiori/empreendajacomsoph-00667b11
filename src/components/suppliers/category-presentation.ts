@@ -80,17 +80,18 @@ function stableScore(id: number, index: number) {
 }
 
 /**
- * Rebalance the displayed order without random state. Avoid the preceding three
+ * Rebalance the displayed order without random state. Avoid the preceding eight
  * images or visually similar products: horizontal neighbors and the card directly above in 1/2/3 columns.
  * Filters can change a category illustration to preserve adjacency, never data.
  */
 export function distributeSupplierIllustrations(slug: string, displayed: readonly { id: number }[]) {
   const images = categoryPresentations[slug]?.illustrations ?? [];
+  const spacing = Math.max(0, Math.min(8, new Set(images.map(image => image.family)).size - 1));
   const usage = images.map(() => 0);
   const recent: number[] = [];
   const result = new Map<number, SupplierIllustration>();
   for (const supplier of displayed) {
-    const available = images.map((_, index) => index).filter(index => !recent.slice(-3).some(previous => previous === index || images[previous].family === images[index].family));
+    const available = images.map((_, index) => index).filter(index => !recent.slice(-spacing).some(previous => previous === index || images[previous].family === images[index].family));
     available.sort((a, b) => usage[a] - usage[b] || stableScore(supplier.id, a) - stableScore(supplier.id, b));
     const chosen = available[0];
     if (chosen === undefined) continue;

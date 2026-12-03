@@ -21,9 +21,9 @@ describe('isolated supplier category pilot', () => {
    const mapped=distributeSupplierIllustrations('bolsas-mochilas-e-malas',shown);
    expect(distributeSupplierIllustrations('bolsas-mochilas-e-malas',shown)).toEqual(mapped);
    const families=shown.map(s=>mapped.get(s.id)?.family);
-   for(let i=0;i<families.length;i++) for(const distance of [1,2,3]) if(i>=distance) expect(families[i]).not.toBe(families[i-distance]);
+   for(let i=0;i<families.length;i++) for(const distance of [1,2,3,4,5,6,7,8]) if(i>=distance) expect(families[i]).not.toBe(families[i-distance]);
    const paths=shown.map(s=>mapped.get(s.id)?.src);
-   for(let i=0;i<paths.length;i++) for(const distance of [1,2,3]) if(i>=distance) expect(paths[i]).not.toBe(paths[i-distance]);
+   for(let i=0;i<paths.length;i++) for(const distance of [1,2,3,4,5,6,7,8]) if(i>=distance) expect(paths[i]).not.toBe(paths[i-distance]);
    if(shown.length>16) expect(new Set(paths).size).toBe(16);
   }
  });

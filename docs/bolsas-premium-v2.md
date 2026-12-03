@@ -12,7 +12,7 @@ Somente `/fornecedores/importadoras-25/categoria/bolsas-mochilas-e-malas`. O mó
 - Três colunas desktop a partir de 1024 px, duas no tablet e uma no mobile; ambas as posições da sidebar verificadas em 1366 px.
 - Dez produtos do novo RAR + seis anteriores, sem recoloração: WebP lossless 320/640 com transparência, removendo somente margens transparentes. Manifesto de origem e SHA-256 em `bolsas-premium-assets.json`.
 - Sombras suaves por CSS nos produtos, sem modificar os arquivos. Seis gradientes equilibrados, cores estáveis por fornecedor.
-- Distribuição determinística e balanceada: evita repetir imagens ou variantes muito semelhantes nos três cards anteriores, cobrindo vizinhos na sequência e diretamente acima nas grades de uma, duas e três colunas. Reaplicada à ordem exibida após filtros/ordenação para evitar novas adjacências; imagens ilustrativas não representam especialidades/estoque.
+- Distribuição determinística e balanceada: evita repetir imagens ou variantes muito semelhantes nos oito cards anteriores, cobrindo vizinhos na sequência e diretamente acima nas grades de uma, duas e três colunas. Reaplicada à ordem exibida após filtros/ordenação para evitar novas adjacências; imagens ilustrativas não representam especialidades/estoque.
 - Busca por nome/código, filtros da categoria, favoritos existentes, ordenação, selo NOVO e contador dinâmico preservados. Contatos ausentes indisponíveis. Sem descrições fictícias.
 
 ## Hero fornecida e aplicada
