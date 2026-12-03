@@ -51,7 +51,9 @@ try {
   await page.goto(base+path);
   await expect(page.locator('.category-supplier-card')).toHaveCount(72);
   await page.waitForTimeout(400);
-  await expect(page.locator('.supplier-pilot-hero img')).toHaveCount(2);
+  await expect(page.locator('.supplier-pilot-hero img')).toHaveCount(1);
+  expect(await page.locator('.supplier-pilot-hero').evaluate(e=>getComputedStyle(e,'::before').content)).toMatch(/none|normal/);
+  expect(await page.locator('.supplier-pilot-hero img').evaluate(i=>getComputedStyle(i).filter)).toBe('none');
   for(const image of await page.locator('.supplier-pilot-hero img').all()) {
    await expect.poll(()=>image.evaluate(i=>i.complete&&i.naturalWidth>0)).toBe(true);
    expect(await image.evaluate(i=>getComputedStyle(i).objectFit)).toBe('contain');

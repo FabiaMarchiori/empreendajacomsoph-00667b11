@@ -15,9 +15,9 @@ Somente `/fornecedores/importadoras-25/categoria/bolsas-mochilas-e-malas`. O mó
 - Distribuição determinística e balanceada: evita repetir imagens ou variantes muito semelhantes nos oito cards anteriores, cobrindo vizinhos na sequência e diretamente acima nas grades de uma, duas e três colunas. Reaplicada à ordem exibida após filtros/ordenação para evitar novas adjacências; imagens ilustrativas não representam especialidades/estoque.
 - Busca por nome/código, filtros da categoria, favoritos existentes, ordenação, selo NOVO e contador dinâmico preservados. Contatos ausentes indisponíveis. Sem descrições fictícias.
 
-## Hero fornecida e aplicada
+## Histórico da Hero anterior (substituída)
 
-O RAR adicional `Imagem da hero Bolsas.rar` trouxe o conjunto de bolsa bege/mochila preta/mala rosé e a bolsa preta com corrente (o mesmo PNG já contido no lote de produtos, conferido por SHA-256). Ambos são usados exclusivamente na Hero do piloto, sobrepostos em CSS conforme a referência, com arco turquesa discreto. Não há captura da interface, geração de imagem, corte de produtos, filtro de cor ou alteração da composição interna do conjunto. A otimização do conjunto preserva toda a tela original e transparência em WebP lossless 480/960. O PNG da bolsa preta já otimizado é reutilizado, sem download duplicado.
+O RAR adicional `Imagem da hero Bolsas.rar` trouxe o conjunto de bolsa bege/mochila preta/mala rosé e a bolsa preta com corrente (o mesmo PNG já contido no lote de produtos, conferido por SHA-256). Ambos foram usados na Hero anterior do piloto, sobrepostos em CSS conforme a referência, com arco turquesa discreto. Não há captura da interface, geração de imagem, corte de produtos, filtro de cor ou alteração da composição interna do conjunto. A otimização do conjunto preserva toda a tela original e transparência em WebP lossless 480/960. O PNG da bolsa preta já otimizado é reutilizado, sem download duplicado.
 
 ## Validação
 
@@ -43,6 +43,6 @@ Verificação reproduzível: `node scripts/verify-pilot-breakpoints.mjs`; `NEWS_
 - Cores distribuídas pela ordem visível, de forma determinística e balanceada. Famílias iguais não podem ocupar os três índices anteriores, evitando vizinhos diretos em uma, duas e três colunas. Magenta e coral pertencem à mesma família rosa. Filtros/ordenação recalculam apenas essa apresentação, nunca os dados. Ordenação de nomes iguais tem desempate pelo ID para manter estabilidade.
 - Testes pertinentes: 196 aprovados, nove ignorados, mantendo a exclusão jurídica preexistente. Novo teste cobre IDs irregulares, filtros e ordenação. Build e TypeScript aprovados.
 
-### Pendência da Hero mais recente
+### Hero final recebida e aplicada
 
-A referência `conjunto_luxuoso_de_malas_e_bolsas.png` apareceu inline na conversa, mas seu binário não foi disponibilizado nos arquivos acessíveis do ambiente. Solicitado envio como PNG ou RAR para usar exatamente a original. Até recebê-lo, permanece a Hero anterior, sem gerar substituições ou recortar capturas. A nova Hero solicitada ainda não está concluída nesta revisão.
+`Imagem da Hero.rar` forneceu `Conjunto Luxuoso de Malas e Bolsas.png` (1448 × 1086 RGBA). Aplicado byte a byte como único PNG da Hero, sem geração, recorte, recoloração, filtros, linha/arco azul, imagem sobreposta, moldura ou efeitos adicionais. A proporção original é preservada com object-fit contain; o contêiner acompanha 4:3 com altura máxima de 220 px. A pendência do arquivo foi resolvida. Cards, cores, logos e funcionalidades não foram modificados nesta substituição.

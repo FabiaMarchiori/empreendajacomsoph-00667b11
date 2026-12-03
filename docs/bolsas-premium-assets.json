@@ -158,5 +158,17 @@
       1536,
       1024
     ]
+  },
+  {
+    "source": "Conjunto Luxuoso de Malas e Bolsas.png",
+    "sha256": "f787f60ee52af065ec171665201c2a9010ebaa9f35d10778a3024a8fae6f58e2",
+    "output": "conjunto-luxuoso-de-malas-e-bolsas.png",
+    "crop_transparency_only": null,
+    "dimensions": [
+      1448,
+      1086
+    ],
+    "original_bytes_preserved": true,
+    "active_hero": true
   }
 ]
