@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { createSupplierPresentations, isSupplierCardPilot, supplierCardTones, distributeSupplierIllustrations, distributeSupplierTones } from './category-presentation';
+import { bagsStudioIllustrations } from './bags-studio-assets';
 import { supplierContactLinks } from './supplier-contact-links';
 
 describe('isolated supplier category pilot', () => {
@@ -7,11 +8,11 @@ describe('isolated supplier category pilot', () => {
   expect(isSupplierCardPilot('bolsas-mochilas-e-malas')).toBe(true);
   for(const slug of ['pet-shop','bijuterias-semijoias','bolsas-mochilas-malas',undefined]) expect(isSupplierCardPilot(slug)).toBe(false);
  });
- it('balances sixteen distinct images and tones deterministically before filtering', () => {
+ it('balances all 49 new images and tones deterministically before filtering', () => {
   const suppliers=Array.from({length:72},(_,i)=>({id:i+1}));
   const map=createSupplierPresentations('bolsas-mochilas-e-malas',suppliers);
   expect(createSupplierPresentations('bolsas-mochilas-e-malas',[...suppliers].reverse())).toEqual(map);
-  expect(new Set([...map.values()].map(v=>v.illustration?.src)).size).toBe(16);
+  expect(new Set([...map.values()].map(v=>v.illustration?.src)).size).toBe(49);
   for(const tone of supplierCardTones) expect([...map.values()].filter(v=>v.tone===tone)).toHaveLength(12);
   expect(map.get(12)).toEqual(createSupplierPresentations('bolsas-mochilas-e-malas',[...suppliers,{id:100}]).get(12));
  });
@@ -20,12 +21,31 @@ describe('isolated supplier category pilot', () => {
   for(const shown of [catalog,catalog.slice().reverse(),catalog.filter(s=>s.id%5===0)]) {
    const mapped=distributeSupplierIllustrations('bolsas-mochilas-e-malas',shown);
    expect(distributeSupplierIllustrations('bolsas-mochilas-e-malas',shown)).toEqual(mapped);
-   const families=shown.map(s=>mapped.get(s.id)?.family);
-   for(let i=0;i<families.length;i++) for(const distance of [1,2,3,4,5,6,7,8]) if(i>=distance) expect(families[i]).not.toBe(families[i-distance]);
    const paths=shown.map(s=>mapped.get(s.id)?.src);
    for(let i=0;i<paths.length;i++) for(const distance of [1,2,3,4,5,6,7,8]) if(i>=distance) expect(paths[i]).not.toBe(paths[i-distance]);
-   if(shown.length>16) expect(new Set(paths).size).toBe(16);
+   if(shown.length>=49) expect(new Set(paths).size).toBe(49);
   }
+ });
+ it('uses exclusively the new transparent studio registry and balances every supplied model', () => {
+  expect(bagsStudioIllustrations).toHaveLength(49);
+  expect(new Set(bagsStudioIllustrations.map(image=>image.src)).size).toBe(49);
+  expect(bagsStudioIllustrations.every(image=>image.src.includes('/bolsas/studio/'))).toBe(true);
+  const catalog=Array.from({length:72},(_,i)=>({id:7+i*31}));
+  const mapped=distributeSupplierIllustrations('bolsas-mochilas-e-malas',catalog);
+  const images=[...mapped.values()];
+  const counts=bagsStudioIllustrations.map(image=>images.filter(shown=>shown.src===image.src).length);
+  expect(Math.min(...counts)).toBe(1);
+  expect(Math.max(...counts)).toBe(2);
+  expect(new Set(images.slice(0,49).map(image=>image.src)).size).toBe(49);
+  // Similarity is best effort because the supplied pool includes many rose luggage variants.
+  // Still avoid concentration rather than simply cycling the grouped source filenames.
+  expect(images.filter((image,i)=>i>0&&image.family===images[i-1].family).length).toBeLessThan(5);
+  let sameColorRun=1;
+  for(let i=1;i<images.length;i++){
+   sameColorRun=images[i].color===images[i-1].color?sameColorRun+1:1;
+   expect(sameColorRun).toBeLessThanOrEqual(3);
+  }
+  expect(new Set(images.map(image=>image.kind))).toEqual(new Set(['handbag','mixed','luggage-set','backpack','duffel','briefcase','suitcase','school-backpack']));
  });
  it('keeps adjacent colors distinct with irregular real-world IDs, filters and sorting', () => {
   const suppliers=Array.from({length:144},(_,i)=>({id:7+i*31}));

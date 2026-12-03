@@ -169,3 +169,13 @@
 }
 
 @media (max-width: 767px) { .supplier-pilot-grid { row-gap: 18px; } }
+
+/* Prefer complete words; fall back only for tokens wider than the text allowance. */
+.category-supplier-card-identity h2 {
+  width: min-content;
+  min-width: 100%;
+  max-width: max(100%, 12ch);
+  overflow-wrap: break-word;
+  word-break: normal;
+  hyphens: none;
+}

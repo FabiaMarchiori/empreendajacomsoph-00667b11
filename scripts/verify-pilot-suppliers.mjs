@@ -18,7 +18,8 @@ const browser = await chromium.launch({executablePath:process.env.CHROMIUM_PATH|
 const results=[];
 try {
  const touch=process.env.NEWS_TOUCH === '1';
- const context=await browser.newContext({hasTouch:touch,isMobile:touch,deviceScaleFactor:Number(process.env.NEWS_SCALE || 1)});
+ const context=await browser.newContext({hasTouch:touch,isMobile:touch,deviceScaleFactor:Number(process.env.NEWS_SCALE || 1),...(base.startsWith('https:')&&process.env.HTTPS_PROXY?{proxy:{server:process.env.HTTPS_PROXY}}:{})});
+ if(base.startsWith('https:')&&process.env.HTTPS_PROXY) await context.route('https://**/*',async route=>{try{const response=await route.fetch();await route.fulfill({response});}catch(error){if(!/disposed|closed/i.test(String(error)))throw error;}});
  await context.addInitScript(({session,origin})=>{
   if(location.origin === origin) localStorage.setItem('sb-ospnuclymrxjoqwyolfn-auth-token',JSON.stringify(session));
  },{session,origin:new URL(base).origin});
@@ -64,13 +65,13 @@ try {
   const cards=await page.locator('.category-supplier-card').evaluateAll(cards=>cards.map(c=>({tone:c.dataset.tone,studio:c.dataset.studioTest,src:c.querySelector('.category-supplier-card-product img').getAttribute('src'),logo:c.querySelector('.category-supplier-card-logo').getBoundingClientRect().width,cardWidth:c.getBoundingClientRect().width,cardHeight:c.getBoundingClientRect().height,mainTop:c.querySelector('.category-supplier-card-logo').getBoundingClientRect().top-c.getBoundingClientRect().top,overflow:c.scrollWidth>c.clientWidth})));
   const family=tone=>tone==='magenta'||tone==='coral'?'pink':tone;
   for(let i=0;i<cards.length;i++){
-   for(const distance of [1,2,3]) if(i>=distance && !cards[i].studio && !cards[i-distance].studio) expect(family(cards[i].tone)).not.toBe(family(cards[i-distance].tone));
+   for(const distance of [1,2,3]) if(i>=distance) expect(family(cards[i].tone)).not.toBe(family(cards[i-distance].tone));
    expect(cards[i].logo).toBeGreaterThanOrEqual(68);
    expect(cards[i].mainTop).toBeLessThan(30);
    expect(cards[i].overflow).toBe(false);
    for(const distance of [1,2,3]) if(i>=distance) expect(cards[i].src).not.toBe(cards[i-distance].src);
   }
-  expect(new Set(cards.map(c=>c.src)).size).toBe(18);
+  expect(new Set(cards.map(c=>c.src)).size).toBe(49);
   expect(new Set(cards.map(c=>c.tone)).size).toBe(6);
   const spacing=await page.locator('.supplier-pilot-grid').evaluate(g=>({x:parseFloat(getComputedStyle(g).columnGap),y:parseFloat(getComputedStyle(g).rowGap)}));
   expect(spacing.x).toBeGreaterThanOrEqual(20);expect(spacing.y).toBeGreaterThanOrEqual(width<768?18:24);
@@ -123,5 +124,6 @@ try {
  await expect(page.getByText('NOVO',{exact:true})).toHaveCount(0);
  expect(errors).toEqual([]);
  await writeFile(`${out}/results.json`,JSON.stringify(results,null,2));
+ await context.unrouteAll({behavior:'wait'});
  console.log(JSON.stringify({passed:results.length,artifacts:out}));
 } finally {await browser.close();}

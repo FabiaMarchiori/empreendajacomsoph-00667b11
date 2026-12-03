@@ -1,62 +1,13 @@
-import extra0 from "@/assets/suppliers/categories/bolsas/bolsa-bege-estruturada-320.webp";
-import extra0Retina from "@/assets/suppliers/categories/bolsas/bolsa-bege-estruturada-640.webp";
-import extra1 from "@/assets/suppliers/categories/bolsas/bolsa-preta-corrente-320.webp";
-import extra1Retina from "@/assets/suppliers/categories/bolsas/bolsa-preta-corrente-640.webp";
-import extra2 from "@/assets/suppliers/categories/bolsas/bolsa-rose-fecho-320.webp";
-import extra2Retina from "@/assets/suppliers/categories/bolsas/bolsa-rose-fecho-640.webp";
-import extra3 from "@/assets/suppliers/categories/bolsas/mochila-verde-oliva-320.webp";
-import extra3Retina from "@/assets/suppliers/categories/bolsas/mochila-verde-oliva-640.webp";
-import extra4 from "@/assets/suppliers/categories/bolsas/mochila-cinza-urbana-320.webp";
-import extra4Retina from "@/assets/suppliers/categories/bolsas/mochila-cinza-urbana-640.webp";
-import extra5 from "@/assets/suppliers/categories/bolsas/mala-azul-marinho-320.webp";
-import extra5Retina from "@/assets/suppliers/categories/bolsas/mala-azul-marinho-640.webp";
-import extra6 from "@/assets/suppliers/categories/bolsas/mala-rose-metalica-320.webp";
-import extra6Retina from "@/assets/suppliers/categories/bolsas/mala-rose-metalica-640.webp";
-import extra7 from "@/assets/suppliers/categories/bolsas/bolsa-esportiva-rose-320.webp";
-import extra7Retina from "@/assets/suppliers/categories/bolsas/bolsa-esportiva-rose-640.webp";
-import extra8 from "@/assets/suppliers/categories/bolsas/pasta-couro-caramelo-320.webp";
-import extra8Retina from "@/assets/suppliers/categories/bolsas/pasta-couro-caramelo-640.webp";
-import extra9 from "@/assets/suppliers/categories/bolsas/bolsa-viagem-bege-320.webp";
-import extra9Retina from "@/assets/suppliers/categories/bolsas/bolsa-viagem-bege-640.webp";
-import pinkBag from "@/assets/suppliers/categories/bolsas/bolsa-rosa-matelasse-320.webp";
-import pinkBagRetina from "@/assets/suppliers/categories/bolsas/bolsa-rosa-matelasse-640.webp";
-import suitcase from "@/assets/suppliers/categories/bolsas/mala-rose-gold-320.webp";
-import suitcaseRetina from "@/assets/suppliers/categories/bolsas/mala-rose-gold-640.webp";
-import backpack from "@/assets/suppliers/categories/bolsas/mochila-preta-320.webp";
-import backpackRetina from "@/assets/suppliers/categories/bolsas/mochila-preta-640.webp";
-import beigeBag from "@/assets/suppliers/categories/bolsas/bolsa-bege-320.webp";
-import beigeBagRetina from "@/assets/suppliers/categories/bolsas/bolsa-bege-640.webp";
-import sportsBag from "@/assets/suppliers/categories/bolsas/bolsa-esportiva-rosa-320.webp";
-import sportsBagRetina from "@/assets/suppliers/categories/bolsas/bolsa-esportiva-rosa-640.webp";
-import briefcase from "@/assets/suppliers/categories/bolsas/pasta-executiva-preta-320.webp";
-import briefcaseRetina from "@/assets/suppliers/categories/bolsas/pasta-executiva-preta-640.webp";
+import { bagsStudioIllustrations } from "./bags-studio-assets";
 
 export const supplierCardTones = ["violet", "turquoise", "magenta", "emerald", "blue", "coral"] as const;
 export type SupplierCardTone = typeof supplierCardTones[number];
-export interface SupplierIllustration { src: string; retina: string; label: string; family: string; }
+export interface SupplierIllustration { src: string; retina: string; label: string; family: string; kind?: string; color?: string; }
 
 /** Frontend illustrations only: never written to mockup_url or attributed to inventory. */
 const categoryPresentations: Record<string, { illustrations: readonly SupplierIllustration[] }> = {
   "bolsas-mochilas-e-malas": {
-    illustrations: [
-      { family: "beige-handbag", src: extra0, retina: extra0Retina, label: "Bolsa bege estruturada" },
-      { family: "black-quilted", src: extra1, retina: extra1Retina, label: "Bolsa preta com corrente" },
-      { family: "rose-handbag", src: extra2, retina: extra2Retina, label: "Bolsa rosé" },
-      { family: "olive-backpack", src: extra3, retina: extra3Retina, label: "Mochila verde oliva" },
-      { family: "dark-backpack", src: extra4, retina: extra4Retina, label: "Mochila cinza urbana" },
-      { family: "navy-suitcase", src: extra5, retina: extra5Retina, label: "Mala azul-marinho" },
-      { family: "rose-suitcase", src: extra6, retina: extra6Retina, label: "Mala rosé metálica" },
-      { family: "pink-duffel", src: extra7, retina: extra7Retina, label: "Bolsa esportiva rosé" },
-      { family: "caramel-briefcase", src: extra8, retina: extra8Retina, label: "Pasta de couro caramelo" },
-      { family: "beige-travel", src: extra9, retina: extra9Retina, label: "Bolsa de viagem bege" },
-
-      { family: "pink-quilted", src: pinkBag, retina: pinkBagRetina, label: "Bolsa rosa" },
-      { family: "rose-suitcase", src: suitcase, retina: suitcaseRetina, label: "Mala rose gold" },
-      { family: "dark-backpack", src: backpack, retina: backpackRetina, label: "Mochila preta" },
-      { family: "beige-handbag", src: beigeBag, retina: beigeBagRetina, label: "Bolsa bege" },
-      { family: "pink-duffel", src: sportsBag, retina: sportsBagRetina, label: "Bolsa esportiva rosa" },
-      { family: "black-briefcase", src: briefcase, retina: briefcaseRetina, label: "Pasta executiva preta" },
-    ],
+    illustrations: bagsStudioIllustrations,
   },
 };
 
@@ -80,22 +31,42 @@ function stableScore(id: number, index: number) {
 }
 
 /**
- * Rebalance the displayed order without random state. Avoid the preceding eight
- * images or visually similar products: horizontal neighbors and the card directly above in 1/2/3 columns.
- * Filters can change a category illustration to preserve adjacency, never data.
+ * Deterministic for each displayed order, including searches and sorting.
+ * Use every supplied artwork before reusing any; keep exact repeats at least
+ * eight positions apart. Within that quota, separate similar models, colors
+ * and product kinds beside/above in 1/2/3 columns as far as the pool permits.
+ * These are illustrative products: no supplier specialty is inferred.
  */
 export function distributeSupplierIllustrations(slug: string, displayed: readonly { id: number }[]) {
   const images = categoryPresentations[slug]?.illustrations ?? [];
-  const spacing = Math.max(0, Math.min(8, new Set(images.map(image => image.family)).size - 1));
   const usage = images.map(() => 0);
+  const lastUsed = images.map(() => -1);
   const recent: number[] = [];
   const result = new Map<number, SupplierIllustration>();
+  const repeatSpacing = Math.min(8, images.length - 1);
   for (const supplier of displayed) {
-    const available = images.map((_, index) => index).filter(index => !recent.slice(-spacing).some(previous => previous === index || images[previous].family === images[index].family));
-    available.sort((a, b) => usage[a] - usage[b] || stableScore(supplier.id, a) - stableScore(supplier.id, b));
+    const available = images.map((_, index) => index).filter(index => !recent.slice(-repeatSpacing).includes(index));
+    const minimumUsage = Math.min(...available.map(index => usage[index]));
+    const remainingFamilies = new Map<string, number>();
+    for (const index of available) if (usage[index] === minimumUsage) {
+      const family = images[index].family;
+      remainingFamilies.set(family, (remainingFamilies.get(family) ?? 0) + 1);
+    }
+    const similarity = (index: number) => recent.slice(-3).reduce((penalty, previous, position, neighbors) => {
+      const image = images[index], other = images[previous];
+      const weight = position === neighbors.length - 1 ? 2 : 1;
+      return penalty + weight * (
+        (image.family === other.family ? 100 : 0) +
+        (image.color === other.color ? 12 : 0) +
+        (image.kind === other.kind ? 8 : 0)
+      );
+    }, 0) - (remainingFamilies.get(images[index].family) ?? 0) * 20;
+    // Spread abundant families early, so the final unused models don't cluster.
+    available.sort((a, b) => usage[a] - usage[b] || similarity(a) - similarity(b) || lastUsed[a] - lastUsed[b] || stableScore(supplier.id, a) - stableScore(supplier.id, b));
     const chosen = available[0];
     if (chosen === undefined) continue;
     usage[chosen]++;
+    lastUsed[chosen] = recent.length;
     recent.push(chosen);
     result.set(supplier.id, images[chosen]);
   }
