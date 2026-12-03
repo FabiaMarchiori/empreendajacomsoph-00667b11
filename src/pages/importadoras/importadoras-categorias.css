@@ -61,10 +61,10 @@
 }
 .importadoras-categories-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 20px;
 }
 .importadoras-category-card {
+  position: relative;
   --category-start: #00d6cf;
   --category-end: #008a92;
   display: grid;
@@ -204,7 +204,6 @@
 }
 @container importadoras-categories (max-width: 1040px) {
   .importadoras-categories-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 18px;
   }
   .importadoras-categories-header {
@@ -218,7 +217,6 @@
 }
 @container importadoras-categories (max-width: 780px) {
   .importadoras-categories-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 16px;
   }
   .importadoras-categories-header {
@@ -243,7 +241,6 @@
 }
 @container importadoras-categories (max-width: 530px) {
   .importadoras-categories-grid {
-    grid-template-columns: minmax(0, 1fr);
     gap: 16px;
   }
   .importadoras-categories-header {
@@ -301,5 +298,22 @@
   .importadoras-category-card,
   .importadoras-categories-back {
     transition: none;
+  }
+}
+
+/* Single source of column counts: viewport breakpoints, independent of sidebar width. */
+.importadoras-categories .importadoras-categories-grid {
+  grid-template-columns: minmax(0, 1fr);
+}
+@media (min-width: 768px) {
+  .importadoras-categories .importadoras-categories-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+/* Display scaling can give a notebook fewer CSS pixels than its screen resolution.
+   Keep three columns for mouse/trackpad windows when there is still enough width. */
+@media (min-width: 1024px), (min-width: 900px) and (hover: hover) and (pointer: fine) {
+  .importadoras-categories .importadoras-categories-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }

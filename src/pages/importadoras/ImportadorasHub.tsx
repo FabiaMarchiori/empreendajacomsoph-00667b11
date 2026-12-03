@@ -1,3 +1,4 @@
+import { SupplierNews } from "@/components/importadoras/SupplierNews";
 import "@/styles/header-artwork.css";
 import { motion } from "framer-motion";
 import { ArrowRight, Store, LayoutGrid, Bookmark } from "lucide-react";
@@ -107,6 +108,8 @@ export default function ImportadorasHub() {
           Importadoras.
         </p>
       </motion.header>
+
+      <SupplierNews />
 
       <div>
         <dl className="importadoras-hub-stats" aria-live="polite">

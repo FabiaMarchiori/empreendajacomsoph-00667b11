@@ -1,3 +1,4 @@
+import { SupplierNewsBanner as SupplierNews } from "@/components/importadoras/SupplierNewsBanner";
 import "@/styles/header-artwork.css";
 import { motion } from "framer-motion";
 import { Search, Lock, X } from "lucide-react";
@@ -137,7 +138,7 @@ export default function FornecedoresPage() {
   const [activeCategory, setActiveCategory] = useState("Todos");
   const [search, setSearch] = useState("");
   const navigate = useNavigate();
-  const { hasBolsasOnly } = usePlanAccess();
+  const { hasBolsasOnly, hasEcosystemAccess } = usePlanAccess();
 
   const filtered = suppliers.filter(
     (s) =>
@@ -196,6 +197,7 @@ export default function FornecedoresPage() {
         </div>
       </motion.header>
 
+      {hasEcosystemAccess && <SupplierNews />}
       <div className="suppliers-central-search">
         <Search aria-hidden="true" size={20} />
         <input

@@ -4,12 +4,12 @@ import { cn } from "@/lib/utils";
 
 /** Shows the supplier logo, or an elegant initials placeholder until a real logo exists. */
 export function SupplierLogo({ name, logo, large }: { name: string; logo?: string | null; large?: boolean }) {
-  const [failed, setFailed] = useState(false);
+  const [failedUrl, setFailedUrl] = useState<string | null>(null);
   const url = logo?.trim();
-  if (url && !failed) {
+  if (url && failedUrl !== url) {
     return (
       <div className="h-full w-full rounded-full bg-white flex items-center justify-center overflow-hidden">
-        <img src={url} alt={name} onError={() => setFailed(true)} className="h-full w-full object-cover rounded-full" />
+        <img src={url} alt={name} onError={() => setFailedUrl(url)} className="h-full w-full object-cover rounded-full" />
       </div>
     );
   }

@@ -1,3 +1,4 @@
+import { SupplierNewsBanner as SupplierNews } from "@/components/importadoras/SupplierNewsBanner";
 import { ArrowRight, Lock } from "lucide-react";
 import { Link } from "react-router-dom";
 import type { CSSProperties } from "react";
@@ -139,6 +140,8 @@ export default function HomePage() {
           </p>
         </div>
       </section>
+
+      {hasEcosystemAccess && <SupplierNews home />}
 
       <nav className="premium-categories" aria-label="Seções da Home">
         {categories.map((category, index) => (
