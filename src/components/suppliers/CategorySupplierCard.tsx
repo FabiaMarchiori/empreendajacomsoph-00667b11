@@ -6,6 +6,7 @@ import { NewBadge } from "@/components/importadoras/NewBadge";
 import type { SupplierCardTone, SupplierIllustration } from "./category-presentation";
 import { supplierContactLinks } from "./supplier-contact-links";
 import "./category-supplier-card.css";
+import "./bags-studio-test.css";
 
 interface CategorySupplierCardProps {
   supplier: SupabaseSupplier;
@@ -16,10 +17,11 @@ interface CategorySupplierCardProps {
   isNew: boolean;
   onToggleFavorite: (id: number) => void;
   description?: string | null;
+  studioTest?: "magenta" | "turquoise";
   profileBasePath?: string;
 }
 
-export function CategorySupplierCard({ supplier, category, tone, illustration, isFavorite, isNew, onToggleFavorite, description, profileBasePath = "/fornecedores/importadoras-25" }: CategorySupplierCardProps) {
+export function CategorySupplierCard({ supplier, category, tone, illustration, isFavorite, isNew, onToggleFavorite, description, studioTest, profileBasePath = "/fornecedores/importadoras-25" }: CategorySupplierCardProps) {
   const to = `${profileBasePath}/fornecedor/${supplier.id}`;
   const contacts = supplierContactLinks(supplier);
   const name = supplier.nome_loja;
@@ -29,7 +31,7 @@ export function CategorySupplierCard({ supplier, category, tone, illustration, i
     { key: "map", href: contacts.map, label: "Localização", icon: <MapPin aria-hidden="true" /> },
   ];
   return (
-    <article className="category-supplier-card" data-tone={tone} data-supplier-id={supplier.id} aria-label={name}>
+    <article className="category-supplier-card" data-tone={tone} data-studio-test={studioTest} data-supplier-id={supplier.id} aria-label={name}>
       <Link to={to} className="category-supplier-card-overlay" tabIndex={-1} aria-label={`Abrir perfil de ${name}`} />
       {isNew && <NewBadge className="category-supplier-card-new" />}
       <div className="category-supplier-card-main">
@@ -43,7 +45,7 @@ export function CategorySupplierCard({ supplier, category, tone, illustration, i
         {description?.trim() && <p className="category-supplier-card-description">{description}</p>}
       </div>
       <figure className="category-supplier-card-product">
-        <img src={illustration.src} srcSet={`${illustration.src} 320w, ${illustration.retina} 640w`} sizes="(min-width: 1024px) 110px, (min-width: 768px) 15vw, 34vw" alt="" aria-hidden="true" loading="lazy" decoding="async" width="320" height="320" />
+        <img src={illustration.src} srcSet={studioTest ? undefined : `${illustration.src} 320w, ${illustration.retina} 640w`} sizes={studioTest ? "44vw" : "(min-width: 1024px) 110px, (min-width: 768px) 15vw, 34vw"} alt="" aria-hidden="true" loading="lazy" decoding="async" width="320" height="320" />
         <figcaption title={`Imagem ilustrativa de ${category}; não representa o estoque do fornecedor`}>Imagem ilustrativa</figcaption>
       </figure>
       <footer className="category-supplier-card-footer">

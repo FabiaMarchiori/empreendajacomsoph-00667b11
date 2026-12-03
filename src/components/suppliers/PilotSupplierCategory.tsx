@@ -4,6 +4,7 @@ import { useNavigate } from "react-router-dom";
 import type { SupabaseSupplier } from "@/hooks/useSupabaseSuppliers";
 import { useRecentRecords } from "@/hooks/useRecentRecords";
 import { matchesSupplier } from "@/lib/supplierSearch";
+import { createBagsStudioSamples } from "./bags-studio-test";
 import { BagsCategoryHero } from "./BagsCategoryHero";
 import { CategorySupplierCard } from "./CategorySupplierCard";
 import { createSupplierPresentations, distributeSupplierIllustrations, distributeSupplierTones } from "./category-presentation";
@@ -25,6 +26,7 @@ export function PilotSupplierCategory({ slug, title, suppliers, isLoading, error
   const [sort, setSort] = useState("name");
   const liveSuppliers = useRecentRecords(suppliers);
   const presentations = useMemo(() => createSupplierPresentations(slug, suppliers ?? []), [slug, suppliers]);
+  const studioSamples = useMemo(() => createBagsStudioSamples(slug, suppliers), [slug, suppliers]);
   const filtered = (liveSuppliers ?? []).filter(s =>
     matchesSupplier(s, search) && (filter !== "favorites" || isFavorite(s.id)) && (filter !== "new" || s.isNew)
   ).sort((a, b) => sort === "recent"
@@ -69,7 +71,8 @@ export function PilotSupplierCategory({ slug, title, suppliers, isLoading, error
       {!isLoading && !error && filtered.length > 0 && <div className="supplier-pilot-results"><div className="supplier-pilot-grid">
         {filtered.map(s => {
           const presentation = presentations.get(s.id);
-          return presentation?.illustration ? <CategorySupplierCard key={s.id} supplier={s} category={title} tone={tones.get(s.id) ?? presentation.tone} illustration={illustrations.get(s.id) ?? presentation.illustration} isFavorite={isFavorite(s.id)} isNew={s.isNew} onToggleFavorite={onToggleFavorite} /> : null;
+          const sample = studioSamples.get(s.id);
+          return presentation?.illustration ? <CategorySupplierCard key={s.id} supplier={s} category={title} tone={sample?.tone ?? tones.get(s.id) ?? presentation.tone} studioTest={sample?.tone} illustration={sample?.illustration ?? illustrations.get(s.id) ?? presentation.illustration} isFavorite={isFavorite(s.id)} isNew={s.isNew} onToggleFavorite={onToggleFavorite} /> : null;
         })}
       </div></div>}
     </div>
