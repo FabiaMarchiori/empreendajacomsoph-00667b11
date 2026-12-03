@@ -1,3 +1,5 @@
+import { PilotSupplierCategory } from "@/components/suppliers/PilotSupplierCategory";
+import { isSupplierCardPilot } from "@/components/suppliers/category-presentation";
 import { motion } from "framer-motion";
 import { ArrowLeft, Search, Loader2 } from "lucide-react";
 import { useNavigate, useParams } from "react-router-dom";
@@ -25,6 +27,9 @@ export default function ImportadorasNicho() {
   const title = ["games-e-acessorios", "eletronicos"].includes(slug ?? "")
     ? category?.categoria || "Categoria"
     : header?.title || category?.categoria || "Categoria";
+  if (isSupplierCardPilot(slug)) {
+    return <PilotSupplierCategory slug={slug!} title={title} header={header} suppliers={suppliers} isLoading={isLoading} error={error} isFavorite={isFavorite} onToggleFavorite={toggle} />;
+  }
   const words = title.split(" ");
   const highlight = words.pop();
 

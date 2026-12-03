@@ -1,0 +1,94 @@
+// Isolated browser verification: all Supabase traffic is intercepted; no real records are written.
+import { chromium, expect } from '@playwright/test';
+import { mkdir, writeFile } from 'node:fs/promises';
+const base = process.env.NEWS_PREVIEW_URL || 'http://localhost:3002';
+const out = process.env.NEWS_ARTIFACTS || '/workspace/artifacts/pilot-bolsas';
+await mkdir(out, { recursive: true });
+const names = ['ACESSÓRIOS E LAÇOS','AVIAMENTOS, ARMARINHOS E ARTESANATO','BIJOUTERIAS E SEMIJOIAS','BOLSAS, MOCHILAS E MALAS','COSMÉTICOS E PERFUMES','EMBALAGENS PERSONALIZADAS','EXPOSITORES, ÓCULOS E ACESSÓRIOS','FANTASIAS & FESTAS','FLORES ARTIFICIAIS','GAMES E ELETRÔNICOS','GARRAFAS E MARMITAS','GUARDA-CHUVAS E SOMBRINHAS','MAQUIAGEM','PAPELARIA FOFA','PEDRAS NATURAIS','PELÍCULAS E CAPINHAS','PERUCAS E CABELOS','PET SHOP','PRESENTES E PELÚCIAS','PRODUTOS SHOPEE','UNHAS E CILIOS','UTILIDADES DOMESTICAS'];
+const added = [1,6,7,8,11,14,17,19];
+const now = Date.now();
+const recent = new Date(now - 86400000).toISOString(), old = '2020-01-01T00:00:00Z';
+const cats = names.map((categoria, i) => ({ id:i+1,categoria,imagem_url:null,created_at:added.includes(i)?recent:old }));
+const suppliers = Array.from({length:72},(_,i)=>({id:i+1,nome_loja:`Loja Teste ${String(i+1).padStart(3,'0')}`,categoria:names[3],logo_url:null,mockup_url:null,codigo_fornecedor:`F${i+1}`,created_at:i<12?recent:old,Whatsapp:i%2?'5511999999999':null,Instagram_url:i%2?'https://www.instagram.com/fixture/':null,Endereco:i%2?'Rua de teste, 1':null}));
+suppliers.push({...suppliers[0],id:101,nome_loja:'Outra categoria',categoria:'PET SHOP'});
+const user = {id:'11111111-1111-4111-8111-111111111111',email:'preview@example.test',aud:'authenticated',role:'authenticated',created_at:old,user_metadata:{first_name:'Avaliação'}};
+const token = `${Buffer.from(JSON.stringify({alg:'HS256',typ:'JWT'})).toString('base64url')}.${Buffer.from(JSON.stringify({sub:user.id,exp:Math.floor(now/1000)+86400,role:'authenticated'})).toString('base64url')}.fixture`;
+const session = {access_token:token,refresh_token:'fixture',expires_in:86400,expires_at:Math.floor(now/1000)+86400,token_type:'bearer',user};
+const browser = await chromium.launch({executablePath:process.env.CHROMIUM_PATH||'/usr/bin/chromium',headless:true,args:['--no-sandbox']});
+const results=[];
+try {
+ const touch=process.env.NEWS_TOUCH === '1';
+ const context=await browser.newContext({hasTouch:touch,isMobile:touch,deviceScaleFactor:Number(process.env.NEWS_SCALE || 1)});
+ await context.addInitScript(({session,origin})=>{
+  if(location.origin === origin) localStorage.setItem('sb-ospnuclymrxjoqwyolfn-auth-token',JSON.stringify(session));
+ },{session,origin:new URL(base).origin});
+ let noNews=false, bolsas=false;
+ const favorites=new Set();
+ await context.route('**/*.supabase.co/**',async route=>{
+  const req=route.request(), url=new URL(req.url()); const path=url.pathname;
+  let data=[];
+  if(path.includes('/auth/')) data=user;
+  else if(path.includes('/rpc/')) data=!path.includes('has_erp_access');
+  else if(path.endsWith('/assinaturas')) data=[{id:'fixture',user_id:user.id,status:'ativa',plano:bolsas?'starter_bolsas':'premium',data_expiracao:null}];
+  else if(path.endsWith('/categorias')) data=cats.map(c=>({...c,created_at:noNews?old:c.created_at}));
+  else if(path.endsWith('/fornecedores')) {
+   data=suppliers.map(s=>({...s,created_at:noNews?old:s.created_at}));
+   const id=url.searchParams.get('id'); if(id) data=data.find(s=>s.id===Number(id.replace('eq.','')))||null;
+  } else if(path.endsWith('/favoritos')) {
+   if(req.method()==='POST') favorites.add(req.postDataJSON().fornecedor_id);
+   if(req.method()==='DELETE') favorites.delete(Number(url.searchParams.get('fornecedor_id').replace('eq.','')));
+   data=[...favorites].map(fornecedor_id=>({fornecedor_id}));
+  } else if(path.endsWith('/profiles')) data={id:user.id,first_name:'Avaliação',last_name:'Visual'};
+  await route.fulfill({status:200,contentType:'application/json',body:JSON.stringify(data),headers:{'access-control-allow-origin':'*'}});
+ });
+ const page=await context.newPage();
+ const errors=[];page.on('pageerror',e=>errors.push(e.message));
+
+ const path='/fornecedores/importadoras-25/categoria/bolsas-mochilas-e-malas';
+ for(const width of [320,360,390,430,768,1024,1366,1440]) {
+  await page.setViewportSize({width,height:width===1366?768:900});
+  await page.goto(base+path);
+  await expect(page.locator('.category-supplier-card')).toHaveCount(72);
+  await page.waitForTimeout(400);
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+  const columns=await page.locator('.supplier-pilot-grid').evaluate(e=>getComputedStyle(e).gridTemplateColumns.split(' ').length);
+  if(width===1366 || width===1440) expect(columns).toBe(3);
+  if(width<768) expect(columns).toBe(1);
+  await expect.poll(()=>page.locator('.category-supplier-card-product img').first().evaluate(i=>i.complete&&i.naturalWidth>0)).toBe(true);
+  await page.screenshot({path:`${out}/piloto-${width}.png`});
+  if(width===1366){
+   await page.getByRole('button',{name:'Toggle Sidebar',exact:true}).first().click();
+   await page.waitForTimeout(350);
+   expect(await page.locator('.supplier-pilot-grid').evaluate(e=>getComputedStyle(e).gridTemplateColumns.split(' ').length)).toBe(3);
+   await page.screenshot({path:`${out}/piloto-${width}-sidebar-recolhida.png`});
+  }
+  results.push({width,columns,status:'passed'});
+ }
+ await page.getByRole('searchbox',{name:'Buscar nesta categoria'}).fill('F012');
+ await expect(page.locator('.category-supplier-card')).toHaveCount(1);
+ await page.getByRole('button',{name:'Adicionar Loja Teste 012 aos favoritos'}).click();
+ await expect(page.getByRole('button',{name:'Remover Loja Teste 012 dos favoritos'})).toBeVisible();
+ await page.reload();
+ await page.getByRole('button',{name:'Favoritos desta categoria'}).click();
+ await expect(page.locator('.category-supplier-card')).toHaveCount(1);
+ await expect(page.getByRole('link',{name:'WhatsApp de Loja Teste 012',exact:true})).toHaveAttribute('href','https://wa.me/5511999999999');
+ await expect(page.getByRole('link',{name:'Instagram de Loja Teste 012',exact:true})).toHaveAttribute('href','https://www.instagram.com/fixture/');
+ await expect(page.getByRole('link',{name:'Localização de Loja Teste 012',exact:true})).toHaveAttribute('href','https://maps.google.com/maps?q=Rua%20de%20teste%2C%201');
+ expect(page.url()).toContain('/categoria/');
+ await page.getByRole('button',{name:'Novos fornecedores desta categoria'}).click();
+ await expect(page.locator('.category-supplier-card')).toHaveCount(12);
+ await page.getByRole('combobox',{name:'Ordenar fornecedores'}).selectOption('reverse');
+ await expect(page.locator('.category-supplier-card').first()).toHaveAttribute('data-supplier-id','12');
+ await page.getByRole('link',{name:'Ver fornecedor Loja Teste 012',exact:true}).click();
+ await expect(page).toHaveURL(/fornecedor\/12$/);
+ await page.goto(base+'/fornecedores/importadoras-25/categoria/pet-shop');
+ await expect(page.locator('.category-supplier-card')).toHaveCount(0);
+ await expect(page.getByRole('button',{name:'Outra categoria',exact:true})).toBeVisible();
+ await page.screenshot({path:`${out}/categoria-legado-preservada.png`});
+ await page.goto(base+path);noNews=true;await page.reload();
+ await expect(page.locator('.category-supplier-card')).toHaveCount(72);
+ await expect(page.getByText('NOVO',{exact:true})).toHaveCount(0);
+ expect(errors).toEqual([]);
+ await writeFile(`${out}/results.json`,JSON.stringify(results,null,2));
+ console.log(JSON.stringify({passed:results.length,artifacts:out}));
+} finally {await browser.close();}
