@@ -97,15 +97,9 @@
   }
 }
 
-/* Categories use the available content width, including an expanded sidebar. */
+/* Category rows share heights; the page stylesheet alone controls the column count. */
 .importadoras-categories-grid {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
   grid-auto-rows: 1fr;
-}
-@container importadoras-categories (max-width: 900px) {
-  .importadoras-categories-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
 }
 @container importadoras-categories (max-width: 620px) {
   .importadoras-categories-grid {

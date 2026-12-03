@@ -41,8 +41,8 @@ try {
  });
  const page=await context.newPage();
  const errors=[];page.on('pageerror',e=>errors.push(e.message));
- for(const width of (process.env.NEWS_WIDTHS || "320,390,768,1440").split(",").map(Number)) {
-  await page.setViewportSize({width,height:width<600?900:1000});
+ for(const width of (process.env.NEWS_WIDTHS || "320,390,768,1024,1366,1440").split(",").map(Number)) {
+  await page.setViewportSize({width,height:width===1366?768:width<600?900:1000});
   for(const [slug,path] of [['home','/'],['central','/fornecedores'],['importadoras','/fornecedores/importadoras-25'],['categorias','/fornecedores/importadoras-25/categorias'],['central-legado','/fornecedores?novos=1']]) {
    console.log(`Checking ${width}px ${path}`);
    await page.goto(base+path);await page.locator('h1').first().waitFor();
@@ -54,7 +54,28 @@ try {
     }
     const columns=await page.locator('.importadoras-categories-grid').evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length);
     expect(columns).toBe(width<768?1:width<1024?2:3);
-    if(width>=1024) await expect(page.locator('[data-state="expanded"][data-collapsible]').first()).toBeVisible();
+    if(width>=1024) {
+     const sidebar=page.locator('[data-state][data-collapsible]').first();
+     const columns=()=>page.locator('.importadoras-categories-grid').evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length);
+     const cards=()=>page.locator('.importadoras-category-card').evaluateAll(cards=>cards.map(el=>({slug:el.dataset.categorySlug,title:el.querySelector('.importadoras-category-title')?.textContent,count:el.querySelector('.importadoras-category-count')?.textContent,image:el.querySelector('img')?.getAttribute('src'),tone:el.dataset.tone})));
+     const originalCards=await cards();
+     expect(originalCards.map(c=>c.title)).toEqual(originalCards.map(c=>c.title).sort((a,b)=>a.localeCompare(b,'pt-BR')));
+     await expect(sidebar).toHaveAttribute('data-state','expanded');
+     await expect.poll(columns).toBe(3);
+     await page.evaluate(()=>window.scrollTo(0,0));
+     await page.screenshot({path:`${out}/categorias-${width}-expanded.png`,fullPage:true});
+     await page.screenshot({path:`${out}/categorias-${width}-expanded-viewport.png`});
+     await page.getByRole('button',{name:'Toggle Sidebar',exact:true}).first().click();
+     await expect(sidebar).toHaveAttribute('data-state','collapsed');
+     await expect.poll(columns).toBe(3);
+     await page.waitForTimeout(350);
+     expect(await cards()).toEqual(originalCards);
+     await page.screenshot({path:`${out}/categorias-${width}-collapsed.png`,fullPage:true});
+     await page.screenshot({path:`${out}/categorias-${width}-collapsed-viewport.png`});
+     await page.getByRole('button',{name:'Toggle Sidebar',exact:true}).first().click();
+     await expect(sidebar).toHaveAttribute('data-state','expanded');
+     await expect.poll(columns).toBe(3);
+    }
     await page.evaluate(()=>window.scrollTo(0,0));
    } else if(slug==='central-legado') {
     await expect(page.getByRole('button',{name:/Ver fornecedor/})).toHaveCount(0);
@@ -75,7 +96,7 @@ try {
    const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>window.innerWidth);
    if(overflow) throw new Error(`Horizontal overflow: ${width} ${path}`);
    await page.screenshot({path:`${out}/${slug}-${width}.png`,fullPage:true});
-   results.push({width,path,status:'passed'});
+   results.push({width,height:page.viewportSize().height,path,status:'passed'});
   }
  }
  await page.goto(base+'/');
