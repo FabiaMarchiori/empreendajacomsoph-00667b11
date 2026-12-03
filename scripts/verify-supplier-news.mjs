@@ -16,7 +16,8 @@ const session = {access_token:token,refresh_token:'fixture',expires_in:86400,exp
 const browser = await chromium.launch({executablePath:process.env.CHROMIUM_PATH||'/usr/bin/chromium',headless:true,args:['--no-sandbox']});
 const results=[];
 try {
- const context=await browser.newContext();
+ const touch=process.env.NEWS_TOUCH === '1';
+ const context=await browser.newContext({hasTouch:touch,isMobile:touch,deviceScaleFactor:Number(process.env.NEWS_SCALE || 1)});
  await context.addInitScript(({session,origin})=>{
   if(location.origin === origin) localStorage.setItem('sb-ospnuclymrxjoqwyolfn-auth-token',JSON.stringify(session));
  },{session,origin:new URL(base).origin});
@@ -41,8 +42,8 @@ try {
  });
  const page=await context.newPage();
  const errors=[];page.on('pageerror',e=>errors.push(e.message));
- for(const width of (process.env.NEWS_WIDTHS || "320,390,768,1024,1366,1440").split(",").map(Number)) {
-  await page.setViewportSize({width,height:width===1366?768:width<600?900:1000});
+ for(const width of (process.env.NEWS_WIDTHS || "320,390,768,900,1008,1024,1366,1440").split(",").map(Number)) {
+  await page.setViewportSize({width,height:Number(process.env.NEWS_HEIGHT || (width===1366?768:width<600?900:1000))});
   for(const [slug,path] of [['home','/'],['central','/fornecedores'],['importadoras','/fornecedores/importadoras-25'],['categorias','/fornecedores/importadoras-25/categorias'],['central-legado','/fornecedores?novos=1']]) {
    console.log(`Checking ${width}px ${path}`);
    await page.goto(base+path);await page.locator('h1').first().waitFor();
@@ -53,8 +54,11 @@ try {
      await image.scrollIntoViewIfNeeded(); await expect.poll(()=>image.evaluate(i=>i.complete&&i.naturalWidth>0)).toBe(true);
     }
     const columns=await page.locator('.importadoras-categories-grid').evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length);
-    expect(columns).toBe(width<768?1:width<1024?2:3);
-    if(width>=1024) {
+    const desktopGrid=width>=1024 || (width>=900 && await page.evaluate(()=>matchMedia('(hover: hover) and (pointer: fine)').matches));
+    expect(columns).toBe(width<768?1:desktopGrid?3:2);
+    const readable=()=>page.locator('.importadoras-category-card').evaluateAll(cards=>cards.every(card=>['.importadoras-category-title','.importadoras-category-count'].every(selector=>{const el=card.querySelector(selector);return el.scrollWidth<=el.clientWidth+1;})));
+    expect(await readable()).toBe(true);
+    if(desktopGrid) {
      const sidebar=page.locator('[data-state][data-collapsible]').first();
      const columns=()=>page.locator('.importadoras-categories-grid').evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length);
      const cards=()=>page.locator('.importadoras-category-card').evaluateAll(cards=>cards.map(el=>({slug:el.dataset.categorySlug,title:el.querySelector('.importadoras-category-title')?.textContent,count:el.querySelector('.importadoras-category-count')?.textContent,image:el.querySelector('img')?.getAttribute('src'),tone:el.dataset.tone})));
@@ -70,6 +74,7 @@ try {
      await expect.poll(columns).toBe(3);
      await page.waitForTimeout(350);
      expect(await cards()).toEqual(originalCards);
+     expect(await readable()).toBe(true);
      await page.screenshot({path:`${out}/categorias-${width}-collapsed.png`,fullPage:true});
      await page.screenshot({path:`${out}/categorias-${width}-collapsed-viewport.png`});
      await page.getByRole('button',{name:'Toggle Sidebar',exact:true}).first().click();
@@ -96,7 +101,7 @@ try {
    const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>window.innerWidth);
    if(overflow) throw new Error(`Horizontal overflow: ${width} ${path}`);
    await page.screenshot({path:`${out}/${slug}-${width}.png`,fullPage:true});
-   results.push({width,height:page.viewportSize().height,path,status:'passed'});
+   results.push({width,height:page.viewportSize().height,touch,scale:Number(process.env.NEWS_SCALE || 1),path,status:'passed'});
   }
  }
  await page.goto(base+'/');

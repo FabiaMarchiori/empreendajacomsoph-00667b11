@@ -201,8 +201,8 @@
   box-shadow: inset 0 1px 3px #14354425;
 }
 /* Adapt card internals on narrower desktop content without changing the column count. */
-@media (min-width: 1024px) {
-  @container importadoras-categories (max-width: 900px) {
+@media (min-width: 1024px), (min-width: 900px) and (hover: hover) and (pointer: fine) {
+  @container importadoras-categories (min-width: 621px) and (max-width: 900px) {
     .importadoras-category-card {
       grid-template-columns: minmax(58px, 0.8fr) minmax(0, 1.2fr) 30px;
       padding: 12px;
