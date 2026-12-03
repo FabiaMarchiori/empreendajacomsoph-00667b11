@@ -45,4 +45,14 @@ Verificação reproduzível: `node scripts/verify-pilot-breakpoints.mjs`; `NEWS_
 
 ### Hero final recebida e aplicada
 
-`Imagem da Hero.rar` forneceu `Conjunto Luxuoso de Malas e Bolsas.png` (1448 × 1086 RGBA). Aplicado byte a byte como único PNG da Hero, sem geração, recorte, recoloração, filtros, linha/arco azul, imagem sobreposta, moldura ou efeitos adicionais. A proporção original é preservada com object-fit contain; o contêiner acompanha 4:3 com altura máxima de 220 px. A pendência do arquivo foi resolvida. Cards, cores, logos e funcionalidades não foram modificados nesta substituição.
+`Imagem da Hero.rar` forneceu `Conjunto Luxuoso de Malas e Bolsas.png` (1448 × 1086 RGBA). Aplicado byte a byte como único PNG da Hero, sem geração, recorte ou alteração dos pixels do arquivo, linha/arco azul, imagem sobreposta ou moldura. A proporção original é preservada com object-fit contain; o contêiner acompanha 4:3 com altura máxima de 240 px na revisão visual posterior. A pendência do arquivo foi resolvida. Cards, cores, logos e funcionalidades não foram modificados nesta substituição.
+
+
+## Ajustes de fidelidade ao protótipo — superfícies, logos e iluminação
+
+- Tons de superfície guiados pelos gradientes da referência local `Importadoras de Bolsas e Malas.png`: violeta #8E2A9E → #311C4D, turquesa #016A93 → #01304D, magenta #BC2679 → #3A1939, esmeralda #1C6F57 → #01312F, azul #00539F → #002A4E e rosa/coral #A82176 → #342542. Camadas de cor, luz superior, base iluminada e vinheta discreta, sem modificar a paleta de famílias.
+- Anéis de 3 px com seis cores claras e halos próprios, derivados da variante do card; nada é aplicado à cor ou ao conteúdo dos logos originais.
+- Produtos com `contrast(1.08) saturate(1.12) brightness(1.02)`, sombra de contato, sombra principal difusa e brilho ambiente discreto na cor do card. O arquivo de imagem continua intacto; o tratamento de apresentação foi explicitamente solicitado nesta etapa.
+- Hero única mantida sem arco/pseudo-elemento; destaque ampliado no desktop e `contrast(1.05) saturate(1.06) brightness(1.03)` com sombra suave, conforme o novo pedido de brilho e presença. Proporção e transparência mantidas, sem filtros nos logos.
+- Grade, dimensões dos logos, dados, textos, rotas, favoritos, filtros, contagens, contatos e permissões preservados. Somente CSS do piloto e roteiro de verificação visual alterados nesta etapa.
+- Verificações: nove testes específicos existentes, build, TypeScript app/node e lint. Navegador confirma seis anéis distintos, ausência de filtro nos logos, produto com drop-shadow/saturação, uma única Hero sem arco, funcionamento dos contatos/favoritos e 3/2/1 colunas. Cenário adicional de 900/1008 pixels CSS com escala 4/3 e sidebar aberta/recolhida preservado.

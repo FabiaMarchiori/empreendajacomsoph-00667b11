@@ -53,11 +53,14 @@ try {
   await page.waitForTimeout(400);
   await expect(page.locator('.supplier-pilot-hero img')).toHaveCount(1);
   expect(await page.locator('.supplier-pilot-hero').evaluate(e=>getComputedStyle(e,'::before').content)).toMatch(/none|normal/);
-  expect(await page.locator('.supplier-pilot-hero img').evaluate(i=>getComputedStyle(i).filter)).toBe('none');
+  expect(await page.locator('.supplier-pilot-hero img').evaluate(i=>getComputedStyle(i).filter)).toContain('contrast');
   for(const image of await page.locator('.supplier-pilot-hero img').all()) {
    await expect.poll(()=>image.evaluate(i=>i.complete&&i.naturalWidth>0)).toBe(true);
    expect(await image.evaluate(i=>getComputedStyle(i).objectFit)).toBe('contain');
   }
+  const rings=await page.locator('.category-supplier-card').evaluateAll(cards=>cards.map(c=>({tone:c.dataset.tone,ring:getComputedStyle(c.querySelector('.category-supplier-card-logo')).borderTopColor,logoFilter:getComputedStyle(c.querySelector('.category-supplier-card-logo')).filter,productFilter:getComputedStyle(c.querySelector('.category-supplier-card-product img')).filter})));
+  expect(new Set(rings.map(r=>r.ring)).size).toBe(6);
+  for(const ring of rings){expect(ring.logoFilter).toBe('none');expect(ring.productFilter).toContain('drop-shadow');expect(ring.productFilter).toContain('saturate');}
   const cards=await page.locator('.category-supplier-card').evaluateAll(cards=>cards.map(c=>({tone:c.dataset.tone,src:c.querySelector('.category-supplier-card-product img').getAttribute('src'),logo:c.querySelector('.category-supplier-card-logo').getBoundingClientRect().width,cardWidth:c.getBoundingClientRect().width,cardHeight:c.getBoundingClientRect().height,mainTop:c.querySelector('.category-supplier-card-logo').getBoundingClientRect().top-c.getBoundingClientRect().top,overflow:c.scrollWidth>c.clientWidth})));
   const family=tone=>tone==='magenta'||tone==='coral'?'pink':tone;
   for(let i=0;i<cards.length;i++){
