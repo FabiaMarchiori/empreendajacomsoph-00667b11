@@ -22,9 +22,11 @@ interface PilotSupplierCategoryProps {
 export function PilotSupplierCategory({ slug, title, suppliers, isLoading, error, isFavorite, onToggleFavorite }: PilotSupplierCategoryProps) {
   const navigate = useNavigate();
   const categoryPresentation = getSupplierCategoryPresentation(slug);
+  const displayTitle = categoryPresentation?.title ?? title;
   const heroStyle = categoryPresentation?.heroSize ? {
     "--supplier-hero-width": categoryPresentation.heroSize[0],
     "--supplier-hero-height": categoryPresentation.heroSize[1],
+    ...(categoryPresentation.heroCopyDesktopShift !== undefined ? { "--supplier-hero-copy-transform": `translateY(${categoryPresentation.heroCopyDesktopShift}px)` } : {}),
     ...(categoryPresentation.productFit ? {
       "--supplier-product-height-extra": `${categoryPresentation.productFit.extraHeight}px`,
       "--supplier-product-bottom": `${categoryPresentation.productFit.bottom}px`,
@@ -43,7 +45,7 @@ export function PilotSupplierCategory({ slug, title, suppliers, isLoading, error
     : (sort === "reverse" ? -1 : 1) * a.nome_loja.localeCompare(b.nome_loja, "pt-BR", { numeric: true }) || a.id - b.id
   );
   const tones = distributeSupplierTones(filtered);
-  const words = title.split(" ");
+  const words = displayTitle.split(" ");
   const highlight = words.pop();
 
   return (
@@ -79,7 +81,7 @@ export function PilotSupplierCategory({ slug, title, suppliers, isLoading, error
       {!isLoading && !error && filtered.length > 0 && <div className="supplier-pilot-results"><div className="supplier-pilot-grid">
         {filtered.map(s => {
           const presentation = presentations.get(s.id);
-          return presentation?.illustration ? <CategorySupplierCard key={s.id} supplier={s} category={title} tone={tones.get(s.id) ?? presentation.tone} illustration={presentation.illustration} isFavorite={isFavorite(s.id)} isNew={s.isNew} onToggleFavorite={onToggleFavorite} /> : null;
+          return presentation?.illustration ? <CategorySupplierCard key={s.id} supplier={s} category={displayTitle} tone={tones.get(s.id) ?? presentation.tone} illustration={presentation.illustration} isFavorite={isFavorite(s.id)} isNew={s.isNew} onToggleFavorite={onToggleFavorite} /> : null;
         })}
       </div></div>}
     </div>

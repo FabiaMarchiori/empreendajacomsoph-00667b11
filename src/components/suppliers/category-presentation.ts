@@ -1,3 +1,5 @@
+import aviamentosHero from "@/assets/suppliers/categories/aviamentos/aviamentos-hero-premium.webp";
+import { aviamentosIllustrations, aviamentosApprovedArtwork } from "./aviamentos-assets";
 import bagsHero from "@/assets/suppliers/categories/bolsas/luxo-em-azul-hero-premium.png";
 import lacosHero from "@/assets/suppliers/categories/lacos/acessorios-cabelo-hero-premium.webp";
 import { lacosIllustrations, lacosApprovedArtwork } from "./lacos-assets";
@@ -13,8 +15,11 @@ export interface SupplierIllustration { src: string; retina: string; label: stri
 interface SupplierCategoryPresentation {
   illustrations: readonly SupplierIllustration[];
   hero: string;
+  title?: string;
+  heroCopyDesktopShift?: number;
   heroSize?: readonly [number, number];
   preloadHero?: boolean;
+  approvedArtwork?: Readonly<Record<number, string>>;
   productFit?: { extraHeight: number; bottom: number; captionGap: number };
 }
 const categoryPresentations: Record<string, SupplierCategoryPresentation> = {
@@ -22,16 +27,22 @@ const categoryPresentations: Record<string, SupplierCategoryPresentation> = {
     illustrations: bagsStudioIllustrations, hero: bagsHero,
   },
   "acessorios-e-lacos": {
-    illustrations: lacosIllustrations, hero: lacosHero,
+    illustrations: lacosIllustrations, hero: lacosHero, approvedArtwork: lacosApprovedArtwork,
     heroSize: [2172, 724], preloadHero: true,
     // Keep the supplied unpadded silhouettes above the CTA and away from the caption.
+    productFit: { extraHeight: 15, bottom: -10, captionGap: 36 },
+  },
+  "aviamentos-armarinhos-e-artesanato": {
+    illustrations: aviamentosIllustrations, hero: aviamentosHero,
+    title: "Aviamentos, Armarinhos e Artesanato", heroCopyDesktopShift: -48,
+    heroSize: [1672, 941], preloadHero: true, approvedArtwork: aviamentosApprovedArtwork,
     productFit: { extraHeight: 15, bottom: -10, captionGap: 36 },
   },
 };
 
 export const getSupplierCategoryPresentation = (slug: string) => categoryPresentations[slug];
 
-// Only the two explicitly registered categories use this presentation.
+// Only explicitly registered categories use this presentation.
 export const isSupplierCardPilot = (slug?: string) => Boolean(slug && Object.prototype.hasOwnProperty.call(categoryPresentations, slug));
 
 /** Stable colors use the complete catalog, independent of search/sort. */
@@ -68,8 +79,8 @@ export function distributeSupplierIllustrations(slug: string, catalog: readonly 
     const index = images.findIndex(image => image.key === key && (!kinds || kinds.includes(image.kind ?? "")));
     if (index >= 0) preserved.set(supplier.id, index);
   }
-  if (slug === "acessorios-e-lacos") for (const supplier of canonical) {
-    const index = images.findIndex(image => image.key === lacosApprovedArtwork[supplier.id]);
+  if (categoryPresentations[slug]?.approvedArtwork) for (const supplier of canonical) {
+    const index = images.findIndex(image => image.key === categoryPresentations[slug].approvedArtwork?.[supplier.id]);
     if (index >= 0) preserved.set(supplier.id, index);
   }
   const usage = images.map((_, index) => [...preserved.values()].filter(chosen => chosen === index).length);

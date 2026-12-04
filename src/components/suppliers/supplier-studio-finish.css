@@ -81,3 +81,11 @@
     linear-gradient(90deg, #0a192f, transparent 3%, transparent 97%, #0a192f),
     linear-gradient(0deg, #0a192f, transparent 5%, transparent 95%, #0a192f);
 }
+
+/* Asset-specific copy offset; existing categories retain their original alignment. */
+@media (min-width: 768px) {
+  .supplier-pilot .importadoras-nicho-heading,
+  .supplier-pilot .importadoras-nicho-back {
+    transform: var(--supplier-hero-copy-transform, none);
+  }
+}

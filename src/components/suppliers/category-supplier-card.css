@@ -10,7 +10,6 @@
 }
 .category-supplier-card:focus-within { outline: 2px solid #79f2ed; outline-offset: 3px; }
 .category-supplier-card-overlay { position: absolute; inset: 0; z-index: 1; border-radius: inherit; }
-.category-supplier-card-new { position: absolute; z-index: 3; top: -7px; left: 10px; pointer-events: none; }
 .category-supplier-card-main {
   grid-area: identity; display: grid; grid-template-columns: 60px minmax(0, 1fr);
   align-content: start; align-items: start; column-gap: 6px; min-width: 0; min-height: 0;
@@ -186,12 +185,7 @@
 /* Pearl-blue interactive accents for the approved supplier pilot, all viewports.
    Alpha belongs to the background only; text and icons remain fully opaque.
    Scoped specificity also supersedes the earlier mobile-only CTA color. */
-.supplier-pilot.supplier-pilot-mobile-pair-test {
-  --pilot-pearl-top: rgba(240, 250, 255, .85);
-  --pilot-pearl-bottom: rgba(224, 242, 249, .85);
-  --pilot-pearl-ink: #0B3045;
-  --pilot-pearl-surface: linear-gradient(180deg, var(--pilot-pearl-top), var(--pilot-pearl-bottom));
-}
+
 .supplier-pilot.supplier-pilot-mobile-pair-test .category-supplier-card-action {
   color: var(--pilot-pearl-ink);
 }
@@ -205,14 +199,10 @@
 .supplier-pilot.supplier-pilot-mobile-pair-test .category-supplier-card-action:active::before {
   background: linear-gradient(180deg, rgba(224,242,249,.85), rgba(197,223,236,.85));
 }
-.supplier-pilot.supplier-pilot-mobile-pair-test .supplier-pilot-filters button[aria-pressed="true"],
-.supplier-pilot.supplier-pilot-mobile-pair-test .category-supplier-card-new {
+.supplier-pilot.supplier-pilot-mobile-pair-test .supplier-pilot-filters button[aria-pressed="true"] {
   background: var(--pilot-pearl-surface);
   color: var(--pilot-pearl-ink);
   border-color: #ffffff80;
-}
-.supplier-pilot.supplier-pilot-mobile-pair-test .category-supplier-card-new {
-  box-shadow: 0 0 10px rgba(224,242,249,.24);
 }
 .supplier-pilot.supplier-pilot-mobile-pair-test .supplier-pilot-filters button,
 .supplier-pilot.supplier-pilot-mobile-pair-test .supplier-pilot-sort {
