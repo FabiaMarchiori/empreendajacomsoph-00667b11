@@ -22,7 +22,8 @@
   .supplier-pilot-mobile-pair-test .category-supplier-card-logo {
     width: 42px; height: 42px; margin-left: 0;
   }
-  .supplier-pilot-mobile-pair-test .category-supplier-card h2 {
+  .supplier-pilot-mobile-pair-test .category-supplier-card h2,
+  .supplier-pilot-mobile-pair-test .category-supplier-card[data-supplier-id="68"] h2 {
     font-size: 12px;
   }
   .supplier-pilot-mobile-pair-test .category-supplier-card-code {
