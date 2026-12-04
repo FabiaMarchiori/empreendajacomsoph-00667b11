@@ -47,7 +47,7 @@ export function PilotSupplierCategory({ slug, title, suppliers, isLoading, error
   const highlight = words.pop();
 
   return (
-    <div className="importadoras-nicho supplier-pilot supplier-pilot-mobile-pair-test" style={heroStyle}>
+    <div className="importadoras-nicho supplier-pilot supplier-pilot-mobile-pair-test" style={heroStyle} data-category={slug}>
       <header className="importadoras-nicho-header">
         <button type="button" onClick={() => navigate("/fornecedores/importadoras-25/categorias")} className="importadoras-nicho-back" aria-label="Voltar para Categorias"><ArrowLeft size={23} /></button>
         <div className="importadoras-nicho-heading">
