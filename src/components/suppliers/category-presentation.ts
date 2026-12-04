@@ -1,3 +1,4 @@
+import { bagsApprovedArtwork } from "./bags-approved-artwork";
 import { bagsCommercialNameHints, bagsSupplierSpecialties } from "./bags-supplier-specialties";
 import { bagsStudioIllustrations } from "./bags-studio-assets";
 
@@ -40,7 +41,16 @@ export function distributeSupplierIllustrations(slug: string, catalog: readonly 
   const canonical = [...new Map(catalog.map(supplier => [supplier.id, supplier])).values()].sort((a, b) =>
     (a.nome_loja ?? "").localeCompare(b.nome_loja ?? "", "pt-BR", { numeric: true }) || a.id - b.id);
   const images = categoryPresentations[slug]?.illustrations ?? [];
-  const usage = images.map(() => 0);
+  const preserved = new Map<number, number>();
+  if (isSupplierCardPilot(slug)) for (const supplier of canonical) {
+    const rule = bagsSupplierSpecialties[supplier.id];
+    const kinds = rule?.kinds ?? bagsCommercialNameHints[supplier.id]?.kinds;
+    const key = rule?.preferredKey ?? bagsApprovedArtwork[supplier.id];
+    if (!key) continue;
+    const index = images.findIndex(image => image.key === key && (!kinds || kinds.includes(image.kind ?? "")));
+    if (index >= 0) preserved.set(supplier.id, index);
+  }
+  const usage = images.map((_, index) => [...preserved.values()].filter(chosen => chosen === index).length);
   const lastUsed = images.map(() => -1);
   const recent: number[] = [];
   const result = new Map<number, SupplierIllustration>();
@@ -49,7 +59,7 @@ export function distributeSupplierIllustrations(slug: string, catalog: readonly 
     const specialty = isSupplierCardPilot(slug) ? bagsSupplierSpecialties[supplier.id] : undefined;
     const allowedKinds = specialty?.kinds ?? (isSupplierCardPilot(slug) ? bagsCommercialNameHints[supplier.id]?.kinds : undefined);
     const compatible = images.map((_, index) => index).filter(index => !allowedKinds || allowedKinds.includes(images[index].kind ?? ""));
-    const upcomingKeys = canonical.slice(position + 1, position + 4).map(next => bagsSupplierSpecialties[next.id]?.preferredKey).filter(Boolean);
+    const upcomingKeys = canonical.slice(position + 1, position + 4).map(next => { const index = preserved.get(next.id); return index === undefined ? undefined : images[index].key; }).filter(Boolean);
     const upcomingImages = images.filter(image => upcomingKeys.includes(image.key));
     const separated = compatible.filter(index => !recent.slice(-repeatSpacing).includes(index) && !upcomingKeys.includes(images[index].key));
     // A confirmed specialty always wins if visual spacing cannot be satisfied.
@@ -71,10 +81,9 @@ export function distributeSupplierIllustrations(slug: string, catalog: readonly 
     }, 0) + (upcomingImages.some(next => next.family === images[index].family) ? 100 : 0) - (remainingFamilies.get(images[index].family) ?? 0) * 20;
     // Spread abundant families early, so the final unused models don't cluster.
     available.sort((a, b) => usage[a] - usage[b] || similarity(a) - similarity(b) || lastUsed[a] - lastUsed[b] || stableScore(supplier.id, a) - stableScore(supplier.id, b));
-    const preferred = specialty?.preferredKey ? images.findIndex(image => image.key === specialty.preferredKey) : -1;
-    const chosen = preferred >= 0 && compatible.includes(preferred) ? preferred : available[0];
+    const chosen = preserved.get(supplier.id) ?? available[0];
     if (chosen === undefined) continue;
-    usage[chosen]++;
+    if (!preserved.has(supplier.id)) usage[chosen]++;
     lastUsed[chosen] = recent.length;
     recent.push(chosen);
     result.set(supplier.id, images[chosen]);

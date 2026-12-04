@@ -1,26 +1,26 @@
 /* Shared studio finish. Artwork is unchanged: all illumination lives in CSS. */
 .category-supplier-card {
-  --studio-lit: #8e2a9e; --studio-mid: #542268; --studio-dark: #1f142e;
+  --studio-lit: #8e2a9e; --studio-highlight: #9f49acad; --studio-mid: #542268; --studio-dark: #1f142e;
   --studio-surface: #e263d63b; --supplier-ring: #da94e5; --supplier-edge: #ae67c8; --supplier-glow: #bf63d52e;
 }
 .category-supplier-card[data-tone="turquoise"] {
-  --studio-lit: #008fa4; --studio-mid: #064f62; --studio-dark: #061f2c;
+  --studio-lit: #008fa4; --studio-highlight: #269fb1ad; --studio-mid: #064f62; --studio-dark: #061f2c;
   --studio-surface: #4cd7e545; --supplier-ring: #72e8ef; --supplier-edge: #4eb8c8; --supplier-glow: #38c5d12e;
 }
 .category-supplier-card[data-tone="magenta"] {
-  --studio-lit: #b82783; --studio-mid: #70245f; --studio-dark: #24152f;
+  --studio-lit: #b82783; --studio-highlight: #c24795ad; --studio-mid: #70245f; --studio-dark: #24152f;
   --studio-surface: #f15abf40; --supplier-ring: #ef8dbd; --supplier-edge: #e555a0; --supplier-glow: #df60aa2e;
 }
 .category-supplier-card[data-tone="emerald"] {
-  --studio-lit: #227d63; --studio-mid: #155343; --studio-dark: #082a2b;
+  --studio-lit: #227d63; --studio-highlight: #42907aad; --studio-mid: #155343; --studio-dark: #082a2b;
   --studio-surface: #63d9ae3d; --supplier-ring: #8ce4b0; --supplier-edge: #4cb88b; --supplier-glow: #5bc5912e;
 }
 .category-supplier-card[data-tone="blue"] {
-  --studio-lit: #0878b9; --studio-mid: #084c7d; --studio-dark: #071e36;
+  --studio-lit: #0878b9; --studio-highlight: #2c8cc3ad; --studio-mid: #084c7d; --studio-dark: #071e36;
   --studio-surface: #51b5ee3d; --supplier-ring: #9edaff; --supplier-edge: #4e9fe2; --supplier-glow: #43a6e72e;
 }
 .category-supplier-card[data-tone="coral"] {
-  --studio-lit: #b44972; --studio-mid: #74304f; --studio-dark: #302137;
+  --studio-lit: #b44972; --studio-highlight: #bf6487ad; --studio-mid: #74304f; --studio-dark: #302137;
   --studio-surface: #eea0ad36; --supplier-ring: #f1adc2; --supplier-edge: #cf849b; --supplier-glow: #d9859b2e;
 }
 .category-supplier-card[data-finish="studio"] {
@@ -29,7 +29,7 @@
     radial-gradient(ellipse 110% 100% at -5% 100%, #00000063, transparent 70%),
     radial-gradient(ellipse 70% 18% at 81% 72%, var(--studio-surface), transparent 75%),
     radial-gradient(ellipse 65% 70% at 93% 34%, var(--studio-lit), transparent 75%),
-    radial-gradient(ellipse 80% 50% at 12% -12%, color-mix(in srgb, var(--studio-lit) 58%, white 10%), transparent 72%),
+    radial-gradient(ellipse 80% 50% at 12% -12%, var(--studio-highlight), transparent 72%),
     linear-gradient(155deg, var(--studio-lit), var(--studio-mid) 44%, var(--studio-dark) 100%);
   box-shadow: inset 0 1px 1px #ffffff28, inset 0 -1px 1px var(--supplier-glow), 0 7px 18px #00000040;
 }

@@ -81,6 +81,12 @@ describe('isolated supplier category pilot', () => {
   expect(assigned.get(60)?.illustration?.key).toBe(bagsSupplierSpecialties[60].preferredKey);
   expect(assigned.get(394)?.illustration?.key).not.toBe(assigned.get(60)?.illustration?.key);
  });
+ it('preserves already approved compatible illustrations outside the sixteen confirmed suppliers', () => {
+  const assigned=createSupplierPresentations('bolsas-mochilas-e-malas',[{id:371,nome_loja:'ARARA DOURADA'},{id:385,nome_loja:'ROBB ACESSORIOS'},{id:363,nome_loja:'RED ROSA'}]);
+  expect(assigned.get(371)?.illustration?.key).toBe('30-bolsa-esportiva-rosa-preta');
+  expect(assigned.get(385)?.illustration?.key).toBe('35-mochila-escolar-azul');
+  expect(assigned.get(363)?.illustration?.key).toBe('18-mala-rose-metalica');
+ });
  it('keeps adjacent colors distinct with irregular real-world IDs, filters and sorting', () => {
   const suppliers=Array.from({length:144},(_,i)=>({id:7+i*31}));
   for(const shown of [suppliers,[...suppliers].reverse(),suppliers.filter(s=>s.id%4)]) {
