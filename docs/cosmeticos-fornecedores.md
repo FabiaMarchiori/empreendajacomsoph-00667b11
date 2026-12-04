@@ -1,49 +1,49 @@
-# Cosméticos — associação ilustrativa por fornecedor
+# Cosméticos — distribuição completa das 25 imagens
 
-Rota real preservada: `/fornecedores/importadoras-25/categoria/cosmeticos-e-perfumes`. Título visual: Cosméticos.
+Rota: `/fornecedores/importadoras-25/categoria/cosmeticos-e-perfumes`.
 
-29 registros reais consultados por SELECT em `public.fornecedores`. Foram conferidos nome, categoria, Instagram cadastrado e, quando disponível, a captura comercial já cadastrada em `mockup_url`. Não há campo de descrição/especialidade no esquema atual. Nenhum dado ou URL de fornecedor foi alterado. As capturas antigas são evidência limitada, não confirmação de catálogo ou estoque atual.
+Conforme a solicitação mais recente, todos os 25 PNGs individuais fornecidos agora participam da grade dos 29 fornecedores. São 21 imagens utilizadas uma vez e quatro utilizadas duas vezes: o mínimo de reutilizações possível. Na ordenação alfabética, nenhuma imagem igual aparece ao lado ou imediatamente acima/abaixo em grades de uma, duas ou três colunas. A associação por ID é determinística e não muda ao atualizar, filtrar ou ordenar.
 
-A especialidade explicitamente declarada prevalece sobre variedade visual. Há vários especialistas em perfumes árabes e somente dois frascos de estilo árabe anexados: repetições desse grupo são necessárias. Não inventamos especialidades capilares/skincare para lojas genéricas; suas imagens são apenas representações da categoria. Não foram adicionadas descrições comerciais.
+Esta revisão substitui a seleção anterior de 15 imagens. A prioridade solicitada passou a ser usar todo o conjunto, com variedade visual. As associações representam a categoria Cosméticos, não um catálogo específico ou estoque confirmado da loja. Os nomes, códigos, contatos e logos reais foram preservados. Não foram acrescentadas descrições ou especialidades comerciais.
 
-| Código | Fornecedor | Imagem | Base da escolha |
-|---|---|---|---|
-| F146 | ABU DHABI | `perfume-cristal` | Nome, Instagram ou bio cadastrada declara perfumaria; frasco ilustrativo, sem alegação de origem. |
-| F172 | ALNASSIM PERFUMES | `perfume-arabe` | Bio da captura cadastrada declara perfumes árabes. |
-| F139 | ALTÂNTICO ELETRÔNICO | `paleta-vibrante` | Sem especialidade suficiente: ilustração genérica de cosméticos, sem atribuir uma linha comercial. |
-| F304 | APPLE BRAND - MAZEN | `perfume-laco` | Nome, Instagram ou bio cadastrada declara perfumaria; frasco ilustrativo, sem alegação de origem. |
-| F203 | BLY IMPORTACAO | `perfume-rubi` | Nome, Instagram ou bio cadastrada declara perfumaria; frasco ilustrativo, sem alegação de origem. |
-| F297 | DOLCE LUNA PERFUMES | `perfume-cristal` | Nome, Instagram ou bio cadastrada declara perfumaria; frasco ilustrativo, sem alegação de origem. |
-| F298 | DUBAI STORES | `serum-rose` | Sem especialidade suficiente: ilustração genérica de cosméticos, sem atribuir uma linha comercial. |
-| F171 | EMIRATES STORE | `perfume-arabe` | Bio da captura cadastrada declara perfumes árabes. |
-| F208 | FELAGGIL DISTRIBUIDORA | `perfume-laco` | Nome, Instagram ou bio cadastrada declara perfumaria; frasco ilustrativo, sem alegação de origem. |
-| F187 | FLORISA | `creme-facial` | Cosméticos declarados na referência cadastrada; produto ilustrativo genérico. |
-| F189 | GOLD LUXOR | `perfume-rubi` | Bio da captura cadastrada declara perfumes árabes. |
-| F119 | GRASSE PERFUMARIA | `perfume-cristal` | Nome, Instagram ou bio cadastrada declara perfumaria; frasco ilustrativo, sem alegação de origem. |
-| F299 | INTERCONTINENTAL PERFUMES | `perfume-laco` | Nome, Instagram ou bio cadastrada declara perfumaria; frasco ilustrativo, sem alegação de origem. |
-| F116 | LAPATTY COSMÉTICOS | `blush-bastao` | Cosméticos declarados na referência cadastrada; produto ilustrativo genérico. |
-| F175 | LINDA DE BONITA COSMÉTICOS | `spray-verde` | Bio da referência cadastrada: colônia corporal/perfumaria/cosméticos. |
-| F188 | MAREVIAN | `perfume-arabe` | Bio da captura cadastrada declara perfumes árabes. |
-| F117 | MARIETA PERFUMES E COSMÉTICOS | `paleta-quente` | Cosméticos declarados na referência cadastrada; produto ilustrativo genérico. |
-| F170 | MIMIMEY PERFUMARIA ÁRABES | `perfume-rubi` | Bio da captura cadastrada declara perfumes árabes. |
-| F149 | PERFUMARIA ZEINAB | `perfume-arabe` | Bio da captura cadastrada declara perfumes árabes. |
-| F207 | QUIKI IMPORTADOS | `perfume-rubi` | Bio da captura cadastrada declara perfumes árabes. |
-| F177 | SHINE'S COSMÉTICOS | `gloss-rosa` | Cosméticos declarados na referência cadastrada; produto ilustrativo genérico. |
-| F144 | TABATA ATACADO (JUSTIN CHEN) | `mascara-azul` | Sem especialidade suficiente: ilustração genérica de cosméticos, sem atribuir uma linha comercial. |
-| F164 | UNGLE | `perfume-cristal` | Nome, Instagram ou bio cadastrada declara perfumaria; frasco ilustrativo, sem alegação de origem. |
-| F300 | VIA ITÁLIA | `creme-azul` | Sem especialidade suficiente: ilustração genérica de cosméticos, sem atribuir uma linha comercial. |
-| F301 | WCV IMPORTS | `mascara-rosa` | Sem especialidade suficiente: ilustração genérica de cosméticos, sem atribuir uma linha comercial. |
-| F118 | YE PERFUMARIA OFICIAL | `perfume-laco` | Nome, Instagram ou bio cadastrada declara perfumaria; frasco ilustrativo, sem alegação de origem. |
-| F088 | YX ACESSORIOS | `blush-compacto` | Sem especialidade suficiente: ilustração genérica de cosméticos, sem atribuir uma linha comercial. |
-| F142 | ZABAY | `perfume-arabe` | Destaque de perfumes na referência comercial cadastrada. |
-| F152 | ZYNEX | `perfume-rubi` | Bio da captura cadastrada declara perfumes árabes. |
+| Código | Fornecedor | PNG ilustrativo original |
+|---|---|---|
+| F146 | ABU DHABI | Gloss Labial Rosé com Aplicador-3.png |
+| F172 | ALNASSIM PERFUMES | Frasco de Perfume Árabe Rubi Ornado-3.png |
+| F139 | ALTÂNTICO ELETRÔNICO | Paleta de Sombras Rose Gold Vibrante-1.png |
+| F304 | APPLE BRAND - MAZEN | Frasco de Perfume com Laço Rosa-4.png |
+| F203 | BLY IMPORTACAO | Bisnaga de Creme Vermelho e Dourado-3.png |
+| F297 | DOLCE LUNA PERFUMES | Frasco de perfume rosa com cristal dourado-2.png |
+| F298 | DUBAI STORES | Compacto Rose Gold com Espelho-1.png |
+| F171 | EMIRATES STORE | Frasco de perfume rubi ornamentado-5.png |
+| F208 | FELAGGIL DISTRIBUIDORA | Batom líquido rosé com aplicador-1.png |
+| F187 | FLORISA | Pote de Creme com Tampa Rosé-4.png |
+| F189 | GOLD LUXOR | Paleta de Sombras em Tons Quentes-6.png |
+| F119 | GRASSE PERFUMARIA | Tubo de Creme Rosa Perolado Luxuoso-1.png |
+| F299 | INTERCONTINENTAL PERFUMES | Frasco de Sérum Rosé com Conta-Gotas-5.png |
+| F116 | LAPATTY COSMÉTICOS | Bastão de blush rosa cremoso-6.png |
+| F175 | LINDA DE BONITA COSMÉTICOS | Frasco Spray Verde Esmeralda Minimalista-4.png |
+| F188 | MAREVIAN | Compacte Rose Gold com Pó Ondulado-2.png |
+| F117 | MARIETA PERFUMES E COSMÉTICOS | Tubo de creme floral lilás com detalhes dourados-2.png |
+| F170 | MIMIMEY PERFUMARIA ÁRABES | Compacto de Pó Rose Gold Aberto-5.png |
+| F149 | PERFUMARIA ZEINAB | Frasco de Perfume Árabe Rubi Ornado-3.png |
+| F207 | QUIKI IMPORTADOS | Bastão de maquiagem rosa com tampa-3.png |
+| F177 | SHINE'S COSMÉTICOS | Gloss Labial Rosa com Brilho-2.png |
+| F144 | TABATA ATACADO (JUSTIN CHEN) | Pote Azul de Máscara Capilar-2.png |
+| F164 | UNGLE | Frasco de perfume rosa com cristal dourado-2.png |
+| F300 | VIA ITÁLIA | Tubo Cosmético Azul com Flores Douradas-5.png |
+| F301 | WCV IMPORTS | Máscara Capilar Rosa Dourada-1.png |
+| F118 | YE PERFUMARIA OFICIAL | Frasco de Perfume com Laço Rosa-4.png |
+| F088 | YX ACESSORIOS | Compact de Blush Coral Rosé Dourado-4.png |
+| F142 | ZABAY | Pote de Creme Rosa com Tampa Metálica-6.png |
+| F152 | ZYNEX | Frasco de perfume rubi ornamentado-5.png |
 
-## Arquivos e qualidade
+## Preservação e otimização
 
-Hero `1 - Hero Cosméticos Rosa e Dourado em Luz Neon.png`, completa, 2172 × 724. O protótipo `2 -Marketplace de Cosméticos Neon SopH.png` foi consultado apenas como referência. Não foi usado como página ou fundo dos cards.
+As dez imagens antes omitidas foram adicionadas em WebP 320/640 px. As 15 imagens já convertidas e a Hero conservam os mesmos hashes, dimensões e bytes. Todos os 25 produtos preservam proporções, transparência e sombras, sem recorte, filtro, recoloração ou composição nova. Alfa das versões WebP conferido contra o PNG redimensionado.
 
-15 imagens individuais selecionadas das 25 fornecidas, em 320/640 px WebP; as 10 restantes ficam fora do aplicativo para evitar peso desnecessário. O frasco duplicado entre os dois RARs é byte a byte idêntico. Preservadas proporções, transparência real e sombras; sem recorte, colagem, geração, recoloração ou filtros novos. Alfa de cada WebP conferido contra a versão redimensionada do PNG. Hashes e tamanhos em `cosmeticos-assets.json`.
+A Hero continua sendo `1 - Hero Cosméticos Rosa e Dourado em Luz Neon.png`, completa em 2172 × 724. O protótipo é somente referência; não participa dos cards. O arquivo de perfume duplicado nos RARs corresponde ao mesmo produto, contabilizado uma vez.
 
-Reutilizados integralmente Hero, card, CSS, distribuição de tons, controles e responsividade de Aviamentos; apenas registro da categoria e associação estável por ID adicionados. As associações não dependem da busca ou ordenação. Novos fornecedores sem regra explícita seguem a distribuição genérica já existente.
+51 WebP (25 pares de produtos e uma Hero), total de 2.551.894 bytes. Arquivos e hashes: `cosmeticos-assets.json`.
 
-Logotipos e respectivos fallbacks continuam vindos do cadastro e do componente existente. Os selos NOVO mantêm sua data e tratamento global. Nenhuma integração, regra de acesso ou persistência foi alterada.
+Componentes, CSS, dimensões, cores, iluminação, nomes/códigos, logos, botões, contatos, selos, grid, filtros, favoritos, navegação e Supabase não foram alterados. Apenas imagens/configuração de associação, testes e documentação específicos de Cosméticos. Preview-36 apenas; sem merge ou produção.

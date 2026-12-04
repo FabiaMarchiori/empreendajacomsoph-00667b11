@@ -10,14 +10,21 @@ describe("cosmetics presentation with real supplier associations", () => {
   for (const s of catalog) expect(assigned.get(s.id)?.illustration?.key).toBe(cosmeticosApprovedArtwork[s.id]);
   expect(catalog).toEqual(original);
   expect(createSupplierPresentations("cosmeticos-e-perfumes", [...catalog].reverse())).toEqual(assigned);
-  expect(new Set([...assigned.values()].map(p => p.illustration?.key)).size).toBe(15);
+  expect(new Set([...assigned.values()].map(p => p.illustration?.key)).size).toBe(25);
  });
- it("prioritizes registered perfume and Arabian perfume specialties over arbitrary variety", () => {
+ it("uses all 25 products with only four distant reuses across the 29 cards", () => {
   const assigned = createSupplierPresentations("cosmeticos-e-perfumes", catalog);
-  for (const id of [270,269,336,335,268,244,355,250]) expect(assigned.get(id)?.illustration?.kind).toBe("arabian-perfume");
-  for (const id of [240,455,350,448,357,170,450,262,169]) expect(assigned.get(id)?.illustration?.kind).toMatch(/perfume/);
+  const counts = new Map<string,number>();
+  for (const p of assigned.values()) {
+   const key = p.illustration?.key ?? "";
+   counts.set(key,(counts.get(key) ?? 0)+1);
+  }
+  expect(counts.size).toBe(25);
+  expect([...counts.values()].filter(n => n === 1)).toHaveLength(21);
+  expect([...counts.values()].filter(n => n === 2)).toHaveLength(4);
   const ordered = [...catalog].sort((a,b) => a.nome_loja.localeCompare(b.nome_loja,"pt-BR",{numeric:true}));
-  for (let i=1;i<ordered.length;i++) expect(assigned.get(ordered[i].id)?.illustration?.key).not.toBe(assigned.get(ordered[i-1].id)?.illustration?.key);
+  for (let i=0;i<ordered.length;i++) for (const gap of [1,2,3]) if(i>=gap)
+   expect(assigned.get(ordered[i].id)?.illustration?.key).not.toBe(assigned.get(ordered[i-gap].id)?.illustration?.key);
  });
  it("uses the complete supplied Hero and keeps adjacent color families separated in 1/2/3 columns", () => {
   const config = getSupplierCategoryPresentation("cosmeticos-e-perfumes");

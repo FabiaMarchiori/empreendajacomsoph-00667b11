@@ -509,6 +509,346 @@
           "sha256": "05dfca2d525d201ffbc4f358a652c6104feb7c3743421d8ae02e53c35629ec5b"
         }
       ]
+    },
+    {
+      "key": "creme-rosa-tubo",
+      "source": "Tubo de Creme Rosa Perolado Luxuoso-1.png",
+      "sourceBytes": 1909641,
+      "sourceSha256": "f8c507d1d060ddc07ff22b4b04b943250b4b2ca31646678802c096807fad4aa1",
+      "size": [
+        1024,
+        1536
+      ],
+      "alphaRange": [
+        0,
+        254
+      ],
+      "variants": [
+        {
+          "file": "creme-rosa-tubo-320.webp",
+          "bytes": 16892,
+          "size": [
+            213,
+            320
+          ],
+          "sha256": "47737e1de25c8c21db2a906d0378b15731433e9560b498b53ddd4436a8d333d1"
+        },
+        {
+          "file": "creme-rosa-tubo-640.webp",
+          "bytes": 50390,
+          "size": [
+            427,
+            640
+          ],
+          "sha256": "1ae9cfb8d1cd7c710227c27fbbafb93de02f778110817fdd16f39fb6c6d45e8c"
+        }
+      ]
+    },
+    {
+      "key": "compacto-espelho",
+      "source": "Compacto Rose Gold com Espelho-1.png",
+      "sourceBytes": 1807510,
+      "sourceSha256": "4cb4613400330945c62a49ddbd585b233d48cdf312485ea4558ca921e6eeb080",
+      "size": [
+        1312,
+        1199
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "variants": [
+        {
+          "file": "compacto-espelho-320.webp",
+          "bytes": 29624,
+          "size": [
+            320,
+            292
+          ],
+          "sha256": "2bd8a02ded8c6697ccb329316129fff700b94c0fe24039855d43f70aa326eca8"
+        },
+        {
+          "file": "compacto-espelho-640.webp",
+          "bytes": 98786,
+          "size": [
+            640,
+            585
+          ],
+          "sha256": "67efd4fedc03bd0f68852f9fe69f5d786e2fd8b3c18760d0272f08cd98367128"
+        }
+      ]
+    },
+    {
+      "key": "creme-vermelho",
+      "source": "Bisnaga de Creme Vermelho e Dourado-3.png",
+      "sourceBytes": 1755672,
+      "sourceSha256": "89769509e4176628a43fe7ac37f5ced49ff763d2eebebc512db9d84d8ba07fac",
+      "size": [
+        1024,
+        1536
+      ],
+      "alphaRange": [
+        0,
+        254
+      ],
+      "variants": [
+        {
+          "file": "creme-vermelho-320.webp",
+          "bytes": 16682,
+          "size": [
+            213,
+            320
+          ],
+          "sha256": "2bc9d790dc01259b58216d0dcaeec8189561d275b4b1e19d20fc52a79e6b263e"
+        },
+        {
+          "file": "creme-vermelho-640.webp",
+          "bytes": 44544,
+          "size": [
+            427,
+            640
+          ],
+          "sha256": "00fd5d1599c4469a752843400b4ec35480bec1178470cc7b350e03374a30f9ad"
+        }
+      ]
+    },
+    {
+      "key": "blush-tampa",
+      "source": "Bastão de maquiagem rosa com tampa-3.png",
+      "sourceBytes": 1627694,
+      "sourceSha256": "82c82a6e7ead38b43c88584ae4e3ac32b9ae0b02861ae1458f7d82d990a9da96",
+      "size": [
+        1104,
+        1424
+      ],
+      "alphaRange": [
+        0,
+        254
+      ],
+      "variants": [
+        {
+          "file": "blush-tampa-320.webp",
+          "bytes": 13942,
+          "size": [
+            248,
+            320
+          ],
+          "sha256": "258274b931f42f09c57d6ddc28a579644a5891b20e3db8503f541e0834e34467"
+        },
+        {
+          "file": "blush-tampa-640.webp",
+          "bytes": 37426,
+          "size": [
+            496,
+            640
+          ],
+          "sha256": "b573a56518a7a708f8986a429a41e5df49d2549b7b928ceb625fb4f168857a1c"
+        }
+      ]
+    },
+    {
+      "key": "creme-lilas",
+      "source": "Tubo de creme floral lilás com detalhes dourados-2.png",
+      "sourceBytes": 1906941,
+      "sourceSha256": "6ca83591449de8c6b2f22c633d5a898c0fa0f0b3e88c7686c63e4cbed5b7e53a",
+      "size": [
+        1024,
+        1536
+      ],
+      "alphaRange": [
+        0,
+        254
+      ],
+      "variants": [
+        {
+          "file": "creme-lilas-320.webp",
+          "bytes": 16656,
+          "size": [
+            213,
+            320
+          ],
+          "sha256": "e86571066c6cf628ed685b8fc861201ec998b647d7bcac3385d2d32a81ca924d"
+        },
+        {
+          "file": "creme-lilas-640.webp",
+          "bytes": 44586,
+          "size": [
+            427,
+            640
+          ],
+          "sha256": "d73a4dff7b85b472d02f1057bf221e1f74e48e5507e129c9a79ff26700cd7bcf"
+        }
+      ]
+    },
+    {
+      "key": "po-compacto",
+      "source": "Compacto de Pó Rose Gold Aberto-5.png",
+      "sourceBytes": 1859377,
+      "sourceSha256": "de7a321cd2eb71e61564d2e69439d0a1ffcc3d52c06a3ea24b253bc02e44dde9",
+      "size": [
+        1273,
+        1236
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "variants": [
+        {
+          "file": "po-compacto-320.webp",
+          "bytes": 29508,
+          "size": [
+            320,
+            311
+          ],
+          "sha256": "0d824b2aef850a4f1b131e7197722af2535144a34df536b8dd8830f4bad2fcce"
+        },
+        {
+          "file": "po-compacto-640.webp",
+          "bytes": 88766,
+          "size": [
+            640,
+            621
+          ],
+          "sha256": "f2a5a9af5fa4bc70ea42fb9cef48d8816395aa8b9199a72be1a1865cba8407cc"
+        }
+      ]
+    },
+    {
+      "key": "gloss-rose",
+      "source": "Gloss Labial Rosé com Aplicador-3.png",
+      "sourceBytes": 1106006,
+      "sourceSha256": "5b7ecd5d3f38b06fd6661c37106a139bb2d5d3931df9108c1ff4c1cff0cce637",
+      "size": [
+        1310,
+        1200
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "variants": [
+        {
+          "file": "gloss-rose-320.webp",
+          "bytes": 21850,
+          "size": [
+            320,
+            293
+          ],
+          "sha256": "80888d9230fe7936cbfc23b39385186a4967078f919d7456b5d6ecb346e7f68c"
+        },
+        {
+          "file": "gloss-rose-640.webp",
+          "bytes": 73578,
+          "size": [
+            640,
+            586
+          ],
+          "sha256": "b3aa024816437ab30eaee3802631b785ab14117233d874acd6b5c17f1a04ffcf"
+        }
+      ]
+    },
+    {
+      "key": "batom-liquido",
+      "source": "Batom líquido rosé com aplicador-1.png",
+      "sourceBytes": 1611373,
+      "sourceSha256": "84b2e873a8803219ec68c80a5d2f6f59b8da1332e18d15e02e2f8721e830605f",
+      "size": [
+        1024,
+        1536
+      ],
+      "alphaRange": [
+        0,
+        254
+      ],
+      "variants": [
+        {
+          "file": "batom-liquido-320.webp",
+          "bytes": 19764,
+          "size": [
+            213,
+            320
+          ],
+          "sha256": "f37040a41d9e546e900caa4b61caffb4372c8afb48cea626fa981e5f7207e3b9"
+        },
+        {
+          "file": "batom-liquido-640.webp",
+          "bytes": 52294,
+          "size": [
+            427,
+            640
+          ],
+          "sha256": "15069522429a9b4338944aac4d417622c4c930114feff69e3ce704213805da70"
+        }
+      ]
+    },
+    {
+      "key": "creme-rosa-pote",
+      "source": "Pote de Creme Rosa com Tampa Metálica-6.png",
+      "sourceBytes": 1802190,
+      "sourceSha256": "2b4dedc5a4315f04b8e326c095837bb83ee974f2182ba7548572203ea0e7c742",
+      "size": [
+        1536,
+        1024
+      ],
+      "alphaRange": [
+        0,
+        254
+      ],
+      "variants": [
+        {
+          "file": "creme-rosa-pote-320.webp",
+          "bytes": 17336,
+          "size": [
+            320,
+            213
+          ],
+          "sha256": "7267a3bab9f5e8fc3a671bee253c13a3322ed727f1ba3d869296552c16f4ea20"
+        },
+        {
+          "file": "creme-rosa-pote-640.webp",
+          "bytes": 46476,
+          "size": [
+            640,
+            427
+          ],
+          "sha256": "d08945fec4e6cc31e9384f0b6c85bbc8ff9ee836501f5fda488be005c596bafd"
+        }
+      ]
+    },
+    {
+      "key": "iluminador-ondulado",
+      "source": "Compacte Rose Gold com Pó Ondulado-2.png",
+      "sourceBytes": 1807901,
+      "sourceSha256": "4c204d53b2f1f5b87dab596eb712275369777a177a9223a7edce1511df9ef3e5",
+      "size": [
+        1312,
+        1199
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "variants": [
+        {
+          "file": "iluminador-ondulado-320.webp",
+          "bytes": 31770,
+          "size": [
+            320,
+            292
+          ],
+          "sha256": "1ad416b43b2532a9f129663634eae8e5f6f20a12d107d685b96ae099bfd32ce8"
+        },
+        {
+          "file": "iluminador-ondulado-640.webp",
+          "bytes": 108044,
+          "size": [
+            640,
+            585
+          ],
+          "sha256": "78b2564b04902e5898c58354d7386df1e86a22ffcb623b59ff9cf384d0581d57"
+        }
+      ]
     }
   ],
   "hero": {
@@ -528,7 +868,7 @@
       "id": 240,
       "name": "ABU DHABI",
       "code": "F146",
-      "key": "perfume-cristal"
+      "key": "gloss-rose"
     },
     {
       "id": 270,
@@ -552,7 +892,7 @@
       "id": 350,
       "name": "BLY IMPORTACAO",
       "code": "F203",
-      "key": "perfume-rubi"
+      "key": "creme-vermelho"
     },
     {
       "id": 448,
@@ -564,19 +904,19 @@
       "id": 449,
       "name": "DUBAI STORES",
       "code": "F298",
-      "key": "serum-rose"
+      "key": "compacto-espelho"
     },
     {
       "id": 269,
       "name": "EMIRATES STORE",
       "code": "F171",
-      "key": "perfume-arabe"
+      "key": "perfume-rubi"
     },
     {
       "id": 357,
       "name": "FELAGGIL DISTRIBUIDORA",
       "code": "F208",
-      "key": "perfume-laco"
+      "key": "batom-liquido"
     },
     {
       "id": 334,
@@ -588,19 +928,19 @@
       "id": 336,
       "name": "GOLD LUXOR",
       "code": "F189",
-      "key": "perfume-rubi"
+      "key": "paleta-quente"
     },
     {
       "id": 170,
       "name": "GRASSE PERFUMARIA",
       "code": "F119",
-      "key": "perfume-cristal"
+      "key": "creme-rosa-tubo"
     },
     {
       "id": 450,
       "name": "INTERCONTINENTAL PERFUMES",
       "code": "F299",
-      "key": "perfume-laco"
+      "key": "serum-rose"
     },
     {
       "id": 167,
@@ -618,19 +958,19 @@
       "id": 335,
       "name": "MAREVIAN",
       "code": "F188",
-      "key": "perfume-arabe"
+      "key": "iluminador-ondulado"
     },
     {
       "id": 168,
       "name": "MARIETA PERFUMES E COSMÉTICOS",
       "code": "F117",
-      "key": "paleta-quente"
+      "key": "creme-lilas"
     },
     {
       "id": 268,
       "name": "MIMIMEY PERFUMARIA ÁRABES",
       "code": "F170",
-      "key": "perfume-rubi"
+      "key": "po-compacto"
     },
     {
       "id": 244,
@@ -642,7 +982,7 @@
       "id": 355,
       "name": "QUIKI IMPORTADOS",
       "code": "F207",
-      "key": "perfume-rubi"
+      "key": "blush-tampa"
     },
     {
       "id": 278,
@@ -690,7 +1030,7 @@
       "id": 234,
       "name": "ZABAY",
       "code": "F142",
-      "key": "perfume-arabe"
+      "key": "creme-rosa-pote"
     },
     {
       "id": 250,
