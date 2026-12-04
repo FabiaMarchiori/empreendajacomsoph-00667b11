@@ -1,3 +1,5 @@
+import cosmeticosHero from "@/assets/suppliers/categories/cosmeticos/cosmeticos-hero-premium.webp";
+import { cosmeticosIllustrations, cosmeticosApprovedArtwork } from "./cosmeticos-assets";
 import aviamentosHero from "@/assets/suppliers/categories/aviamentos/aviamentos-hero-premium.webp";
 import { aviamentosIllustrations, aviamentosApprovedArtwork } from "./aviamentos-assets";
 import bagsHero from "@/assets/suppliers/categories/bolsas/luxo-em-azul-hero-premium.png";
@@ -24,6 +26,12 @@ interface SupplierCategoryPresentation {
   productFit?: { extraHeight: number; bottom: number; captionGap: number };
 }
 const categoryPresentations: Record<string, SupplierCategoryPresentation> = {
+  "cosmeticos-e-perfumes": {
+    illustrations: cosmeticosIllustrations, hero: cosmeticosHero,
+    title: "Cosméticos", heroSize: [2172, 724], preloadHero: true,
+    approvedArtwork: cosmeticosApprovedArtwork,
+    productFit: { extraHeight: 15, bottom: -10, captionGap: 36 },
+  },
   "bolsas-mochilas-e-malas": {
     illustrations: bagsStudioIllustrations, hero: bagsHero,
   },
