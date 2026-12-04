@@ -26,6 +26,7 @@ export function PilotSupplierCategory({ slug, title, suppliers, isLoading, error
   const heroStyle = categoryPresentation?.heroSize ? {
     "--supplier-hero-width": categoryPresentation.heroSize[0],
     "--supplier-hero-height": categoryPresentation.heroSize[1],
+    ...(categoryPresentation.heroCopyCompactShift !== undefined ? { "--supplier-hero-copy-compact-transform": `translateY(${categoryPresentation.heroCopyCompactShift}px)` } : {}),
     ...(categoryPresentation.heroCopyDesktopShift !== undefined ? { "--supplier-hero-copy-transform": `translateY(${categoryPresentation.heroCopyDesktopShift}px)` } : {}),
     ...(categoryPresentation.productFit ? {
       "--supplier-product-height-extra": `${categoryPresentation.productFit.extraHeight}px`,

@@ -18,7 +18,7 @@ describe("shared novelty badge", () => {
   expect(badge).toHaveClass("top-3","right-3","from-[#00EFFF]");
  });
  it("reserves a legacy card's favorite control without changing the label", () => {
-  render(<NewBadge rightInset={38} />);
-  expect(screen.getByText("NOVO").style.getPropertyValue("--supplier-new-right")).toBe("38px");
+  render(<NewBadge topInset={-6} />);
+  expect(screen.getByText("NOVO").style.getPropertyValue("--supplier-new-top")).toBe("-6px");
  });
 });

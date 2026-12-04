@@ -17,6 +17,7 @@ interface SupplierCategoryPresentation {
   hero: string;
   title?: string;
   heroCopyDesktopShift?: number;
+  heroCopyCompactShift?: number;
   heroSize?: readonly [number, number];
   preloadHero?: boolean;
   approvedArtwork?: Readonly<Record<number, string>>;
@@ -34,7 +35,7 @@ const categoryPresentations: Record<string, SupplierCategoryPresentation> = {
   },
   "aviamentos-armarinhos-e-artesanato": {
     illustrations: aviamentosIllustrations, hero: aviamentosHero,
-    title: "Aviamentos, Armarinhos e Artesanato", heroCopyDesktopShift: -48,
+    title: "Aviamentos, Armarinhos e Artesanato", heroCopyDesktopShift: -96, heroCopyCompactShift: -72,
     heroSize: [1672, 941], preloadHero: true, approvedArtwork: aviamentosApprovedArtwork,
     productFit: { extraHeight: 15, bottom: -10, captionGap: 36 },
   },

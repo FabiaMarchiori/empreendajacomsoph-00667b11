@@ -37,7 +37,7 @@ export function SupplierCircle({ id, name, logo, isFavorite, onToggleFavorite, c
       >
         <SupplierLogo name={name} logo={logo} />
       </button>
-      {isNew && <NewBadge rightInset={onToggleFavorite ? 38 : 10} />}
+      {isNew && <NewBadge topInset={onToggleFavorite ? -6 : 0} />}
       <span className="text-xs text-white text-center leading-tight max-w-[90px] truncate">{name}</span>
       {code && <span className="text-[10px] font-mono tracking-wide text-muted-foreground -mt-1">{code}</span>}
     </div>
