@@ -72,3 +72,21 @@
     width: 14px;
   }
 }
+
+/* Approved pearl-blue CTA, exclusively on the pilot's phone layouts. */
+@media (max-width: 767px) {
+  .supplier-pilot-mobile-pair-test .category-supplier-card-action {
+    --action-fill: #E0F2F9;
+    color: #0B3045;
+  }
+  .supplier-pilot-mobile-pair-test .category-supplier-card-action::before {
+    background: linear-gradient(180deg, #F0FAFF, var(--action-fill));
+    border-color: #FFFFFF80;
+  }
+  .supplier-pilot-mobile-pair-test .category-supplier-card-action:hover {
+    --action-fill: #D5EBF5;
+  }
+  .supplier-pilot-mobile-pair-test .category-supplier-card-action:active {
+    --action-fill: #C5DFEC;
+  }
+}
