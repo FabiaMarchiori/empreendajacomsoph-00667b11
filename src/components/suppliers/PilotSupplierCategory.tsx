@@ -6,7 +6,7 @@ import { useRecentRecords } from "@/hooks/useRecentRecords";
 import { matchesSupplier } from "@/lib/supplierSearch";
 import { BagsCategoryHero } from "./BagsCategoryHero";
 import { CategorySupplierCard } from "./CategorySupplierCard";
-import { createSupplierPresentations, distributeSupplierIllustrations, distributeSupplierTones } from "./category-presentation";
+import { createSupplierPresentations, distributeSupplierTones } from "./category-presentation";
 
 interface PilotSupplierCategoryProps {
   slug: string;
@@ -32,7 +32,6 @@ export function PilotSupplierCategory({ slug, title, suppliers, isLoading, error
     : (sort === "reverse" ? -1 : 1) * a.nome_loja.localeCompare(b.nome_loja, "pt-BR", { numeric: true }) || a.id - b.id
   );
   const tones = distributeSupplierTones(filtered);
-  const illustrations = distributeSupplierIllustrations(slug, filtered);
   const words = title.split(" ");
   const highlight = words.pop();
 
@@ -69,7 +68,7 @@ export function PilotSupplierCategory({ slug, title, suppliers, isLoading, error
       {!isLoading && !error && filtered.length > 0 && <div className="supplier-pilot-results"><div className="supplier-pilot-grid">
         {filtered.map(s => {
           const presentation = presentations.get(s.id);
-          return presentation?.illustration ? <CategorySupplierCard key={s.id} supplier={s} category={title} tone={tones.get(s.id) ?? presentation.tone} illustration={illustrations.get(s.id) ?? presentation.illustration} isFavorite={isFavorite(s.id)} isNew={s.isNew} onToggleFavorite={onToggleFavorite} /> : null;
+          return presentation?.illustration ? <CategorySupplierCard key={s.id} supplier={s} category={title} tone={tones.get(s.id) ?? presentation.tone} illustration={presentation.illustration} isFavorite={isFavorite(s.id)} isNew={s.isNew} onToggleFavorite={onToggleFavorite} /> : null;
         })}
       </div></div>}
     </div>

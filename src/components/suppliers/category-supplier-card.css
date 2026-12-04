@@ -174,8 +174,30 @@
 .category-supplier-card-identity h2 {
   width: min-content;
   min-width: 100%;
-  max-width: max(100%, 12ch);
+  max-width: max(100%, 16ch);
   overflow-wrap: break-word;
   word-break: normal;
   hyphens: none;
+}
+
+/* Pilot Hero: original image, only a diffuse surface on the existing navy background. */
+.supplier-pilot .supplier-pilot-hero::before {
+  content: "";
+  position: absolute;
+  left: -6%; right: -2%; bottom: 2%; height: 16%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, #18bfcf38, #0b71831a 42%, transparent 74%);
+  filter: blur(9px);
+  pointer-events: none;
+}
+.supplier-pilot-hero-scene { filter: drop-shadow(0 7px 8px #0005); }
+
+/* Long registered words get the full left column below the unchanged logo. */
+@media (min-width: 768px) {
+ .category-supplier-card--long-name .category-supplier-card-identity { position: absolute; left: 12px; top: 100px; width: calc(54% - 12px); padding-top: 0; }
+ .category-supplier-card--long-name h2 { line-height: 1.24; }
+ .category-supplier-card--long-name .category-supplier-card-code { margin-top: 2px; }
+ @container supplier-card (max-width: 250px) {
+  .category-supplier-card--long-name .category-supplier-card-identity { position: static; width: auto; }
+ }
 }

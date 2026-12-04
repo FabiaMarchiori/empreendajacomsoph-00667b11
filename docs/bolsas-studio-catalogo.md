@@ -1,45 +1,47 @@
-# Catálogo definitivo de ilustrações — PR #36
+# Acervo tratado e acabamento premium — PR #36
 
-Escopo exclusivo: `/fornecedores/importadoras-25/categoria/bolsas-mochilas-e-malas`.
+Escopo: `/fornecedores/importadoras-25/categoria/bolsas-mochilas-e-malas`, exclusivamente.
 
-## Acervo e preservação
+## Arquivos recebidos e preservação
 
-- 49 PNGs distintos, extraídos dos três arquivos independentes enviados pelo usuário.
-- 98 WebPs transparentes (320/640 px), aproximadamente 17,57 MB no total. Nenhum recorte: o canvas inteiro, inclusive sombras translúcidas, foi redimensionado proporcionalmente.
-- Codificação lossless, com comparação pixel a pixel entre cada imagem redimensionada e seu WebP decodificado (RGBA idêntico).
-- Origem, dimensões, limites alfa e hashes de origem/saída: `bolsas-studio-assets.json`.
-- Somente o novo registro `bags-studio-assets.ts` participa da distribuição ativa. Os arquivos antigos permanecem disponíveis no repositório para não afetar usos compartilhados.
-- Hero preservada, incluindo arquivo e componente existentes; sem nova moldura ou arco.
+Os dois lotes contêm 40 artes distintas: 36 WebPs numerados e quatro PNGs adicionais. Cinco PNGs têm a mesma versão correspondente em WebP; o arquivo 18 também veio nos dois lotes. Esses duplicados não foram contados novamente. O pedido menciona 37 imagens e, em outro título, 45; o total efetivamente recebido/aplicado é 40.
 
-## Acabamento aprovado
+O registro ativo `bags-studio-assets.ts` importa somente as artes desses dois lotes, em `src/assets/suppliers/categories/bolsas/treated/`. As 49 anteriores saíram da distribuição ativa. Nenhum arquivo antigo compartilhável foi excluído.
 
-` supplier-studio-finish.css ` reutiliza as propriedades do CSS dos dois testes aprovados no commit `be1ea59`. Agora todos os cards recebem `data-finish="studio"`.
+Há 80 versões WebP lossless em 320/640 px, somando aproximadamente 14,16 MB. O redimensionamento considera todo o canvas original, inclusive transparências e sombras. Não houve recorte, espelhamento, recoloração, regeneração ou mudança de proporção. Cada saída foi decodificada e comparada pixel a pixel com o RGBA redimensionado. Origens/hashes/dimensões: `bolsas-treated-assets.json`.
 
-Os valores de magenta/turquesa foram mantidos literalmente. As quatro outras cores usam os mesmos efeitos e a paleta existente. Três camadas de degradê, sombra de contato, iluminação elíptica, filtros suaves, proporção de 44% e alinhamento inferior são compartilhados. Não há override de imagens/cores para dois fornecedores específicos.
+## Especialidades e estabilidade
 
-O teste de navegador compara os estilos computados com o CSS anterior: fundo, sombras, filtros, posicionamento, tamanho, pseudo-elementos e aros magenta/turquesa idênticos.
+`bags-supplier-specialties.ts` registra os 16 IDs confirmados pelo usuário, conferidos por consulta SQL somente de leitura. Relação completa, com arquivo atribuído: `bolsas-mapeamento-16.md`.
 
-## Distribuição
+Compatibilidade tem prioridade sobre variedade: mochilas, escolares, bolsas ou malas/conjuntos conforme a indicação. Os campos expostos pelo cadastro atual não fornecem uma especialidade mais específica para os demais fornecedores; para eles, as imagens continuam ilustrativas da categoria, sem inferências pelo nome ou afirmações sobre estoque.
 
-- Determinística para a mesma lista/ordem exibida, sem aleatoriedade.
-- Usa os 49 arquivos antes de repetir; em uma lista de 72, cada arquivo aparece uma ou duas vezes.
-- Repetições exatas são afastadas por pelo menos oito posições intermediárias.
-- Dentro dessa cota, prioriza afastar famílias de modelos, cores e tipos dos três cards anteriores, considerando vizinhança em 1/2/3 colunas.
-- Demanda por famílias abundantes é considerada para não concentrar malas rosadas ou bolsas semelhantes no fim da grade.
-- Pesquisa, filtros e ordenação podem recompor as ilustrações para a nova ordem, sempre com o mesmo resultado para entradas iguais. Não alteram os dados do fornecedor.
-- Família/tipo/cor descrevem apenas a imagem. Não foi atribuída especialidade comercial a fornecedores sem informação confirmada.
+A atribuição é calculada com o catálogo completo, em ordem canônica e com desempate por ID. Busca, favoritos, novidades e ordenação apenas selecionam/reordenam esses registros; não recalculam suas imagens. A mesma entrada produz o mesmo resultado a cada carregamento. O algoritmo afasta repetições, modelos, tipos e cores semelhantes, sem sacrificar compatibilidade comercial.
 
-## Tipografia
+## CSS recuperado e complementado
 
-Nomes completos permanecem intactos. A largura mínima para palavras como ATACADÃO permite quebra por palavras, com fallback apenas para tokens excepcionalmente longos. Fonte mantida.
+Base recuperada dos dois testes em `8ec4a66` e `be1ea59`, centralizada em `supplier-studio-finish.css`:
 
-## Verificação
+- Magenta: `#B82783 / #70245F / #24152F`; turquesa: `#008FA4 / #075466 / #082331`.
+- Degradê linear e dois radiais originais, iluminação horizontal, alinhamento inferior do produto e aros por cor.
+- Produtos a 44% da largura, `object-fit: contain`, sem alterar a orientação tratada.
 
-- Build e TypeScript de aplicação/configuração.
-- 37 testes pertinentes: apresentações, contatos, logos, novidades/30 dias, pesquisa, histórico de registros recentes e perfil.
-- Playwright com 72 registros isolados: pesquisa, ordenação, favoritos/reload, três contatos, CTA/perfil, outra categoria preservada, expiração NOVO.
-- Breakpoints com mouse e toque, sidebar expandida/recolhida; 1366×768 e 1440×900 com três colunas, tablet com duas, mobile com uma.
-- Catálogo completo: todas as 72 imagens carregadas, 49 fontes distintas, ausência de overflow, estilos aprovados e ATACADÃO sem divisão.
-- Capturas renderizadas no preview com respostas de teste interceptadas, sem conta real e sem qualquer escrita no banco. Essas fixtures existem apenas nos scripts de teste, nunca na aplicação.
+As três camadas de fundo originais foram preservadas como base. Somaram-se três camadas ambientais: escurecimento das bordas inferiores, ponto de luz superior e reflexo suave. São seis camadas no total, preservando a paleta existente. As quatro outras cores utilizam esse mesmo acabamento, com seus tons previamente aprovados.
 
-Não houve alteração de banco, autenticação, permissões, APIs, contatos, outros segmentos, Home, Central ou banners. Sem merge ou produção.
+Os filtros de contraste/saturação/brilho dos produtos foram removidos por exigência do novo pedido. O contato CSS foi suavizado para não duplicar excessivamente a sombra já incorporada às imagens. A Hero mantém exatamente o arquivo original; recebeu somente uma superfície difusa por CSS, sem arco ou moldura. Também não recebe filtro de cor.
+
+Nomes longos no desktop ocupam a coluna esquerda abaixo do logo quando necessário, preservando as palavras, fonte, dimensões e espaçamentos gerais da grade. Não há novas descrições comerciais.
+
+## Validação e entrega
+
+- Build, TypeScript app/node e ESLint dos componentes alterados.
+- 38 testes pertinentes passaram: apresentações, mapeamento dos 16 IDs, estabilidade, pesquisa, contatos, logos, novidades/30 dias e perfil.
+- Navegador: catálogo inteiro de 72 fornecedores, 40 fontes novas, seis camadas CSS, produtos sem filtros de cor, sem duplicação de IDs ou overflow.
+- Desktop 1366×768 e 1440×900: três colunas, sidebar expandida/recolhida. Tablet: duas. Mobile: uma.
+- Troca de ordenação, pesquisa, favoritos/reload e filtro NOVO preservam as imagens por ID.
+- WhatsApp/Instagram/Maps abrem separadamente; CTA usa o perfil real por ID. Outra categoria mantém sua interface anterior.
+- Capturas renderizadas no preview usando snapshot real de fornecedores e logos. A conta autenticada e favoritos são isolados no navegador; nenhuma escrita no banco. A barra externa da Netlify é ocultada apenas na captura.
+
+Sem mudanças em APIs, banco, RLS, autenticação, assinaturas, permissões, integrações, Home, Central, banners ou outras categorias. Sem merge ou produção.
+
+Verificador atual: `scripts/verify-bags-treated-catalog.mjs`, com `BAGS_CATALOG` apontando para um snapshot de leitura dos fornecedores. Nenhum dado de autenticação real é necessário.

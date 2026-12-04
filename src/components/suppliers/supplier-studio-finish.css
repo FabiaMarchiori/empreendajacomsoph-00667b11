@@ -1,10 +1,15 @@
-/* Approved studio finish, reused by the supplier-card component. */
+/* Recovered from be1ea59/8ec4a66: approved studio base, shared by all pilot cards.
+ * Ambient/vignette layers complement that base; treated products remain unfiltered. */
 .category-supplier-card[data-finish="studio"] {
   --studio-lit: var(--supplier-sheen);
   --studio-mid: var(--supplier-main);
   --studio-dark: var(--supplier-dark);
   --studio-surface: var(--supplier-glow);
+  --studio-bloom: color-mix(in srgb, var(--studio-lit) 72%, white 28%);
   background:
+    radial-gradient(ellipse 115% 85% at 0% 105%, #020916a6, transparent 74%),
+    radial-gradient(ellipse 70% 55% at 95% -8%, color-mix(in srgb, var(--studio-bloom) 55%, transparent), transparent 78%),
+    linear-gradient(105deg, #ffffff06, transparent 38%, #0000000d),
     radial-gradient(ellipse 84% 12% at 82% 70%, var(--studio-surface), transparent 76%),
     radial-gradient(ellipse 70% 90% at 88% 33%, var(--studio-lit), transparent 80%),
     linear-gradient(135deg, var(--studio-lit) -15%, var(--studio-mid) 40%, var(--studio-dark) 100%);
@@ -36,11 +41,11 @@
   height: 94%;
   object-fit: contain;
   object-position: center bottom;
-  filter: contrast(1.025) saturate(1.035) brightness(1.01) drop-shadow(0 1.5px 1.5px #0005) drop-shadow(0 6px 6px #0004);
+  filter: none; /* Preserve the supplied colors and embedded floor shadow. */
 }
 .category-supplier-card[data-finish="studio"] .category-supplier-card-product::before {
   left: 12%; right: 8%; bottom: 1px; height: 12px;
-  background: radial-gradient(ellipse, #0009, #0003 42%, transparent 80%);
+  background: radial-gradient(ellipse, #0003, #0001 42%, transparent 80%);
   filter: blur(3.5px);
 }
 .category-supplier-card[data-finish="studio"] .category-supplier-card-product::after {
