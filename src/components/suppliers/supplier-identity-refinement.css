@@ -1,27 +1,27 @@
 /* Whole words: the shared fit helper adjusts only names that do not fit. */
 .category-supplier-card-name-word { white-space: nowrap; overflow-wrap: normal; word-break: normal; }
 
-/* Reversible logo experiment, only in Accessories and Bows on phones.
+/* Approved shared logo sizing for redesigned supplier categories on phones.
    The transform scales the original image, ring and glow together. Its layout
    height stays intact, retaining the approved product region and card height. */
 @media (max-width: 767px) {
-  .supplier-pilot[data-category="acessorios-e-lacos"] .category-supplier-card-main {
+  .supplier-pilot[data-category] .category-supplier-card-main {
     --supplier-logo-column-growth: 13.2px;
     grid-template-columns: 73.2px minmax(0, 1fr);
   }
-  .supplier-pilot[data-category="acessorios-e-lacos"] .category-supplier-card-logo {
+  .supplier-pilot[data-category] .category-supplier-card-logo {
     transform: scale(1.2);
     transform-origin: left top;
   }
   @container supplier-card (max-width: 250px) {
-    .supplier-pilot[data-category="acessorios-e-lacos"] .category-supplier-card-main {
+    .supplier-pilot[data-category] .category-supplier-card-main {
       --supplier-logo-column-growth: 10.8px;
       grid-template-columns: 58.8px minmax(0, 1fr);
     }
   }
 }
 @media (min-width: 375px) and (max-width: 767px) {
-  .supplier-pilot[data-category="acessorios-e-lacos"] .category-supplier-card-main {
+  .supplier-pilot[data-category] .category-supplier-card-main {
     --supplier-logo-column-growth: 8.4px;
     grid-template-columns: 50.4px minmax(0, 1fr);
   }
