@@ -23,4 +23,14 @@ describe('commercial supplier card',()=>{
   rerender(view('https://example.test/original-logo.png'));
   expect(screen.getByAltText('Loja real')).toHaveAttribute('src','https://example.test/original-logo.png');
  });
+ it('retains the full accessible name and one common template for long words and slashes',()=>{
+  const name='LUIZA BOLSINHAS/ZS FACTORY';
+  render(<MemoryRouter><CategorySupplierCard supplier={{...supplier,nome_loja:name}} illustration={illustration} category="Bolsas" tone="blue" isFavorite={false} isNew={false} onToggleFavorite={()=>{}} /></MemoryRouter>);
+  const heading=screen.getByRole('heading',{name});
+  expect(heading).toHaveAttribute('title',name);
+  expect(heading.textContent).toBe(name);
+  expect(heading.querySelectorAll('.category-supplier-card-name-word')).toHaveLength(3);
+  expect(heading.closest('article')).not.toHaveClass('category-supplier-card--long-name');
+ });
+
 });

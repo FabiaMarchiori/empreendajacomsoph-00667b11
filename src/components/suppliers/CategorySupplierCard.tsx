@@ -30,7 +30,7 @@ export function CategorySupplierCard({ supplier, category, tone, illustration, i
     { key: "map", href: contacts.map, label: "Localização", icon: <MapPin aria-hidden="true" /> },
   ];
   return (
-    <article className={`category-supplier-card${name.split(/\s+/).some(word => word.length > 10) ? " category-supplier-card--long-name" : ""}`} data-tone={tone} data-finish="studio" data-supplier-id={supplier.id} aria-label={name}>
+    <article className="category-supplier-card" data-tone={tone} data-finish="studio" data-supplier-id={supplier.id} aria-label={name} title={name}>
       <Link to={to} className="category-supplier-card-overlay" tabIndex={-1} aria-label={`Abrir perfil de ${name}`} />
       {isNew && <NewBadge className="category-supplier-card-new" />}
       <div className="category-supplier-card-main">
@@ -38,7 +38,7 @@ export function CategorySupplierCard({ supplier, category, tone, illustration, i
           <SupplierLogo key={supplier.logo_url ?? "missing"} name={name} logo={supplier.logo_url} />
         </div>
         <div className="category-supplier-card-identity">
-          <h2>{name}</h2>
+          <h2 title={name} aria-label={name}>{name.split(/(\s+)/).map((part, index) => part.trim() ? <span className="category-supplier-card-name-word" key={index}>{part}</span> : part)}</h2>
           {supplier.codigo_fornecedor && <p className="category-supplier-card-code">Cód. {supplier.codigo_fornecedor}</p>}
         </div>
         {description?.trim() && <p className="category-supplier-card-description">{description}</p>}

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { createSupplierPresentations, isSupplierCardPilot, supplierCardTones, distributeSupplierIllustrations, distributeSupplierTones } from './category-presentation';
-import { bagsSupplierSpecialties } from './bags-supplier-specialties';
+import { bagsCommercialNameHints, bagsSupplierSpecialties } from './bags-supplier-specialties';
 import { bagsStudioIllustrations } from './bags-studio-assets';
 import { supplierContactLinks } from './supplier-contact-links';
 
@@ -18,7 +18,7 @@ describe('isolated supplier category pilot', () => {
   expect(map.get(12)).toEqual(createSupplierPresentations('bolsas-mochilas-e-malas',[...suppliers,{id:100}]).get(12));
  });
  it('avoids adjacent repetitions in one, two and three columns, also after filters and sorting', () => {
-  const catalog=Array.from({length:144},(_,id)=>({id:id+1}));
+  const catalog=Array.from({length:144},(_,id)=>({id:id+1000}));
   for(const shown of [catalog,catalog.slice().reverse(),catalog.filter(s=>s.id%5===0)]) {
    const mapped=distributeSupplierIllustrations('bolsas-mochilas-e-malas',shown);
    expect(distributeSupplierIllustrations('bolsas-mochilas-e-malas',shown)).toEqual(mapped);
@@ -60,6 +60,26 @@ describe('isolated supplier category pilot', () => {
   }
   expect(new Set([...assigned.values()].map(p=>p.illustration?.src)).size).toBe(40);
   expect(createSupplierPresentations('bolsas-mochilas-e-malas',[...catalog].reverse())).toEqual(assigned);
+ });
+ it('keeps the fifteen confirmed artworks and uses the approved child backpack for JM CRIANCAS', () => {
+  const catalog=Object.entries(bagsSupplierSpecialties).map(([id,rule])=>({id:Number(id),nome_loja:rule.name}));
+  const assigned=createSupplierPresentations('bolsas-mochilas-e-malas',catalog);
+  for(const [id,rule] of Object.entries(bagsSupplierSpecialties)) expect(assigned.get(Number(id))?.illustration?.key).toBe(rule.preferredKey);
+  expect(assigned.get(65)?.illustration?.key).toBe('36-mochila-escolar-azul-rosa');
+  expect(assigned.get(64)?.illustration?.key).toBe('34-mochila-escolar-amarela');
+ });
+ it('avoids literal commercial-name mismatches without adding verified specialties or changing records', () => {
+  const catalog=Object.entries(bagsCommercialNameHints).map(([id,rule])=>({id:Number(id),nome_loja:rule.name}));
+  const original=structuredClone(catalog);
+  const assigned=createSupplierPresentations('bolsas-mochilas-e-malas',catalog);
+  for(const [id,rule] of Object.entries(bagsCommercialNameHints)) expect(rule.kinds).toContain(assigned.get(Number(id))?.illustration?.kind);
+  expect(catalog).toEqual(original);
+  expect(bagsSupplierSpecialties[394]).toBeUndefined();
+ });
+ it('does not give a neighboring generic supplier the artwork reserved for AMANDA MALAS', () => {
+  const assigned=createSupplierPresentations('bolsas-mochilas-e-malas',[{id:394,nome_loja:'ALEX MALAS'},{id:75,nome_loja:'ALVARO ATACADÃO'},{id:60,nome_loja:'AMANDA MALAS'}]);
+  expect(assigned.get(60)?.illustration?.key).toBe(bagsSupplierSpecialties[60].preferredKey);
+  expect(assigned.get(394)?.illustration?.key).not.toBe(assigned.get(60)?.illustration?.key);
  });
  it('keeps adjacent colors distinct with irregular real-world IDs, filters and sorting', () => {
   const suppliers=Array.from({length:144},(_,i)=>({id:7+i*31}));

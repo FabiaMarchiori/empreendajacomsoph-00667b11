@@ -1,9 +1,9 @@
-import { bagsSupplierSpecialties } from "./bags-supplier-specialties";
+import { bagsCommercialNameHints, bagsSupplierSpecialties } from "./bags-supplier-specialties";
 import { bagsStudioIllustrations } from "./bags-studio-assets";
 
 export const supplierCardTones = ["violet", "turquoise", "magenta", "emerald", "blue", "coral"] as const;
 export type SupplierCardTone = typeof supplierCardTones[number];
-export interface SupplierIllustration { src: string; retina: string; label: string; family: string; kind?: string; color?: string; }
+export interface SupplierIllustration { src: string; retina: string; label: string; family: string; key?: string; kind?: string; color?: string; }
 
 /** Frontend illustrations only: never written to mockup_url or attributed to inventory. */
 const categoryPresentations: Record<string, { illustrations: readonly SupplierIllustration[] }> = {
@@ -45,10 +45,13 @@ export function distributeSupplierIllustrations(slug: string, catalog: readonly 
   const recent: number[] = [];
   const result = new Map<number, SupplierIllustration>();
   const repeatSpacing = Math.min(8, images.length - 1);
-  for (const supplier of canonical) {
-    const allowedKinds = isSupplierCardPilot(slug) ? bagsSupplierSpecialties[supplier.id]?.kinds : undefined;
+  for (const [position, supplier] of canonical.entries()) {
+    const specialty = isSupplierCardPilot(slug) ? bagsSupplierSpecialties[supplier.id] : undefined;
+    const allowedKinds = specialty?.kinds ?? (isSupplierCardPilot(slug) ? bagsCommercialNameHints[supplier.id]?.kinds : undefined);
     const compatible = images.map((_, index) => index).filter(index => !allowedKinds || allowedKinds.includes(images[index].kind ?? ""));
-    const separated = compatible.filter(index => !recent.slice(-repeatSpacing).includes(index));
+    const upcomingKeys = canonical.slice(position + 1, position + 4).map(next => bagsSupplierSpecialties[next.id]?.preferredKey).filter(Boolean);
+    const upcomingImages = images.filter(image => upcomingKeys.includes(image.key));
+    const separated = compatible.filter(index => !recent.slice(-repeatSpacing).includes(index) && !upcomingKeys.includes(images[index].key));
     // A confirmed specialty always wins if visual spacing cannot be satisfied.
     const available = separated.length ? separated : compatible;
     const minimumUsage = Math.min(...available.map(index => usage[index]));
@@ -65,10 +68,11 @@ export function distributeSupplierIllustrations(slug: string, catalog: readonly 
         (image.color === other.color ? 12 : 0) +
         (image.kind === other.kind ? 8 : 0)
       );
-    }, 0) - (remainingFamilies.get(images[index].family) ?? 0) * 20;
+    }, 0) + (upcomingImages.some(next => next.family === images[index].family) ? 100 : 0) - (remainingFamilies.get(images[index].family) ?? 0) * 20;
     // Spread abundant families early, so the final unused models don't cluster.
     available.sort((a, b) => usage[a] - usage[b] || similarity(a) - similarity(b) || lastUsed[a] - lastUsed[b] || stableScore(supplier.id, a) - stableScore(supplier.id, b));
-    const chosen = available[0];
+    const preferred = specialty?.preferredKey ? images.findIndex(image => image.key === specialty.preferredKey) : -1;
+    const chosen = preferred >= 0 && compatible.includes(preferred) ? preferred : available[0];
     if (chosen === undefined) continue;
     usage[chosen]++;
     lastUsed[chosen] = recent.length;
@@ -92,7 +96,9 @@ export function distributeSupplierTones(displayed: readonly { id: number }[]) {
     const candidates = supplierCardTones.map((_, index) => index).filter(index =>
       !recent.slice(-3).some(tone => supplierToneFamilies[tone] === supplierToneFamilies[supplierCardTones[index]])
     );
-    candidates.sort((a, b) => usage[a] - usage[b] || stableScore(supplier.id, a) - stableScore(supplier.id, b));
+    const warm = (tone: SupplierCardTone) => tone === "violet" || tone === "magenta" || tone === "coral";
+    const warmthPenalty = (index: number) => warm(supplierCardTones[index]) && recent.length && warm(recent[recent.length - 1]) ? 1 : 0;
+    candidates.sort((a, b) => (usage[a] + warmthPenalty(a)) - (usage[b] + warmthPenalty(b)) || stableScore(supplier.id, a) - stableScore(supplier.id, b));
     const chosen = candidates[0];
     const tone = supplierCardTones[chosen];
     usage[chosen]++;

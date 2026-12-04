@@ -1,53 +1,69 @@
+/* One fixed card template: logo + identity + product, then actions. */
 .category-supplier-card {
-  --supplier-main: #602470;
-  --supplier-dark: #311c4d;
-  --supplier-edge: #ae67c8;
-  --supplier-sheen: #8e2a9e;
-  --supplier-ring: #f5b8f4;
-  --supplier-glow: #e843d84d;
-  position: relative;
-  isolation: isolate;
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-  min-height: 208px;
-  padding: 24px 12px 10px;
-  border: 1px solid var(--supplier-edge);
-  border-radius: 19px;
-  background: radial-gradient(ellipse at 92% 0%, var(--supplier-glow), transparent 62%), radial-gradient(ellipse 70% 24% at 80% 70%, var(--supplier-glow), transparent 75%), linear-gradient(110deg, #00000028, transparent 45%), linear-gradient(165deg, var(--supplier-sheen), var(--supplier-main) 40%, var(--supplier-dark) 90%);
-  box-shadow: inset 0 1px 2px #ffffff40, inset 0 -1px 2px var(--supplier-glow), 0 8px 20px #00000045;
-  color: #fff;
+  position: relative; isolation: isolate; container: supplier-card / inline-size;
+  display: grid; grid-template-columns: minmax(0, 1fr) 36%;
+  grid-template-rows: minmax(0, 1fr) var(--card-action-height, 36px);
+  grid-template-areas: "identity product" "actions actions";
+  gap: 5px 4px; width: 100%; height: var(--card-height, 168px); min-width: 0;
+  padding: 14px 10px 7px; border: 1px solid var(--supplier-edge);
+  border-radius: 16px; color: #fff;
 }
-.category-supplier-card[data-tone="turquoise"] { --supplier-main: #005778; --supplier-dark: #01304d; --supplier-edge: #4eb8c8; --supplier-sheen: #016a93; --supplier-ring: #a4ffff; --supplier-glow: #03dbe54a; }
-.category-supplier-card[data-tone="magenta"] { --supplier-main: #8d205d; --supplier-dark: #3a1939; --supplier-edge: #e555a0; --supplier-sheen: #bc2679; --supplier-ring: #ffb4da; --supplier-glow: #f32b944a; }
-.category-supplier-card[data-tone="emerald"] { --supplier-main: #115640; --supplier-dark: #01312f; --supplier-edge: #4cb88b; --supplier-sheen: #1c6f57; --supplier-ring: #b1f8c8; --supplier-glow: #3be3a33d; }
-.category-supplier-card[data-tone="blue"] { --supplier-main: #034e85; --supplier-dark: #002a4e; --supplier-edge: #4e9fe2; --supplier-sheen: #00539f; --supplier-ring: #c1e6ff; --supplier-glow: #159fff4a; }
-.category-supplier-card[data-tone="coral"] { --supplier-main: #942367; --supplier-dark: #342542; --supplier-edge: #e6879f; --supplier-sheen: #a82176; --supplier-ring: #ffc0d3; --supplier-glow: #ff5d9747; }
-.category-supplier-card:hover { box-shadow: inset 0 1px 2px #ffffff50, inset 0 -1px 2px var(--supplier-glow), 0 10px 24px #00000050; }
 .category-supplier-card:focus-within { outline: 2px solid #79f2ed; outline-offset: 3px; }
 .category-supplier-card-overlay { position: absolute; inset: 0; z-index: 1; border-radius: inherit; }
-.category-supplier-card-new { position: absolute; z-index: 2; top: 4px; left: 12px; pointer-events: none; box-shadow: 0 1px 5px #00e5d92b; }
+.category-supplier-card-new { position: absolute; z-index: 3; top: -7px; left: 10px; pointer-events: none; }
 .category-supplier-card-main {
-  display: grid;
-  grid-template-columns: 60px minmax(0, 1fr);
-  align-items: center;
-  gap: 8px;
-  width: 62%;
-  min-height: 116px;
-  min-width: 0;
-  flex: 1;
+  grid-area: identity; display: grid; grid-template-columns: 60px minmax(0, 1fr);
+  align-content: start; align-items: start; column-gap: 6px; min-width: 0; min-height: 0;
+  position: relative; z-index: 2; pointer-events: none;
 }
-.category-supplier-card-logo { width: 60px; height: 60px; overflow: hidden; border: 3px solid var(--supplier-ring); border-radius: 50%; box-shadow: 0 0 0 1px #ffffff15, 0 0 3px var(--supplier-ring), 0 0 11px var(--supplier-glow); }
-.category-supplier-card-identity { min-width: 0; }
-.category-supplier-card h2 { margin: 0; font-family: "Plus Jakarta Sans", Inter, sans-serif; font-size: 15px; font-weight: 800; line-height: 1.24; overflow-wrap: anywhere; }
-.category-supplier-card-code { margin-top: 7px; font-size: 11px; font-weight: 500; line-height: 1.35; letter-spacing: 0.015em; font-variant-numeric: tabular-nums; color: #ffffffd9; }
-.category-supplier-card-description { grid-column: 1 / -1; margin: 1px 0 0; font-size: 12px; line-height: 1.4; }
-.category-supplier-card-product { position: absolute; top: 16px; bottom: 58px; right: 4px; width: 34%; margin: 0; pointer-events: none; }
-.category-supplier-card-product img { width: 100%; height: 100%; object-fit: contain; }
-.category-supplier-card-product figcaption { position: absolute; right: 2px; bottom: -4px; max-width: 100%; color: #ffffffb8; font-size: 8px; line-height: 1.3; text-align: right; }
-.category-supplier-card-footer { position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 6px; min-width: 0; margin-top: 8px; }
-.category-supplier-card-contacts { display: flex; align-items: center; flex-shrink: 0; }
-.category-supplier-card-contact { display: grid; place-items: center; width: 34px; height: 42px; min-width: 0; padding: 4px; border: 0; background: transparent; color: #fff; border-radius: 50%; }
+.category-supplier-card-logo {
+  width: 60px; height: 60px; box-sizing: border-box; overflow: hidden;
+  border: 2px solid var(--supplier-ring); border-radius: 50%;
+  box-shadow: 0 0 7px var(--supplier-glow);
+}
+.category-supplier-card-identity { min-width: 0; padding: 0; }
+.category-supplier-card h2 {
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3;
+  overflow: hidden; margin: 0; max-height: 3.69em;
+  font-family: "Plus Jakarta Sans", Inter, sans-serif; font-size: 14px;
+  font-weight: 700; line-height: 1.23; letter-spacing: 0;
+  overflow-wrap: normal; word-break: normal; hyphens: none;
+}
+.category-supplier-card-name-word {
+  display: inline-block; vertical-align: bottom; max-width: 100%;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.category-supplier-card-code {
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  margin: 4px 0 0; font-size: 11px; font-weight: 500; line-height: 1.25;
+  letter-spacing: .015em; font-variant-numeric: tabular-nums; color: #ffffffd9;
+}
+.category-supplier-card-description { grid-column: 1 / -1; margin: 4px 0 0; font-size: 11px; line-height: 1.3; }
+.category-supplier-card-product {
+  grid-area: product; position: relative; align-self: stretch;
+  margin: -9px 0 0; min-width: 0; min-height: 0; pointer-events: none;
+}
+.category-supplier-card-product img {
+  position: absolute; z-index: 1; left: 0; bottom: 8px;
+  width: 100%; height: calc(100% - 8px); object-fit: contain;
+  object-position: center bottom; filter: none;
+}
+.category-supplier-card-product figcaption {
+  position: absolute; z-index: 2; right: 0; bottom: -1px;
+  max-width: 100%; font-size: 8px; line-height: 1.15; color: #ffffffd9;
+  white-space: nowrap; text-align: right; text-shadow: 0 1px 2px #0008;
+}
+.category-supplier-card-footer {
+  grid-area: actions; position: relative; z-index: 2;
+  display: flex; justify-content: space-between; align-items: center;
+  gap: 5px; min-width: 0;
+}
+.category-supplier-card-contacts { display: flex; align-items: center; gap: 0; flex-shrink: 0; }
+.category-supplier-card-contact {
+  display: grid; place-items: center; width: 28px; height: 36px;
+  min-width: 0; padding: 2px; border: 0; border-radius: 50%;
+  color: #fff; background: transparent;
+}
 .category-supplier-card-contact > svg { width: 23px; height: 23px; padding: 2px; border-radius: 50%; background: #ffffff13; }
 .category-supplier-card-contact--whatsapp > svg { background: #148b47; padding: 3px; }
 .category-supplier-card-contact--instagram > svg { background: linear-gradient(35deg, #ff9b30, #d9278d 55%, #7442c7); border-radius: 7px; padding: 3px; }
@@ -55,13 +71,45 @@
 .category-supplier-card-contact:focus-visible { outline: 2px solid #fff; outline-offset: 0; }
 .category-supplier-card-contact:not(:disabled):hover > svg { background-color: #ffffff35; }
 .category-supplier-card-favorite[aria-pressed="true"] { color: #52fff0; }
-.category-supplier-card-action { display: inline-flex; align-items: center; justify-content: center; gap: 3px; min-height: 42px; min-width: 116px; padding: 8px 10px; border: 1px solid #a8fff880; border-radius: 24px; background: #00e5d9; color: #00313b; font-size: 12px; line-height: 1.2; font-weight: 800; white-space: nowrap; }
-.category-supplier-card-action:hover { background: #67f5e6; }
-.category-supplier-card-action:active { background: #21d2c8; }
+.category-supplier-card-action {
+  --action-fill: #00e5d9;
+  position: relative; isolation: isolate; display: inline-flex;
+  align-items: center; justify-content: center; gap: 3px;
+  height: 36px; min-width: 108px; padding: 0 8px;
+  border: 0; border-radius: 24px; color: #00313b;
+  font-size: 11px; line-height: 1.2; font-weight: 800; white-space: nowrap;
+}
+.category-supplier-card-action::before {
+  content: ""; position: absolute; z-index: -1; inset: 1px 0;
+  border: 1px solid #a8fff860; border-radius: inherit;
+  background: var(--action-fill); pointer-events: none;
+}
+.category-supplier-card-action:hover { --action-fill: #67f5e6; }
+.category-supplier-card-action:active { --action-fill: #21d2c8; }
 .category-supplier-card-action:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 .supplier-pilot-results { container: supplier-pilot-results / inline-size; }
-.supplier-pilot-grid { display: grid; grid-template-columns: minmax(0, 1fr); grid-auto-rows: 1fr; column-gap: 20px; row-gap: 24px; }
-
+.supplier-pilot-grid { display: grid; grid-template-columns: minmax(0, 1fr); column-gap: 20px; row-gap: 24px; }
+@media (min-width: 768px) { .supplier-pilot-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1024px), (min-width: 900px) and (hover: hover) and (pointer: fine) { .supplier-pilot-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@container supplier-card (max-width: 250px) {
+ .category-supplier-card-main { grid-template-columns: 48px minmax(0, 1fr); column-gap: 6px; }
+ .category-supplier-card-logo { width: 48px; height: 48px; }
+ .category-supplier-card-contact { width: 24px; }
+ .category-supplier-card-contact > svg { width: 21px; height: 21px; }
+ .category-supplier-card-action { min-width: 94px; padding: 0 4px; font-size: 10px; gap: 1px; }
+ .category-supplier-card-action > svg { width: 12px; }
+}
+@media (max-width: 767px) {
+ .supplier-pilot-grid { --card-action-height: 44px; }
+ .category-supplier-card-contact { width: 40px; height: 44px; }
+ .category-supplier-card-action { min-width: 116px; height: 44px; }
+ .category-supplier-card-action::before { inset: 5px 0; }
+ .supplier-pilot-grid { row-gap: 18px; }
+}
+@media (max-width: 350px) {
+ .category-supplier-card-contact { width: 36px; }
+ .category-supplier-card-action { min-width: 108px; }
+}
 
 .supplier-pilot-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin: 13px 0 16px; }
 .supplier-pilot-filters { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -74,84 +122,25 @@
 .supplier-pilot-sort-mobile-icon { display: none; }
 .supplier-pilot-empty-action { color: #78f3e9; text-decoration: underline; }
 @media (max-width: 767px) {
-  .category-supplier-card { min-height: 190px; }
-  .category-supplier-card-main { grid-template-columns: 60px minmax(0, 1fr); }
-  .category-supplier-card h2 { font-size: 15px; }
-  .category-supplier-card-contact { width: 40px; height: 44px; }
-  .category-supplier-card-action { min-height: 44px; }
-  .supplier-pilot-toolbar { flex-wrap: nowrap; gap: 6px; }
-  .supplier-pilot-filters { flex-wrap: nowrap; gap: 7px; }
-  .supplier-pilot-filters button { min-width: 42px; min-height: 44px; padding: 8px; }
-  .supplier-pilot-filters button:first-child { padding: 8px 12px; }
-  .supplier-pilot-filter-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-  .supplier-pilot-sort { width: 44px; min-height: 44px; padding: 0; justify-content: center; }
-  .supplier-pilot-sort > span { display: none; }
-  .supplier-pilot-sort select { position: absolute; inset: 0; opacity: 0; max-width: none; width: 100%; height: 100%; }
-  .supplier-pilot-sort-mobile-icon { display: block; pointer-events: none; }
+ .supplier-pilot-toolbar { flex-wrap: nowrap; gap: 6px; }
+ .supplier-pilot-filters { flex-wrap: nowrap; gap: 7px; }
+ .supplier-pilot-filters button { min-width: 42px; min-height: 44px; padding: 8px; }
+ .supplier-pilot-filters button:first-child { padding: 8px 12px; }
+ .supplier-pilot-filter-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+ .supplier-pilot-sort { width: 44px; min-height: 44px; padding: 0; justify-content: center; }
+ .supplier-pilot-sort > span { display: none; }
+ .supplier-pilot-sort select { position: absolute; inset: 0; opacity: 0; max-width: none; width: 100%; height: 100%; }
+ .supplier-pilot-sort-mobile-icon { display: block; pointer-events: none; }
 }
-@media (max-width: 350px) {
-  .category-supplier-card-contact { width: 34px; }
-  .category-supplier-card-main { grid-template-columns: 52px minmax(0, 1fr); gap: 6px; }
-  .category-supplier-card-logo { width: 52px; height: 52px; }
-  .category-supplier-card h2 { font-size: 14px; }
-}
-
-/* Pilot-only composition follows the supplied compact commercial cards. */
 .supplier-pilot.importadoras-nicho { max-width: 1000px; padding-left: 16px; padding-right: 16px; }
 .supplier-pilot .importadoras-nicho-header { min-height: 202px; }
 .supplier-pilot .importadoras-nicho-header-art { height: 202px; }
-.category-supplier-card { container: supplier-card / inline-size; padding: 23px 12px 10px; min-height: 208px; aspect-ratio: 1.57; border-radius: 16px; }
-.category-supplier-card-main { grid-template-columns: 76px minmax(0, 1fr); align-items: start; align-content: start; min-height: 112px; gap: 8px; }
-.category-supplier-card-logo { width: 76px; height: 76px; border-width: 3px; box-shadow: 0 0 0 1px #ffffff15, 0 0 3px var(--supplier-ring), 0 0 11px var(--supplier-glow); }
-.category-supplier-card-identity { padding-top: 8px; }
-.category-supplier-card h2 { font-size: 14px; line-height: 1.3; }
-.category-supplier-card-product { top: 12px; bottom: 66px; right: 5px; width: 37%; }
-.category-supplier-card-product img { position: relative; z-index: 1; object-position: center bottom; filter: contrast(1.09) saturate(1.14) brightness(1.02) drop-shadow(0 2px 1.5px #0009) drop-shadow(0 8px 8px #0005); }
-.category-supplier-card-product::before { content: ""; position: absolute; left: 18%; right: 12%; bottom: 0; height: 8px; border-radius: 50%; background: radial-gradient(ellipse, #0008, #0003 45%, transparent 76%); filter: blur(3.5px); }
-.category-supplier-card-product::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 14px; border-radius: 50%; background: radial-gradient(ellipse, var(--supplier-glow), transparent 74%); filter: blur(8px); }
-.category-supplier-card-product figcaption { z-index: 2; bottom: -10px; font-size: 8px; }
-.category-supplier-card-footer { margin-top: 7px; gap: 4px; }
-.category-supplier-card-contact { width: 31px; }
-.category-supplier-card-action { min-width: 116px; padding: 7px 8px; font-size: 11px; }
-.supplier-pilot-grid { grid-template-columns: minmax(0, 1fr); }
-@media (min-width: 768px) { .supplier-pilot-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (min-width: 1024px), (min-width: 900px) and (hover: hover) and (pointer: fine) { .supplier-pilot-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-@container supplier-card (max-width: 250px) {
- .category-supplier-card-main { grid-template-columns: minmax(0, 1fr); gap: 5px; min-height: 162px; }
- .category-supplier-card-logo { width: 68px; height: 68px; }
- .category-supplier-card-identity { padding-top: 0; }
- .category-supplier-card-footer { flex-wrap: wrap; }
- .category-supplier-card-contacts { width: 100%; justify-content: space-between; }
- .category-supplier-card-contact { width: 40px; }
- .category-supplier-card-action { width: 100%; }
- .category-supplier-card-product { bottom: 114px; }
-}
 @media (max-width: 767px) {
  .supplier-pilot .importadoras-nicho-header { min-height: 158px; }
  .supplier-pilot .importadoras-nicho-header-art { height: 158px; }
- .category-supplier-card { min-height: 198px; aspect-ratio: 1.91; }
- .category-supplier-card-main { grid-template-columns: 74px minmax(0, 1fr); min-height: 108px; }
- .category-supplier-card-logo { width: 74px; height: 74px; }
- .category-supplier-card-contact { width: 40px; height: 44px; }
- .category-supplier-card-action { min-width: 122px; font-size: 11px; }
 }
-@media (max-width: 350px) {
- .category-supplier-card-main { grid-template-columns: 68px minmax(0, 1fr); gap: 6px; }
- .category-supplier-card-logo { width: 68px; height: 68px; }
- .category-supplier-card-contact { width: 33px; }
- .category-supplier-card-action { min-width: 116px; }
-}
-@media (min-width: 768px) and (max-width: 1023px) {
- @container supplier-pilot-results (max-width: 540px) {
-  .category-supplier-card { aspect-ratio: auto; min-height: 290px; }
- }
-}
-@media (min-width: 1024px), (min-width: 900px) and (hover: hover) and (pointer: fine) {
- @container supplier-pilot-results (max-width: 790px) {
-  .category-supplier-card { aspect-ratio: auto; min-height: 290px; }
- }
-}
-
+.supplier-pilot .importadoras-nicho-back { width: 42px; height: 44px; }
+@media (max-width: 1023px) { .supplier-pilot .importadoras-nicho-back { width: 34px; height: 40px; } }
 .supplier-pilot .importadoras-nicho-header { grid-template-columns: 42px minmax(0, 1fr) minmax(0, 36%); gap: 14px; }
 .supplier-pilot .importadoras-nicho-heading h1 { font-family: "Plus Jakarta Sans", Inter, sans-serif; font-size: 32px; line-height: 1.14; }
 @media (max-width: 1023px) {
@@ -161,25 +150,6 @@
 .supplier-pilot .supplier-pilot-hero { position: relative; width: 100%; height: auto; aspect-ratio: 4 / 3; max-height: 240px; margin: 0; }
 .supplier-pilot-hero img { position: absolute; object-fit: contain; pointer-events: none; }
 .supplier-pilot-hero-scene { inset: 0; width: 100%; height: 100%; filter: contrast(1.05) saturate(1.06) brightness(1.03) drop-shadow(0 7px 8px #0005); }
-/* Keep aspect-ratio sizing inside its grid track when sidebar widths change. */
-.category-supplier-card { width: 100%; }
-.supplier-pilot .importadoras-nicho-back { width: 42px; height: 44px; }
-@media (max-width: 1023px) {
- .supplier-pilot .importadoras-nicho-back { width: 34px; height: 40px; }
-}
-
-@media (max-width: 767px) { .supplier-pilot-grid { row-gap: 18px; } }
-
-/* Prefer complete words; fall back only for tokens wider than the text allowance. */
-.category-supplier-card-identity h2 {
-  width: min-content;
-  min-width: 100%;
-  max-width: max(100%, 16ch);
-  overflow-wrap: break-word;
-  word-break: normal;
-  hyphens: none;
-}
-
 /* Pilot Hero: original image, only a diffuse surface on the existing navy background. */
 .supplier-pilot .supplier-pilot-hero::before {
   content: "";
@@ -192,12 +162,21 @@
 }
 .supplier-pilot-hero-scene { filter: drop-shadow(0 7px 8px #0005); }
 
-/* Long registered words get the full left column below the unchanged logo. */
-@media (min-width: 768px) {
- .category-supplier-card--long-name .category-supplier-card-identity { position: absolute; left: 12px; top: 100px; width: calc(54% - 12px); padding-top: 0; }
- .category-supplier-card--long-name h2 { line-height: 1.24; }
- .category-supplier-card--long-name .category-supplier-card-code { margin-top: 2px; }
- @container supplier-card (max-width: 250px) {
-  .category-supplier-card--long-name .category-supplier-card-identity { position: static; width: auto; }
+
+/* Narrow 3-column notebooks and sidebar-open tablets keep readable action targets. */
+@container supplier-card (max-width: 210px) {
+ .category-supplier-card-footer { flex-wrap: wrap; gap: 0; }
+ .category-supplier-card-contacts { width: 100%; justify-content: space-between; }
+ .category-supplier-card-contact { width: 28px; }
+ .category-supplier-card-action { width: 100%; }
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+ @container supplier-pilot-results (max-width: 484px) {
+  .supplier-pilot-grid { --card-height: 200px; --card-action-height: 72px; }
+ }
+}
+@media (min-width: 1024px), (min-width: 900px) and (hover: hover) and (pointer: fine) {
+ @container supplier-pilot-results (max-width: 736px) {
+  .supplier-pilot-grid { --card-height: 200px; --card-action-height: 72px; }
  }
 }

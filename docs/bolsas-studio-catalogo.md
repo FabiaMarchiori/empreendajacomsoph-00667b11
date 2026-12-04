@@ -1,47 +1,42 @@
-# Acervo tratado e acabamento premium — PR #36
+# Cards premium compactos — PR #36
 
-Escopo: `/fornecedores/importadoras-25/categoria/bolsas-mochilas-e-malas`, exclusivamente.
+Escopo exclusivo: `/fornecedores/importadoras-25/categoria/bolsas-mochilas-e-malas`.
 
-## Arquivos recebidos e preservação
+## Estrutura interna única
 
-Os dois lotes contêm 40 artes distintas: 36 WebPs numerados e quatro PNGs adicionais. Cinco PNGs têm a mesma versão correspondente em WebP; o arquivo 18 também veio nos dois lotes. Esses duplicados não foram contados novamente. O pedido menciona 37 imagens e, em outro título, 45; o total efetivamente recebido/aplicado é 40.
+O componente mantém os mesmos elementos de identidade, produto e ações. O CSS agora define áreas Grid fixas para identidade/produto e ações. Dentro da identidade, logo e nome/código ficam sempre lado a lado, inclusive em telas estreitas. Foram removidos o tratamento por comprimento de nome e todas as regras que deslocavam nomes para baixo do logo.
 
-O registro ativo `bags-studio-assets.ts` importa somente as artes desses dois lotes, em `src/assets/suppliers/categories/bolsas/treated/`. As 49 anteriores saíram da distribuição ativa. Nenhum arquivo antigo compartilhável foi excluído.
+Nomes: Plus Jakarta Sans, 14 px, peso 700, entrelinha 1,23, até três linhas. Palavras são mantidas inteiras quando cabem; tokens excepcionalmente longos recebem reticências dentro da coluna. O texto original permanece integral no DOM, `aria-label` e `title` do nome/card. O código vem imediatamente abaixo do nome. Nomes e códigos não alteram a altura do card nem o posicionamento do produto ou das ações.
 
-Há 80 versões WebP lossless em 320/640 px, somando aproximadamente 14,16 MB. O redimensionamento considera todo o canvas original, inclusive transparências e sombras. Não houve recorte, espelhamento, recoloração, regeneração ou mudança de proporção. Cada saída foi decodificada e comparada pixel a pixel com o RGBA redimensionado. Origens/hashes/dimensões: `bolsas-treated-assets.json`.
+Cards normais: 168 px de altura, contra 208 px anteriores no desktop (redução de 19,2%). Mobile: 168 px contra 198 px (15,2%). Em grades estreitas com sidebar aberta, o card usa 200 px e duas linhas de ações, contra 290 px anteriores, para preservar controles legíveis. Todas as alturas são uniformes na mesma resolução.
 
-## Especialidades e estabilidade
+A grade da página, espaçamentos, pesquisa, filtros, ordenação, Hero e navegação foram preservados: 3 colunas desktop, 2 tablet, 1 mobile.
 
-`bags-supplier-specialties.ts` registra os 16 IDs confirmados pelo usuário, conferidos por consulta SQL somente de leitura. Relação completa, com arquivo atribuído: `bolsas-mapeamento-16.md`.
+## Logos, botões e iluminação
 
-Compatibilidade tem prioridade sobre variedade: mochilas, escolares, bolsas ou malas/conjuntos conforme a indicação. Os campos expostos pelo cadastro atual não fornecem uma especialidade mais específica para os demais fornecedores; para eles, as imagens continuam ilustrativas da categoria, sem inferências pelo nome ou afirmações sobre estoque.
+- Logos originais, moldura externa uniforme de 60 px (48 px nas colunas estreitas), borda única de 2 px e brilho suave na cor do card. Nenhuma recoloração dos logos.
+- Botão turquesa: aparência de 34 px de altura. Área clicável de 36 px desktop e 44 px mobile; ícones também mantêm 44 px de altura de toque no mobile.
+- Seis camadas de fundo com variáveis explícitas para violeta, turquesa, magenta, esmeralda, azul e coral: base linear, luz superior, luz localizada atrás do produto, escurecimento lateral/inferior e superfície iluminada.
+- Superfície e contato são independentes da imagem, com pseudo-elementos sem captura de eventos. As sombras incorporadas e o `object-fit: contain` são preservados.
+- A Hero mantém o arquivo original e a composição, recebendo somente iluminação difusa por CSS.
 
-A atribuição é calculada com o catálogo completo, em ordem canônica e com desempate por ID. Busca, favoritos, novidades e ordenação apenas selecionam/reordenam esses registros; não recalculam suas imagens. A mesma entrada produz o mesmo resultado a cada carregamento. O algoritmo afasta repetições, modelos, tipos e cores semelhantes, sem sacrificar compatibilidade comercial.
+## Imagens e compatibilidade
 
-## CSS recuperado e complementado
+O acervo aprovado continua com 40 artes/80 variantes WebP, todas com os hashes anteriores intactos. Não houve regeneração, recorte, distorção ou recoloração de arquivos. Após revisão das vistas frontais/oblíquas já tratadas, não foi aplicado espelhamento global nem inversão que pudesse comprometer ferragens/detalhes dos produtos.
 
-Base recuperada dos dois testes em `8ec4a66` e `be1ea59`, centralizada em `supplier-studio-finish.css`:
+Os 16 mapeamentos confirmados usam IDs e chaves de imagem estáveis. As outras 15 imagens foram mantidas; JM CRIANCAS passa para `36_mochila_escolar_azul_rosa.webp`, e FERNET permanece com `34_mochila_escolar_amarela.webp`. Relação completa: `bolsas-mapeamento-16.md`.
 
-- Magenta: `#B82783 / #70245F / #24152F`; turquesa: `#008FA4 / #075466 / #082331`.
-- Degradê linear e dois radiais originais, iluminação horizontal, alinhamento inferior do produto e aros por cor.
-- Produtos a 44% da largura, `object-fit: contain`, sem alterar a orientação tratada.
+A seleção visual também foi revisada para IDs cujos nomes cadastrados mencionam expressamente Bolsas/Mochilas/Malas. Isso evita, por exemplo, uma mala em SILVIA MOCHILAS ou uma bolsa em ALEX MALAS; não cria uma especialidade comercial nem afirma estoque de um modelo. Relação de alterações: `bolsas-coerencia-visual.md`. Os demais registros continuam com ilustrações genéricas da categoria, sem descrições inventadas.
 
-As três camadas de fundo originais foram preservadas como base. Somaram-se três camadas ambientais: escurecimento das bordas inferiores, ponto de luz superior e reflexo suave. São seis camadas no total, preservando a paleta existente. As quatro outras cores utilizam esse mesmo acabamento, com seus tons previamente aprovados.
+A atribuição continua determinística, calculada pelo catálogo completo e preservada por fornecedor durante busca, filtros e ordenação. As imagens fixas próximas têm prioridade na distribuição, evitando que outro card receba antecipadamente a mesma imagem. A distribuição de cores evita repetições nas distâncias 1/2/3 e reduz sequências de rosa/violeta, mantendo os tons aprovados.
 
-Os filtros de contraste/saturação/brilho dos produtos foram removidos por exigência do novo pedido. O contato CSS foi suavizado para não duplicar excessivamente a sombra já incorporada às imagens. A Hero mantém exatamente o arquivo original; recebeu somente uma superfície difusa por CSS, sem arco ou moldura. Também não recebe filtro de cor.
+## Validação
 
-Nomes longos no desktop ocupam a coluna esquerda abaixo do logo quando necessário, preservando as palavras, fonte, dimensões e espaçamentos gerais da grade. Não há novas descrições comerciais.
-
-## Validação e entrega
-
+- 42 testes pertinentes de apresentação, acessibilidade de nomes, mapeamentos, compatibilidade, busca, contatos, favoritos, logos, novidades/30 dias e perfil.
 - Build, TypeScript app/node e ESLint dos componentes alterados.
-- 38 testes pertinentes passaram: apresentações, mapeamento dos 16 IDs, estabilidade, pesquisa, contatos, logos, novidades/30 dias e perfil.
-- Navegador: catálogo inteiro de 72 fornecedores, 40 fontes novas, seis camadas CSS, produtos sem filtros de cor, sem duplicação de IDs ou overflow.
-- Desktop 1366×768 e 1440×900: três colunas, sidebar expandida/recolhida. Tablet: duas. Mobile: uma.
-- Troca de ordenação, pesquisa, favoritos/reload e filtro NOVO preservam as imagens por ID.
-- WhatsApp/Instagram/Maps abrem separadamente; CTA usa o perfil real por ID. Outra categoria mantém sua interface anterior.
-- Capturas renderizadas no preview usando snapshot real de fornecedores e logos. A conta autenticada e favoritos são isolados no navegador; nenhuma escrita no banco. A barra externa da Netlify é ocultada apenas na captura.
+- Navegador com todos os 72 fornecedores: nomes à direita dos logos, mesma posição inicial, até três linhas, códigos livres das ações, altura uniforme, fontes novas carregadas, sem overflow ou IDs duplicados.
+- Resoluções 320, 390, 430, 768, 1008, 1366 e 1440 px; desktop 1366×768/1440×900, sidebar expandida/recolhida e toque.
+- Catálogo real obtido anteriormente por leitura; autenticação e favoritos isolados no navegador, sem conta real ou escrita no banco.
+- Verificador atual: `scripts/verify-bags-premium-layout.mjs`. Os scripts dos estágios anteriores documentam os critérios vigentes naqueles commits.
 
-Sem mudanças em APIs, banco, RLS, autenticação, assinaturas, permissões, integrações, Home, Central, banners ou outras categorias. Sem merge ou produção.
-
-Verificador atual: `scripts/verify-bags-treated-catalog.mjs`, com `BAGS_CATALOG` apontando para um snapshot de leitura dos fornecedores. Nenhum dado de autenticação real é necessário.
+Sem alteração de APIs, banco, autenticação, permissões, assinaturas, integrações, Home, Central ou outras categorias. Sem merge ou produção.
