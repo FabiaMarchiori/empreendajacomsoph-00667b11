@@ -5,15 +5,15 @@
   .supplier-pilot-mobile-pair-test .supplier-pilot-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     column-gap: 10px;
-    row-gap: 18px;
+    row-gap: 14px;
   }
   .supplier-pilot-mobile-pair-test .category-supplier-card {
-    height: 340px;
-    padding: 10px;
+    height: 280px;
+    padding: 8px;
     grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: 72px minmax(0, 1fr) 94px;
+    grid-template-rows: 64px minmax(0, 1fr) 90px;
     grid-template-areas: "identity" "product" "actions";
-    gap: 6px;
+    gap: 4px;
   }
   .supplier-pilot-mobile-pair-test .category-supplier-card-main {
     grid-template-columns: 42px minmax(0, 1fr);
@@ -48,7 +48,7 @@
   }
   .supplier-pilot-mobile-pair-test .category-supplier-card-footer {
     display: grid; grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: 44px 44px; gap: 6px;
+    grid-template-rows: 44px 44px; gap: 2px;
   }
   .supplier-pilot-mobile-pair-test .category-supplier-card-contacts {
     width: 100%; justify-content: space-between;
