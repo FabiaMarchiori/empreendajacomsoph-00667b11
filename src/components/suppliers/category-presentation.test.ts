@@ -5,9 +5,10 @@ import { bagsStudioIllustrations } from './bags-studio-assets';
 import { supplierContactLinks } from './supplier-contact-links';
 
 describe('isolated supplier category pilot', () => {
- it('enables only the canonical bags category', () => {
+ it('enables only the two explicitly authorized categories', () => {
   expect(isSupplierCardPilot('bolsas-mochilas-e-malas')).toBe(true);
-  for(const slug of ['pet-shop','bijuterias-semijoias','bolsas-mochilas-malas',undefined]) expect(isSupplierCardPilot(slug)).toBe(false);
+  expect(isSupplierCardPilot('acessorios-e-lacos')).toBe(true);
+  for(const slug of ['pet-shop','bijuterias-semijoias','bolsas-mochilas-malas','constructor','toString',undefined]) expect(isSupplierCardPilot(slug)).toBe(false);
  });
  it('balances all 40 new images and tones deterministically before filtering', () => {
   const suppliers=Array.from({length:72},(_,i)=>({id:i+1}));

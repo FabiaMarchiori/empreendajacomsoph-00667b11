@@ -1,3 +1,6 @@
+import bagsHero from "@/assets/suppliers/categories/bolsas/luxo-em-azul-hero-premium.png";
+import lacosHero from "@/assets/suppliers/categories/lacos/acessorios-cabelo-hero-premium.webp";
+import { lacosIllustrations, lacosApprovedArtwork } from "./lacos-assets";
 import { bagsApprovedArtwork } from "./bags-approved-artwork";
 import { bagsCommercialNameHints, bagsSupplierSpecialties } from "./bags-supplier-specialties";
 import { bagsStudioIllustrations } from "./bags-studio-assets";
@@ -7,14 +10,29 @@ export type SupplierCardTone = typeof supplierCardTones[number];
 export interface SupplierIllustration { src: string; retina: string; label: string; family: string; key?: string; kind?: string; color?: string; }
 
 /** Frontend illustrations only: never written to mockup_url or attributed to inventory. */
-const categoryPresentations: Record<string, { illustrations: readonly SupplierIllustration[] }> = {
+interface SupplierCategoryPresentation {
+  illustrations: readonly SupplierIllustration[];
+  hero: string;
+  heroSize?: readonly [number, number];
+  preloadHero?: boolean;
+  productFit?: { extraHeight: number; bottom: number; captionGap: number };
+}
+const categoryPresentations: Record<string, SupplierCategoryPresentation> = {
   "bolsas-mochilas-e-malas": {
-    illustrations: bagsStudioIllustrations,
+    illustrations: bagsStudioIllustrations, hero: bagsHero,
+  },
+  "acessorios-e-lacos": {
+    illustrations: lacosIllustrations, hero: lacosHero,
+    heroSize: [2172, 724], preloadHero: true,
+    // Keep the supplied unpadded silhouettes above the CTA and away from the caption.
+    productFit: { extraHeight: 15, bottom: -10, captionGap: 36 },
   },
 };
 
-// Expanding the asset registry does not enable a redesign in another category.
-export const isSupplierCardPilot = (slug?: string) => slug === "bolsas-mochilas-e-malas";
+export const getSupplierCategoryPresentation = (slug: string) => categoryPresentations[slug];
+
+// Only the two explicitly registered categories use this presentation.
+export const isSupplierCardPilot = (slug?: string) => Boolean(slug && Object.prototype.hasOwnProperty.call(categoryPresentations, slug));
 
 /** Stable colors use the complete catalog, independent of search/sort. */
 export function createSupplierPresentations(slug: string, suppliers: readonly { id: number; nome_loja?: string }[]) {
@@ -42,12 +60,16 @@ export function distributeSupplierIllustrations(slug: string, catalog: readonly 
     (a.nome_loja ?? "").localeCompare(b.nome_loja ?? "", "pt-BR", { numeric: true }) || a.id - b.id);
   const images = categoryPresentations[slug]?.illustrations ?? [];
   const preserved = new Map<number, number>();
-  if (isSupplierCardPilot(slug)) for (const supplier of canonical) {
+  if (slug === "bolsas-mochilas-e-malas") for (const supplier of canonical) {
     const rule = bagsSupplierSpecialties[supplier.id];
     const kinds = rule?.kinds ?? bagsCommercialNameHints[supplier.id]?.kinds;
     const key = rule?.preferredKey ?? bagsApprovedArtwork[supplier.id];
     if (!key) continue;
     const index = images.findIndex(image => image.key === key && (!kinds || kinds.includes(image.kind ?? "")));
+    if (index >= 0) preserved.set(supplier.id, index);
+  }
+  if (slug === "acessorios-e-lacos") for (const supplier of canonical) {
+    const index = images.findIndex(image => image.key === lacosApprovedArtwork[supplier.id]);
     if (index >= 0) preserved.set(supplier.id, index);
   }
   const usage = images.map((_, index) => [...preserved.values()].filter(chosen => chosen === index).length);
@@ -56,8 +78,8 @@ export function distributeSupplierIllustrations(slug: string, catalog: readonly 
   const result = new Map<number, SupplierIllustration>();
   const repeatSpacing = Math.min(8, images.length - 1);
   for (const [position, supplier] of canonical.entries()) {
-    const specialty = isSupplierCardPilot(slug) ? bagsSupplierSpecialties[supplier.id] : undefined;
-    const allowedKinds = specialty?.kinds ?? (isSupplierCardPilot(slug) ? bagsCommercialNameHints[supplier.id]?.kinds : undefined);
+    const specialty = slug === "bolsas-mochilas-e-malas" ? bagsSupplierSpecialties[supplier.id] : undefined;
+    const allowedKinds = specialty?.kinds ?? (slug === "bolsas-mochilas-e-malas" ? bagsCommercialNameHints[supplier.id]?.kinds : undefined);
     const compatible = images.map((_, index) => index).filter(index => !allowedKinds || allowedKinds.includes(images[index].kind ?? ""));
     const upcomingKeys = canonical.slice(position + 1, position + 4).map(next => { const index = preserved.get(next.id); return index === undefined ? undefined : images[index].key; }).filter(Boolean);
     const upcomingImages = images.filter(image => upcomingKeys.includes(image.key));

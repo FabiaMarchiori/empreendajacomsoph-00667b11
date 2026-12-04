@@ -54,7 +54,7 @@
 .supplier-pilot .importadoras-nicho-header {
   position: relative; isolation: isolate; margin-inline: -16px; padding-inline: 16px;
   grid-template-columns: 42px minmax(0, 35%) 1fr;
-  min-height: 0; aspect-ratio: 1916 / 821;
+  min-height: 0; aspect-ratio: var(--supplier-hero-width, 1916) / var(--supplier-hero-height, 821);
 }
 .supplier-pilot-hero-background {
   position: absolute; z-index: -1; inset: 0; pointer-events: none;
@@ -68,7 +68,7 @@
 @media (max-width: 767px) {
   .supplier-pilot .importadoras-nicho-header {
     aspect-ratio: auto; min-height: 0; padding-top: 18px;
-    padding-bottom: calc(100cqw * 821 / 1916 + 6px);
+    padding-bottom: calc(100cqw * var(--supplier-hero-height, 821) / var(--supplier-hero-width, 1916) + 6px);
     grid-template-columns: 34px minmax(0, 1fr); gap: 10px;
   }
   .supplier-pilot-hero-background { background-position: center bottom; }

@@ -44,12 +44,12 @@
   margin: -9px 0 5px; min-width: 0; min-height: 0; pointer-events: none;
 }
 .category-supplier-card-product img {
-  position: absolute; z-index: 1; right: 0; bottom: -14px;
-  width: 130%; max-width: none; height: calc(100% + 21px); object-fit: contain;
+  position: absolute; z-index: 1; right: 0; bottom: var(--supplier-product-bottom, -14px);
+  width: 130%; max-width: none; height: calc(100% + var(--supplier-product-height-extra, 21px)); object-fit: contain;
   object-position: center bottom; filter: none;
 }
 .category-supplier-card-product figcaption {
-  position: absolute; z-index: 2; right: calc(100% + 8px); bottom: -10px;
+  position: absolute; z-index: 2; right: calc(100% + var(--supplier-caption-gap, 8px)); bottom: -10px;
   max-width: none; font-size: 8px; line-height: 1.15; color: #ffffffd9;
   white-space: nowrap; text-align: right; text-shadow: 0 1px 2px #0008;
 }

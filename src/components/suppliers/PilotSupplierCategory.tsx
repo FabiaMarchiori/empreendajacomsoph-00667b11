@@ -1,13 +1,13 @@
-import { useMemo, useState } from "react";
+import { useMemo, useState, type CSSProperties } from "react";
 import { ArrowLeft, Grid2X2, Heart, Loader2, Search, SlidersHorizontal, Sparkles } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import type { SupabaseSupplier } from "@/hooks/useSupabaseSuppliers";
 import { useRecentRecords } from "@/hooks/useRecentRecords";
 import { matchesSupplier } from "@/lib/supplierSearch";
 import "./supplier-mobile-pair-test.css";
-import { BagsCategoryHero } from "./BagsCategoryHero";
+import { SupplierCategoryHero } from "./SupplierCategoryHero";
 import { CategorySupplierCard } from "./CategorySupplierCard";
-import { createSupplierPresentations, distributeSupplierTones } from "./category-presentation";
+import { createSupplierPresentations, distributeSupplierTones, getSupplierCategoryPresentation } from "./category-presentation";
 
 interface PilotSupplierCategoryProps {
   slug: string;
@@ -21,6 +21,16 @@ interface PilotSupplierCategoryProps {
 
 export function PilotSupplierCategory({ slug, title, suppliers, isLoading, error, isFavorite, onToggleFavorite }: PilotSupplierCategoryProps) {
   const navigate = useNavigate();
+  const categoryPresentation = getSupplierCategoryPresentation(slug);
+  const heroStyle = categoryPresentation?.heroSize ? {
+    "--supplier-hero-width": categoryPresentation.heroSize[0],
+    "--supplier-hero-height": categoryPresentation.heroSize[1],
+    ...(categoryPresentation.productFit ? {
+      "--supplier-product-height-extra": `${categoryPresentation.productFit.extraHeight}px`,
+      "--supplier-product-bottom": `${categoryPresentation.productFit.bottom}px`,
+      "--supplier-caption-gap": `${categoryPresentation.productFit.captionGap}px`,
+    } : {}),
+  } as CSSProperties : undefined;
   const [search, setSearch] = useState("");
   const [filter, setFilter] = useState<"all" | "favorites" | "new">("all");
   const [sort, setSort] = useState("name");
@@ -37,7 +47,7 @@ export function PilotSupplierCategory({ slug, title, suppliers, isLoading, error
   const highlight = words.pop();
 
   return (
-    <div className="importadoras-nicho supplier-pilot supplier-pilot-mobile-pair-test">
+    <div className="importadoras-nicho supplier-pilot supplier-pilot-mobile-pair-test" style={heroStyle}>
       <header className="importadoras-nicho-header">
         <button type="button" onClick={() => navigate("/fornecedores/importadoras-25/categorias")} className="importadoras-nicho-back" aria-label="Voltar para Categorias"><ArrowLeft size={23} /></button>
         <div className="importadoras-nicho-heading">
@@ -45,7 +55,7 @@ export function PilotSupplierCategory({ slug, title, suppliers, isLoading, error
           <h1>{words.length > 0 && `${words.join(" ")} `}<span>{highlight}</span></h1>
           <p className="importadoras-nicho-count" aria-live="polite">{filtered.length} importadoras encontradas</p>
         </div>
-        <BagsCategoryHero />
+        <SupplierCategoryHero image={categoryPresentation.hero} preload={categoryPresentation.preloadHero} />
       </header>
       <div className="importadoras-nicho-search">
         <Search size={22} aria-hidden="true" />
