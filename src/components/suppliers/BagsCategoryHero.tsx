@@ -1,8 +1,6 @@
-import hero from '@/assets/suppliers/categories/bolsas/conjunto-luxuoso-de-malas-e-bolsas.png';
+import hero from '@/assets/suppliers/categories/bolsas/luxo-em-azul-hero-premium.png';
 
-/** The supplied PNG, without additional illustrations, frames or effects. */
+/** Full supplied composition, including its arc, floor and reflections. */
 export function BagsCategoryHero() {
-  return <figure className="importadoras-nicho-header-art supplier-pilot-hero" aria-hidden="true">
-    <img className="supplier-pilot-hero-scene" src={hero} width="1448" height="1086" alt="" fetchPriority="high" decoding="async" draggable={false} />
-  </figure>;
+  return <div className="supplier-pilot-hero-background" style={{ backgroundImage: `url(${hero})` }} aria-hidden="true" />;
 }
