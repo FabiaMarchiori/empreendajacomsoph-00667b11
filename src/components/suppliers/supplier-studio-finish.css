@@ -36,12 +36,12 @@
 .category-supplier-card-product::before,
 .category-supplier-card-product::after { content: ""; position: absolute; pointer-events: none; border-radius: 50%; }
 .category-supplier-card-product::before {
-  left: 12%; right: 8%; bottom: -10px; height: 12px;
+  left: 12%; right: 8%; bottom: -13px; height: 12px;
   background: radial-gradient(ellipse, #0009, #0003 42%, transparent 80%);
   filter: blur(3.5px);
 }
 .category-supplier-card-product::after {
-  left: -20%; right: 0; bottom: -12px; height: 18px;
+  left: -20%; right: 0; bottom: -15px; height: 18px;
   background: radial-gradient(ellipse, var(--studio-surface), transparent 73%);
   filter: blur(8px);
 }
@@ -51,9 +51,4 @@
   content: ""; position: absolute; z-index: -1; inset: 8% -3% 8% 4%;
   background: radial-gradient(ellipse at 64% 65%, #12788a25, transparent 70%);
   filter: blur(14px); pointer-events: none;
-}
-
-@media (max-width: 767px) {
- .category-supplier-card-product::before { bottom: -13px; }
- .category-supplier-card-product::after { bottom: -15px; }
 }
