@@ -1,3 +1,5 @@
+import unhasHero from "@/assets/suppliers/categories/unhas/unhas-hero-premium.webp";
+import { unhasIllustrations, unhasApprovedArtwork } from "./unhas-assets";
 import cabelosHero from "@/assets/suppliers/categories/cabelos/cabelos-hero-premium.webp";
 import { cabelosIllustrations, cabelosApprovedArtwork } from "./cabelos-assets";
 import capinhasHero from "@/assets/suppliers/categories/capinhas/capinhas-hero-premium.webp";
@@ -40,6 +42,13 @@ interface SupplierCategoryPresentation {
   productFit?: { extraHeight: number; bottom: number; captionGap: number };
 }
 const categoryPresentations: Record<string, SupplierCategoryPresentation> = {
+  "unhas-e-cilios": {
+    illustrations: unhasIllustrations, hero: unhasHero,
+    title: "Unhas e Cílios", heroSize: [1774, 887], preloadHero: true,
+    heroCopyDesktopShift: -96, heroCopyCompactShift: -72,
+    approvedArtwork: unhasApprovedArtwork,
+    productFit: { extraHeight: 15, bottom: -10, captionGap: 36 },
+  },
   "perucas-e-cabelos": {
     illustrations: cabelosIllustrations, hero: cabelosHero,
     title: "Perucas e Cabelos", heroSize: [1672, 941], preloadHero: true,
