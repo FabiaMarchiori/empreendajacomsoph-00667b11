@@ -1,0 +1,281 @@
+{
+  "products": [
+    {
+      "key": "capa-coelhinha",
+      "source": "Capinha de Celular Coelhinha Kawaii-6.png",
+      "sourceSha256": "099c04171aed969b8874a39cb8e0594e869968334d08e99eabb7789887b9e296",
+      "size": [
+        1024,
+        1536
+      ],
+      "alphaRange": [
+        0,
+        254
+      ],
+      "variants": [
+        {
+          "file": "capa-coelhinha-320.webp",
+          "size": [
+            213,
+            320
+          ],
+          "bytes": 20186,
+          "sha256": "9a7ffd89ae9be848246fbfe63011986efb5bc53c3b6e462ad29219caf78c26eb"
+        },
+        {
+          "file": "capa-coelhinha-640.webp",
+          "size": [
+            427,
+            640
+          ],
+          "bytes": 49068,
+          "sha256": "b63ccacf9c696ee3e948a383b41a539b39d8fdb69912c374ba5be0811897837f"
+        }
+      ]
+    },
+    {
+      "key": "capa-ursinho",
+      "source": "Capa de Celular com Ursinho Azul fofinho-5.png",
+      "sourceSha256": "e6af146d499dc1b00fbedb6f7222acb29a9112ecee8c7ba167e4d0c5d12235cc",
+      "size": [
+        1024,
+        1536
+      ],
+      "alphaRange": [
+        0,
+        254
+      ],
+      "variants": [
+        {
+          "file": "capa-ursinho-320.webp",
+          "size": [
+            213,
+            320
+          ],
+          "bytes": 22592,
+          "sha256": "e448ec292276e5dc0fdb96cfd41b25d28255b5dd5a632886475f9cab9dd157b3"
+        },
+        {
+          "file": "capa-ursinho-640.webp",
+          "size": [
+            427,
+            640
+          ],
+          "bytes": 56412,
+          "sha256": "41d91c48b3b02094b793e531049f04f3e89e7a8f686e9a8cfe8f40ffe5bf9348"
+        }
+      ]
+    },
+    {
+      "key": "capa-magnetica",
+      "source": "Capa preta com anel MagSafe em destaque-2.png",
+      "sourceSha256": "eb77af96e6e79d9ecf0ad55c0b32c74755bbef3a05539372a87681a02e1eec53",
+      "size": [
+        1024,
+        1536
+      ],
+      "alphaRange": [
+        0,
+        254
+      ],
+      "variants": [
+        {
+          "file": "capa-magnetica-320.webp",
+          "size": [
+            213,
+            320
+          ],
+          "bytes": 12770,
+          "sha256": "946454ceb3f71b74435adcff32881a05d619db857237148afbe8286132e55713"
+        },
+        {
+          "file": "capa-magnetica-640.webp",
+          "size": [
+            427,
+            640
+          ],
+          "bytes": 32238,
+          "sha256": "cc8d6534888645942feece10c38bc38cc8a9cbd44c0b1e3b289dfea73804a618"
+        }
+      ]
+    },
+    {
+      "key": "capa-floral",
+      "source": "Capa Floral Aquarelada com Detalhes Dourados-4.png",
+      "sourceSha256": "fc215e21f27ac3246b2a753efc73c6ccc2ebff364b04d87432a9523e7236048e",
+      "size": [
+        1024,
+        1536
+      ],
+      "alphaRange": [
+        0,
+        254
+      ],
+      "variants": [
+        {
+          "file": "capa-floral-320.webp",
+          "size": [
+            213,
+            320
+          ],
+          "bytes": 31602,
+          "sha256": "5804fcb9205aae253df1310391472180c5c5a7ca4bf1b3797fbfa56e8ec90791"
+        },
+        {
+          "file": "capa-floral-640.webp",
+          "size": [
+            427,
+            640
+          ],
+          "bytes": 100284,
+          "sha256": "26b0efc96df74be54d8dce39a255a216e7fccb57530a6413bb8e7be7051f9d87"
+        }
+      ]
+    },
+    {
+      "key": "capa-transparente",
+      "source": "Capa de celular transparente em destaque-1.png",
+      "sourceSha256": "109c38aa61ccfc32ddfac35670562d42abfd61fcab0cb95044f71013d519396f",
+      "size": [
+        1536,
+        1024
+      ],
+      "alphaRange": [
+        0,
+        254
+      ],
+      "variants": [
+        {
+          "file": "capa-transparente-320.webp",
+          "size": [
+            320,
+            213
+          ],
+          "bytes": 17064,
+          "sha256": "88ce6b8e2a81ffdba4416b7a1fbcb8fa4f708d0a7d2068b1240546670ea14e13"
+        },
+        {
+          "file": "capa-transparente-640.webp",
+          "size": [
+            640,
+            427
+          ],
+          "bytes": 48334,
+          "sha256": "ebb335182ba3505b8175be7fb83fc9e19a600304119ade7a446f160d5b232f4b"
+        }
+      ]
+    },
+    {
+      "key": "capa-silicone-rosa",
+      "source": "Capa Rosa de Silicone para Smartphone-3.png",
+      "sourceSha256": "5027c794c2913bdab3ecc0217d9d0a7c4b80808abf8d30de03b0d16a182ff87e",
+      "size": [
+        1472,
+        1068
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "variants": [
+        {
+          "file": "capa-silicone-rosa-320.webp",
+          "size": [
+            320,
+            232
+          ],
+          "bytes": 13392,
+          "sha256": "57914b1363ddea9e0bced1edf9c7de11cf9c2f85c979201e78bc52c2749e9aee"
+        },
+        {
+          "file": "capa-silicone-rosa-640.webp",
+          "size": [
+            640,
+            464
+          ],
+          "bytes": 32418,
+          "sha256": "63afefbdd8ef70a8d0edbdb0d4631471988b587bcd467324db80cfaaf46c18c3"
+        }
+      ]
+    }
+  ],
+  "excludedOriginalBatch": [
+    {
+      "source": "Capa Roxa com Protetor de Tela-6.png",
+      "reason": "Composição substituída pelas imagens individuais reenviadas, conforme escolha da usuária."
+    },
+    {
+      "source": "Mockup de Capinha Rosa com Ursinho e Película-3.png",
+      "reason": "Composição substituída pelas imagens individuais reenviadas, conforme escolha da usuária."
+    },
+    {
+      "source": "Capas de celular em composição elegante-4.png",
+      "reason": "Composição substituída pelas imagens individuais reenviadas, conforme escolha da usuária."
+    },
+    {
+      "source": "02 EmpreendaJá_ Películas e Capinhas Neon.png",
+      "reason": "Protótipo apenas referência."
+    },
+    {
+      "source": "Montaje de fundas e acessórios para celular-1.png",
+      "reason": "Composição substituída pelas imagens individuais reenviadas, conforme escolha da usuária."
+    },
+    {
+      "source": "Capa Rosa e Película de Vidro Elegante-5.png",
+      "reason": "Composição substituída pelas imagens individuais reenviadas, conforme escolha da usuária."
+    },
+    {
+      "source": "Capa de Coelho com Corações Cintilantes-2.png",
+      "reason": "Composição substituída pelas imagens individuais reenviadas, conforme escolha da usuária."
+    }
+  ],
+  "hero": {
+    "source": "01 Capas de celular sob neon azul.png",
+    "sourceSha256": "dd1f1675cd5e512514a379cf910a1a645f487e5c976c09871a98b327bead04e7",
+    "size": [
+      1672,
+      941
+    ],
+    "file": "capinhas-hero-premium.webp",
+    "bytes": 172280,
+    "sha256": "15dd3029706a049e905629a5e6aa3ab9a90a60c144c6ea1b332009d8a3ce772c"
+  },
+  "associations": [
+    {
+      "id": 329,
+      "name": "ALPHA CASE 65",
+      "code": "F182",
+      "key": "capa-ursinho"
+    },
+    {
+      "id": 326,
+      "name": "FLY ATACADISTA",
+      "code": "F180",
+      "key": "capa-magnetica"
+    },
+    {
+      "id": 246,
+      "name": "LASER TECH",
+      "code": "F150",
+      "key": "capa-transparente"
+    },
+    {
+      "id": 328,
+      "name": "MX ELETRÔNICOS",
+      "code": "F181",
+      "key": "capa-silicone-rosa"
+    },
+    {
+      "id": 241,
+      "name": "SHU CAPINHAS",
+      "code": "F147",
+      "key": "capa-coelhinha"
+    },
+    {
+      "id": 100,
+      "name": "YX ACESSORIOS",
+      "code": "F088",
+      "key": "capa-floral"
+    }
+  ]
+}
