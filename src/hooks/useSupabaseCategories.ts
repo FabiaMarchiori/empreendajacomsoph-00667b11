@@ -29,6 +29,7 @@ const temporarilyHiddenCategorySlugs = new Set([
   "expositores-oculos-e-acessorios",
   "fantasias-festas",
   "flores-artificiais",
+  "pedras-naturais",
 ]);
 
 export function useSupabaseCategories() {
