@@ -1,0 +1,222 @@
+{
+  "images": [
+    {
+      "source": "Imagem do ChatGPT 4 de dez. de 2026, 17_02_29-1.png",
+      "key": "linhas-coloridas",
+      "label": "Carretéis de linhas coloridas",
+      "kind": "thread",
+      "color": "multicolor",
+      "family": "thread",
+      "alpha": [
+        0,
+        255
+      ],
+      "sourceSha256": "3b84e09c3e3f22d2e4089f98630df47fe8f5aa687a155c378a28aed8572cff51",
+      "originalBytes": 1930829,
+      "outputs": [
+        {
+          "file": "src/assets/suppliers/categories/aviamentos/linhas-coloridas-320.webp",
+          "bytes": 35534,
+          "sha256": "34ab8cc10ad0c8c4ab8197fb426e4f403cbd61e2fd3db25301fc418f213769fe"
+        },
+        {
+          "file": "src/assets/suppliers/categories/aviamentos/linhas-coloridas-640.webp",
+          "bytes": 138874,
+          "sha256": "362dbfc048cb3b06f874701e4f0bf9cfc1cc543362517dd7ee3999fe1b3942c1"
+        }
+      ]
+    },
+    {
+      "source": "Imagem do ChatGPT 4 de dez. de 2026, 17_02_31-2.png",
+      "key": "bastidor-floral",
+      "label": "Bastidor com bordado floral",
+      "kind": "embroidery",
+      "color": "pink",
+      "family": "embroidery",
+      "alpha": [
+        0,
+        255
+      ],
+      "sourceSha256": "056daa7cfcbebdd4fac9e287db32fb17c358f67bd4747207efabe65db429f630",
+      "originalBytes": 2247184,
+      "outputs": [
+        {
+          "file": "src/assets/suppliers/categories/aviamentos/bastidor-floral-320.webp",
+          "bytes": 43716,
+          "sha256": "9c5587bc7b73f3207eb5c2315379979397686c8d30fbb50228c7c574d9ea2c75"
+        },
+        {
+          "file": "src/assets/suppliers/categories/aviamentos/bastidor-floral-640.webp",
+          "bytes": 167756,
+          "sha256": "79cc9494466948521d19453e02a0a9543741c4cc5ed2367113e2ee24c00695cd"
+        }
+      ]
+    },
+    {
+      "source": "Imagem do ChatGPT 4 de dez. de 2026, 17_02_32-3.png",
+      "key": "novelos-agulhas",
+      "label": "Novelos de lã com agulhas de tricô",
+      "kind": "yarn",
+      "color": "pink-turquoise",
+      "family": "yarn",
+      "alpha": [
+        0,
+        255
+      ],
+      "sourceSha256": "1212f8b4b4e859af780f2fd87db122c2cbe5d2250beff9eb846a1a8e8af988d2",
+      "originalBytes": 1688169,
+      "outputs": [
+        {
+          "file": "src/assets/suppliers/categories/aviamentos/novelos-agulhas-320.webp",
+          "bytes": 43102,
+          "sha256": "bfecbf470854bad2c7b5985a7bc95d39d779df8afd81c6f8b7e443f0f41e392b"
+        },
+        {
+          "file": "src/assets/suppliers/categories/aviamentos/novelos-agulhas-640.webp",
+          "bytes": 144096,
+          "sha256": "548f1d40973c3f239af5f4b21a8b46c4704eddca88a55cc834072c37cac2b9c5"
+        }
+      ]
+    },
+    {
+      "source": "Imagem do ChatGPT 4 de dez. de 2026, 17_02_34-4.png",
+      "key": "botoes-coloridos",
+      "label": "Botões coloridos",
+      "kind": "buttons",
+      "color": "multicolor",
+      "family": "buttons",
+      "alpha": [
+        0,
+        255
+      ],
+      "sourceSha256": "1758b41ba059214396d0c10619bb1810846a7cea2947f301ddfce0f7327f676b",
+      "originalBytes": 1393980,
+      "outputs": [
+        {
+          "file": "src/assets/suppliers/categories/aviamentos/botoes-coloridos-320.webp",
+          "bytes": 30018,
+          "sha256": "d4220e7479d27f030acdeedfda4c671bc767b67360d6e504039ada41f5ac891a"
+        },
+        {
+          "file": "src/assets/suppliers/categories/aviamentos/botoes-coloridos-640.webp",
+          "bytes": 81458,
+          "sha256": "b84fbe07ca058b87712e7ae2afcccaa5ecdc1b5e567d384b60a75c2546adb78c"
+        }
+      ]
+    },
+    {
+      "source": "Imagem do ChatGPT 4 de dez. de 2026, 17_02_36-5.png",
+      "key": "fitas-cetim",
+      "label": "Carretéis de fitas de cetim coloridas",
+      "kind": "ribbon",
+      "color": "multicolor",
+      "family": "ribbon",
+      "alpha": [
+        0,
+        255
+      ],
+      "sourceSha256": "5ba6c544cb7ef7244ec7afd847db90cb37006a7f2996e686f5ffb688ecb18536",
+      "originalBytes": 1562529,
+      "outputs": [
+        {
+          "file": "src/assets/suppliers/categories/aviamentos/fitas-cetim-320.webp",
+          "bytes": 24242,
+          "sha256": "6215ad502fe229e592bae5cad9f7693ff6d14ab04659cd83276550ff03ce4e51"
+        },
+        {
+          "file": "src/assets/suppliers/categories/aviamentos/fitas-cetim-640.webp",
+          "bytes": 85142,
+          "sha256": "eef6a9efd9506303df95396434531a0d33cccab13ef6992c5c2323c6dcab5437"
+        }
+      ]
+    },
+    {
+      "source": "Imagem do ChatGPT 4 de dez. de 2026, 17_02_37-6.png",
+      "key": "renda-creme",
+      "label": "Rolo de renda creme",
+      "kind": "lace",
+      "color": "ivory",
+      "family": "lace",
+      "alpha": [
+        0,
+        255
+      ],
+      "sourceSha256": "5d507ed339d4cf0de7247862b8768c98f90447a4f465dfbe1fd37570d8278857",
+      "originalBytes": 1598643,
+      "outputs": [
+        {
+          "file": "src/assets/suppliers/categories/aviamentos/renda-creme-320.webp",
+          "bytes": 40862,
+          "sha256": "8e01bfc3d616bd01dabd2c2f8ce19fe84ab7d685766c4b0e83e3461281f6b548"
+        },
+        {
+          "file": "src/assets/suppliers/categories/aviamentos/renda-creme-640.webp",
+          "bytes": 137722,
+          "sha256": "b0c4e8f34ead178d538d5866564368f904536e3aa68ea7fead72fba07523537c"
+        }
+      ]
+    }
+  ],
+  "hero": {
+    "source": "Composição de Costura com Brilho Neon.png",
+    "sourceSha256": "70c3a839292920cee1332abc223aa75a1f29cc01c1027b6ac05c2ecbc1ef08f1",
+    "file": "src/assets/suppliers/categories/aviamentos/aviamentos-hero-premium.webp",
+    "bytes": 279428,
+    "size": [
+      1672,
+      941
+    ],
+    "sha256": "51f25bb92ef955839a9df6eda0c74b000828168fafa7ed0d68092950c8ca9cb4",
+    "originalBytes": 1992449
+  },
+  "associations": [
+    {
+      "id": 406,
+      "name": "ARMARINHOS MALULI",
+      "code": "F256",
+      "key": "linhas-coloridas",
+      "source": "Imagem do ChatGPT 4 de dez. de 2026, 17_02_29-1.png",
+      "basis": "Ilustração da categoria; os campos disponíveis não detalham o catálogo individual."
+    },
+    {
+      "id": 407,
+      "name": "BIJOUTERIAS APARECIDA",
+      "code": "F257",
+      "key": "fitas-cetim",
+      "source": "Imagem do ChatGPT 4 de dez. de 2026, 17_02_36-5.png",
+      "basis": "Ilustração da categoria; os campos disponíveis não detalham o catálogo individual."
+    },
+    {
+      "id": 409,
+      "name": "KWS BORDADOS",
+      "code": "F259",
+      "key": "bastidor-floral",
+      "source": "Imagem do ChatGPT 4 de dez. de 2026, 17_02_31-2.png",
+      "basis": "Referência literal a bordados no nome; não é afirmação de estoque."
+    },
+    {
+      "id": 412,
+      "name": "PINK BIJOUX",
+      "code": "F261",
+      "key": "botoes-coloridos",
+      "source": "Imagem do ChatGPT 4 de dez. de 2026, 17_02_34-4.png",
+      "basis": "Ilustração da categoria; os campos disponíveis não detalham o catálogo individual."
+    },
+    {
+      "id": 413,
+      "name": "REI DO ARMARINHO",
+      "code": "F262",
+      "key": "novelos-agulhas",
+      "source": "Imagem do ChatGPT 4 de dez. de 2026, 17_02_32-3.png",
+      "basis": "Ilustração da categoria; os campos disponíveis não detalham o catálogo individual."
+    },
+    {
+      "id": 415,
+      "name": "VANDIR AVIAMENTOS",
+      "code": "F264",
+      "key": "renda-creme",
+      "source": "Imagem do ChatGPT 4 de dez. de 2026, 17_02_37-6.png",
+      "basis": "Ilustração da categoria; os campos disponíveis não detalham o catálogo individual."
+    }
+  ]
+}

@@ -1,0 +1,174 @@
+[
+  {
+    "source": "Imagem do ChatGPT 3 de dez. de 2026, 12_01_20-1.png",
+    "sha256": "3660ff24dad54d7b0b3387443581df507048edce3b6cb21ec8a10921bc01274b",
+    "output": "bolsa-bege-estruturada",
+    "crop_transparency_only": [
+      0,
+      0,
+      1234,
+      1254
+    ],
+    "dimensions": [
+      1234,
+      1254
+    ]
+  },
+  {
+    "source": "Imagem do ChatGPT 3 de dez. de 2026, 12_01_22-2.png",
+    "sha256": "3c52f0fd154e66094e6fac4f3c956274a666a972918630a491bd0f0ab5e29ed7",
+    "output": "bolsa-preta-corrente",
+    "crop_transparency_only": [
+      0,
+      5,
+      1248,
+      1254
+    ],
+    "dimensions": [
+      1248,
+      1249
+    ]
+  },
+  {
+    "source": "Imagem do ChatGPT 3 de dez. de 2026, 12_01_24-3.png",
+    "sha256": "fb4f4dc54a2388c9fcff269d54ba4ef613084d46b702774208076783c5fa4978",
+    "output": "bolsa-rose-fecho",
+    "crop_transparency_only": [
+      0,
+      0,
+      1244,
+      1254
+    ],
+    "dimensions": [
+      1244,
+      1254
+    ]
+  },
+  {
+    "source": "Imagem do ChatGPT 3 de dez. de 2026, 12_01_26-4.png",
+    "sha256": "2235a3edb30c188c565dfe5a8ab05cfa0aacb0cffd6ae3de7a06dd5414588103",
+    "output": "mochila-verde-oliva",
+    "crop_transparency_only": [
+      0,
+      0,
+      1254,
+      1254
+    ],
+    "dimensions": [
+      1254,
+      1254
+    ]
+  },
+  {
+    "source": "Imagem do ChatGPT 3 de dez. de 2026, 12_01_34-5.png",
+    "sha256": "0a5298ac6ef1bab1af6a006e296e7b90654d4c9a4c8025146fdb802903b95d3f",
+    "output": "mochila-cinza-urbana",
+    "crop_transparency_only": [
+      0,
+      0,
+      1232,
+      1254
+    ],
+    "dimensions": [
+      1232,
+      1254
+    ]
+  },
+  {
+    "source": "Imagem do ChatGPT 3 de dez. de 2026, 12_01_37-6.png",
+    "sha256": "b834730200c1e8ab7ebe3b0bdc6856a6ca737b2a35ad5603fc25e7b55d747277",
+    "output": "mala-azul-marinho",
+    "crop_transparency_only": [
+      0,
+      0,
+      1234,
+      1254
+    ],
+    "dimensions": [
+      1234,
+      1254
+    ]
+  },
+  {
+    "source": "Imagem do ChatGPT 3 de dez. de 2026, 12_01_40-7.png",
+    "sha256": "9d3197be4d9a1989a1c6e876f2072ee030126706cac390ba4b210700ae6e5116",
+    "output": "mala-rose-metalica",
+    "crop_transparency_only": [
+      0,
+      0,
+      1254,
+      1254
+    ],
+    "dimensions": [
+      1254,
+      1254
+    ]
+  },
+  {
+    "source": "Imagem do ChatGPT 3 de dez. de 2026, 12_01_45-8.png",
+    "sha256": "c24fbb18e6d1302933e7270f2b6a4e2ca5f3da14c466b2e301e67947920007c8",
+    "output": "bolsa-esportiva-rose",
+    "crop_transparency_only": [
+      2,
+      37,
+      1250,
+      1254
+    ],
+    "dimensions": [
+      1248,
+      1217
+    ]
+  },
+  {
+    "source": "Imagem do ChatGPT 3 de dez. de 2026, 12_01_48-9.png",
+    "sha256": "b9da65db5d12fe847fe665fe436a9da256d3a648d9bf09cc913e29d09d35bc8c",
+    "output": "pasta-couro-caramelo",
+    "crop_transparency_only": [
+      0,
+      20,
+      1254,
+      1254
+    ],
+    "dimensions": [
+      1254,
+      1234
+    ]
+  },
+  {
+    "source": "Imagem do ChatGPT 3 de dez. de 2026, 12_01_53-10.png",
+    "sha256": "7c9c899d0fffe6f9dcfd9ebc1e3510425e8ea3c1a7ba4809a24205b86ad77739",
+    "output": "bolsa-viagem-bege",
+    "crop_transparency_only": [
+      0,
+      5,
+      1253,
+      1254
+    ],
+    "dimensions": [
+      1253,
+      1249
+    ]
+  },
+  {
+    "source": "Conjunto de Bolsas e Mala Rose Gold.png",
+    "sha256": "be22d611ae8a3a5f878519092ef1e6a2e3a0743818aa98a0fb85d084285cfcd4",
+    "output": "hero-conjunto-bolsas-480/960.webp",
+    "crop_transparency_only": null,
+    "dimensions": [
+      1536,
+      1024
+    ]
+  },
+  {
+    "source": "Conjunto Luxuoso de Malas e Bolsas.png",
+    "sha256": "f787f60ee52af065ec171665201c2a9010ebaa9f35d10778a3024a8fae6f58e2",
+    "output": "conjunto-luxuoso-de-malas-e-bolsas.png",
+    "crop_transparency_only": null,
+    "dimensions": [
+      1448,
+      1086
+    ],
+    "original_bytes_preserved": true,
+    "active_hero": true
+  }
+]

@@ -1,0 +1,1563 @@
+[
+  {
+    "index": 0,
+    "file": "01_bolsa_rosa_estruturada.webp",
+    "size": [
+      1000,
+      1000
+    ],
+    "alpha": [
+      0,
+      255
+    ],
+    "bbox": [
+      31,
+      23,
+      1000,
+      998
+    ],
+    "sha256": "f262803b09e1e1c6a59ffe54f25431d11a80a4ec173e7fff6b2dd46fe43f044e",
+    "archives": [
+      "Imagens tratadas Parte 01.rar"
+    ],
+    "slug": "01-bolsa-rosa-estruturada",
+    "label": "Bolsa rosa estruturada",
+    "kind": "handbag",
+    "color": "pink",
+    "family": "pink-handbag",
+    "outputs": [
+      {
+        "file": "src/assets/suppliers/categories/bolsas/treated/01-bolsa-rosa-estruturada-320.webp",
+        "bytes": 75598,
+        "sha256": "8e55be4749f3347ec8f5e678ae0c88ef60d13240a1d794e4c0a45164fb1db1c0"
+      },
+      {
+        "file": "src/assets/suppliers/categories/bolsas/treated/01-bolsa-rosa-estruturada-640.webp",
+        "bytes": 301754,
+        "sha256": "69a5dfe6fe16f05fa608ce0aa7599684a8eec75ecb5bf892a9f99b863ac07b16"
+      }
+    ]
+  },
+  {
+    "index": 1,
+    "file": "02_mochila_urbana_oliva.webp",
+    "size": [
+      1000,
+      1000
+    ],
+    "alpha": [
+      0,
+      255
+    ],
+    "bbox": [
+      103,
+      33,
+      852,
+      998
+    ],
+    "sha256": "4165c329c54d93e46050e6550a9cff47bdb5bb97d6388c046e692681732b797e",
+    "archives": [
+      "Imagens tratadas Parte 01.rar"
+    ],
+    "slug": "02-mochila-urbana-oliva",
+    "label": "Mochila urbana oliva",
+    "kind": "backpack",
+    "color": "green",
+    "family": "olive-backpack",
+    "outputs": [
+      {
+        "file": "src/assets/suppliers/categories/bolsas/treated/02-mochila-urbana-oliva-320.webp",
+        "bytes": 63790,
+        "sha256": "a7351776b9d5dd5d1521f64bbf658b7d3dd807d581f5f4db7609b69737e36294"
+      },
+      {
+        "file": "src/assets/suppliers/categories/bolsas/treated/02-mochila-urbana-oliva-640.webp",
+        "bytes": 253370,
+        "sha256": "daa50ffc82e1fb48756218f14d141045fc05f3b5f6565e3d643ba40b2f01613e"
+      }
+    ]
+  },
+  {
+    "index": 2,
+    "file": "03_mochila_cinza_marrom.webp",
+    "size": [
+      1000,
+      1000
+    ],
+    "alpha": [
+      0,
+      255
+    ],
+    "bbox": [
+      114,
+      23,
+      858,
+      998
+    ],
+    "sha256": "eb3077fed8f61a1944875559f72303e8c439601b8760953aeba3591ebb8640f7",
+    "archives": [
+      "Imagens tratadas Parte 01.rar"
+    ],
+    "slug": "03-mochila-cinza-marrom",
+    "label": "Mochila cinza e marrom",
+    "kind": "backpack",
+    "color": "black",
+    "family": "dark-backpack",
+    "outputs": [
+      {
+        "file": "src/assets/suppliers/categories/bolsas/treated/03-mochila-cinza-marrom-320.webp",
+        "bytes": 63228,
+        "sha256": "e74d7d56805af56152df5cf37134f913a0f7b8e845b91d135a0ce26c13b92006"
+      },
+      {
+        "file": "src/assets/suppliers/categories/bolsas/treated/03-mochila-cinza-marrom-640.webp",
+        "bytes": 269358,
+        "sha256": "7d39d4e17c1733a413fa543a7fb5b22ab9045fc79d2185e5f93e5f0a65a34d53"
+      }
+    ]
+  },
+  {
+    "index": 3,
+    "file": "04_mala_azul_marinho.webp",
+    "size": [
+      1000,
+      1000
+    ],
+    "alpha": [
+      0,
+      255
+    ],
+    "bbox": [
+      176,
+      28,
+      825,
+      997
+    ],
+    "sha256": "42230dec1b3840f3959860a3bc75fbbea45460a8beedb54d9680072ed7c08c95",
+    "archives": [
+      "Imagens tratadas Parte 01.rar"
+    ],
+    "slug": "04-mala-azul-marinho",
+    "label": "Mala azul-marinho",
+    "kind": "suitcase",
+    "color": "blue",
+    "family": "blue-luggage",
+    "outputs": [
+      {
+        "file": "src/assets/suppliers/categories/bolsas/treated/04-mala-azul-marinho-320.webp",
+        "bytes": 44496,
+        "sha256": "1861a511d7bbb9f2621c30b47c6bc4ed594b04b226ac69b4e60bd51b9c01c277"
+      },
+      {
+        "file": "src/assets/suppliers/categories/bolsas/treated/04-mala-azul-marinho-640.webp",
+        "bytes": 164872,
+        "sha256": "9d3638f16b9ad434cbfb397c935ad315e0a4c4f4d0c4a7d9d148c3c19123f788"
+      }
+    ]
+  },
+  {
+    "index": 4,
+    "file": "05_mala_champagne.webp",
+    "size": [
+      1000,
+      1000
+    ],
+    "alpha": [
+      0,
+      255
+    ],
+    "bbox": [
+      173,
+      25,
+      827,
+      997
+    ],
+    "sha256": "3416540914b8e16820c7826c1cf223f42b4b868fb9a291da7386ec8b7aed2fdd",
+    "archives": [
+      "Imagens tratadas Parte 01.rar"
+    ],
+    "slug": "05-mala-champagne",
+    "label": "Mala champagne",
+    "kind": "suitcase",
+    "color": "beige",
+    "family": "champagne-luggage",
+    "outputs": [
+      {
+        "file": "src/assets/suppliers/categories/bolsas/treated/05-mala-champagne-320.webp",
+        "bytes": 48538,
+        "sha256": "055d03aababead7845cb15557ee4f6c5d4b9847f0ebfb3e4882226fabf95dbb1"
+      },
+      {
+        "file": "src/assets/suppliers/categories/bolsas/treated/05-mala-champagne-640.webp",
+        "bytes": 183120,
+        "sha256": "2608554eb14aacded24715e10ae40d1bf6ca0f87d567751a933f8ebd18e9c995"
+      }
+    ]
+  },
+  {
+    "index": 5,
+    "file": "06_bolsa_esportiva_rosa_claro.webp",
+    "size": [
+      1000,
+      1000
+    ],
+    "alpha": [
+      0,
+      255
+    ],
+    "bbox": [
+      22,
+      160,
+      987,
+      998
+    ],
+    "sha256": "9dbc3a981496d3d53f7b1581c6283bf4c10732f6ab29b1dcd33797096991af32",
+    "archives": [
+      "Imagens tratadas Parte 01.rar"
+    ],
+    "slug": "06-bolsa-esportiva-rosa-claro",
+    "label": "Bolsa esportiva rosa-claro",
+    "kind": "duffel",
+    "color": "pink",
+    "family": "pink-duffel",
+    "outputs": [
+      {
+        "file": "src/assets/suppliers/categories/bolsas/treated/06-bolsa-esportiva-rosa-claro-320.webp",
+        "bytes": 62458,
+        "sha256": "bc543b7e6c36904b13897e5e4072310f514841c2b0f3e66993ac06662db8bbce"
+      },
+      {
+        "file": "src/assets/suppliers/categories/bolsas/treated/06-bolsa-esportiva-rosa-claro-640.webp",
+        "bytes": 238976,
+        "sha256": "03081df747d15b02e72160d5a140838236f98c0740fccfb0e63ef6a453da6e90"
+      }
+    ]
+  },
+  {
+    "index": 6,
+    "file": "07_pasta_executiva_caramelo.webp",
+    "size": [
+      1000,
+      1000
+    ],
+    "alpha": [
+      0,
+      255
+    ],
+    "bbox": [
+      23,
+      48,
+      976,
+      998
+    ],
+    "sha256": "92f88e546b5490595d829eef4b823f69e912d585f8a9591a12130507eaadd3d1",
+    "archives": [
+      "Imagens tratadas Parte 01.rar"
+    ],
+    "slug": "07-pasta-executiva-caramelo",
+    "label": "Pasta executiva caramelo",
+    "kind": "briefcase",
+    "color": "brown",
+    "family": "brown-briefcase",
+    "outputs": [
+      {
+        "file": "src/assets/suppliers/categories/bolsas/treated/07-pasta-executiva-caramelo-320.webp",
+        "bytes": 89980,
+        "sha256": "cf8b6d162948a8c1121aba7dde44619763f490c35d4d65d93538d463eecb4c5e"
+      },
+      {
+        "file": "src/assets/suppliers/categories/bolsas/treated/07-pasta-executiva-caramelo-640.webp",
+        "bytes": 359496,
+        "sha256": "8b27696155257ef3ff9048f8b43b24da33344751f6982ccacd4bd1f0df5ba018"
+      }
+    ]
+  },
+  {
+    "index": 7,
+    "file": "08_bolsa_viagem_creme_caramelo.webp",
+    "size": [
+      1000,
+      1000
+    ],
+    "alpha": [
+      0,
+      255
+    ],
+    "bbox": [
+      0,
+      55,
+      980,
+      998
+    ],
+    "sha256": "07ec3500cc97b8107f45d3abcc58e14559ce6680fbee3b9d6a06abf24e7d4388",
+    "archives": [
+      "Imagens tratadas Parte 01.rar"
+    ],
+    "slug": "08-bolsa-viagem-creme-caramelo",
+    "label": "Bolsa de viagem creme e caramelo",
+    "kind": "duffel",
+    "color": "beige",
+    "family": "beige-duffel",
+    "outputs": [
+      {
+        "file": "src/assets/suppliers/categories/bolsas/treated/08-bolsa-viagem-creme-caramelo-320.webp",
+        "bytes": 86530,
+        "sha256": "cbdcc6de2ec2753068b7285c31eda3c0172659e11152122634e28d44b971915d"
+      },
+      {
+        "file": "src/assets/suppliers/categories/bolsas/treated/08-bolsa-viagem-creme-caramelo-640.webp",
+        "bytes": 346162,
+        "sha256": "677c1a3b10463942be287f2e18be6d64009e7dd589d1f04f20b811fdf6e65b1d"
+      }
+    ]
+  },
+  {
+    "index": 8,
+    "file": "09_bolsa_rosa_matelasse.webp",
+    "size": [
+      1000,
+      1000
+    ],
+    "alpha": [
+      0,
+      255
+    ],
+    "bbox": [
+      0,
+      1,
+      1000,
+      998
+    ],
+    "sha256": "1f8479b3d2dd19f0dfc1a52149ba656bef8c7d0194a77254ec0b6fa0e628ea0a",
+    "archives": [
+      "Imagens tratadas Parte 01.rar"
+    ],
+    "slug": "09-bolsa-rosa-matelasse",
+    "label": "Bolsa rosa matelassê",
+    "kind": "handbag",
+    "color": "pink",
+    "family": "pink-quilted",
+    "outputs": [
+      {
+        "file": "src/assets/suppliers/categories/bolsas/treated/09-bolsa-rosa-matelasse-320.webp",
+        "bytes": 94818,
+        "sha256": "f8eec2f72f941d2c7231babdc6c37bad52b3b73a5b8b9d1795399c67d09c2979"
+      },
+      {
+        "file": "src/assets/suppliers/categories/bolsas/treated/09-bolsa-rosa-matelasse-640.webp",
+        "bytes": 357118,
+        "sha256": "2543ffd1cad865152d9e716f76356505aa12f99a8ca2fbf3ba064a18745bc8cf"
+      }
+    ]
+  },
+  {
+    "index": 9,
+    "file": "10_conjunto_malas_azul.webp",
+    "size": [
+      1000,
+      1000
+    ],
+    "alpha": [
+      0,
+      255
+    ],
+    "bbox": [
+      0,
+      3,
+      1000,
+      998
+    ],
+    "sha256": "7a7dadac4632ab0bfc37be20dc96926be192ca84d3746bfca2642f36e3f219ee",
+    "archives": [
+      "Imagens tratadas Parte 01.rar"
+    ],
+    "slug": "10-conjunto-malas-azul",
+    "label": "Conjunto de malas azul",
+    "kind": "luggage-set",
+    "color": "blue",
+    "family": "blue-luggage",
+    "outputs": [
+      {
+        "file": "src/assets/suppliers/categories/bolsas/treated/10-conjunto-malas-azul-320.webp",
+        "bytes": 86010,
+        "sha256": "df40eceacbad543113625d6627374658e55ce99efebc219321337fa9af290dd2"
+      },
+      {
+        "file": "src/assets/suppliers/categories/bolsas/treated/10-conjunto-malas-azul-640.webp",
+        "bytes": 299440,
+        "sha256": "99fb5d7902196a07ed9c474df17815c37e6168f1aaf84225345279ef13a61255"
+      }
+    ]
+  },
+  {
+    "index": 10,
+    "file": "11_mochila_preta_faixa_caramelo.webp",
+    "size": [
+      1000,
+      1000
+    ],
+    "alpha": [
+      0,
+      255
+    ],
+    "bbox": [
+      84,
+      29,
+      860,
+      998
+    ],
+    "sha256": "634810e3a08d6db90a0e629922f521c3a050bd9979189d85410aa02f5050d523",
+    "archives": [
+      "Imagens tratadas Parte 01.rar"
+    ],
+    "slug": "11-mochila-preta-faixa-caramelo",
+    "label": "Mochila preta com faixa caramelo",
+    "kind": "backpack",
+    "color": "black",
+    "family": "dark-backpack",
+    "outputs": [
+      {
+        "file": "src/assets/suppliers/categories/bolsas/treated/11-mochila-preta-faixa-caramelo-320.webp",
+        "bytes": 64422,
+        "sha256": "fd2b68d1df586ef134d52a5137697431b432b86125b65db64d8dbfe9d8f80a3e"
+      },
+      {
+        "file": "src/assets/suppliers/categories/bolsas/treated/11-mochila-preta-faixa-caramelo-640.webp",
+        "bytes": 260912,
+        "sha256": "39dcbe96b18660429afcec36f19bb03947d753f978630adfde95188491b7569e"
+      }
+    ]
+  },
+  {
+    "index": 11,
+    "file": "12_bolsa_bege_classica.webp",
+    "size": [
+      1000,
+      1000
+    ],
+    "alpha": [
+      0,
+      255
+    ],
+    "bbox": [
+      31,
+      2,
+      975,
+      998
+    ],
+    "sha256": "7e2a5af3f89d23d19d5a92b477a273103e80181c909d5132f479b9d51a311971",
+    "archives": [
+      "Imagens tratadas Parte 01.rar"
+    ],
+    "slug": "12-bolsa-bege-classica",
+    "label": "Bolsa bege clássica",
+    "kind": "handbag",
+    "color": "beige",
+    "family": "beige-handbag",
+    "outputs": [
+      {
+        "file": "src/assets/suppliers/categories/bolsas/treated/12-bolsa-bege-classica-320.webp",
+        "bytes": 61712,
+        "sha256": "a052cbc8da18a64274042631e89f9eb50084ecb3da6d9c7a9e8a9a2c4e0deb77"
+      },
+      {
+        "file": "src/assets/suppliers/categories/bolsas/treated/12-bolsa-bege-classica-640.webp",
+        "bytes": 247384,
+        "sha256": "26bb8e3c526624b5fc0a44f1be0385381e5e6a8174ad5a2a04c893b998a90f72"
+      }
+    ]
+  },
+  {
+    "index": 12,
+    "file": "13_mala_prateada.webp",
+    "size": [
+      1000,
+      1000
+    ],
+    "alpha": [
+      0,
+      255
+    ],
+    "bbox": [
+      177,
+      28,
+      821,
+      996
+    ],
+    "sha256": "8ba0eeadc0396e7baf66c6ba624d9f7b2693a0dedfc2160ea61626d2ab2a4955",
+    "archives": [
+      "Imagens tratadas Parte 01.rar"
+    ],
+    "slug": "13-mala-prateada",
+    "label": "Mala prateada",
+    "kind": "suitcase",
+    "color": "silver",
+    "family": "silver-luggage",
+    "outputs": [
+      {
+        "file": "src/assets/suppliers/categories/bolsas/treated/13-mala-prateada-320.webp",
+        "bytes": 47840,
+        "sha256": "6b6e533c73029f81a1aa657c70f4bc44b23ad8745d3a11009ae6892af6bb51ea"
+      },
+      {
+        "file": "src/assets/suppliers/categories/bolsas/treated/13-mala-prateada-640.webp",
+        "bytes": 173384,
+        "sha256": "e5f94414b2f4e93b6e9427dd6522327268848e1f1fc8d6beb0224f061f657041"
+      }
+    ]
+  },
+  {
+    "index": 13,
+    "file": "14_bolsa_esportiva_pink.webp",
+    "size": [
+      1000,
+      1000
+    ],
+    "alpha": [
+      0,
+      255
+    ],
+    "bbox": [
+      0,
+      129,
+      1000,
+      998
+    ],
+    "sha256": "e6f707fc82381254e17b7484740a635f53ae30881dc9b66ddaca2e5f455b687c",
+    "archives": [
+      "Imagens tratadas Parte 01.rar"
+    ],
+    "slug": "14-bolsa-esportiva-pink",
+    "label": "Bolsa esportiva pink",
+    "kind": "duffel",
+    "color": "pink",
+    "family": "pink-duffel",
+    "outputs": [
+      {
+        "file": "src/assets/suppliers/categories/bolsas/treated/14-bolsa-esportiva-pink-320.webp",
+        "bytes": 82604,
+        "sha256": "836e0ac3fe7d7d9441bd079648403516ade4a183a67bf09394efdb7aba551eb6"
+      },
+      {
+        "file": "src/assets/suppliers/categories/bolsas/treated/14-bolsa-esportiva-pink-640.webp",
+        "bytes": 305742,
+        "sha256": "473c3a07d828279ac65d0d49a2c8b0626e2f67bfa5121a5188ce653725a242c0"
+      }
+    ]
+  },
+  {
+    "index": 14,
+    "file": "15_bolsa_preta_corrente.webp",
+    "size": [
+      1000,
+      1000
+    ],
+    "alpha": [
+      0,
+      255
+    ],
+    "bbox": [
+      0,
+      223,
+      1000,
+      998
+    ],
+    "sha256": "c7ebbce63aa9bd0cff8cca97855e34262cace628cbd3eeb09d2fc63393f599a3",
+    "archives": [
+      "Imagens tratadas Parte 01.rar"
+    ],
+    "slug": "15-bolsa-preta-corrente",
+    "label": "Bolsa preta com corrente",
+    "kind": "handbag",
+    "color": "black",
+    "family": "black-quilted",
+    "outputs": [
+      {
+        "file": "src/assets/suppliers/categories/bolsas/treated/15-bolsa-preta-corrente-320.webp",
+        "bytes": 90436,
+        "sha256": "e4801e7df48fb840112e678bb05e89e0d0b5d480d26619c7afebf81276dfca3d"
+      },
+      {
+        "file": "src/assets/suppliers/categories/bolsas/treated/15-bolsa-preta-corrente-640.webp",
+        "bytes": 353588,
+        "sha256": "a28800019020c52fcf0a1d07bedc47f893f004859c9fc6454fcacbcd4bfe5539"
+      }
+    ]
+  },
+  {
+    "index": 15,
+    "file": "16_mochila_aventureira_oliva.webp",
+    "size": [
+      1000,
+      1000
+    ],
+    "alpha": [
+      0,
+      255
+    ],
+    "bbox": [
+      93,
+      10,
+      865,
+      998
+    ],
+    "sha256": "d942304a4f5fe4936dc208cfbeae4c4f68420bc8aa8aeb6d0dd3268fc212d7d0",
+    "archives": [
+      "Imagens tratadas Parte 01.rar"
+    ],
+    "slug": "16-mochila-aventureira-oliva",
+    "label": "Mochila aventureira oliva",
+    "kind": "backpack",
+    "color": "green",
+    "family": "olive-backpack",
+    "outputs": [
+      {
+        "file": "src/assets/suppliers/categories/bolsas/treated/16-mochila-aventureira-oliva-320.webp",
+        "bytes": 80308,
+        "sha256": "8f2de4790a9072191bbaf6f27f4cb2dac76efc6d66117e5eb00c992e9267f7e6"
+      },
+      {
+        "file": "src/assets/suppliers/categories/bolsas/treated/16-mochila-aventureira-oliva-640.webp",
+        "bytes": 303434,
+        "sha256": "fb5a36e55df265588cdd58437889db38689f7f9945e9cad2cde3122a41043502"
+      }
+    ]
+  },
+  {
+    "index": 16,
+    "file": "17_pasta_executiva_azul.webp",
+    "size": [
+      1000,
+      1000
+    ],
+    "alpha": [
+      0,
+      255
+    ],
+    "bbox": [
+      0,
+      20,
+      1000,
+      998
+    ],
+    "sha256": "78940d6eb929c86b753323bd4597dbefdbfeb4a59ffc308b182ca118eb282309",
+    "archives": [
+      "Imagens tratadas Parte 01.rar"
+    ],
+    "slug": "17-pasta-executiva-azul",
+    "label": "Pasta executiva azul",
+    "kind": "briefcase",
+    "color": "blue",
+    "family": "dark-briefcase",
+    "outputs": [
+      {
+        "file": "src/assets/suppliers/categories/bolsas/treated/17-pasta-executiva-azul-320.webp",
+        "bytes": 77786,
+        "sha256": "43a7c361ea05a19bf9893a894dd48ba574b90b3255ebe4a42c028cc96db30fe3"
+      },
+      {
+        "file": "src/assets/suppliers/categories/bolsas/treated/17-pasta-executiva-azul-640.webp",
+        "bytes": 307976,
+        "sha256": "44ac701fa69231c2da791d5eb3ebffa796cef002864f77d8be4506e30253e127"
+      }
+    ]
+  },
+  {
+    "index": 17,
+    "file": "18_mala_rose_metalica.webp",
+    "size": [
+      1000,
+      1000
+    ],
+    "alpha": [
+      0,
+      255
+    ],
+    "bbox": [
+      134,
+      31,
+      871,
+      997
+    ],
+    "sha256": "8ed0d1f9f6ad95fa8a4dc3793c456eb2f0662862df8db0515aa6a804583b96ca",
+    "archives": [
+      "Imagens tratadasParte 02.rar",
+      "Imagens tratadas Parte 01.rar"
+    ],
+    "slug": "18-mala-rose-metalica",
+    "label": "Mala rosé metálica",
+    "kind": "suitcase",
+    "color": "pink",
+    "family": "rose-luggage",
+    "outputs": [
+      {
+        "file": "src/assets/suppliers/categories/bolsas/treated/18-mala-rose-metalica-320.webp",
+        "bytes": 56090,
+        "sha256": "10bcabc2a59a8674dbe1b2541ff23277dc19e361d6f59b314d58c47851e767a5"
+      },
+      {
+        "file": "src/assets/suppliers/categories/bolsas/treated/18-mala-rose-metalica-640.webp",
+        "bytes": 206076,
+        "sha256": "4dc0471a4b07c9a786c9b2400c3af27c70ba721bb857efc8e04c23d85a5addcd"
+      }
+    ]
+  },
+  {
+    "index": 18,
+    "file": "19_bolsa_rosa_corrente_longa.webp",
+    "size": [
+      1000,
+      1000
+    ],
+    "alpha": [
+      0,
+      255
+    ],
+    "bbox": [
+      0,
+      71,
+      1000,
+      998
+    ],
+    "sha256": "b6841b8625d51dd85a8121b671baf308f730f2d7111762c24435cadbfdf87991",
+    "archives": [
+      "Imagens tratadasParte 02.rar"
+    ],
+    "slug": "19-bolsa-rosa-corrente-longa",
+    "label": "Bolsa rosa com corrente longa",
+    "kind": "handbag",
+    "color": "pink",
+    "family": "pink-quilted",
+    "outputs": [
+      {
+        "file": "src/assets/suppliers/categories/bolsas/treated/19-bolsa-rosa-corrente-longa-320.webp",
+        "bytes": 88670,
+        "sha256": "8909e76fc8aaabd081e557298ff013dcc5fe8ec8e6dd1e2fa4a0da17cf8a178d"
+      },
+      {
+        "file": "src/assets/suppliers/categories/bolsas/treated/19-bolsa-rosa-corrente-longa-640.webp",
+        "bytes": 333966,
+        "sha256": "4746a22828598ce2a173cbea94a22f065bf0561d5cb98d081d65fccc2861fab1"
+      }
+    ]
+  },
+  {
+    "index": 19,
+    "file": "20_bolsa_rosa_duas_alcas.webp",
+    "size": [
+      1000,
+      1000
+    ],
+    "alpha": [
+      0,
+      255
+    ],
+    "bbox": [
+      0,
+      29,
+      1000,
+      998
+    ],
+    "sha256": "be333f63379dad713e3f9385f9cf53fb06ea28ad69c88e9c109a16d0b5eee34d",
+    "archives": [
+      "Imagens tratadasParte 02.rar"
+    ],
+    "slug": "20-bolsa-rosa-duas-alcas",
+    "label": "Bolsa rosa com duas alças",
+    "kind": "handbag",
+    "color": "pink",
+    "family": "pink-quilted",
+    "outputs": [
+      {
+        "file": "src/assets/suppliers/categories/bolsas/treated/20-bolsa-rosa-duas-alcas-320.webp",
+        "bytes": 96832,
+        "sha256": "1c8901cdecd64fae63fa82c0e3ae92d21fb4f23631abc4c86ccc9887df206833"
+      },
+      {
+        "file": "src/assets/suppliers/categories/bolsas/treated/20-bolsa-rosa-duas-alcas-640.webp",
+        "bytes": 367522,
+        "sha256": "625a3c4de389f1670f581157da7b35ced9c6737d671542323da1416b608a9992"
+      }
+    ]
+  },
+  {
+    "index": 20,
+    "file": "22_conjunto_malas_multicolor.webp",
+    "size": [
+      1000,
+      1000
+    ],
+    "alpha": [
+      0,
+      255
+    ],
+    "bbox": [
+      0,
+      108,
+      1000,
+      998
+    ],
+    "sha256": "2d7a4eca9959880bf16d0c8666a16ac286b5cf8050d59bd825f3002855bea471",
+    "archives": [
+      "Imagens tratadasParte 02.rar"
+    ],
+    "slug": "22-conjunto-malas-multicolor",
+    "label": "Conjunto de malas multicolor",
+    "kind": "luggage-set",
+    "color": "mixed",
+    "family": "mixed-luggage",
+    "outputs": [
+      {
+        "file": "src/assets/suppliers/categories/bolsas/treated/22-conjunto-malas-multicolor-320.webp",
+        "bytes": 84072,
+        "sha256": "631f3750e0e77e35c9fad79addceadf9a6334335068d9d9aa2e978f6dda533ea"
+      },
+      {
+        "file": "src/assets/suppliers/categories/bolsas/treated/22-conjunto-malas-multicolor-640.webp",
+        "bytes": 304406,
+        "sha256": "4185c6d94e57c82ea92b98b622ab84709de63742f90a19bc0505c2792dbb08bd"
+      }
+    ]
+  },
+  {
+    "index": 21,
+    "file": "23_conjunto_tres_malas_rose.webp",
+    "size": [
+      1000,
+      1000
+    ],
+    "alpha": [
+      0,
+      255
+    ],
+    "bbox": [
+      0,
+      114,
+      1000,
+      998
+    ],
+    "sha256": "b29edc0e65e0ebeb97800587f65af6cb7793dd586a4b6c359b11cee2e744fe5f",
+    "archives": [
+      "Imagens tratadasParte 02.rar"
+    ],
+    "slug": "23-conjunto-tres-malas-rose",
+    "label": "Conjunto de três malas rosé",
+    "kind": "luggage-set",
+    "color": "pink",
+    "family": "rose-luggage",
+    "outputs": [
+      {
+        "file": "src/assets/suppliers/categories/bolsas/treated/23-conjunto-tres-malas-rose-320.webp",
+        "bytes": 86212,
+        "sha256": "bea5887dc3e30de764f00a3c051ab9de3d7d994682a4a49ba2e2223901e3f803"
+      },
+      {
+        "file": "src/assets/suppliers/categories/bolsas/treated/23-conjunto-tres-malas-rose-640.webp",
+        "bytes": 307036,
+        "sha256": "1b3da4466dbfe6e9cfb744a6f00b0df56a8a1179a44a7f6d455162e673527661"
+      }
+    ]
+  },
+  {
+    "index": 22,
+    "file": "24_conjunto_malas_rose_frasqueira.webp",
+    "size": [
+      1000,
+      1000
+    ],
+    "alpha": [
+      0,
+      255
+    ],
+    "bbox": [
+      0,
+      31,
+      1000,
+      998
+    ],
+    "sha256": "97beeb4e10aa5d1854077118fa7732f5d552aa12af013756da4431cd87eed89b",
+    "archives": [
+      "Imagens tratadasParte 02.rar"
+    ],
+    "slug": "24-conjunto-malas-rose-frasqueira",
+    "label": "Conjunto de malas rosé com frasqueira",
+    "kind": "luggage-set",
+    "color": "pink",
+    "family": "rose-luggage",
+    "outputs": [
+      {
+        "file": "src/assets/suppliers/categories/bolsas/treated/24-conjunto-malas-rose-frasqueira-320.webp",
+        "bytes": 88622,
+        "sha256": "0894ece706d0848a89e7110883153814cd8990612aee7a1887d5370be56d71b7"
+      },
+      {
+        "file": "src/assets/suppliers/categories/bolsas/treated/24-conjunto-malas-rose-frasqueira-640.webp",
+        "bytes": 327728,
+        "sha256": "cfb897f784476106c6a37d2e836affd420a64574c69ac39143181bb8e35bc551"
+      }
+    ]
+  },
+  {
+    "index": 23,
+    "file": "25_conjunto_malas_turquesa.webp",
+    "size": [
+      1000,
+      1000
+    ],
+    "alpha": [
+      0,
+      255
+    ],
+    "bbox": [
+      0,
+      45,
+      1000,
+      997
+    ],
+    "sha256": "2edbac6b67669816d92b5fff3ba990ce7141487adb87c90d765b03e95f63eb9b",
+    "archives": [
+      "Imagens tratadasParte 02.rar"
+    ],
+    "slug": "25-conjunto-malas-turquesa",
+    "label": "Conjunto de malas turquesa",
+    "kind": "luggage-set",
+    "color": "teal",
+    "family": "teal-luggage",
+    "outputs": [
+      {
+        "file": "src/assets/suppliers/categories/bolsas/treated/25-conjunto-malas-turquesa-320.webp",
+        "bytes": 84786,
+        "sha256": "2435a6a3936f2235bba538f1bad9464fff75590f902e30c262a2ca7cb39a80bd"
+      },
+      {
+        "file": "src/assets/suppliers/categories/bolsas/treated/25-conjunto-malas-turquesa-640.webp",
+        "bytes": 309450,
+        "sha256": "837ae0a711c091efc837471ebdc2530c660dd682cc8449e0bc761996a04d5af5"
+      }
+    ]
+  },
+  {
+    "index": 24,
+    "file": "26_bolsa_rosa_corrente_contorno.webp",
+    "size": [
+      1000,
+      1000
+    ],
+    "alpha": [
+      0,
+      255
+    ],
+    "bbox": [
+      47,
+      23,
+      965,
+      998
+    ],
+    "sha256": "66412318906c11ad2b8739e5272f5cc67f2935bb52aff30749cb1e85236f78c2",
+    "archives": [
+      "Imagens tratadasParte 02.rar"
+    ],
+    "slug": "26-bolsa-rosa-corrente-contorno",
+    "label": "Bolsa rosa com corrente no contorno",
+    "kind": "handbag",
+    "color": "pink",
+    "family": "pink-quilted",
+    "outputs": [
+      {
+        "file": "src/assets/suppliers/categories/bolsas/treated/26-bolsa-rosa-corrente-contorno-320.webp",
+        "bytes": 94756,
+        "sha256": "ea5525e4d2ce3884c0d85145c7437e17b094e7f93fd1e6961ba7f7c02c84609d"
+      },
+      {
+        "file": "src/assets/suppliers/categories/bolsas/treated/26-bolsa-rosa-corrente-contorno-640.webp",
+        "bytes": 349746,
+        "sha256": "e8379f2182f7ea33b017459a01bfd73699729afce720d70826449e2bc7eb18c8"
+      }
+    ]
+  },
+  {
+    "index": 25,
+    "file": "27_mala_rose_classica.webp",
+    "size": [
+      1000,
+      1000
+    ],
+    "alpha": [
+      0,
+      255
+    ],
+    "bbox": [
+      181,
+      29,
+      820,
+      997
+    ],
+    "sha256": "43473eb13da08b7d190e15303bc611979e7e1610e061a145a9bacf8acc0cc8e6",
+    "archives": [
+      "Imagens tratadasParte 02.rar"
+    ],
+    "slug": "27-mala-rose-classica",
+    "label": "Mala rosé clássica",
+    "kind": "suitcase",
+    "color": "pink",
+    "family": "rose-luggage",
+    "outputs": [
+      {
+        "file": "src/assets/suppliers/categories/bolsas/treated/27-mala-rose-classica-320.webp",
+        "bytes": 46146,
+        "sha256": "32c595e7ebf3fc5237a6d91c7b33e6a46d87e26441923b55262519beacb082cb"
+      },
+      {
+        "file": "src/assets/suppliers/categories/bolsas/treated/27-mala-rose-classica-640.webp",
+        "bytes": 170108,
+        "sha256": "6aa845d1777d3e27e13ee58316f3bf8c94c34981a66488d8a488179c4c30e8a6"
+      }
+    ]
+  },
+  {
+    "index": 26,
+    "file": "28_mochila_preta_executiva.webp",
+    "size": [
+      1000,
+      1000
+    ],
+    "alpha": [
+      0,
+      255
+    ],
+    "bbox": [
+      125,
+      26,
+      869,
+      998
+    ],
+    "sha256": "ad841653f6c70cda11ae4b30c33490df0f441048a955d43433e04b70d693363d",
+    "archives": [
+      "Imagens tratadasParte 02.rar"
+    ],
+    "slug": "28-mochila-preta-executiva",
+    "label": "Mochila preta executiva",
+    "kind": "backpack",
+    "color": "black",
+    "family": "dark-backpack",
+    "outputs": [
+      {
+        "file": "src/assets/suppliers/categories/bolsas/treated/28-mochila-preta-executiva-320.webp",
+        "bytes": 57684,
+        "sha256": "0b2a550b7d986372be7e252889b965f3fa83e5af32494b5864e29217525b939b"
+      },
+      {
+        "file": "src/assets/suppliers/categories/bolsas/treated/28-mochila-preta-executiva-640.webp",
+        "bytes": 247148,
+        "sha256": "dc3b4c99bfa837891aea0d7ce2953081eec1a146207d4cd2ac693013e80f5007"
+      }
+    ]
+  },
+  {
+    "index": 27,
+    "file": "29_bolsa_bege_estruturada.webp",
+    "size": [
+      1000,
+      1000
+    ],
+    "alpha": [
+      0,
+      255
+    ],
+    "bbox": [
+      11,
+      31,
+      984,
+      998
+    ],
+    "sha256": "1121815929845d05d87ca093fad13b5309d101f75e79c9f3f108f4f46530f2d3",
+    "archives": [
+      "Imagens tratadasParte 02.rar"
+    ],
+    "slug": "29-bolsa-bege-estruturada",
+    "label": "Bolsa bege estruturada",
+    "kind": "handbag",
+    "color": "beige",
+    "family": "beige-handbag",
+    "outputs": [
+      {
+        "file": "src/assets/suppliers/categories/bolsas/treated/29-bolsa-bege-estruturada-320.webp",
+        "bytes": 70874,
+        "sha256": "032d9403b9ee34c7d21739bf1577268fed236e548b41a65ab23380d47f039886"
+      },
+      {
+        "file": "src/assets/suppliers/categories/bolsas/treated/29-bolsa-bege-estruturada-640.webp",
+        "bytes": 281582,
+        "sha256": "93ca094219697be21c2653beff7fe42716cf92301cf628035f843cef7dd1e0e1"
+      }
+    ]
+  },
+  {
+    "index": 28,
+    "file": "30_bolsa_esportiva_rosa_preta.webp",
+    "size": [
+      1000,
+      1000
+    ],
+    "alpha": [
+      0,
+      255
+    ],
+    "bbox": [
+      25,
+      160,
+      977,
+      998
+    ],
+    "sha256": "2a6d3d7de20c4e92b14d5f29febc259f7cd7be0560b1db0a7b6eb63a2f24582e",
+    "archives": [
+      "Imagens tratadasParte 02.rar"
+    ],
+    "slug": "30-bolsa-esportiva-rosa-preta",
+    "label": "Bolsa esportiva rosa e preta",
+    "kind": "duffel",
+    "color": "pink",
+    "family": "pink-duffel",
+    "outputs": [
+      {
+        "file": "src/assets/suppliers/categories/bolsas/treated/30-bolsa-esportiva-rosa-preta-320.webp",
+        "bytes": 73250,
+        "sha256": "02e8fe0f80b4e6b361a333d03f965d0949d97c5f62933471a723e77b3580ce44"
+      },
+      {
+        "file": "src/assets/suppliers/categories/bolsas/treated/30-bolsa-esportiva-rosa-preta-640.webp",
+        "bytes": 273532,
+        "sha256": "ccb7d2f7a17fc8e95e2bb41e078ca6fad318d4243ab29e9bbb2a4e1e32c2eaf0"
+      }
+    ]
+  },
+  {
+    "index": 29,
+    "file": "31_pasta_executiva_preta.webp",
+    "size": [
+      1000,
+      1000
+    ],
+    "alpha": [
+      0,
+      255
+    ],
+    "bbox": [
+      26,
+      43,
+      974,
+      998
+    ],
+    "sha256": "6b233b0ece21302e5d855d6dbdad33e0763ac947236c85fde53356bae252a470",
+    "archives": [
+      "Imagens tratadasParte 02.rar"
+    ],
+    "slug": "31-pasta-executiva-preta",
+    "label": "Pasta executiva preta",
+    "kind": "briefcase",
+    "color": "black",
+    "family": "dark-briefcase",
+    "outputs": [
+      {
+        "file": "src/assets/suppliers/categories/bolsas/treated/31-pasta-executiva-preta-320.webp",
+        "bytes": 72510,
+        "sha256": "0f0c72e5791c1e6528db697282367fe76cf8bf4defca8e33d0fa92fb174a1df9"
+      },
+      {
+        "file": "src/assets/suppliers/categories/bolsas/treated/31-pasta-executiva-preta-640.webp",
+        "bytes": 303268,
+        "sha256": "cae942d1373ce2f0c050abbddf432009064dfc72fd3eb1025a9675abbf908bc0"
+      }
+    ]
+  },
+  {
+    "index": 30,
+    "file": "32_bolsa_tote_bege.webp",
+    "size": [
+      1000,
+      1000
+    ],
+    "alpha": [
+      0,
+      255
+    ],
+    "bbox": [
+      9,
+      24,
+      990,
+      998
+    ],
+    "sha256": "1fc7f20a3b32589ad293d3a612173635cf7c186495ffc10c27a8c443934e131e",
+    "archives": [
+      "Imagens tratadasParte 02.rar"
+    ],
+    "slug": "32-bolsa-tote-bege",
+    "label": "Bolsa tote bege",
+    "kind": "handbag",
+    "color": "beige",
+    "family": "beige-handbag",
+    "outputs": [
+      {
+        "file": "src/assets/suppliers/categories/bolsas/treated/32-bolsa-tote-bege-320.webp",
+        "bytes": 72276,
+        "sha256": "7cc2d571d1b2ebc551bcfe761ea03b823564bf9d5104cc5633c43cbb79bfcc98"
+      },
+      {
+        "file": "src/assets/suppliers/categories/bolsas/treated/32-bolsa-tote-bege-640.webp",
+        "bytes": 294990,
+        "sha256": "88e0fdd7c2d6a7b3a2fe34cea2646edbc2d822ae95bd850fc045fb6512fc7b29"
+      }
+    ]
+  },
+  {
+    "index": 31,
+    "file": "33_bolsa_preta_matelasse.webp",
+    "size": [
+      1000,
+      1000
+    ],
+    "alpha": [
+      0,
+      255
+    ],
+    "bbox": [
+      0,
+      142,
+      988,
+      998
+    ],
+    "sha256": "90a7957cdf6efde5bca03d3114dfe8f8100f8a1cd8aa8a68cc801d1cb9f31139",
+    "archives": [
+      "Imagens tratadasParte 02.rar"
+    ],
+    "slug": "33-bolsa-preta-matelasse",
+    "label": "Bolsa preta matelassê",
+    "kind": "handbag",
+    "color": "black",
+    "family": "black-quilted",
+    "outputs": [
+      {
+        "file": "src/assets/suppliers/categories/bolsas/treated/33-bolsa-preta-matelasse-320.webp",
+        "bytes": 84772,
+        "sha256": "26c90a442bcfed24a2079fc1eade7b1349886dc05685721edb4e054432e73156"
+      },
+      {
+        "file": "src/assets/suppliers/categories/bolsas/treated/33-bolsa-preta-matelasse-640.webp",
+        "bytes": 330916,
+        "sha256": "d93c1a2dd709a9b901b15cdbfd79963f00b7c83f15db0a1c9bf09d4dc9ee0464"
+      }
+    ]
+  },
+  {
+    "index": 32,
+    "file": "34_mochila_escolar_amarela.webp",
+    "size": [
+      1000,
+      1000
+    ],
+    "alpha": [
+      0,
+      255
+    ],
+    "bbox": [
+      59,
+      31,
+      911,
+      998
+    ],
+    "sha256": "bbee998129a232ea2a9ace3e701aa3a1ef2bdf4dae1f0f76f7f26e3207e7944c",
+    "archives": [
+      "Imagens tratadasParte 02.rar"
+    ],
+    "slug": "34-mochila-escolar-amarela",
+    "label": "Mochila escolar amarela",
+    "kind": "school-backpack",
+    "color": "yellow",
+    "family": "school-yellow",
+    "outputs": [
+      {
+        "file": "src/assets/suppliers/categories/bolsas/treated/34-mochila-escolar-amarela-320.webp",
+        "bytes": 84768,
+        "sha256": "352b980fe2a7f95969cdc01cabbb33917f9f4a5da0d5c52d4d581711c6a5de80"
+      },
+      {
+        "file": "src/assets/suppliers/categories/bolsas/treated/34-mochila-escolar-amarela-640.webp",
+        "bytes": 319534,
+        "sha256": "1b0cd4270c1ad85473fe78e7a30b77937521589623a0b215e506150fcf623115"
+      }
+    ]
+  },
+  {
+    "index": 33,
+    "file": "35_mochila_escolar_azul.webp",
+    "size": [
+      1000,
+      1000
+    ],
+    "alpha": [
+      0,
+      255
+    ],
+    "bbox": [
+      46,
+      30,
+      943,
+      998
+    ],
+    "sha256": "305d58fde4cda3fd93704ba69cd7bacdcfe1bdb0ef41e7ebfc7bf3957f7b6fb6",
+    "archives": [
+      "Imagens tratadasParte 02.rar"
+    ],
+    "slug": "35-mochila-escolar-azul",
+    "label": "Mochila escolar azul-marinho",
+    "kind": "school-backpack",
+    "color": "blue",
+    "family": "school-blue",
+    "outputs": [
+      {
+        "file": "src/assets/suppliers/categories/bolsas/treated/35-mochila-escolar-azul-320.webp",
+        "bytes": 81114,
+        "sha256": "9252b21840e84ad56ed89aabe14dbb309ee40726bf94a20a6fbc86dac0b58353"
+      },
+      {
+        "file": "src/assets/suppliers/categories/bolsas/treated/35-mochila-escolar-azul-640.webp",
+        "bytes": 320916,
+        "sha256": "a492e589b740f943dcda3d5754198d78c6dc08f33b7b9285c1cf2b3507a10548"
+      }
+    ]
+  },
+  {
+    "index": 34,
+    "file": "36_mochila_escolar_azul_rosa.webp",
+    "size": [
+      1000,
+      1000
+    ],
+    "alpha": [
+      0,
+      255
+    ],
+    "bbox": [
+      57,
+      9,
+      901,
+      998
+    ],
+    "sha256": "2b60b093ffd03a0aa22a7f994559467f4a1946439e60aee8564227b4d0b9fa38",
+    "archives": [
+      "Imagens tratadasParte 02.rar"
+    ],
+    "slug": "36-mochila-escolar-azul-rosa",
+    "label": "Mochila escolar azul e rosa",
+    "kind": "school-backpack",
+    "color": "blue",
+    "family": "school-blue",
+    "outputs": [
+      {
+        "file": "src/assets/suppliers/categories/bolsas/treated/36-mochila-escolar-azul-rosa-320.webp",
+        "bytes": 89796,
+        "sha256": "410369ffe03c367e25632f953088517d79e19a1c4378f96a13a7168c8ae04f16"
+      },
+      {
+        "file": "src/assets/suppliers/categories/bolsas/treated/36-mochila-escolar-azul-rosa-640.webp",
+        "bytes": 325868,
+        "sha256": "733ed14ed1c7bb562b87ac0dbedad725b8241faff42ac300f70b3c0211e6161c"
+      }
+    ]
+  },
+  {
+    "index": 35,
+    "file": "37_mochila_escolar_oliva.webp",
+    "size": [
+      1000,
+      1000
+    ],
+    "alpha": [
+      0,
+      255
+    ],
+    "bbox": [
+      72,
+      34,
+      920,
+      998
+    ],
+    "sha256": "5aac0d6442c4a52060e36c0cf67fef9c62e6c4096cd625fbc70697ee143426b1",
+    "archives": [
+      "Imagens tratadasParte 02.rar"
+    ],
+    "slug": "37-mochila-escolar-oliva",
+    "label": "Mochila escolar oliva",
+    "kind": "school-backpack",
+    "color": "green",
+    "family": "school-green",
+    "outputs": [
+      {
+        "file": "src/assets/suppliers/categories/bolsas/treated/37-mochila-escolar-oliva-320.webp",
+        "bytes": 77804,
+        "sha256": "56ecc80028efdbd074df06c4f8152f32cafbdad1979ad504e47166112a0aad2f"
+      },
+      {
+        "file": "src/assets/suppliers/categories/bolsas/treated/37-mochila-escolar-oliva-640.webp",
+        "bytes": 302500,
+        "sha256": "98fc58ea6b0ccd8ba0a84323d2ea3618558d825e075e37a751b2fb3332e71322"
+      }
+    ]
+  },
+  {
+    "index": 36,
+    "file": "Bolsa Luxuosa Borgonha com Detalhes Dourados-1.png",
+    "size": [
+      1385,
+      1136
+    ],
+    "alpha": [
+      0,
+      255
+    ],
+    "bbox": [
+      0,
+      45,
+      1363,
+      1136
+    ],
+    "sha256": "d8ad60d56365e9b01ea5f6ae6ad3e6562c9914cc160a266d20eadef712422a4d",
+    "archives": [
+      "Imagens tratadasParte 02.rar"
+    ],
+    "slug": "bolsa-luxuosa-borgonha-com-detalhes-dourados-1",
+    "label": "Bolsa borgonha",
+    "kind": "handbag",
+    "color": "burgundy",
+    "family": "burgundy-handbag",
+    "outputs": [
+      {
+        "file": "src/assets/suppliers/categories/bolsas/treated/bolsa-luxuosa-borgonha-com-detalhes-dourados-1-320.webp",
+        "bytes": 60980,
+        "sha256": "d931865b8fdd1a8b0bb1b5b993da5583c20ccfef3eb1312d3f4e5f298c3c0043"
+      },
+      {
+        "file": "src/assets/suppliers/categories/bolsas/treated/bolsa-luxuosa-borgonha-com-detalhes-dourados-1-640.webp",
+        "bytes": 227688,
+        "sha256": "87a598dd8ca7b4f9478ad95a29ae5c60c4c732837f8482bdbae7c4af24bce097"
+      }
+    ]
+  },
+  {
+    "index": 37,
+    "file": "Bolsa Preta Matelassê com Corrente Dourada-2.png",
+    "size": [
+      1536,
+      1024
+    ],
+    "alpha": [
+      0,
+      254
+    ],
+    "bbox": [
+      0,
+      25,
+      1508,
+      1024
+    ],
+    "sha256": "1d30f9572a9be53973973c2d31e551aafcf05f43218d7b8166bae91f7fd1a3dc",
+    "archives": [
+      "Imagens tratadasParte 02.rar"
+    ],
+    "slug": "bolsa-preta-matelasse-com-corrente-dourada-2",
+    "label": "Bolsa preta matelassê com corrente dourada",
+    "kind": "handbag",
+    "color": "black",
+    "family": "black-quilted",
+    "outputs": [
+      {
+        "file": "src/assets/suppliers/categories/bolsas/treated/bolsa-preta-matelasse-com-corrente-dourada-2-320.webp",
+        "bytes": 45412,
+        "sha256": "e20e3a065de11a3fbcb60adeff5a6f21573103b708c90c5320b328733c7b8e2a"
+      },
+      {
+        "file": "src/assets/suppliers/categories/bolsas/treated/bolsa-preta-matelasse-com-corrente-dourada-2-640.webp",
+        "bytes": 162650,
+        "sha256": "19e3252aa62350793404b3238af6b0011e24aa43cf561f4c9770c4c6a66cad63"
+      }
+    ]
+  },
+  {
+    "index": 38,
+    "file": "Bolsa de Couro Verde Esmeralda Luxuosa-5.png",
+    "size": [
+      1448,
+      1086
+    ],
+    "alpha": [
+      0,
+      255
+    ],
+    "bbox": [
+      0,
+      14,
+      1430,
+      1086
+    ],
+    "sha256": "6468e421e645c121658c411f4f5ba44a99dacf1700deefe21a8cd73c2365b512",
+    "archives": [
+      "Imagens tratadasParte 02.rar"
+    ],
+    "slug": "bolsa-de-couro-verde-esmeralda-luxuosa-5",
+    "label": "Bolsa verde-esmeralda",
+    "kind": "handbag",
+    "color": "green",
+    "family": "green-handbag",
+    "outputs": [
+      {
+        "file": "src/assets/suppliers/categories/bolsas/treated/bolsa-de-couro-verde-esmeralda-luxuosa-5-320.webp",
+        "bytes": 54542,
+        "sha256": "7bfab443450ae45958ae75b43d7eab3b3a5275b9aefea24193144dba3c251b65"
+      },
+      {
+        "file": "src/assets/suppliers/categories/bolsas/treated/bolsa-de-couro-verde-esmeralda-luxuosa-5-640.webp",
+        "bytes": 204474,
+        "sha256": "2abad8c7783631c1568c6790567114e67a4cb475a54fb5d1e47fea8649fc8e01"
+      }
+    ]
+  },
+  {
+    "index": 39,
+    "file": "Bolsa de couro caramelo com detalhes dourados-3 (1).png",
+    "size": [
+      1448,
+      1086
+    ],
+    "alpha": [
+      0,
+      255
+    ],
+    "bbox": [
+      0,
+      15,
+      1368,
+      1086
+    ],
+    "sha256": "4c1c3fae976653b2315af94163fa1188b4f2c837772454049987020d900eeedb",
+    "archives": [
+      "Imagens tratadasParte 02.rar"
+    ],
+    "slug": "bolsa-de-couro-caramelo-com-detalhes-dourados-3-1",
+    "label": "Bolsa caramelo",
+    "kind": "handbag",
+    "color": "brown",
+    "family": "brown-handbag",
+    "outputs": [
+      {
+        "file": "src/assets/suppliers/categories/bolsas/treated/bolsa-de-couro-caramelo-com-detalhes-dourados-3-1-320.webp",
+        "bytes": 59346,
+        "sha256": "ca8f5a6ea37bf52a9fd43bcb3c0308b4d5e173be5e028e3d62f03a106e962d0c"
+      },
+      {
+        "file": "src/assets/suppliers/categories/bolsas/treated/bolsa-de-couro-caramelo-com-detalhes-dourados-3-1-640.webp",
+        "bytes": 228104,
+        "sha256": "c826960e4a8d5ba4235ad00af56e896d280bba3705debac1320ca007232cd1b1"
+      }
+    ]
+  }
+]

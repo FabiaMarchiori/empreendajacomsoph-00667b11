@@ -23,6 +23,15 @@ function toSlug(name: string): string {
     .replace(/\s+/g, "-");
 }
 
+// Temporarily hide only these category listings; supplier records and direct access remain intact.
+// Remove a slug here to restore its category when the catalog grows.
+const temporarilyHiddenCategorySlugs = new Set([
+  "expositores-oculos-e-acessorios",
+  "fantasias-festas",
+  "flores-artificiais",
+  "pedras-naturais",
+]);
+
 export function useSupabaseCategories() {
   const result = useQuery({
     queryKey: ["supabase-categories"],
@@ -58,7 +67,7 @@ export function useSupabaseCategories() {
         count: countMap[cleanCategory(c.categoria)] || 0,
         isNew: isRecent(c.created_at),
         created_at: c.created_at,
-      })) as SupabaseCategory[];
+      })).filter((category) => !temporarilyHiddenCategorySlugs.has(category.slug)) as SupabaseCategory[];
     },
   });
   const data = useRecentRecords(result.data);
