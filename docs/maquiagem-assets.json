@@ -1,0 +1,946 @@
+{
+  "products": [
+    {
+      "key": "batom-rose-espiral",
+      "source": "Imagem do ChatGPT 5 de dez. de 2026, 17_08_44-1.png",
+      "sourceSha256": "a230730a9aece9c34ae87801683e7a4b24aaa6782fb618dadfa4df0b1e5ab299",
+      "sourceSize": [
+        1254,
+        1254
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "variants": [
+        {
+          "file": "batom-rose-espiral-320.webp",
+          "size": [
+            320,
+            320
+          ],
+          "bytes": 12306,
+          "sha256": "9366c04807e408f8dbf6ae30066a10996d764fe9992a23f90f174ab600101fd9"
+        },
+        {
+          "file": "batom-rose-espiral-640.webp",
+          "size": [
+            640,
+            640
+          ],
+          "bytes": 34000,
+          "sha256": "a30333452390d5c785ff69b83be8b43a6edca32d2e7180fca540132ab817242a"
+        }
+      ]
+    },
+    {
+      "key": "batom-liquido",
+      "source": "Imagem do ChatGPT 5 de dez. de 2026, 10_50_35-6.png",
+      "sourceSha256": "7ff024409d22f8f34026317c7cfb9c3c6c384cfa955bc02478e7830e49b12fc0",
+      "sourceSize": [
+        1254,
+        1254
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "variants": [
+        {
+          "file": "batom-liquido-320.webp",
+          "size": [
+            320,
+            320
+          ],
+          "bytes": 14786,
+          "sha256": "9cc5c6716b7e5e55a9807818ff771f6c7e2fdced7b28529780e5a18beb07f516"
+        },
+        {
+          "file": "batom-liquido-640.webp",
+          "size": [
+            640,
+            640
+          ],
+          "bytes": 44764,
+          "sha256": "3401aa789f76916e942de74b3e76ffba93d746ea369df025c499bb753bef2740"
+        }
+      ]
+    },
+    {
+      "key": "batom-preto",
+      "source": "Imagem do ChatGPT 5 de dez. de 2026, 16_52_28-1.png",
+      "sourceSha256": "59feef892ae30f46fc72c050c398e9d1d20b1065fcadc2bc2f93449c74248657",
+      "sourceSize": [
+        1254,
+        1254
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "variants": [
+        {
+          "file": "batom-preto-320.webp",
+          "size": [
+            320,
+            320
+          ],
+          "bytes": 8890,
+          "sha256": "81d4cd2854450142a780bab0fa418a9b9fc32dc007beb42bf04eb1122536fc54"
+        },
+        {
+          "file": "batom-preto-640.webp",
+          "size": [
+            640,
+            640
+          ],
+          "bytes": 23898,
+          "sha256": "e97a1445fae310adaa5b00c9bebc584d2ea641de4b2deaeaaf72b86e443754a6"
+        }
+      ]
+    },
+    {
+      "key": "gloss-coral",
+      "source": "Imagem do ChatGPT 5 de dez. de 2026, 17_08_47-2.png",
+      "sourceSha256": "f7e9dc3c621850852ede81255feea3782164d48a5e25652bc60e20cae09934b3",
+      "sourceSize": [
+        1254,
+        1254
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "variants": [
+        {
+          "file": "gloss-coral-320.webp",
+          "size": [
+            320,
+            320
+          ],
+          "bytes": 8938,
+          "sha256": "e3bca2a5ec646820a0b62b529a1952b26f8455dc07b35dbfc11d307ce31cbef4"
+        },
+        {
+          "file": "gloss-coral-640.webp",
+          "size": [
+            640,
+            640
+          ],
+          "bytes": 29984,
+          "sha256": "fc6a82aca3883c6a9c7d75f49659e2f9dd8542580bfaafde2e8590d8f922dede"
+        }
+      ]
+    },
+    {
+      "key": "base-violeta",
+      "source": "Imagem do ChatGPT 5 de dez. de 2026, 17_08_51-3.png",
+      "sourceSha256": "666ebf0f106e971df54b7cd9e4e096a46f513374379a9eaf8550db60b9595bcf",
+      "sourceSize": [
+        1254,
+        1254
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "variants": [
+        {
+          "file": "base-violeta-320.webp",
+          "size": [
+            320,
+            320
+          ],
+          "bytes": 10524,
+          "sha256": "50a1e85bd1dd7152ecd7a19b125d7f3b20ccd020e31f3ff09fb298c360ea0241"
+        },
+        {
+          "file": "base-violeta-640.webp",
+          "size": [
+            640,
+            640
+          ],
+          "bytes": 27918,
+          "sha256": "8cc979246605aa57d96129b9995e8b1d14c607db285ccf55bc149787ad834186"
+        }
+      ]
+    },
+    {
+      "key": "corretivo-rosa",
+      "source": "Imagem do ChatGPT 5 de dez. de 2026, 17_09_14-10.png",
+      "sourceSha256": "eb6082b1454fc28cd7dc5b24d11007421941ee4343c649153f06ed0c1723b391",
+      "sourceSize": [
+        1254,
+        1254
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "variants": [
+        {
+          "file": "corretivo-rosa-320.webp",
+          "size": [
+            320,
+            320
+          ],
+          "bytes": 13406,
+          "sha256": "d1b33e65d94437a13be8f948de679d07412bbfdd337804ef892b06ec01c2b285"
+        },
+        {
+          "file": "corretivo-rosa-640.webp",
+          "size": [
+            640,
+            640
+          ],
+          "bytes": 39040,
+          "sha256": "79f8cafcf8478414b71b341ba96768303df16bfff496e45e3a426f4a5ec6947f"
+        }
+      ]
+    },
+    {
+      "key": "base-transparente",
+      "source": "Imagem do ChatGPT 5 de dez. de 2026, 10_50_24-2.png",
+      "sourceSha256": "0d1fdabf2aa9411e30ad87d3d3f121c17795a88016dbe350b5f35d73f15ce9d1",
+      "sourceSize": [
+        1254,
+        1254
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "variants": [
+        {
+          "file": "base-transparente-320.webp",
+          "size": [
+            320,
+            320
+          ],
+          "bytes": 10292,
+          "sha256": "7bb8c23e9ccb015f28e13acef8bdf608f6dbad31c96df0c44718e97338f9b990"
+        },
+        {
+          "file": "base-transparente-640.webp",
+          "size": [
+            640,
+            640
+          ],
+          "bytes": 30062,
+          "sha256": "e69cf4e8f17900f74788c90a698d783c289f25e90cc0bf9d0143423fcd73bc3c"
+        }
+      ]
+    },
+    {
+      "key": "corretivo-dourado",
+      "source": "Imagem do ChatGPT 5 de dez. de 2026, 10_50_51-9.png",
+      "sourceSha256": "c6450032af57ff1112a283e0125d74689a8968e7a605148b6664dfd5512710d9",
+      "sourceSize": [
+        1254,
+        1254
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "variants": [
+        {
+          "file": "corretivo-dourado-320.webp",
+          "size": [
+            320,
+            320
+          ],
+          "bytes": 7410,
+          "sha256": "30a6f281c11080e51c4af32f37391c2a214eb4e0a5f91269e97d15d12f831c1a"
+        },
+        {
+          "file": "corretivo-dourado-640.webp",
+          "size": [
+            640,
+            640
+          ],
+          "bytes": 21868,
+          "sha256": "196e17d75f98eebf524ead807019d6cc83827cbffd395b8ddcaafbf993db0830"
+        }
+      ]
+    },
+    {
+      "key": "blush-rosa",
+      "source": "Imagem do ChatGPT 5 de dez. de 2026, 10_50_48-8.png",
+      "sourceSha256": "bb3ba516f23b000ff362a165af644d23620b69a68cc6a2570e22116533e167dc",
+      "sourceSize": [
+        1254,
+        1254
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "variants": [
+        {
+          "file": "blush-rosa-320.webp",
+          "size": [
+            320,
+            320
+          ],
+          "bytes": 29234,
+          "sha256": "11b73957411830e35a3dfcb0c675587ccd815a6374fde717e0bb3f0201d9e22a"
+        },
+        {
+          "file": "blush-rosa-640.webp",
+          "size": [
+            640,
+            640
+          ],
+          "bytes": 102476,
+          "sha256": "df18a0effde4d2b63f9bca4dbd535cdd26fc44256b146fe09c2984f2bec913eb"
+        }
+      ]
+    },
+    {
+      "key": "blush-coral",
+      "source": "Imagem do ChatGPT 5 de dez. de 2026, 17_09_05-6.png",
+      "sourceSha256": "b82ea2b539a03d0b08103d84f61883e61a9ac67193165d796a479f295917fb8f",
+      "sourceSize": [
+        1254,
+        1254
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "variants": [
+        {
+          "file": "blush-coral-320.webp",
+          "size": [
+            320,
+            320
+          ],
+          "bytes": 26984,
+          "sha256": "7e439d8980dedd12f84ecffe576d3b553a34afb7b5d172c36068bdd78b6cc073"
+        },
+        {
+          "file": "blush-coral-640.webp",
+          "size": [
+            640,
+            640
+          ],
+          "bytes": 88426,
+          "sha256": "2ba729ff35d301a44e647880a54676e79de6bc243e663f43023c72f26b8eb3fc"
+        }
+      ]
+    },
+    {
+      "key": "po-compacto",
+      "source": "Imagem do ChatGPT 5 de dez. de 2026, 16_52_45-9.png",
+      "sourceSha256": "f3949f41cea25fe0ad63da33b942c1f923203a3a62e49d5d1f8a8d418f9b5fff",
+      "sourceSize": [
+        1254,
+        1254
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "variants": [
+        {
+          "file": "po-compacto-320.webp",
+          "size": [
+            320,
+            320
+          ],
+          "bytes": 28970,
+          "sha256": "ddc9b8ec6c1b22ececf6acf797853ca4668c05f5b028ce7d8d0113b60d86b758"
+        },
+        {
+          "file": "po-compacto-640.webp",
+          "size": [
+            640,
+            640
+          ],
+          "bytes": 86790,
+          "sha256": "bbf28973fb48beb63543afd0edb9a99e8ffb8703b71122a7d23de6193bf7faab"
+        }
+      ]
+    },
+    {
+      "key": "paleta-rosa",
+      "source": "Imagem do ChatGPT 5 de dez. de 2026, 17_09_08-7.png",
+      "sourceSha256": "ad7523f432e61367703e24f6e50fcd5d91f0020cb1182d28a16e60e8ac020deb",
+      "sourceSize": [
+        1254,
+        1254
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "variants": [
+        {
+          "file": "paleta-rosa-320.webp",
+          "size": [
+            320,
+            320
+          ],
+          "bytes": 31994,
+          "sha256": "90ce2a527570fc6637cb96754fa4e350de19a25746e880234ad3f865f66fa9e1"
+        },
+        {
+          "file": "paleta-rosa-640.webp",
+          "size": [
+            640,
+            640
+          ],
+          "bytes": 121836,
+          "sha256": "ee7c4b64bf622a05df7250d3ce6456d0a3ef6de25b5f42a69cee2353a8ef3ffe"
+        }
+      ]
+    },
+    {
+      "key": "paleta-floral",
+      "source": "Imagem do ChatGPT 5 de dez. de 2026, 10_50_33-5.png",
+      "sourceSha256": "6e194c64d5975d26093b98df9f0ace852ea7ac3067b61a1c27e02bbe1999dc53",
+      "sourceSize": [
+        1254,
+        1254
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "variants": [
+        {
+          "file": "paleta-floral-320.webp",
+          "size": [
+            320,
+            320
+          ],
+          "bytes": 35240,
+          "sha256": "4c1b0c2ce2c6c8c17f4ec170f765770b9a8848a202873f783dfbf2b5ad3a6a69"
+        },
+        {
+          "file": "paleta-floral-640.webp",
+          "size": [
+            640,
+            640
+          ],
+          "bytes": 121760,
+          "sha256": "bdf285c021a27c3f56a3d9d706a91856bf041e85913fb14d270c9c106d342933"
+        }
+      ]
+    },
+    {
+      "key": "pinceis-rosa",
+      "source": "Imagem do ChatGPT 5 de dez. de 2026, 17_08_58-5.png",
+      "sourceSha256": "bfeecb083a60a455ae39fcf13b3cffbf4d960078953d81cee3083242793e9eb1",
+      "sourceSize": [
+        1254,
+        1254
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "variants": [
+        {
+          "file": "pinceis-rosa-320.webp",
+          "size": [
+            320,
+            320
+          ],
+          "bytes": 44736,
+          "sha256": "3665d18c5025b2188e6eb6b951605c626b238c96ab06b57e1269b41ca129a8fd"
+        },
+        {
+          "file": "pinceis-rosa-640.webp",
+          "size": [
+            640,
+            640
+          ],
+          "bytes": 140046,
+          "sha256": "e5e92f216b130ad7dea6ef039c8b51a23104f1bf151ecf5c42361b2a943a59ff"
+        }
+      ]
+    },
+    {
+      "key": "esponja-pink",
+      "source": "Imagem do ChatGPT 5 de dez. de 2026, 17_09_09-8.png",
+      "sourceSha256": "23f918629e135926318d5defb2a65c1f3c6ab9ddf6f68826250e4ac19d30d8e0",
+      "sourceSize": [
+        1254,
+        1254
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "variants": [
+        {
+          "file": "esponja-pink-320.webp",
+          "size": [
+            320,
+            320
+          ],
+          "bytes": 41430,
+          "sha256": "fdc3727caa5da4b3f23add3ad019fe51a760385b8f21fe01cda97c7f3038d69b"
+        },
+        {
+          "file": "esponja-pink-640.webp",
+          "size": [
+            640,
+            640
+          ],
+          "bytes": 165726,
+          "sha256": "c7bf7f35cf6ed9eb3e8e92afdc4db466f4dfa503d4a04b7cec6f60e3b4817ed2"
+        }
+      ]
+    },
+    {
+      "key": "bruma-bicolor",
+      "source": "Imagem do ChatGPT 5 de dez. de 2026, 17_09_12-9.png",
+      "sourceSha256": "0a5798d79b9fac01915d8da8f51d42761e346f3d44e3f976530644601782a491",
+      "sourceSize": [
+        1254,
+        1254
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "variants": [
+        {
+          "file": "bruma-bicolor-320.webp",
+          "size": [
+            320,
+            320
+          ],
+          "bytes": 13282,
+          "sha256": "7008dabc3521aa390c7dd08fcb3fc25425c63e5a47df37c3f5885116a5134bb7"
+        },
+        {
+          "file": "bruma-bicolor-640.webp",
+          "size": [
+            640,
+            640
+          ],
+          "bytes": 38214,
+          "sha256": "aa4c11dc5d21efa8022064d4dc33b4cbf1f7d03d0f52525c7d7d3d656b08d55d"
+        }
+      ]
+    },
+    {
+      "key": "mascara-amarela",
+      "source": "Imagem do ChatGPT 5 de dez. de 2026, 17_08_54-4.png",
+      "sourceSha256": "b7644f1f382dceea129ba721430bc52207f8edaf057bff235df05ea3e59ccbb5",
+      "sourceSize": [
+        1254,
+        1254
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "variants": [
+        {
+          "file": "mascara-amarela-320.webp",
+          "size": [
+            320,
+            320
+          ],
+          "bytes": 18396,
+          "sha256": "694f22fb7fcca08196d5ad1aa06ba5bf5a1be24363450af50b661e4c713b6fbe"
+        },
+        {
+          "file": "mascara-amarela-640.webp",
+          "size": [
+            640,
+            640
+          ],
+          "bytes": 47578,
+          "sha256": "13a5aeebeba480383949202f62bac10d7dfd175274c1b9d1edc88085894d2a42"
+        }
+      ]
+    },
+    {
+      "key": "delineador-gel",
+      "source": "Imagem do ChatGPT 5 de dez. de 2026, 10_50_55-10.png",
+      "sourceSha256": "ba1ab367c57864d01b0b8d021d990d8d9909b00b34906e20e7589a3cf70335bf",
+      "sourceSize": [
+        1254,
+        1254
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "variants": [
+        {
+          "file": "delineador-gel-320.webp",
+          "size": [
+            320,
+            320
+          ],
+          "bytes": 22726,
+          "sha256": "f5b0e3e7063e779031cce4061c8d823e26650e900296ea58d0a4bb327e859f48"
+        },
+        {
+          "file": "delineador-gel-640.webp",
+          "size": [
+            640,
+            640
+          ],
+          "bytes": 68580,
+          "sha256": "7f8be32c287bd561bed6b5b4426f981abc88613ad96f019a2af9c8e0809edf4e"
+        }
+      ]
+    },
+    {
+      "key": "mascara-preta",
+      "source": "Imagem do ChatGPT 5 de dez. de 2026, 10_50_29-4.png",
+      "sourceSha256": "a74a3405a936cc1e1a8b1317c14b50ab2753321d77ad76f5df38b5cfbe2dacf1",
+      "sourceSize": [
+        1254,
+        1254
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "variants": [
+        {
+          "file": "mascara-preta-320.webp",
+          "size": [
+            320,
+            320
+          ],
+          "bytes": 12428,
+          "sha256": "de16fb7f7a13eca9023a8e0c0b98fb5533065cdf2a7225e898c6c01a3fcc0e9d"
+        },
+        {
+          "file": "mascara-preta-640.webp",
+          "size": [
+            640,
+            640
+          ],
+          "bytes": 32126,
+          "sha256": "2569f165a7ed340d44ca572cfec26351059f5fb1b9ab5a19b8b0e6e01b848f66"
+        }
+      ]
+    }
+  ],
+  "excluded": [
+    {
+      "source": "Imagem do ChatGPT 5 de dez. de 2026, 16_52_31-3.png",
+      "reason": "Alternativa visual semelhante; priorizado modelo distinto/colorido para evitar excesso de variantes quase iguais."
+    },
+    {
+      "source": "Imagem do ChatGPT 5 de dez. de 2026, 10_50_39-7.png",
+      "reason": "Alternativa visual semelhante; priorizado modelo distinto/colorido para evitar excesso de variantes quase iguais."
+    },
+    {
+      "source": "Imagem do ChatGPT 5 de dez. de 2026, 16_52_30-2.png",
+      "reason": "Alternativa visual semelhante; priorizado modelo distinto/colorido para evitar excesso de variantes quase iguais."
+    },
+    {
+      "source": "Imagem do ChatGPT 5 de dez. de 2026, 16_52_47-10.png",
+      "reason": "Alternativa visual semelhante; priorizado modelo distinto/colorido para evitar excesso de variantes quase iguais."
+    },
+    {
+      "source": "Imagem do ChatGPT 5 de dez. de 2026, 16_52_42-8.png",
+      "reason": "Alternativa visual semelhante; priorizado modelo distinto/colorido para evitar excesso de variantes quase iguais."
+    },
+    {
+      "source": "02 Página de Maquiagem Premium.png",
+      "reason": "Protótipo completo: somente referência, nunca imagem de fundo."
+    },
+    {
+      "source": "Imagem do ChatGPT 5 de dez. de 2026, 10_50_27-3.png",
+      "reason": "Alternativa visual semelhante; priorizado modelo distinto/colorido para evitar excesso de variantes quase iguais."
+    },
+    {
+      "source": "Imagem do ChatGPT 5 de dez. de 2026, 16_52_33-4.png",
+      "reason": "Alternativa visual semelhante; priorizado modelo distinto/colorido para evitar excesso de variantes quase iguais."
+    },
+    {
+      "source": "Imagem do ChatGPT 5 de dez. de 2026, 10_50_21-1.png",
+      "reason": "Alternativa visual semelhante; priorizado modelo distinto/colorido para evitar excesso de variantes quase iguais."
+    },
+    {
+      "source": "Imagem do ChatGPT 5 de dez. de 2026, 16_52_41-7.png",
+      "reason": "Alternativa visual semelhante; priorizado modelo distinto/colorido para evitar excesso de variantes quase iguais."
+    },
+    {
+      "source": "Imagem do ChatGPT 5 de dez. de 2026, 16_52_35-5.png",
+      "reason": "Alternativa visual semelhante; priorizado modelo distinto/colorido para evitar excesso de variantes quase iguais."
+    },
+    {
+      "source": "Imagem do ChatGPT 5 de dez. de 2026, 16_52_39-6.png",
+      "reason": "Alternativa visual semelhante; priorizado modelo distinto/colorido para evitar excesso de variantes quase iguais."
+    }
+  ],
+  "hero": {
+    "source": "01 Banner de maquiagem rosa e dourada em fundo azul-teal.png",
+    "sourceSha256": "e64cfcc690f3d99c4881f85ab1a422b6705f1f19ecaebf420ba81e91209c572b",
+    "size": [
+      2172,
+      724
+    ],
+    "file": "maquiagem-hero-premium.webp",
+    "bytes": 251050,
+    "sha256": "9d1b034d6dfbcdda5f99d56a85a5bf11e2d39fa58f328c0ddb730eacef25f877"
+  },
+  "associations": [
+    {
+      "id": 158,
+      "name": "AFIFE",
+      "code": "F108",
+      "key": "batom-rose-espiral",
+      "evidence": "Referência comercial cadastrada consultada; imagem genérica de maquiagem sem confirmação de estoque/modelo."
+    },
+    {
+      "id": 154,
+      "name": "ALL WIN IMPORTADORA",
+      "code": "F105",
+      "key": "base-violeta",
+      "evidence": "Referência comercial cadastrada consultada; imagem genérica de maquiagem sem confirmação de estoque/modelo."
+    },
+    {
+      "id": 143,
+      "name": "AMILI MAKEUP",
+      "code": "F094",
+      "key": "blush-rosa",
+      "evidence": "Referência comercial cadastrada consultada; imagem genérica de maquiagem sem confirmação de estoque/modelo."
+    },
+    {
+      "id": 469,
+      "name": "AMILI MAKEUP",
+      "code": "F094",
+      "key": "paleta-floral",
+      "evidence": "Sem referência comercial adicional cadastrada; ilustração genérica da categoria."
+    },
+    {
+      "id": 147,
+      "name": "BALCÃO DE NEGÓCIOS",
+      "code": "F098",
+      "key": "gloss-coral",
+      "evidence": "Referência comercial cadastrada consultada; imagem genérica de maquiagem sem confirmação de estoque/modelo."
+    },
+    {
+      "id": 470,
+      "name": "BLUE MOON",
+      "code": "F317",
+      "key": "corretivo-rosa",
+      "evidence": "Sem referência comercial adicional cadastrada; ilustração genérica da categoria."
+    },
+    {
+      "id": 150,
+      "name": "BOBBI RARA",
+      "code": "F101",
+      "key": "pinceis-rosa",
+      "evidence": "Referência comercial cadastrada consultada; imagem genérica de maquiagem sem confirmação de estoque/modelo."
+    },
+    {
+      "id": 345,
+      "name": "BOBPINK",
+      "code": "F198",
+      "key": "mascara-amarela",
+      "evidence": "Referência comercial cadastrada consultada; imagem genérica de maquiagem sem confirmação de estoque/modelo."
+    },
+    {
+      "id": 153,
+      "name": "BRUNA MAQUIAGEM",
+      "code": "F104",
+      "key": "batom-liquido",
+      "evidence": "Referência comercial cadastrada consultada; imagem genérica de maquiagem sem confirmação de estoque/modelo."
+    },
+    {
+      "id": 149,
+      "name": "BUSCA MAKE",
+      "code": "F100",
+      "key": "base-transparente",
+      "evidence": "Referência comercial cadastrada consultada; imagem genérica de maquiagem sem confirmação de estoque/modelo."
+    },
+    {
+      "id": 144,
+      "name": "CASA DAS MAQUIAGENS",
+      "code": "F095",
+      "key": "blush-coral",
+      "evidence": "Referência comercial cadastrada consultada; imagem genérica de maquiagem sem confirmação de estoque/modelo."
+    },
+    {
+      "id": 155,
+      "name": "CASANOVA",
+      "code": "F013",
+      "key": "bruma-bicolor",
+      "evidence": "Referência comercial cadastrada consultada; imagem genérica de maquiagem sem confirmação de estoque/modelo."
+    },
+    {
+      "id": 142,
+      "name": "CATTLEYA OFFICIAL",
+      "code": "F093",
+      "key": "batom-preto",
+      "evidence": "Referência comercial cadastrada consultada; imagem genérica de maquiagem sem confirmação de estoque/modelo."
+    },
+    {
+      "id": 151,
+      "name": "CELIA & JUNIOR ACESSÓRIOS",
+      "code": "F102",
+      "key": "esponja-pink",
+      "evidence": "Referência comercial cadastrada consultada; imagem genérica de maquiagem sem confirmação de estoque/modelo."
+    },
+    {
+      "id": 471,
+      "name": "CENTURY STAR",
+      "code": "F318",
+      "key": "paleta-rosa",
+      "evidence": "Sem referência comercial adicional cadastrada; ilustração genérica da categoria."
+    },
+    {
+      "id": 257,
+      "name": "CRIAR BELLE MAKE",
+      "code": "F159",
+      "key": "corretivo-dourado",
+      "evidence": "Referência comercial cadastrada consultada; imagem genérica de maquiagem sem confirmação de estoque/modelo."
+    },
+    {
+      "id": 148,
+      "name": "FASHION MAKEUP",
+      "code": "F099",
+      "key": "po-compacto",
+      "evidence": "Referência comercial cadastrada consultada; imagem genérica de maquiagem sem confirmação de estoque/modelo."
+    },
+    {
+      "id": 163,
+      "name": "FRAN MAKEUP COSMÉTICOS",
+      "code": "F113",
+      "key": "delineador-gel",
+      "evidence": "Referência comercial cadastrada consultada; imagem genérica de maquiagem sem confirmação de estoque/modelo."
+    },
+    {
+      "id": 344,
+      "name": "IGOR HUGO MAKEUP",
+      "code": "F197",
+      "key": "mascara-preta",
+      "evidence": "Referência comercial cadastrada consultada; imagem genérica de maquiagem sem confirmação de estoque/modelo."
+    },
+    {
+      "id": 164,
+      "name": "JM COSMÉTICOS",
+      "code": "F114",
+      "key": "batom-rose-espiral",
+      "evidence": "Referência comercial cadastrada consultada; imagem genérica de maquiagem sem confirmação de estoque/modelo."
+    },
+    {
+      "id": 252,
+      "name": "LABRANCHE",
+      "code": "F154",
+      "key": "base-violeta",
+      "evidence": "Referência comercial cadastrada consultada; imagem genérica de maquiagem sem confirmação de estoque/modelo."
+    },
+    {
+      "id": 159,
+      "name": "LANCEL MAQUIAGENS",
+      "code": "F109",
+      "key": "blush-rosa",
+      "evidence": "Referência comercial cadastrada consultada; imagem genérica de maquiagem sem confirmação de estoque/modelo."
+    },
+    {
+      "id": 201,
+      "name": "LEF MAQUIAGENS",
+      "code": "F121",
+      "key": "paleta-floral",
+      "evidence": "Referência comercial cadastrada consultada; imagem genérica de maquiagem sem confirmação de estoque/modelo."
+    },
+    {
+      "id": 152,
+      "name": "LOJA SEVEN COLORS",
+      "code": "F103",
+      "key": "gloss-coral",
+      "evidence": "Referência comercial cadastrada consultada; imagem genérica de maquiagem sem confirmação de estoque/modelo."
+    },
+    {
+      "id": 161,
+      "name": "LUA&NEVE COSMÉTICOS",
+      "code": "F111",
+      "key": "corretivo-rosa",
+      "evidence": "Referência comercial cadastrada consultada; imagem genérica de maquiagem sem confirmação de estoque/modelo."
+    },
+    {
+      "id": 160,
+      "name": "LUCK LAD",
+      "code": "F110",
+      "key": "pinceis-rosa",
+      "evidence": "Referência comercial cadastrada consultada; imagem genérica de maquiagem sem confirmação de estoque/modelo."
+    },
+    {
+      "id": 472,
+      "name": "PARIS MAKEUP",
+      "code": "F319",
+      "key": "mascara-amarela",
+      "evidence": "Sem referência comercial adicional cadastrada; ilustração genérica da categoria."
+    },
+    {
+      "id": 157,
+      "name": "PONTO DA MAQUIAGEM",
+      "code": "F107",
+      "key": "batom-liquido",
+      "evidence": "Referência comercial cadastrada consultada; imagem genérica de maquiagem sem confirmação de estoque/modelo."
+    },
+    {
+      "id": 146,
+      "name": "RÊVE MAKEUP",
+      "code": "F097",
+      "key": "base-transparente",
+      "evidence": "Referência comercial cadastrada consultada; imagem genérica de maquiagem sem confirmação de estoque/modelo."
+    },
+    {
+      "id": 473,
+      "name": "ROSE BIJOUX E MAKE",
+      "code": "F320",
+      "key": "blush-coral",
+      "evidence": "Sem referência comercial adicional cadastrada; ilustração genérica da categoria."
+    },
+    {
+      "id": 145,
+      "name": "SARAH'S BEAUTY",
+      "code": "F096",
+      "key": "bruma-bicolor",
+      "evidence": "Referência comercial cadastrada consultada; imagem genérica de maquiagem sem confirmação de estoque/modelo."
+    },
+    {
+      "id": 210,
+      "name": "SUPER LINDA MAKEUP",
+      "code": "F123",
+      "key": "batom-preto",
+      "evidence": "Referência comercial cadastrada consultada; imagem genérica de maquiagem sem confirmação de estoque/modelo."
+    },
+    {
+      "id": 220,
+      "name": "TOQUE DE PINK",
+      "code": "F131",
+      "key": "esponja-pink",
+      "evidence": "Referência comercial cadastrada consultada; imagem genérica de maquiagem sem confirmação de estoque/modelo."
+    },
+    {
+      "id": 209,
+      "name": "VICENTE MAKEUP",
+      "code": "F122",
+      "key": "paleta-rosa",
+      "evidence": "Referência comercial cadastrada consultada; imagem genérica de maquiagem sem confirmação de estoque/modelo."
+    },
+    {
+      "id": 474,
+      "name": "VIP MAKEUP OFICIAL",
+      "code": "F321",
+      "key": "corretivo-dourado",
+      "evidence": "Sem referência comercial adicional cadastrada; ilustração genérica da categoria."
+    },
+    {
+      "id": 156,
+      "name": "YASMIN E JUH MAKEUP",
+      "code": "F106",
+      "key": "po-compacto",
+      "evidence": "Referência comercial cadastrada consultada; imagem genérica de maquiagem sem confirmação de estoque/modelo."
+    }
+  ]
+}

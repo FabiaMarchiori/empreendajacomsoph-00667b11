@@ -1,3 +1,5 @@
+import maquiagemHero from "@/assets/suppliers/categories/maquiagem/maquiagem-hero-premium.webp";
+import { maquiagemIllustrations, maquiagemApprovedArtwork } from "./maquiagem-assets";
 import garrafasHero from "@/assets/suppliers/categories/garrafas/garrafas-hero-premium.webp";
 import { garrafasIllustrations, garrafasApprovedArtwork } from "./garrafas-assets";
 import gamesHero from "@/assets/suppliers/categories/games/games-hero-premium.webp";
@@ -32,6 +34,12 @@ interface SupplierCategoryPresentation {
   productFit?: { extraHeight: number; bottom: number; captionGap: number };
 }
 const categoryPresentations: Record<string, SupplierCategoryPresentation> = {
+  maquiagem: {
+    illustrations: maquiagemIllustrations, hero: maquiagemHero,
+    title: "Maquiagem", heroSize: [2172, 724], preloadHero: true,
+    approvedArtwork: maquiagemApprovedArtwork,
+    productFit: { extraHeight: 15, bottom: -10, captionGap: 36 },
+  },
   "garrafas-e-marmitas": {
     illustrations: garrafasIllustrations,
     hero: garrafasHero, title: "Garrafas e Marmitas", heroSize: [2172, 724], preloadHero: true,

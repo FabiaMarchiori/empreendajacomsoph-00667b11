@@ -13,6 +13,7 @@ describe('isolated supplier category pilot', () => {
   expect(isSupplierCardPilot('embalagens-personalizadas')).toBe(true);
   expect(isSupplierCardPilot('games-e-eletronicos')).toBe(true);
   expect(isSupplierCardPilot('garrafas-e-marmitas')).toBe(true);
+    expect(isSupplierCardPilot('maquiagem')).toBe(true);
   for(const slug of ['pet-shop','bijuterias-semijoias','bolsas-mochilas-malas','constructor','toString',undefined]) expect(isSupplierCardPilot(slug)).toBe(false);
  });
  it('balances all 40 new images and tones deterministically before filtering', () => {
