@@ -1,3 +1,5 @@
+import gamesHero from "@/assets/suppliers/categories/games/games-hero-premium.webp";
+import { gamesIllustrations, gamesApprovedArtwork } from "./games-assets";
 import embalagensHero from "@/assets/suppliers/categories/embalagens/embalagens-hero-premium.webp";
 import { embalagensIllustrations, embalagensApprovedArtwork } from "./embalagens-assets";
 import cosmeticosHero from "@/assets/suppliers/categories/cosmeticos/cosmeticos-hero-premium.webp";
@@ -28,6 +30,13 @@ interface SupplierCategoryPresentation {
   productFit?: { extraHeight: number; bottom: number; captionGap: number };
 }
 const categoryPresentations: Record<string, SupplierCategoryPresentation> = {
+  "games-e-eletronicos": {
+    illustrations: gamesIllustrations, hero: gamesHero,
+    title: "Games e Eletrônicos", heroSize: [1672, 941], preloadHero: true,
+    heroCopyDesktopShift: -96, heroCopyCompactShift: -72,
+    approvedArtwork: gamesApprovedArtwork,
+    productFit: { extraHeight: 15, bottom: -10, captionGap: 36 },
+  },
   "embalagens-personalizadas": {
     illustrations: embalagensIllustrations, hero: embalagensHero,
     title: "Embalagens Personalizadas", heroSize: [1672, 941], preloadHero: true,

@@ -11,6 +11,7 @@ describe('isolated supplier category pilot', () => {
   expect(isSupplierCardPilot('aviamentos-armarinhos-e-artesanato')).toBe(true);
   expect(isSupplierCardPilot('cosmeticos-e-perfumes')).toBe(true);
   expect(isSupplierCardPilot('embalagens-personalizadas')).toBe(true);
+  expect(isSupplierCardPilot('games-e-eletronicos')).toBe(true);
   for(const slug of ['pet-shop','bijuterias-semijoias','bolsas-mochilas-malas','constructor','toString',undefined]) expect(isSupplierCardPilot(slug)).toBe(false);
  });
  it('balances all 40 new images and tones deterministically before filtering', () => {
