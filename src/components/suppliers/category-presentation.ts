@@ -1,3 +1,5 @@
+import embalagensHero from "@/assets/suppliers/categories/embalagens/embalagens-hero-premium.webp";
+import { embalagensIllustrations, embalagensApprovedArtwork } from "./embalagens-assets";
 import cosmeticosHero from "@/assets/suppliers/categories/cosmeticos/cosmeticos-hero-premium.webp";
 import { cosmeticosIllustrations, cosmeticosApprovedArtwork } from "./cosmeticos-assets";
 import aviamentosHero from "@/assets/suppliers/categories/aviamentos/aviamentos-hero-premium.webp";
@@ -26,6 +28,13 @@ interface SupplierCategoryPresentation {
   productFit?: { extraHeight: number; bottom: number; captionGap: number };
 }
 const categoryPresentations: Record<string, SupplierCategoryPresentation> = {
+  "embalagens-personalizadas": {
+    illustrations: embalagensIllustrations, hero: embalagensHero,
+    title: "Embalagens Personalizadas", heroSize: [1672, 941], preloadHero: true,
+    heroCopyDesktopShift: -96, heroCopyCompactShift: -72,
+    approvedArtwork: embalagensApprovedArtwork,
+    productFit: { extraHeight: 15, bottom: -10, captionGap: 36 },
+  },
   "cosmeticos-e-perfumes": {
     illustrations: cosmeticosIllustrations, hero: cosmeticosHero,
     title: "Cosméticos", heroSize: [2172, 724], preloadHero: true,
