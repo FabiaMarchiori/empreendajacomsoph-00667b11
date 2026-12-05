@@ -1,0 +1,306 @@
+{
+  "products": [
+    {
+      "key": "peruca-afro",
+      "source": "Peruca Afro Cacheada Preta Isolada-1.png",
+      "sourceSha256": "8cf7864ac7c36f579ad450dccdfd8e8e34bc8b90b05fe09eab9b42a6a495fc1c",
+      "size": [
+        1319,
+        1193
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "variants": [
+        {
+          "file": "peruca-afro-320.webp",
+          "size": [
+            320,
+            289
+          ],
+          "bytes": 41482,
+          "sha256": "f98317e4f05301b4ad558c14dd3e458be0476c2420a4ca4e5ba27a23f46c6c2d"
+        },
+        {
+          "file": "peruca-afro-640.webp",
+          "size": [
+            640,
+            579
+          ],
+          "bytes": 139590,
+          "sha256": "28c5c229d89944be277bcd729e5fa7aae69df0a41ee02d4c5fc6b68fdede8cf4"
+        }
+      ]
+    },
+    {
+      "key": "peruca-bob",
+      "source": "Imagem do ChatGPT 5 de dez. de 2026, 18_50_17-4.png",
+      "sourceSha256": "52a4c4de09aa4a2ec777f57a4eb31ba56ce9c2525da846f64b064ced8fd437e0",
+      "size": [
+        1254,
+        1254
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "variants": [
+        {
+          "file": "peruca-bob-320.webp",
+          "size": [
+            320,
+            320
+          ],
+          "bytes": 22274,
+          "sha256": "6b4a8843e93206ac59b0f72d7a4abcf3fffe65ebc7ba93806244687ba54c6655"
+        },
+        {
+          "file": "peruca-bob-640.webp",
+          "size": [
+            640,
+            640
+          ],
+          "bytes": 72744,
+          "sha256": "1833b6a0586e42381a192fcfb118211ae3babcf41a3a1f592601d0ffd054309c"
+        }
+      ]
+    },
+    {
+      "key": "mega-hair-loiro",
+      "source": "Extensão de cabelo loiro ondulado-3.png",
+      "sourceSha256": "1179e2439a415933f1660ff81bb6449af55b091bc1c85f1b224ecba2d87c5140",
+      "size": [
+        1024,
+        1536
+      ],
+      "alphaRange": [
+        0,
+        254
+      ],
+      "variants": [
+        {
+          "file": "mega-hair-loiro-320.webp",
+          "size": [
+            213,
+            320
+          ],
+          "bytes": 27566,
+          "sha256": "b76a9d97043d5eeb7c8f2ec5db563440138ac1f3003313b934edce25566a8f53"
+        },
+        {
+          "file": "mega-hair-loiro-640.webp",
+          "size": [
+            427,
+            640
+          ],
+          "bytes": 92614,
+          "sha256": "a67d9afb519126b317f1ad7a381a24376d5e304d0493dcb79e1d36e9abf68c42"
+        }
+      ]
+    },
+    {
+      "key": "trancas-jumbo",
+      "source": "Trança Jumbo Preta com Argola Dourada-2.png",
+      "sourceSha256": "8066f523bfbd44cb98ff55c20adc203431435ee6f7b0355232fa41a0ad950ad1",
+      "size": [
+        1024,
+        1536
+      ],
+      "alphaRange": [
+        0,
+        254
+      ],
+      "variants": [
+        {
+          "file": "trancas-jumbo-320.webp",
+          "size": [
+            213,
+            320
+          ],
+          "bytes": 21012,
+          "sha256": "fe53645e8c584a6472e4a98d4760ed6cb5cbd14c79a4cf63931cb438a253562d"
+        },
+        {
+          "file": "trancas-jumbo-640.webp",
+          "size": [
+            427,
+            640
+          ],
+          "bytes": 68180,
+          "sha256": "48eaf0fd84f4ca3058975bd4d5898b3cb58141d33676798c5f4da0f9d5e70e74"
+        }
+      ]
+    },
+    {
+      "key": "peruca-preta-ondulada",
+      "source": "Imagem do ChatGPT 5 de dez. de 2026, 18_50_09-1.png",
+      "sourceSha256": "e1ab3bcaa7042555a0d3077c305a8614447e0e89324fed8da39d28c2d2311bae",
+      "size": [
+        1254,
+        1254
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "variants": [
+        {
+          "file": "peruca-preta-ondulada-320.webp",
+          "size": [
+            320,
+            320
+          ],
+          "bytes": 23994,
+          "sha256": "229f87c691c91c6b0abe39b2bab266671ba21373b72c755798b18481044c0dbb"
+        },
+        {
+          "file": "peruca-preta-ondulada-640.webp",
+          "size": [
+            640,
+            640
+          ],
+          "bytes": 88700,
+          "sha256": "e35bd2ecb45eb01cf035c095f7b889b0e54fd03a7ee51614ed625e92d8cdf57e"
+        }
+      ]
+    },
+    {
+      "key": "peruca-cacheada-lace",
+      "source": "Imagem do ChatGPT 5 de dez. de 2026, 18_50_15-3.png",
+      "sourceSha256": "70761324449127ffcb8fc86f08f7b8b2b8c364ff32c65f93b5b8c1ebdec835e2",
+      "size": [
+        1254,
+        1254
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "variants": [
+        {
+          "file": "peruca-cacheada-lace-320.webp",
+          "size": [
+            320,
+            320
+          ],
+          "bytes": 37716,
+          "sha256": "a86bdf7f5351392e072ced6ba56c9cd15d388bb9dad972284d3a4cea37be6765"
+        },
+        {
+          "file": "peruca-cacheada-lace-640.webp",
+          "size": [
+            640,
+            640
+          ],
+          "bytes": 132114,
+          "sha256": "8dc6449543ef0481b61426a8226d1b9996a2901a7fb392f2f89e71b49e8cfb16"
+        }
+      ]
+    },
+    {
+      "key": "aplique-presilhas",
+      "source": "Imagem do ChatGPT 5 de dez. de 2026, 18_50_19-5.png",
+      "sourceSha256": "755f237b06c4bd6e53169f13e6de8c2f0f474d324277f959ecdabefc23aafa7f",
+      "size": [
+        1254,
+        1254
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "variants": [
+        {
+          "file": "aplique-presilhas-320.webp",
+          "size": [
+            320,
+            320
+          ],
+          "bytes": 25900,
+          "sha256": "adcb59bbff5665db1e6241671eb8f805aae3f7d1572b8b761567ba22dab2e2a3"
+        },
+        {
+          "file": "aplique-presilhas-640.webp",
+          "size": [
+            640,
+            640
+          ],
+          "bytes": 100572,
+          "sha256": "d1da9e93a845f0c844c7ab29e46a83931826030c1ac96fc9874b1775a183aea4"
+        }
+      ]
+    }
+  ],
+  "excluded": [
+    {
+      "source": "Imagem do ChatGPT 5 de dez. de 2026, 18_50_13-2.png",
+      "reason": "Fundo cinzento residual visível acima e ao redor da peruca loira; descartada sem recorte agressivo dos fios."
+    },
+    {
+      "source": "Marketplace de Perucas e Cabelos.png",
+      "reason": "Protótipo completo: somente referência."
+    }
+  ],
+  "hero": {
+    "source": "Luxo Capilar em Tons Turquesa.png",
+    "sourceSha256": "1b61cebbdfa1b94a1b42d8ba0c48754a0a9ac0db5d614b18682de3a6db00b106",
+    "size": [
+      1672,
+      941
+    ],
+    "file": "cabelos-hero-premium.webp",
+    "bytes": 266272,
+    "sha256": "1dbaf01dac2545467f6b36bba1b29812b25bc7a11f15198168a49da8ce3da6ac"
+  },
+  "associations": [
+    {
+      "id": 208,
+      "name": "CASANOVA",
+      "code": "F013",
+      "key": "aplique-presilhas"
+    },
+    {
+      "id": 476,
+      "name": "CHARME HAIR",
+      "code": "F323",
+      "key": "peruca-afro"
+    },
+    {
+      "id": 477,
+      "name": "𝐋𝐈𝐋𝐈 𝐇𝐀𝐈𝐑 𝐂𝐀𝐁𝐄𝐋𝐎𝐒",
+      "code": "F324",
+      "key": "peruca-bob"
+    },
+    {
+      "id": 478,
+      "name": "LINDA HAIR SÉ",
+      "code": "F325",
+      "key": "mega-hair-loiro"
+    },
+    {
+      "id": 256,
+      "name": "LIQUIDA LACES BRASIL OFICIAL",
+      "code": "F158",
+      "key": "peruca-cacheada-lace"
+    },
+    {
+      "id": 479,
+      "name": "MUSA HAIR",
+      "code": "F326",
+      "key": "trancas-jumbo"
+    },
+    {
+      "id": 480,
+      "name": "SOL HAIR",
+      "code": "F327",
+      "key": "peruca-preta-ondulada"
+    },
+    {
+      "id": 261,
+      "name": "YELLOW HAIR L LOJA DE CABELOS",
+      "code": "F163",
+      "key": "aplique-presilhas"
+    }
+  ]
+}

@@ -1,3 +1,5 @@
+import cabelosHero from "@/assets/suppliers/categories/cabelos/cabelos-hero-premium.webp";
+import { cabelosIllustrations, cabelosApprovedArtwork } from "./cabelos-assets";
 import capinhasHero from "@/assets/suppliers/categories/capinhas/capinhas-hero-premium.webp";
 import { capinhasIllustrations, capinhasApprovedArtwork } from "./capinhas-assets";
 import papelariaHero from "@/assets/suppliers/categories/papelaria/papelaria-hero-premium.webp";
@@ -38,6 +40,13 @@ interface SupplierCategoryPresentation {
   productFit?: { extraHeight: number; bottom: number; captionGap: number };
 }
 const categoryPresentations: Record<string, SupplierCategoryPresentation> = {
+  "perucas-e-cabelos": {
+    illustrations: cabelosIllustrations, hero: cabelosHero,
+    title: "Perucas e Cabelos", heroSize: [1672, 941], preloadHero: true,
+    heroCopyDesktopShift: -96, heroCopyCompactShift: -72,
+    approvedArtwork: cabelosApprovedArtwork,
+    productFit: { extraHeight: 15, bottom: -10, captionGap: 36 },
+  },
   "peliculas-e-capinhas": {
     illustrations: capinhasIllustrations, hero: capinhasHero,
     title: "Películas e Capinhas", heroSize: [1672, 941], preloadHero: true,
