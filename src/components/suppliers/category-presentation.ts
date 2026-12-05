@@ -1,3 +1,4 @@
+import garrafasHero from "@/assets/suppliers/categories/garrafas/garrafas-hero-premium.webp";
 import { garrafasIllustrations, garrafasApprovedArtwork } from "./garrafas-assets";
 import gamesHero from "@/assets/suppliers/categories/games/games-hero-premium.webp";
 import { gamesIllustrations, gamesApprovedArtwork } from "./games-assets";
@@ -33,8 +34,7 @@ interface SupplierCategoryPresentation {
 const categoryPresentations: Record<string, SupplierCategoryPresentation> = {
   "garrafas-e-marmitas": {
     illustrations: garrafasIllustrations,
-    // Independent Hero is pending; do not substitute the supplied prototype capture.
-    hero: "", title: "Garrafas e Marmitas", heroSize: [1672, 300], preloadHero: false,
+    hero: garrafasHero, title: "Garrafas e Marmitas", heroSize: [2172, 724], preloadHero: true,
     approvedArtwork: garrafasApprovedArtwork,
     productFit: { extraHeight: 15, bottom: -10, captionGap: 36 },
   },

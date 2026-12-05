@@ -1,12 +1,12 @@
-# Garrafas e Marmitas — cards premium e Hero pendente
+# Garrafas e Marmitas — cards premium e Hero fornecida
 
 Rota existente: `/fornecedores/importadoras-25/categoria/garrafas-e-marmitas`.
 
-## Pendência da Hero
+## Hero recebida no complemento
 
-O RAR contém 19 produtos individuais e o arquivo `02 Marketplace Neon de Garrafas e Marmitas.png`, que é uma captura completa de protótipo. Não há uma Hero independente sem textos. Conforme a instrução, o protótipo não foi usado como imagem de fundo, não foi recortado e não foram geradas/combinadas imagens para substituí-lo.
+Aplicada integralmente a imagem independente `Conjunto Kawaii em Brilho Neon.png` (2172 × 724), sem recorte, montagem ou textos incorporados. Mantidos arco, reflexos e superfície originais; textos e contador continuam dinâmicos pelo componente aprovado. A captura do protótipo não foi usada como fundo.
 
-A configuração mantém provisoriamente apenas o título e a contagem em um cabeçalho compacto, sem imagem e sem preload vazio. O componente/CSS compartilhado não foi alterado. A imagem independente é necessária para concluir composição, arco, reflexos e superfície da Hero. Quando recebida, somente a configuração específica e o asset desta categoria precisarão ser atualizados.
+O complemento contém também uma imagem idêntica à marmita aberta já utilizada (SHA-256 conferido), dois kits com resíduos brancos/cinzentos fora das bordas e uma marmita com halo amplo. Estes três novos produtos não foram aplicados nem limpos artificialmente. A Hero está concluída; somente esses produtos adicionais ficam pendentes de arquivos tratados.
 
 ## Associação dos produtos
 
@@ -51,3 +51,7 @@ Quatro arquivos foram descartados pelos halos extensos de origem; não foram lim
 Reutilizados integralmente página, cards, CSS, luz radial, superfície, sombras, cores, aros, tipografia, logos ampliadas no mobile, controles pérola azulada, selos NOVO e responsividade de Aviamentos. Somente registro, imagens, testes e documentação de Garrafas foram adicionados. As seis categorias anteriores ficam intactas. Nenhum registro desta categoria é recente no snapshot: a ausência atual de selos NOVO é resultado da regra existente, sem forçar estados demonstrativos.
 
 As quatro categorias ocultadas permanecem ocultas; 18 continuam visíveis. Nenhum hook ou banco foi alterado. PR36 Draft, sem merge ou produção.
+
+## Complemento recebido
+
+Hero adicional otimizada em WebP sem alterar dimensões/proporção. Mantidas as 15 imagens limpas, quatro reutilizações e associações anteriores; três novos produtos recusados pelos resíduos descritos no manifesto. Nenhuma alteração no CSS ou componente compartilhado.

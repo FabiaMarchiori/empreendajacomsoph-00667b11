@@ -512,8 +512,16 @@
     }
   ],
   "hero": {
-    "status": "pending",
-    "reason": "Nenhuma Hero independente foi anexada; o protótipo não será utilizado como fundo."
+    "status": "supplied",
+    "source": "Conjunto Kawaii em Brilho Neon.png",
+    "sourceSha256": "ccf3f3df9cabad2ed5c0f09e2e7387ccc68f711777c963196c911b8cc0b22725",
+    "size": [
+      2172,
+      724
+    ],
+    "file": "garrafas-hero-premium.webp",
+    "bytes": 141716,
+    "sha256": "cc7070f0beafa329814f6bfe71fbce71401ab857ff0c216f37727aa7677f9c72"
   },
   "excluded": [
     {
@@ -531,6 +539,18 @@
     {
       "source": "Lancheira Bento de Panda Adorável-1.png",
       "reason": "Halo luminoso branco/colorido amplo fora do produto; descartado sem modificar o arquivo."
+    },
+    {
+      "source": "Imagem do ChatGPT 5 de dez. de 2026, 10_11_53-5.png",
+      "reason": "Resíduos brancos/cinzentos fora das bordas do kit azul."
+    },
+    {
+      "source": "Imagem do ChatGPT 5 de dez. de 2026, 10_11_54-6.png",
+      "reason": "Resíduos brancos/cinzentos amplos ao redor do kit rosa."
+    },
+    {
+      "source": "Marmita Infantil Unicórnio Colorida-5.png",
+      "reason": "Halo amplo ao redor de toda a marmita."
     }
   ],
   "associations": [
@@ -648,5 +668,10 @@
       "code": "F014",
       "key": "marmita-batata"
     }
-  ]
+  ],
+  "duplicateResubmission": {
+    "source": "Marmita Unicórnio Pastel com Frutas-6.png",
+    "sha256": "f4befe7e335da1a53eebd4155cfee03891bad5cb9addded6edd4eaf9b76b227c",
+    "alreadyUsedAs": "marmita-unicornio-aberta"
+  }
 }

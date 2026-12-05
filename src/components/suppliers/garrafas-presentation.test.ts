@@ -21,7 +21,7 @@ describe("bottles and lunchboxes share the approved premium cards", () => {
    expect(assigned.get(ordered[i].id)?.illustration?.family).not.toBe(assigned.get(ordered[i-gap].id)?.illustration?.family);
   }
  });
- it("keeps drinkware references and separates unicorn/submarine models without inventing a Hero", () => {
+ it("keeps drinkware references and separates unicorn/submarine models with the supplied independent Hero", () => {
   const assigned=createSupplierPresentations("garrafas-e-marmitas",catalog);
   expect(assigned.get(31)?.illustration?.kind).toBe("cup");
   expect(assigned.get(33)?.illustration?.kind).toBe("cup");
@@ -29,8 +29,9 @@ describe("bottles and lunchboxes share the approved premium cards", () => {
   expect([...assigned.values()].filter(p=>p.illustration?.family==="unicorn")).toHaveLength(4);
   const config=getSupplierCategoryPresentation("garrafas-e-marmitas");
   expect(config.title).toBe("Garrafas e Marmitas");
-  expect(config.hero).toBe("");
-  expect(config.preloadHero).toBe(false);
+  expect(config.hero).toContain("garrafas-hero-premium.webp");
+  expect(config.heroSize).toEqual([2172, 724]);
+  expect(config.preloadHero).toBe(true);
   expect(config.productFit).toEqual(getSupplierCategoryPresentation("aviamentos-armarinhos-e-artesanato").productFit);
  });
  it("keeps approved neighboring color separation in one, two and three columns", () => {
