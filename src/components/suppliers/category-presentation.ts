@@ -1,3 +1,5 @@
+import papelariaHero from "@/assets/suppliers/categories/papelaria/papelaria-hero-premium.webp";
+import { papelariaIllustrations, papelariaApprovedArtwork } from "./papelaria-assets";
 import maquiagemHero from "@/assets/suppliers/categories/maquiagem/maquiagem-hero-premium.webp";
 import { maquiagemIllustrations, maquiagemApprovedArtwork } from "./maquiagem-assets";
 import garrafasHero from "@/assets/suppliers/categories/garrafas/garrafas-hero-premium.webp";
@@ -34,6 +36,12 @@ interface SupplierCategoryPresentation {
   productFit?: { extraHeight: number; bottom: number; captionGap: number };
 }
 const categoryPresentations: Record<string, SupplierCategoryPresentation> = {
+  "papelaria-fofa": {
+    illustrations: papelariaIllustrations, hero: papelariaHero,
+    title: "Papelaria Fofa", heroSize: [2172, 724], preloadHero: true,
+    approvedArtwork: papelariaApprovedArtwork,
+    productFit: { extraHeight: 15, bottom: -10, captionGap: 36 },
+  },
   maquiagem: {
     illustrations: maquiagemIllustrations, hero: maquiagemHero,
     title: "Maquiagem", heroSize: [2172, 724], preloadHero: true,
