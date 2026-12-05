@@ -30,6 +30,8 @@ const temporarilyHiddenCategorySlugs = new Set([
   "fantasias-festas",
   "flores-artificiais",
   "pedras-naturais",
+  "guarda-chuvas-e-sombrinhas",
+  "pet-shop",
 ]);
 
 export function useSupabaseCategories() {
