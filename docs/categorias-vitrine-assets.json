@@ -1,0 +1,499 @@
+{
+  "products": [
+    {
+      "slug": "acessorios-e-lacos",
+      "title": "Acessórios e Laços",
+      "source": "Laço Rosa com Presilhas Douradas e Pérolas-1.png",
+      "sourceSha256": "604bbdbd8c8751361bc24e362756331a7b56a52884913f6251833369bfb782d5",
+      "size": [
+        1536,
+        1024
+      ],
+      "alphaRange": [
+        0,
+        254
+      ],
+      "variants": [
+        {
+          "file": "acessorios-e-lacos-320.webp",
+          "size": [
+            320,
+            213
+          ],
+          "bytes": 29816,
+          "sha256": "7e16c4b2b475ef880cc6a0aa5d154fda65ac2c79b4fd25eecbec74c2413b1c99"
+        },
+        {
+          "file": "acessorios-e-lacos-640.webp",
+          "size": [
+            640,
+            427
+          ],
+          "bytes": 93764,
+          "sha256": "6f4019eeff08eb2a40d45844620c57ea172d3d23fac7b6410a4617a4ae3088fe"
+        }
+      ]
+    },
+    {
+      "slug": "bijouterias-e-semijoias",
+      "title": "Bijouterias e Semijoias",
+      "source": "Joias Douradas com Pérolas e Gemas-3.png",
+      "sourceSha256": "a3c2cb8f990ef84d7de2cef6e55ff5dfd90558d5a5ab786a4127d42dce9e4e20",
+      "size": [
+        1774,
+        887
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "variants": [
+        {
+          "file": "bijouterias-e-semijoias-320.webp",
+          "size": [
+            320,
+            160
+          ],
+          "bytes": 33286,
+          "sha256": "4237625f7bab10d64b043d0ca6a07a1d1429acaa7d9301263f109fef3470373d"
+        },
+        {
+          "file": "bijouterias-e-semijoias-640.webp",
+          "size": [
+            640,
+            320
+          ],
+          "bytes": 102370,
+          "sha256": "f0ae316a168897647beec4fda3c320fcd35e4fd6a7a40c267ea722a9ec4a95ef"
+        }
+      ]
+    },
+    {
+      "slug": "bolsas-mochilas-e-malas",
+      "title": "Bolsas, Mochilas e Malas",
+      "source": "Bolsa Quilted e Mala Rose Gold-2.png",
+      "sourceSha256": "90ec329151620af3e443e7059d57ded9e84da78a5a1913f89dcb239adbe66285",
+      "size": [
+        1536,
+        1024
+      ],
+      "alphaRange": [
+        0,
+        254
+      ],
+      "variants": [
+        {
+          "file": "bolsas-mochilas-e-malas-320.webp",
+          "size": [
+            320,
+            213
+          ],
+          "bytes": 20832,
+          "sha256": "a7a21f4d0f1e88422d1b517e3b4652dda938dd1f2e382685cdad74c2a97d87db"
+        },
+        {
+          "file": "bolsas-mochilas-e-malas-640.webp",
+          "size": [
+            640,
+            427
+          ],
+          "bytes": 63986,
+          "sha256": "9f00dc3317b079386bf83aa5a40730cbb0488774c3e1b2ac3271886cb3c9775b"
+        }
+      ]
+    },
+    {
+      "slug": "cosmeticos-e-perfumes",
+      "title": "Cosméticos e Perfumes",
+      "source": "Trio de Cosméticos em Rosa e Dourado-3.png",
+      "sourceSha256": "91844477f23fd447096a5431127ae31ebbd618d91354f4007bb7ec9e63ebb27b",
+      "size": [
+        1536,
+        1024
+      ],
+      "alphaRange": [
+        0,
+        254
+      ],
+      "variants": [
+        {
+          "file": "cosmeticos-e-perfumes-320.webp",
+          "size": [
+            320,
+            213
+          ],
+          "bytes": 24014,
+          "sha256": "541ea56588c066c767de700c7ab53893e373e7aac10ec6217351d6d2a8a5002a"
+        },
+        {
+          "file": "cosmeticos-e-perfumes-640.webp",
+          "size": [
+            640,
+            427
+          ],
+          "bytes": 71938,
+          "sha256": "b5d0db96d375e4f2821b1e0f3cb3757427ecd67c0ed82c133c8e3c39eb1244eb"
+        }
+      ]
+    },
+    {
+      "slug": "embalagens-personalizadas",
+      "title": "Embalagens Personalizadas",
+      "source": "Sacola e Presente Rosa com Laço Dourado-3.png",
+      "sourceSha256": "3a555fdb90646736bc3ddeba1e0b76ae336b742c09c8056c0ab5dbbc29f83301",
+      "size": [
+        1536,
+        1024
+      ],
+      "alphaRange": [
+        0,
+        254
+      ],
+      "variants": [
+        {
+          "file": "embalagens-personalizadas-320.webp",
+          "size": [
+            320,
+            213
+          ],
+          "bytes": 17750,
+          "sha256": "344251c8e4f11ee102339b1e6fc3b5a38883c4f854c13d96cf936ff5c1bbbd15"
+        },
+        {
+          "file": "embalagens-personalizadas-640.webp",
+          "size": [
+            640,
+            427
+          ],
+          "bytes": 46234,
+          "sha256": "66a6497774328f024feca73b53dd662ac841065c6d125a0c8dcf8ad06b2a1459"
+        }
+      ]
+    },
+    {
+      "slug": "games-e-eletronicos",
+      "title": "Games e Eletrônicos",
+      "source": "Controle e Headset Gamer Brancos-1.png",
+      "sourceSha256": "d2aa702b9214fa68f86fb1d187b71bf046b10e26e0263d71ff0a2f7109efeb14",
+      "size": [
+        1536,
+        1024
+      ],
+      "alphaRange": [
+        0,
+        254
+      ],
+      "variants": [
+        {
+          "file": "games-e-eletronicos-320.webp",
+          "size": [
+            320,
+            213
+          ],
+          "bytes": 22096,
+          "sha256": "afc5d76c691dff6002ffb36cdbff2a7f683362623b21a6a958f7d985bf220323"
+        },
+        {
+          "file": "games-e-eletronicos-640.webp",
+          "size": [
+            640,
+            427
+          ],
+          "bytes": 55980,
+          "sha256": "ad2eb3e13026399158ae159af3b7f7d2e50914702deaa6ad4bc540a494c17d50"
+        }
+      ]
+    },
+    {
+      "slug": "garrafas-e-marmitas",
+      "title": "Garrafas e Marmitas",
+      "source": "Imagem do ChatGPT 6 de dez. de 2026, 12_01_03-8.png",
+      "sourceSha256": "18e3780fe4272cc1cb936039b024840a2727dc34edf74a66c3fffd608a787092",
+      "size": [
+        1254,
+        1254
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "variants": [
+        {
+          "file": "garrafas-e-marmitas-320.webp",
+          "size": [
+            320,
+            320
+          ],
+          "bytes": 21384,
+          "sha256": "64a04957d6699b8af0c6e1ea0665794accac424e59580365c52cd7d846571e2c"
+        },
+        {
+          "file": "garrafas-e-marmitas-640.webp",
+          "size": [
+            640,
+            640
+          ],
+          "bytes": 56300,
+          "sha256": "abeb2f87d1fad86f85b0ca102be353a441d11b18c0ea3299801527ac23f7888c"
+        }
+      ]
+    },
+    {
+      "slug": "maquiagem",
+      "title": "Maquiagem",
+      "source": "Kit de Maquiagem em Tons Rosados-3.png",
+      "sourceSha256": "f88587106efdee41fe284c3c3b6b79482227e1b07d17997ca72598ce2b3910d6",
+      "size": [
+        1536,
+        1024
+      ],
+      "alphaRange": [
+        0,
+        254
+      ],
+      "variants": [
+        {
+          "file": "maquiagem-320.webp",
+          "size": [
+            320,
+            213
+          ],
+          "bytes": 25604,
+          "sha256": "67de20384ab332fecb700390c968b19cc82790645c67f78657ec90b8d29b985d"
+        },
+        {
+          "file": "maquiagem-640.webp",
+          "size": [
+            640,
+            427
+          ],
+          "bytes": 80634,
+          "sha256": "dc33127056a642f0ef1d220a24cdb2e5019c115459882a1467c0cc5decc26ed1"
+        }
+      ]
+    },
+    {
+      "slug": "papelaria-fofa",
+      "title": "Papelaria Fofa",
+      "source": "Caderno Rosa e Canetas Fofas-1.png",
+      "sourceSha256": "d880116d805eb356e60ef5e52a8dbd8d8b4c2e32a7593ed1c829d1e8b42713c5",
+      "size": [
+        1536,
+        1024
+      ],
+      "alphaRange": [
+        0,
+        254
+      ],
+      "variants": [
+        {
+          "file": "papelaria-fofa-320.webp",
+          "size": [
+            320,
+            213
+          ],
+          "bytes": 40776,
+          "sha256": "7aab742c52b0dea5133dc3b51adb3c5c5ff04bef277d0faf622a70240f4450f1"
+        },
+        {
+          "file": "papelaria-fofa-640.webp",
+          "size": [
+            640,
+            427
+          ],
+          "bytes": 120664,
+          "sha256": "ef6fb42f64322c9805ee5891cfe671b33eb8661ba44e8b015c741c5fa4267611"
+        }
+      ]
+    },
+    {
+      "slug": "peliculas-e-capinhas",
+      "title": "Películas e Capinhas",
+      "source": "Capinha Rosa com Coração de Glitter-2.png",
+      "sourceSha256": "60fa61e3431f894196df37b07254972b11a7b3c6310b6591a48f057b8d54c0ca",
+      "size": [
+        1536,
+        1024
+      ],
+      "alphaRange": [
+        0,
+        254
+      ],
+      "variants": [
+        {
+          "file": "peliculas-e-capinhas-320.webp",
+          "size": [
+            320,
+            213
+          ],
+          "bytes": 27224,
+          "sha256": "642b79a87b1ae5c42fe11885496baed73ff5453dd44289566eeb3c6a8db09a3c"
+        },
+        {
+          "file": "peliculas-e-capinhas-640.webp",
+          "size": [
+            640,
+            427
+          ],
+          "bytes": 87984,
+          "sha256": "3e3091e4ae37358fa76d3b3a5d7b7773ccc459a1f302c41bfc333a7c8e7f217f"
+        }
+      ]
+    },
+    {
+      "slug": "perucas-e-cabelos",
+      "title": "Perucas e Cabelos",
+      "source": "Peruca Ombré com Extensões Onduladas-3.png",
+      "sourceSha256": "6d44ef79703d00292a75aaca55d3e96a2a8ad51537f5bf674382060e19b4f6bf",
+      "size": [
+        1536,
+        1024
+      ],
+      "alphaRange": [
+        0,
+        254
+      ],
+      "variants": [
+        {
+          "file": "perucas-e-cabelos-320.webp",
+          "size": [
+            320,
+            213
+          ],
+          "bytes": 28108,
+          "sha256": "362d7ed82505480f69b713322160b47d1e3a44a9a2c3dbe96489e64d86e640af"
+        },
+        {
+          "file": "perucas-e-cabelos-640.webp",
+          "size": [
+            640,
+            427
+          ],
+          "bytes": 93256,
+          "sha256": "41967f13c41cfb29a7210450a0392f0d69add427ebfd8693d865f9e27df92480"
+        }
+      ]
+    },
+    {
+      "slug": "presentes-e-pelucias",
+      "title": "Presentes e Pelúcias",
+      "source": "Urso de Pelúcia com Presente e Coração Rosa-1.png",
+      "sourceSha256": "d31d65a28eb580c12976e390f7d713ca45adc917c6090aff97337fc79a97e6dd",
+      "size": [
+        1536,
+        1024
+      ],
+      "alphaRange": [
+        0,
+        254
+      ],
+      "variants": [
+        {
+          "file": "presentes-e-pelucias-320.webp",
+          "size": [
+            320,
+            213
+          ],
+          "bytes": 26042,
+          "sha256": "407179bf355d9836b69420ff19debcbebad80f0612b7dd665f0d5e6455d39ad3"
+        },
+        {
+          "file": "presentes-e-pelucias-640.webp",
+          "size": [
+            640,
+            427
+          ],
+          "bytes": 80152,
+          "sha256": "f6ed714a64b2c65ce8f8a18854992ae26fe264d9af14f7a0985378713cd9078e"
+        }
+      ]
+    },
+    {
+      "slug": "unhas-e-cilios",
+      "title": "Unhas e Cílios",
+      "source": "Conjunto de Cílios e Glitter Rosa-2.png",
+      "sourceSha256": "848917ce8bd46cb21f7e955f0da3163a405cec0d8754da272ae5a3a46bb79008",
+      "size": [
+        1536,
+        1024
+      ],
+      "alphaRange": [
+        0,
+        254
+      ],
+      "variants": [
+        {
+          "file": "unhas-e-cilios-320.webp",
+          "size": [
+            320,
+            213
+          ],
+          "bytes": 22102,
+          "sha256": "15d8574b019982f95b31f4ad6ef57352cf02495992801db44542e724d3822a72"
+        },
+        {
+          "file": "unhas-e-cilios-640.webp",
+          "size": [
+            640,
+            427
+          ],
+          "bytes": 66570,
+          "sha256": "fae9e828a10d33c06cfed1a5a3fe4644742ab79dce9693e4f728621fbafa74c2"
+        }
+      ]
+    },
+    {
+      "slug": "utilidades-domesticas",
+      "title": "Utilidades Domésticas",
+      "source": "Conjunto de Cozinha Rosa com Potes e Utensílios-3.png",
+      "sourceSha256": "2b11303af1baf277acd3a20e657a4e620d9d7660ca6f08fd8ea5a082037bd855",
+      "size": [
+        1536,
+        1024
+      ],
+      "alphaRange": [
+        0,
+        254
+      ],
+      "variants": [
+        {
+          "file": "utilidades-domesticas-320.webp",
+          "size": [
+            320,
+            213
+          ],
+          "bytes": 30490,
+          "sha256": "0b244b3707bed5bf7080d399f05704ad16e15264cbef4689da7fcb21cd89f40a"
+        },
+        {
+          "file": "utilidades-domesticas-640.webp",
+          "size": [
+            640,
+            427
+          ],
+          "bytes": 87178,
+          "sha256": "6fb798761c546b48fd3ef6e84e5f6bdcff716a58a1e73167577be1ee84bfaa55"
+        }
+      ]
+    }
+  ],
+  "missing": [
+    {
+      "slug": "aviamentos-armarinhos-e-artesanato",
+      "title": "Aviamentos, Armarinhos e Artesanato",
+      "reason": "Composição de linhas, tesoura e fita métrica não consta no RAR. Card preservado sem ilustração; nenhum ícone antigo usado."
+    }
+  ],
+  "reference": "01 Categorias de Importadoras  Oficial.png",
+  "hero": {
+    "source": "03 Sacolas e Presente em Neon.png",
+    "sourceSha256": "abf97f0df1d85770b5476f2c99fee754380464baa45d7599e4f73de2541c5075",
+    "size": [
+      2172,
+      724
+    ],
+    "file": "categorias-hero.webp",
+    "bytes": 139832,
+    "sha256": "5d62f82c632fcbccf5cc76b64bc02ff487edc1b5d2ceddb8a4f9b49a625d4cc8"
+  }
+}
