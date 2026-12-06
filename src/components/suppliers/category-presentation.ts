@@ -1,3 +1,5 @@
+import presentesHero from "@/assets/suppliers/categories/presentes/presentes-hero-premium.webp";
+import { presentesIllustrations, presentesApprovedArtwork } from "./presentes-assets";
 import utilidadesHero from "@/assets/suppliers/categories/utilidades/utilidades-hero-premium.webp";
 import { utilidadesIllustrations, utilidadesApprovedArtwork } from "./utilidades-assets";
 import unhasHero from "@/assets/suppliers/categories/unhas/unhas-hero-premium.webp";
@@ -44,6 +46,12 @@ interface SupplierCategoryPresentation {
   productFit?: { extraHeight: number; bottom: number; captionGap: number };
 }
 const categoryPresentations: Record<string, SupplierCategoryPresentation> = {
+  "presentes-e-pelucias": {
+    illustrations: presentesIllustrations, hero: presentesHero,
+    title: "Presentes e Pelúcias", heroSize: [2172, 724], preloadHero: true,
+    approvedArtwork: presentesApprovedArtwork,
+    productFit: { extraHeight: 15, bottom: -10, captionGap: 36 },
+  },
   "utilidades-domesticas": {
     illustrations: utilidadesIllustrations, hero: utilidadesHero,
     title: "Utilidades Domésticas", heroSize: [2172, 724], preloadHero: true,
