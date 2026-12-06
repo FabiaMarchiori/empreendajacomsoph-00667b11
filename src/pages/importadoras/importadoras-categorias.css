@@ -399,3 +399,11 @@
 .importadoras-categories.importadoras-categories--showcase .importadoras-categories-state[role="status"] {
   min-height: calc(100svh - 220px);
 }
+@container importadoras-categories (max-width:700px) {
+  @media(min-width:768px) {
+    .importadoras-categories.importadoras-categories--showcase .importadoras-categories-heading p {
+      max-width: 200px;
+      font-size: 14px;
+    }
+  }
+}
