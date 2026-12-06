@@ -2,37 +2,43 @@ import { SupplierNews } from "@/components/importadoras/SupplierNews";
 import "@/styles/header-artwork.css";
 import { motion } from "framer-motion";
 import { ArrowRight, Store, LayoutGrid, Bookmark } from "lucide-react";
-import { ImportadorasArtwork } from "@/components/importadoras/ImportadorasArtwork";
+import { hubPremiumArtwork } from "@/components/importadoras/importadoras-hub-premium-assets";
+import "./importadoras-hub-premium.css";
 import "@/components/importadoras/importadoras-hub.css";
 import { useNavigate } from "react-router-dom";
 import { useSupabaseCategories } from "@/hooks/useSupabaseCategories";
 import { useSupabaseSuppliers } from "@/hooks/useSupabaseSuppliers";
 import { useSupabaseFavorites } from "@/hooks/useSupabaseFavorites";
 
+function HubArtwork({ kind, stat = false }: { kind: Exclude<keyof typeof hubPremiumArtwork, "hero">; stat?: boolean }) {
+  const art = hubPremiumArtwork[kind];
+  return <img src={art.src} srcSet={art.srcSet} sizes={stat ? "(max-width:767px) 64px, 100px" : "(max-width:767px) 120px, 170px"} width={art.width} height={art.height} alt="" loading={stat ? "eager" : "lazy"} decoding="async" draggable={false} />;
+}
+
 const navCards = [
   {
-    icon: <ImportadorasArtwork kind="explore" />,
+    icon: <HubArtwork kind="explore" />,
     title: "Explorar Categorias",
     desc: "Navegue por nichos de produtos e descubra oportunidades",
     route: "/fornecedores/importadoras-25/categorias",
     accent: true,
   },
   {
-    icon: <ImportadorasArtwork kind="search" />,
+    icon: <HubArtwork kind="search" />,
     title: "Buscar Importadoras",
     desc: "Encontre pelo nome e acesse contato direto",
     route: "/fornecedores/importadoras-25/busca",
     accent: false,
   },
   {
-    icon: <ImportadorasArtwork kind="favorites" />,
+    icon: <HubArtwork kind="favorites" />,
     title: "Meus Favoritos",
     desc: "Acesse rapidamente as importadoras que você salvou",
     route: "/fornecedores/importadoras-25/favoritos",
     accent: false,
   },
   {
-    icon: <ImportadorasArtwork kind="back" />,
+    icon: <HubArtwork kind="back" />,
     title: "Voltar para Central",
     desc: "Retorne à Central de Fornecedores",
     route: "/fornecedores",
@@ -72,22 +78,22 @@ export default function ImportadorasHub() {
     {
       label: "Categorias",
       value: catCount,
-      icon: <ImportadorasArtwork kind="categories" />,
+      icon: <HubArtwork kind="categories" stat />,
     },
     {
       label: "Importadoras",
       value: supCount,
-      icon: <ImportadorasArtwork kind="stores" />,
+      icon: <HubArtwork kind="stores" stat />,
     },
     {
       label: "Favoritos salvos",
       value: favCount,
-      icon: <ImportadorasArtwork kind="heart" />,
+      icon: <HubArtwork kind="saved" stat />,
     },
   ];
 
   return (
-    <div className="importadoras-hub">
+    <div className="importadoras-hub importadoras-hub--premium">
       <motion.header
         initial={{ opacity: 0, y: 8 }}
         animate={{ opacity: 1, y: 0 }}
@@ -99,8 +105,8 @@ export default function ImportadorasHub() {
             Importadoras <span>25 de Março</span>
           </h1>
         </div>
-        <div className="importadoras-hub-header-art">
-          <ImportadorasArtwork kind="header" />
+        <div className="importadoras-hub-hero" aria-hidden="true">
+          <img src={hubPremiumArtwork.hero.src} width={hubPremiumArtwork.hero.width} height={hubPremiumArtwork.hero.height} alt="" decoding="async" draggable={false} />
         </div>
         <p className="importadoras-hub-description">
           Sua central completa de importadoras do maior polo Comercial do

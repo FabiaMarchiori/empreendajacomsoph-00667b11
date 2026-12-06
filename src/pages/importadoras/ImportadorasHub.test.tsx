@@ -120,4 +120,18 @@ describe("Importadoras 25 de Março", () => {
         .querySelectorAll("button"),
     ).toHaveLength(4);
   });
+  it("usa as imagens individuais aprovadas sem substituir os indicadores por SVG", () => {
+    setup();
+    const stats = document.querySelectorAll<HTMLImageElement>(".importadoras-hub-stat-art img");
+    expect(stats).toHaveLength(3);
+    expect([...stats].map(image => image.getAttribute("src"))).toEqual([
+      expect.stringContaining("hub-premium/categories-320.webp"),
+      expect.stringContaining("hub-premium/stores-320.webp"),
+      expect.stringContaining("hub-premium/saved-320.webp"),
+    ]);
+    expect(document.querySelectorAll(".importadoras-hub-stat-art svg")).toHaveLength(0);
+    expect(document.querySelectorAll(".importadoras-hub-card-art img")).toHaveLength(4);
+    expect(document.querySelector(".importadoras-hub-hero img")).toHaveAttribute("src", expect.stringContaining("hub-premium/hero.webp"));
+  });
+
 });
