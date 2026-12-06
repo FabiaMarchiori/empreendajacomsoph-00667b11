@@ -1,0 +1,765 @@
+{
+  "products": [
+    {
+      "key": "lapiseira-gatinho",
+      "source": "Lápis Mecânico Kawaii com Gatinho e Pingente de Patinha-5.png",
+      "sourceSha256": "f9eeb1ddf26fcc273ad826cf0be2caef0e7d9fb608628a734affe89a95404a92",
+      "size": [
+        1199,
+        1312
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "variants": [
+        {
+          "file": "lapiseira-gatinho-320.webp",
+          "size": [
+            292,
+            320
+          ],
+          "bytes": 15000,
+          "sha256": "8d9d2b200e92611da386fcfd8fbf0ac5864b12c2bb513265a793d6acb3da9315"
+        },
+        {
+          "file": "lapiseira-gatinho-640.webp",
+          "size": [
+            585,
+            640
+          ],
+          "bytes": 37978,
+          "sha256": "654eff1bdedfe53498b5e896492cbb4a2754f49ef62515837af2fcfa4cbba534"
+        }
+      ]
+    },
+    {
+      "key": "porta-foto-verde",
+      "source": "Imagem do ChatGPT 5 de dez. de 2026, 17_41_54-8.png",
+      "sourceSha256": "30c34c56cd1657d3d3633da8af88622412cdb38202d3681bd4361f665ed1d464",
+      "size": [
+        1254,
+        1254
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "variants": [
+        {
+          "file": "porta-foto-verde-320.webp",
+          "size": [
+            320,
+            320
+          ],
+          "bytes": 39112,
+          "sha256": "69a860ce96c47cbbac5668cc5f774ea741ef7c756ea97b25c03f86cbb6d2a66c"
+        },
+        {
+          "file": "porta-foto-verde-640.webp",
+          "size": [
+            640,
+            640
+          ],
+          "bytes": 122508,
+          "sha256": "b8c3ebf24d2425b7d58b2c1729642a2469dce4e30ebe59d727cf52a15d594dfd"
+        }
+      ]
+    },
+    {
+      "key": "caderno-cat-day",
+      "source": "Caderno Kawaii Gatinho Cat Day-2.png",
+      "sourceSha256": "73c3d176b7f0528144f4d6cb7805f1c742783092850fa375562df6bd2abbd7ab",
+      "size": [
+        1268,
+        1240
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "variants": [
+        {
+          "file": "caderno-cat-day-320.webp",
+          "size": [
+            320,
+            313
+          ],
+          "bytes": 38330,
+          "sha256": "3b57bf4ce7d3adcdcfd9157207885044dd8936d7df4b380cdcc346d424912798"
+        },
+        {
+          "file": "caderno-cat-day-640.webp",
+          "size": [
+            640,
+            626
+          ],
+          "bytes": 107474,
+          "sha256": "1b5e7629201d1d587023b2afeead3a4453e1b18160f3a4b70c92c653d582ed90"
+        }
+      ]
+    },
+    {
+      "key": "marca-texto-unicornio",
+      "source": "Imagem do ChatGPT 5 de dez. de 2026, 17_41_51-6.png",
+      "sourceSha256": "0a594a0232d3bd56d99f641df3bbd05d68ba1fd77a3c23e187c02de5f762a9d5",
+      "size": [
+        1254,
+        1254
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "variants": [
+        {
+          "file": "marca-texto-unicornio-320.webp",
+          "size": [
+            320,
+            320
+          ],
+          "bytes": 16310,
+          "sha256": "1442972af971d985b8ac30b8eba17d3e5136fb1dc854f9266f3b62e57acc8e66"
+        },
+        {
+          "file": "marca-texto-unicornio-640.webp",
+          "size": [
+            640,
+            640
+          ],
+          "bytes": 40318,
+          "sha256": "aac445c5a5870097c662067fce7bdc012e8e57187a28c16c1dff14d79a9f688b"
+        }
+      ]
+    },
+    {
+      "key": "canetas-gel",
+      "source": "Canetas Gel Kawaii em Leque Colorido-3.png",
+      "sourceSha256": "084becae0425d902ee13b079242985c3a9211719d6f0530f4c6d42dd06361f3c",
+      "size": [
+        1536,
+        1024
+      ],
+      "alphaRange": [
+        0,
+        254
+      ],
+      "variants": [
+        {
+          "file": "canetas-gel-320.webp",
+          "size": [
+            320,
+            213
+          ],
+          "bytes": 46628,
+          "sha256": "e1e87b337a2e3b9f26362ade164b51050a3e649960e95c2fd4f761bbb7251ab9"
+        },
+        {
+          "file": "canetas-gel-640.webp",
+          "size": [
+            640,
+            427
+          ],
+          "bytes": 138086,
+          "sha256": "46ea095e7e8905ea1675ee62ccaa5e1934b02edeab37a5b69f23ee3b534b6e0e"
+        }
+      ]
+    },
+    {
+      "key": "marca-textos-patinhas",
+      "source": "Marcadores Pastel de Patinhas em Estojo Acrílico-4.png",
+      "sourceSha256": "5369043b18531fba7f0b7003aa44246bf20cab2524911d4ed6399da39831e1ca",
+      "size": [
+        1536,
+        1024
+      ],
+      "alphaRange": [
+        0,
+        254
+      ],
+      "variants": [
+        {
+          "file": "marca-textos-patinhas-320.webp",
+          "size": [
+            320,
+            213
+          ],
+          "bytes": 22950,
+          "sha256": "01af7f4f45d9596c3b4c3e509b8fb80cd7e5d6f2f1d12e9bfb401fa03ec7d4aa"
+        },
+        {
+          "file": "marca-textos-patinhas-640.webp",
+          "size": [
+            640,
+            427
+          ],
+          "bytes": 64744,
+          "sha256": "15df6ae3e6a3fa33d8bbb1ca8d7c936c46e47e6a6f4e677427176c522b0c1d44"
+        }
+      ]
+    },
+    {
+      "key": "estojo-unicornio",
+      "source": "Imagem do ChatGPT 5 de dez. de 2026, 17_41_56-9.png",
+      "sourceSha256": "02239010c2d92c3881553658514b7cdef4771c04811ca8118dd7982e7c4546fc",
+      "size": [
+        1254,
+        1254
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "variants": [
+        {
+          "file": "estojo-unicornio-320.webp",
+          "size": [
+            320,
+            320
+          ],
+          "bytes": 24242,
+          "sha256": "4923b0004855328adca2a1059d4bafd6248bf7fe4bdb08fb7cd9f1e1f2cb0446"
+        },
+        {
+          "file": "estojo-unicornio-640.webp",
+          "size": [
+            640,
+            640
+          ],
+          "bytes": 75244,
+          "sha256": "a184e87c014b5d31541c882641bea0073c6a48477bbaf68abe0ad4e3c4511d04"
+        }
+      ]
+    },
+    {
+      "key": "lixeira-casa",
+      "source": "Lixeira Casa Pastel Love at Home-1.png",
+      "sourceSha256": "ef93f1d7d6809382b523a00ec46a1de30e4dc1cbb34bf881da18571975d28180",
+      "size": [
+        1347,
+        1167
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "variants": [
+        {
+          "file": "lixeira-casa-320.webp",
+          "size": [
+            320,
+            277
+          ],
+          "bytes": 21248,
+          "sha256": "5362985d9d15cc94a32515e6471be3fabf28f3652c731ee88f8b6e8fdcc1eb85"
+        },
+        {
+          "file": "lixeira-casa-640.webp",
+          "size": [
+            640,
+            554
+          ],
+          "bytes": 52196,
+          "sha256": "98cb1fcd7ed61bf20102f996b9a3e6d4aaf96176a3e49b5e34012282fc72995d"
+        }
+      ]
+    },
+    {
+      "key": "estojo-gatinho",
+      "source": "Imagem do ChatGPT 5 de dez. de 2026, 17_41_58-10.png",
+      "sourceSha256": "95673512a2176d3805a8af1ec74d4e0d9dc4b7fa899e8fdc6660e0d8fe8dd14b",
+      "size": [
+        1254,
+        1254
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "variants": [
+        {
+          "file": "estojo-gatinho-320.webp",
+          "size": [
+            320,
+            320
+          ],
+          "bytes": 20042,
+          "sha256": "94dd6f58e65cf6245e3b9fdd14a8aeb77f5d7bceb677b7445cb2cb12883a3638"
+        },
+        {
+          "file": "estojo-gatinho-640.webp",
+          "size": [
+            640,
+            640
+          ],
+          "bytes": 58940,
+          "sha256": "00a85f16b78bf0718e3fc5a314cac2db1ca721e37cad22daf2a00384d37f3a9d"
+        }
+      ]
+    },
+    {
+      "key": "estojo-coelhinho",
+      "source": "Estojo Lilás com Coelhinho Kawaii-3.png",
+      "sourceSha256": "6ba7a0af7e0e57f4667bbed8f13cfc854ec3cdbd2cf1889fce2404b6e5e66aec",
+      "size": [
+        1774,
+        887
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "variants": [
+        {
+          "file": "estojo-coelhinho-320.webp",
+          "size": [
+            320,
+            160
+          ],
+          "bytes": 18264,
+          "sha256": "0668277a414dc3f277b61f299d4488ea2d24da1041507cba84cfe4351d6f3fc8"
+        },
+        {
+          "file": "estojo-coelhinho-640.webp",
+          "size": [
+            640,
+            320
+          ],
+          "bytes": 60612,
+          "sha256": "b0b79311905d609e355fb558d6121a02eb5cedade561018888b50560eafd965f"
+        }
+      ]
+    },
+    {
+      "key": "caderno-preto",
+      "source": "Imagem do ChatGPT 5 de dez. de 2026, 17_41_49-5.png",
+      "sourceSha256": "d45bf84e2884411d0c9395037078d42ef6ae08ee363b0cfab9b80d712751454a",
+      "size": [
+        1254,
+        1254
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "variants": [
+        {
+          "file": "caderno-preto-320.webp",
+          "size": [
+            320,
+            320
+          ],
+          "bytes": 11066,
+          "sha256": "43ead65bafe755032434769a4550fb677a4bdb19bfefd860934b6c7360e3587f"
+        },
+        {
+          "file": "caderno-preto-640.webp",
+          "size": [
+            640,
+            640
+          ],
+          "bytes": 27892,
+          "sha256": "b9cea0cb4f8326b003ed9d4f2f4b44dd27222c74cb5dfb6c2c8798f6130c1f8a"
+        }
+      ]
+    },
+    {
+      "key": "canetas-hidrograficas",
+      "source": "Fileira Colorida de Canetas Hidrográficas-2.png",
+      "sourceSha256": "8fa84938395edd347550daf6ba55d43e65b9254b354fff70cf5897fcc52d887d",
+      "size": [
+        1536,
+        1024
+      ],
+      "alphaRange": [
+        0,
+        254
+      ],
+      "variants": [
+        {
+          "file": "canetas-hidrograficas-320.webp",
+          "size": [
+            320,
+            213
+          ],
+          "bytes": 20662,
+          "sha256": "067d7d7e0af735003e2fe72182296a95057e1bbe87b42f36c96b45496a2dc0ae"
+        },
+        {
+          "file": "canetas-hidrograficas-640.webp",
+          "size": [
+            640,
+            427
+          ],
+          "bytes": 53838,
+          "sha256": "e9b7608887e9349e800a933f1dfebaa4254ba4534cd094159ba6507283fb4cb7"
+        }
+      ]
+    },
+    {
+      "key": "porta-foto-camera",
+      "source": "Imagem do ChatGPT 5 de dez. de 2026, 17_41_53-7.png",
+      "sourceSha256": "695a4a93d4d5ced1a5dd3e7af18e22a53092151353bbde020a98027ae8f35477",
+      "size": [
+        1254,
+        1254
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "variants": [
+        {
+          "file": "porta-foto-camera-320.webp",
+          "size": [
+            320,
+            320
+          ],
+          "bytes": 35164,
+          "sha256": "e2b64ea4d0e6ab40121767a0c36f65e8b1ed2aed9c3302136d078daf59df8e7b"
+        },
+        {
+          "file": "porta-foto-camera-640.webp",
+          "size": [
+            640,
+            640
+          ],
+          "bytes": 99324,
+          "sha256": "32a5c16e7dd3e9ccc084a5f7dac4812c77f23fa0c8d846a25c054800f0e5c233"
+        }
+      ]
+    },
+    {
+      "key": "caderno-rosa",
+      "source": "Imagem do ChatGPT 5 de dez. de 2026, 17_41_47-4.png",
+      "sourceSha256": "22a82b50c5360df152176c9e0dd4c9453dd3f7db82224198c394ac3aaf1acffd",
+      "size": [
+        1254,
+        1254
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "variants": [
+        {
+          "file": "caderno-rosa-320.webp",
+          "size": [
+            320,
+            320
+          ],
+          "bytes": 23112,
+          "sha256": "839e2b76e3897287bef665f3db05bec4200c395b60f3d838b09aee9b962baf6e"
+        },
+        {
+          "file": "caderno-rosa-640.webp",
+          "size": [
+            640,
+            640
+          ],
+          "bytes": 68606,
+          "sha256": "2dc55a2fe126c5f38dc31c614aa9f4a22b0e554896bbbd424b6c1a4a5d675b99"
+        }
+      ]
+    },
+    {
+      "key": "caderno-gato-laranja",
+      "source": "Imagem do ChatGPT 5 de dez. de 2026, 17_41_43-2.png",
+      "sourceSha256": "4a37665be909118449e1de4fcdf82a08b0d527fa44a2c505117edbdd4801dbfc",
+      "size": [
+        1254,
+        1254
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "variants": [
+        {
+          "file": "caderno-gato-laranja-320.webp",
+          "size": [
+            320,
+            320
+          ],
+          "bytes": 42840,
+          "sha256": "0982f4fc3037784b0ed171c618d2099e42a06377a84143ef50c543ae67dac4d8"
+        },
+        {
+          "file": "caderno-gato-laranja-640.webp",
+          "size": [
+            640,
+            640
+          ],
+          "bytes": 150902,
+          "sha256": "fc30c85874f280d641f691958f1d3c66b24cc941e3a408ea5e6cc593849fc5cd"
+        }
+      ]
+    },
+    {
+      "key": "caderno-panda-lilas",
+      "source": "Caderno Lilás Panda Nunca Desista-3.png",
+      "sourceSha256": "bc38f935635620ca5ba80db9718e75495f48d4759d211e9c61d699e7ce6ed733",
+      "size": [
+        1108,
+        1419
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "variants": [
+        {
+          "file": "caderno-panda-lilas-320.webp",
+          "size": [
+            250,
+            320
+          ],
+          "bytes": 28930,
+          "sha256": "5859a1a1d8d691c7814ef4739963ea0ae4c5a1b0a7ace4755ee0286004e37fb5"
+        },
+        {
+          "file": "caderno-panda-lilas-640.webp",
+          "size": [
+            500,
+            640
+          ],
+          "bytes": 77004,
+          "sha256": "598ff065703f9dcec9babf74cce866f6c2c98ace63a9a45d495d408563ad60e7"
+        }
+      ]
+    }
+  ],
+  "excluded": [
+    {
+      "source": "02 Catálogo Neon de Papelaria Fofa.png",
+      "reason": "Protótipo completo: apenas referência, nunca fundo."
+    },
+    {
+      "source": "Caderno Panda Pastel com Discos-2.png",
+      "reason": "Marca comercial e retrato identificável."
+    },
+    {
+      "source": "Caderno Inteligente Panda Pastel-4.png",
+      "reason": "Marca comercial e retrato identificável."
+    },
+    {
+      "source": "Marcadores Pastel Kawaii em Arco-5.png",
+      "reason": "Composição de tipos diferentes de produtos; priorizados kits homogêneos."
+    },
+    {
+      "source": "Buquê de Canetas Fofas Coloridas-6.png",
+      "reason": "Fundo cinzento residual visível sobre azul-marinho."
+    },
+    {
+      "source": "Caneta Rosa Kawaii com Charme de Ursinho-2.png",
+      "reason": "Fundo cinzento residual visível sobre azul-marinho."
+    },
+    {
+      "source": "Caderno Preto com Discos de Encadernação-1.png",
+      "reason": "Alternativa semelhante ao caderno preto selecionado."
+    },
+    {
+      "source": "Imagem do ChatGPT 5 de dez. de 2026, 17_41_45-3.png",
+      "reason": "Variante de caderno de gato; priorizadas estampas distintas."
+    },
+    {
+      "source": "Caderno Kawaii Cat Day-4.png",
+      "reason": "Variante de caderno Cat Day; priorizadas estampas distintas."
+    },
+    {
+      "source": "Caderno Pastel de Gatinho Fofo-1.png",
+      "reason": "Variante de caderno de gato; priorizadas estampas distintas."
+    },
+    {
+      "source": "Imagem do ChatGPT 5 de dez. de 2026, 17_41_41-1.png",
+      "reason": "Variante de caderno de panda; priorizado modelo lilás para variedade."
+    }
+  ],
+  "hero": {
+    "source": "01_ Papelaria Kawaii em Tons Pastel.png",
+    "sourceSha256": "390d74549291ef84b4386e9eb180f1685b5f97d6372f1bac8af8461c75745edd",
+    "size": [
+      2172,
+      724
+    ],
+    "file": "papelaria-hero-premium.webp",
+    "bytes": 214260,
+    "sha256": "cec84ff57b3f2b62f9dde825e115a5a1f3f494bd716af890700c0d1c2f23dc5f"
+  },
+  "associations": [
+    {
+      "id": 309,
+      "name": "ABU BRASIL",
+      "code": "F027",
+      "key": "lapiseira-gatinho"
+    },
+    {
+      "id": 3,
+      "name": "ACE LONA",
+      "code": "F003",
+      "key": "marca-textos-patinhas"
+    },
+    {
+      "id": 9,
+      "name": "ATACADO JANDAIA",
+      "code": "F008",
+      "key": "estojo-unicornio"
+    },
+    {
+      "id": 21,
+      "name": "ATEF DISTRIBUIDORA",
+      "code": "F019",
+      "key": "caderno-panda-lilas"
+    },
+    {
+      "id": 4,
+      "name": "BIG NUNES",
+      "code": "F004",
+      "key": "canetas-hidrograficas"
+    },
+    {
+      "id": 23,
+      "name": "BRASWU",
+      "code": "F021",
+      "key": "porta-foto-camera"
+    },
+    {
+      "id": 13,
+      "name": "C&B BIJOUX OFICIAL",
+      "code": "F011",
+      "key": "caderno-gato-laranja"
+    },
+    {
+      "id": 11,
+      "name": "CASA NOBRE",
+      "code": "F010",
+      "key": "marca-texto-unicornio"
+    },
+    {
+      "id": 15,
+      "name": "CASANOVA",
+      "code": "F013",
+      "key": "caderno-preto"
+    },
+    {
+      "id": 25,
+      "name": "CHARME 25 SP",
+      "code": "F023",
+      "key": "estojo-coelhinho"
+    },
+    {
+      "id": 28,
+      "name": "CULTURAMA EDITORA",
+      "code": "F026",
+      "key": "caderno-cat-day"
+    },
+    {
+      "id": 6,
+      "name": "CXCY PAPELARIA",
+      "code": "F006",
+      "key": "porta-foto-verde"
+    },
+    {
+      "id": 27,
+      "name": "DAC BRASIL",
+      "code": "F025",
+      "key": "caderno-rosa"
+    },
+    {
+      "id": 1,
+      "name": "DAFU",
+      "code": "F001",
+      "key": "estojo-gatinho"
+    },
+    {
+      "id": 2,
+      "name": "DANI PAPELARIA",
+      "code": "F002",
+      "key": "marca-textos-patinhas"
+    },
+    {
+      "id": 315,
+      "name": "DU CARECA PETIT",
+      "code": "F037",
+      "key": "canetas-gel"
+    },
+    {
+      "id": 225,
+      "name": "E MI ACESSÓRIOS",
+      "code": "F136",
+      "key": "caderno-panda-lilas"
+    },
+    {
+      "id": 17,
+      "name": "ECOODA OFFICIAL",
+      "code": "F015",
+      "key": "estojo-unicornio"
+    },
+    {
+      "id": 14,
+      "name": "HE PRESENTES",
+      "code": "F012",
+      "key": "caderno-gato-laranja"
+    },
+    {
+      "id": 19,
+      "name": "HLL BIJOUX OFICIAL",
+      "code": "F017",
+      "key": "marca-texto-unicornio"
+    },
+    {
+      "id": 18,
+      "name": "IAMO",
+      "code": "F016",
+      "key": "caderno-preto"
+    },
+    {
+      "id": 10,
+      "name": "ISSAM DISTRIBUIDORA",
+      "code": "F009",
+      "key": "estojo-coelhinho"
+    },
+    {
+      "id": 26,
+      "name": "JQ SHOP BRASIL",
+      "code": "F024",
+      "key": "lixeira-casa"
+    },
+    {
+      "id": 22,
+      "name": "JTK",
+      "code": "F020",
+      "key": "porta-foto-camera"
+    },
+    {
+      "id": 5,
+      "name": "LUALU COMÉRCIO",
+      "code": "F005",
+      "key": "caderno-cat-day"
+    },
+    {
+      "id": 20,
+      "name": "NIPO CENTER ATACADISTA",
+      "code": "F018",
+      "key": "estojo-gatinho"
+    },
+    {
+      "id": 24,
+      "name": "PAULO ARTIGOS&PRESENTES",
+      "code": "F022",
+      "key": "canetas-hidrograficas"
+    },
+    {
+      "id": 7,
+      "name": "TOP WORLD",
+      "code": "F007",
+      "key": "caderno-rosa"
+    },
+    {
+      "id": 16,
+      "name": "VPA ATACADISTA",
+      "code": "F014",
+      "key": "porta-foto-verde"
+    }
+  ]
+}

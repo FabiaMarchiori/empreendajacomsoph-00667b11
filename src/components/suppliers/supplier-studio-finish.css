@@ -1,0 +1,127 @@
+/* Shared studio finish. Artwork is unchanged: all illumination lives in CSS. */
+.category-supplier-card {
+  --studio-lit: #8e2a9e; --studio-highlight: #9f49acad; --studio-mid: #542268; --studio-dark: #1f142e;
+  --studio-rgb: 226, 99, 214; --studio-surface: #e263d663; --supplier-ring: #da94e5; --supplier-edge: #ae67c8; --supplier-glow: #bf63d52e;
+}
+.category-supplier-card[data-tone="turquoise"] {
+  --studio-lit: #008fa4; --studio-highlight: #269fb1ad; --studio-mid: #064f62; --studio-dark: #061f2c;
+  --studio-rgb: 54, 223, 231; --studio-surface: #36dfe778; --supplier-ring: #72e8ef; --supplier-edge: #4eb8c8; --supplier-glow: #38c5d12e;
+}
+.category-supplier-card[data-tone="magenta"] {
+  --studio-lit: #b82783; --studio-highlight: #c24795ad; --studio-mid: #70245f; --studio-dark: #24152f;
+  --studio-rgb: 241, 90, 191; --studio-surface: #f15abf75; --supplier-ring: #ef8dbd; --supplier-edge: #e555a0; --supplier-glow: #df60aa2e;
+}
+.category-supplier-card[data-tone="emerald"] {
+  --studio-lit: #227d63; --studio-highlight: #42907aad; --studio-mid: #155343; --studio-dark: #082a2b;
+  --studio-rgb: 99, 217, 174; --studio-surface: #63d9ae70; --supplier-ring: #8ce4b0; --supplier-edge: #4cb88b; --supplier-glow: #5bc5912e;
+}
+.category-supplier-card[data-tone="blue"] {
+  --studio-lit: #0878b9; --studio-highlight: #2c8cc3ad; --studio-mid: #084c7d; --studio-dark: #071e36;
+  --studio-rgb: 81, 181, 238; --studio-surface: #51b5ee70; --supplier-ring: #9edaff; --supplier-edge: #4e9fe2; --supplier-glow: #43a6e72e;
+}
+.category-supplier-card[data-tone="coral"] {
+  --studio-lit: #b44972; --studio-highlight: #bf6487ad; --studio-mid: #74304f; --studio-dark: #302137;
+  --studio-rgb: 238, 160, 173; --studio-surface: #eea0ad66; --supplier-ring: #f1adc2; --supplier-edge: #cf849b; --supplier-glow: #d9859b2e;
+}
+.category-supplier-card[data-finish="studio"] {
+  --studio-ambient-strength: .48; --studio-surface-strength: .9; --studio-contact-strength: .6;
+  background:
+    linear-gradient(0deg, #02061494, transparent 48%),
+    radial-gradient(ellipse 100% 110% at -5% 100%, #00000080, transparent 74%),
+    radial-gradient(ellipse 84% 15% at 82% 71%, var(--studio-surface), transparent 76%),
+    radial-gradient(ellipse 70% 90% at 88% 33%, var(--studio-lit), transparent 80%),
+    radial-gradient(ellipse 80% 50% at 12% -12%, var(--studio-highlight), transparent 72%),
+    linear-gradient(135deg, var(--studio-lit) -15%, var(--studio-mid) 46%, var(--studio-dark) 100%);
+  box-shadow: inset 0 1px 2px #ffffff38, inset 0 -1px 2px var(--supplier-glow), 0 8px 20px #00000045;
+}
+.category-supplier-card-product::before,
+.category-supplier-card-product::after { content: ""; position: absolute; pointer-events: none; border-radius: 50%; }
+.category-supplier-card-product::before {
+  z-index: 1; left: 12%; right: 8%; bottom: -13px; height: 12px;
+  background: radial-gradient(ellipse, rgba(0, 0, 0, var(--studio-contact-strength)), #0003 42%, transparent 80%);
+  filter: blur(3.5px);
+}
+.category-supplier-card-product::after {
+  z-index: 0; left: -60%; right: -6%; bottom: -17px; height: calc(100% + 17px);
+  background:
+    radial-gradient(ellipse 45% 8% at 54% 92%, rgba(var(--studio-rgb), var(--studio-surface-strength)), transparent 92%),
+    radial-gradient(ellipse 95% 13% at 52% 92%, var(--studio-surface), transparent 90%),
+    radial-gradient(ellipse 50% 45% at 52% 43%, rgba(var(--studio-rgb), var(--studio-ambient-strength)), transparent 100%);
+  filter: blur(3px);
+}
+
+/* The new Hero fills its section; the original bitmap remains untouched. */
+.supplier-pilot .importadoras-nicho-header {
+  position: relative; isolation: isolate; margin-inline: -16px; padding-inline: 16px;
+  grid-template-columns: 42px minmax(0, 35%) 1fr;
+  min-height: 0; aspect-ratio: var(--supplier-hero-width, 1916) / var(--supplier-hero-height, 821);
+}
+.supplier-pilot-hero-background {
+  position: absolute; z-index: -1; inset: 0; pointer-events: none;
+  background-repeat: no-repeat; background-size: 100% auto; background-position: center;
+  background-color: #001226;
+}
+.supplier-pilot .importadoras-nicho-heading { text-shadow: 0 2px 10px #001020; }
+@media (max-width: 1023px) {
+  .supplier-pilot .importadoras-nicho-header { grid-template-columns: 34px minmax(0, 38%) 1fr; }
+}
+@media (max-width: 767px) {
+  .supplier-pilot .importadoras-nicho-header {
+    aspect-ratio: auto; min-height: 0; padding-top: 18px;
+    padding-bottom: calc(100cqw * var(--supplier-hero-height, 821) / var(--supplier-hero-width, 1916) + 6px);
+    grid-template-columns: 34px minmax(0, 1fr); gap: 10px;
+  }
+  .supplier-pilot-hero-background { background-position: center bottom; }
+  .supplier-pilot .importadoras-nicho-heading { padding-right: 8px; }
+}
+
+.supplier-pilot-hero-background::after {
+  content: ""; position: absolute; inset: 0;
+  background:
+    linear-gradient(90deg, #0a192f, transparent 3%, transparent 97%, #0a192f),
+    linear-gradient(0deg, #0a192f, transparent 5%, transparent 95%, #0a192f);
+}
+
+/* Asset-specific copy offset; existing categories retain their original alignment. */
+@media (min-width: 768px) {
+  .supplier-pilot .importadoras-nicho-heading,
+  .supplier-pilot .importadoras-nicho-back {
+    transform: var(--supplier-hero-copy-transform, none);
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .supplier-pilot .importadoras-nicho-heading,
+  .supplier-pilot .importadoras-nicho-back {
+    transform: var(--supplier-hero-copy-compact-transform, var(--supplier-hero-copy-transform, none));
+  }
+}
+
+
+/* Unhas e Cílios: match the approved panoramic header without cropping or
+   stretching the original 2:1 artwork. Keep every other category untouched. */
+.supplier-pilot[data-category="unhas-e-cilios"] .importadoras-nicho-header {
+  aspect-ratio: 3 / 1;
+  background: #0a192f;
+}
+.supplier-pilot[data-category="unhas-e-cilios"] .supplier-pilot-hero-background {
+  background-size: auto 100%;
+  background-position: right center;
+  background-color: transparent;
+  mask-image: linear-gradient(90deg, transparent 32%, #000 48%);
+}
+.supplier-pilot[data-category="unhas-e-cilios"] .importadoras-nicho-heading,
+.supplier-pilot[data-category="unhas-e-cilios"] .importadoras-nicho-back {
+  transform: none;
+}
+@media (max-width: 767px) {
+  .supplier-pilot[data-category="unhas-e-cilios"] .importadoras-nicho-header {
+    aspect-ratio: auto;
+    padding-bottom: calc((100cqw + 32px) / 3 + 6px);
+  }
+  .supplier-pilot[data-category="unhas-e-cilios"] .supplier-pilot-hero-background {
+    background-size: auto calc((100cqw + 32px) / 3);
+    background-position: right bottom;
+    mask-image: linear-gradient(90deg, transparent 28%, #000 46%);
+  }
+}

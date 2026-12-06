@@ -1,0 +1,900 @@
+{
+  "products": [
+    {
+      "key": "som-duplo",
+      "source": "Caixa de Som Bluetooth com Luzes RGB-6.png",
+      "sourceBytes": 2110588,
+      "sourceSha256": "fe0ff8428c3392eb84797a48c96679ab4d2bb7bd411813b1c7790a469b938682",
+      "size": [
+        1536,
+        1024
+      ],
+      "alphaRange": [
+        0,
+        254
+      ],
+      "variants": [
+        {
+          "file": "som-duplo-320.webp",
+          "bytes": 22100,
+          "size": [
+            320,
+            213
+          ],
+          "sha256": "67b43fe795230306b82fe77fb87f6cee49d4470b587607fc0a5b5fd07ae9b33e"
+        },
+        {
+          "file": "som-duplo-640.webp",
+          "bytes": 79202,
+          "size": [
+            640,
+            427
+          ],
+          "sha256": "da0ff62bd55594e373c910a7d6876324b87feb3e5e56c7109bbe67ac02445dc1"
+        }
+      ]
+    },
+    {
+      "key": "fone-branco",
+      "source": "Imagem do ChatGPT 5 de dez. de 2026, 08_41_41-7.png",
+      "sourceBytes": 1407420,
+      "sourceSha256": "5e34c24f36a74d638b5d122a8c756ea7859b388cbadd8f49a4e906b5dd5c6449",
+      "size": [
+        1254,
+        1254
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "variants": [
+        {
+          "file": "fone-branco-320.webp",
+          "bytes": 20762,
+          "size": [
+            320,
+            320
+          ],
+          "sha256": "88f61d737ab0098b48e47d3d9a96205051ae8c214fee2610086f201a415000c2"
+        },
+        {
+          "file": "fone-branco-640.webp",
+          "bytes": 54390,
+          "size": [
+            640,
+            640
+          ],
+          "sha256": "426f9d00e65304e9b20589d661a03b7bb9b97dc41d7776bb336b0618038d14ad"
+        }
+      ]
+    },
+    {
+      "key": "mouse-rgb",
+      "source": "Imagem do ChatGPT 5 de dez. de 2026, 08_41_34-3.png",
+      "sourceBytes": 983842,
+      "sourceSha256": "8006c95c96d16f3d98d84e241bb61be3ab5f98dc96e0830f970184f4fd77677e",
+      "size": [
+        1254,
+        1254
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "variants": [
+        {
+          "file": "mouse-rgb-320.webp",
+          "bytes": 15446,
+          "size": [
+            320,
+            320
+          ],
+          "sha256": "2d6c782da756b7565ce90708d6e08bd87d3396c4196ae5facd76c963c4328339"
+        },
+        {
+          "file": "mouse-rgb-640.webp",
+          "bytes": 42200,
+          "size": [
+            640,
+            640
+          ],
+          "sha256": "75adf88253635424fac9945023b216162d89fc2f04e498c2defb8af37c9cc448"
+        }
+      ]
+    },
+    {
+      "key": "som-oval",
+      "source": "Caixa de Som Bluetooth RGB Portátil-1.png",
+      "sourceBytes": 2454653,
+      "sourceSha256": "d7520f532f6311622c63f7fd8c9fb2bdece6bcc29848df15caf5a5c48bf1f06f",
+      "size": [
+        1536,
+        1024
+      ],
+      "alphaRange": [
+        0,
+        254
+      ],
+      "variants": [
+        {
+          "file": "som-oval-320.webp",
+          "bytes": 27614,
+          "size": [
+            320,
+            213
+          ],
+          "sha256": "0290979378550c4026bcbbf627edbca310d2ca4f01b457c0da9bf26a7722bd0f"
+        },
+        {
+          "file": "som-oval-640.webp",
+          "bytes": 88260,
+          "size": [
+            640,
+            427
+          ],
+          "sha256": "06c53b56f348e5fe38eaee5931551969f9da7921ecf3e7b638467077e0dfca89"
+        }
+      ]
+    },
+    {
+      "key": "microfone-suporte",
+      "source": "Microfone RGB com Suporte Preto-2.png",
+      "sourceBytes": 939863,
+      "sourceSha256": "3217f33d7e6cdd7bd95f435308adcf3b161856cb07f0dea3e725455f692467af",
+      "size": [
+        1268,
+        1241
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "variants": [
+        {
+          "file": "microfone-suporte-320.webp",
+          "bytes": 20192,
+          "size": [
+            320,
+            313
+          ],
+          "sha256": "bc0ea8940b7b073843f2e4996d593822e2e8e79acc9eb137efd009405c1a275b"
+        },
+        {
+          "file": "microfone-suporte-640.webp",
+          "bytes": 65250,
+          "size": [
+            640,
+            626
+          ],
+          "sha256": "aee3e0b3c13d450aea90825f7182a2ad849904c7dba65a48cbd46f578a6a69ad"
+        }
+      ]
+    },
+    {
+      "key": "som-alca",
+      "source": "Caixa de Som Bluetoot Portátil-1.png",
+      "sourceBytes": 2196370,
+      "sourceSha256": "f402ff97d9fb0d0b17c8826ab091eb383870a67c5e17bfa0a8cc1a6bc1177e90",
+      "size": [
+        1312,
+        1199
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "variants": [
+        {
+          "file": "som-alca-320.webp",
+          "bytes": 33990,
+          "size": [
+            320,
+            292
+          ],
+          "sha256": "c18c980fdb8a7dd9505076b7856dfb510af8f3771b93c81a949c4a2b44eb8084"
+        },
+        {
+          "file": "som-alca-640.webp",
+          "bytes": 119200,
+          "size": [
+            640,
+            585
+          ],
+          "sha256": "f1fa0f1e78fcc7c1edae3f859d80c7404bc7888f47a80e9b92ab2f9d0c33ebf3"
+        }
+      ]
+    },
+    {
+      "key": "secador-magenta",
+      "source": "Secador de Cabelo Magenta Metálico-4.png",
+      "sourceBytes": 934201,
+      "sourceSha256": "160fc10ab565987e525897ee7d9de01f6c80ff97325cefc51d786daa38f9530f",
+      "size": [
+        1292,
+        1217
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "variants": [
+        {
+          "file": "secador-magenta-320.webp",
+          "bytes": 18464,
+          "size": [
+            320,
+            301
+          ],
+          "sha256": "06e76edb413896a4b8ffd55cc8fca16a86b32056b7998e53ca4a9485e14fcd3a"
+        },
+        {
+          "file": "secador-magenta-640.webp",
+          "bytes": 47274,
+          "size": [
+            640,
+            603
+          ],
+          "sha256": "2336db09577121f585f099f9f832396c397e670fbce2fa1aa0c149be060f189b"
+        }
+      ]
+    },
+    {
+      "key": "teclado-rgb",
+      "source": "Imagem do ChatGPT 5 de dez. de 2026, 08_41_29-2.png",
+      "sourceBytes": 897488,
+      "sourceSha256": "7c4321270a342c1b2bbfbad056d6565dcd36c1292d8fda2071631dc7a1b08d12",
+      "size": [
+        1254,
+        1254
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "variants": [
+        {
+          "file": "teclado-rgb-320.webp",
+          "bytes": 24724,
+          "size": [
+            320,
+            320
+          ],
+          "sha256": "b2482337c49b297b51f0083224688b29b4f5ea0a28a345015c3caf59a808836b"
+        },
+        {
+          "file": "teclado-rgb-640.webp",
+          "bytes": 67576,
+          "size": [
+            640,
+            640
+          ],
+          "sha256": "a3bf7b00aae8ac8193e1132b6f210758a73dc7537fb3165d882c644ebe9187c8"
+        }
+      ]
+    },
+    {
+      "key": "controle-branco",
+      "source": "Imagem do ChatGPT 5 de dez. de 2026, 08_41_36-4.png",
+      "sourceBytes": 1320383,
+      "sourceSha256": "6d328240624c937d2f4c65d4c5ae1244e2e30983cac2bb4d9013d768b9b6a2f9",
+      "size": [
+        1254,
+        1254
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "variants": [
+        {
+          "file": "controle-branco-320.webp",
+          "bytes": 22792,
+          "size": [
+            320,
+            320
+          ],
+          "sha256": "c4e463ad24b7384ef62ac1bbd12c232323423b88e281d9711bd6ece0f9349456"
+        },
+        {
+          "file": "controle-branco-640.webp",
+          "bytes": 59964,
+          "size": [
+            640,
+            640
+          ],
+          "sha256": "307ac7dc46b5fccc463009cddc7eb8cf73234d95dec38ba92f27481bdac06869"
+        }
+      ]
+    },
+    {
+      "key": "secador-preto",
+      "source": "Secador Preto com Detalhes Rosa Metálico-4.png",
+      "sourceBytes": 1290292,
+      "sourceSha256": "2854f7b924291c03b9842cc5fa45c85f7817308b524f6fa1d8f24dbef886e85f",
+      "size": [
+        1536,
+        1024
+      ],
+      "alphaRange": [
+        0,
+        254
+      ],
+      "variants": [
+        {
+          "file": "secador-preto-320.webp",
+          "bytes": 11896,
+          "size": [
+            320,
+            213
+          ],
+          "sha256": "9bac760e9d176287819ff135dd07f1fd839865fa79346de57b3d22927a45ceaf"
+        },
+        {
+          "file": "secador-preto-640.webp",
+          "bytes": 28940,
+          "size": [
+            640,
+            427
+          ],
+          "sha256": "5cff7faeee2fa04ebe2785ff376cce4917d63c6ff0f0b4a6445a55dedd01d0ad"
+        }
+      ]
+    },
+    {
+      "key": "console-portatil",
+      "source": "Imagem do ChatGPT 5 de dez. de 2026, 08_41_37-5.png",
+      "sourceBytes": 987906,
+      "sourceSha256": "894b4af1bf2a228fd02898c8899b52a0644c8f056bd7b2c306a4062b4a56703e",
+      "size": [
+        1254,
+        1254
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "variants": [
+        {
+          "file": "console-portatil-320.webp",
+          "bytes": 18808,
+          "size": [
+            320,
+            320
+          ],
+          "sha256": "c89dcab9b1d7cc52ca394f4892234de827f44a736b28fe47e33c36fa16c71980"
+        },
+        {
+          "file": "console-portatil-640.webp",
+          "bytes": 46806,
+          "size": [
+            640,
+            640
+          ],
+          "sha256": "9177917a5e371c161bb8707594274425e9387b5114d5aeae9203a4d0e0d488c0"
+        }
+      ]
+    },
+    {
+      "key": "headset-neon",
+      "source": "Headset Gamer Preto com RGB Neon-1.png",
+      "sourceBytes": 1747620,
+      "sourceSha256": "1c4e11f9c5f458b9f3ef1c5c20f0c1ce27bb5cbb4821bd2e50a2b0f6701ce7a2",
+      "size": [
+        1536,
+        1024
+      ],
+      "alphaRange": [
+        0,
+        254
+      ],
+      "variants": [
+        {
+          "file": "headset-neon-320.webp",
+          "bytes": 18302,
+          "size": [
+            320,
+            213
+          ],
+          "sha256": "f05b20ca717e94620fad8d9a046b521888e72530901241921b6a8ba2c29a6cc5"
+        },
+        {
+          "file": "headset-neon-640.webp",
+          "bytes": 50688,
+          "size": [
+            640,
+            427
+          ],
+          "sha256": "5e8153ead7ae30742cf14c48863a381e50d67415c8a4c5001c8b39fb873f4664"
+        }
+      ]
+    },
+    {
+      "key": "smartphone-roxo",
+      "source": "Smartphone Roxo com Tela Vibrante-3.png",
+      "sourceBytes": 1384088,
+      "sourceSha256": "74f5c22e09d547e4ff9c988ff5b7cc15d48c3092ec727a90aad086da8a3fe1f5",
+      "size": [
+        1311,
+        1200
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "variants": [
+        {
+          "file": "smartphone-roxo-320.webp",
+          "bytes": 18418,
+          "size": [
+            320,
+            293
+          ],
+          "sha256": "51f2c581b754d6f5aba4936085ebfccf05989cc8ae7d663e2ee7ca698ac88f38"
+        },
+        {
+          "file": "smartphone-roxo-640.webp",
+          "bytes": 46720,
+          "size": [
+            640,
+            586
+          ],
+          "sha256": "e03d2bd04d427357f0f26c778d5dfd7d1bbfaff67baecfcd6d3d4e803825d4e5"
+        }
+      ]
+    },
+    {
+      "key": "prancha-rosa",
+      "source": "Prancha de Cabelo Preta e Rosa Vibrante-5.png",
+      "sourceBytes": 1305808,
+      "sourceSha256": "4b1ce1a6907177f6e9030231c58a2579c073a3b68465584667062825e4b709e7",
+      "size": [
+        1536,
+        1024
+      ],
+      "alphaRange": [
+        0,
+        254
+      ],
+      "variants": [
+        {
+          "file": "prancha-rosa-320.webp",
+          "bytes": 13666,
+          "size": [
+            320,
+            213
+          ],
+          "sha256": "ab7780c4c3c033c42dd8b402c9e2837e744a62c5d967c17b444e50a10a096f84"
+        },
+        {
+          "file": "prancha-rosa-640.webp",
+          "bytes": 34756,
+          "size": [
+            640,
+            427
+          ],
+          "sha256": "49595ea714cd38dc878e206634f02112a3fb67c24f26ee2b9ed172b09c32bd58"
+        }
+      ]
+    },
+    {
+      "key": "headset-vermelho",
+      "source": "Headset Gamer RGB Preto com Detalhes Vermelhos-2.png",
+      "sourceBytes": 1678727,
+      "sourceSha256": "0c1993ce19b2192f03f54c8b2d0d32f61ae661f9e5499148bc567b6eff3ce402",
+      "size": [
+        1536,
+        1024
+      ],
+      "alphaRange": [
+        0,
+        254
+      ],
+      "variants": [
+        {
+          "file": "headset-vermelho-320.webp",
+          "bytes": 18250,
+          "size": [
+            320,
+            213
+          ],
+          "sha256": "c2da3fe90eeee25424c0b4cad4f4d0552d5090da86447adf161c65fe7b3135fe"
+        },
+        {
+          "file": "headset-vermelho-640.webp",
+          "bytes": 49230,
+          "size": [
+            640,
+            427
+          ],
+          "sha256": "fc206e890ca9f83e07b64c938a7792b0ce63a8c8feed921fd5c29f472149bbd9"
+        }
+      ]
+    },
+    {
+      "key": "volante-pedais",
+      "source": "Volante Gamer com Pedais e Neon Azul-4.png",
+      "sourceBytes": 2225169,
+      "sourceSha256": "760aee4457bdf0a194a69b0503096d4d18085c09fbe9d92b113892ecf946df8a",
+      "size": [
+        1536,
+        1024
+      ],
+      "alphaRange": [
+        0,
+        254
+      ],
+      "variants": [
+        {
+          "file": "volante-pedais-320.webp",
+          "bytes": 30400,
+          "size": [
+            320,
+            213
+          ],
+          "sha256": "6d55a4c3bc7985ee8a6adae6f34731549095a3ab181c5e11f9bd8a3bffdbd8cd"
+        },
+        {
+          "file": "volante-pedais-640.webp",
+          "bytes": 89830,
+          "size": [
+            640,
+            427
+          ],
+          "sha256": "67928d82c126c88556655aee8f8eb401a5b6560578bd2c370dc812bce6e10d9d"
+        }
+      ]
+    },
+    {
+      "key": "headset-circular",
+      "source": "Headset Gamer Preto com RGB-3.png",
+      "sourceBytes": 1908886,
+      "sourceSha256": "e607eb9f2ea992dcf2d967a118ba0b2882b2a982d006d17bfebc20220690796f",
+      "size": [
+        1536,
+        1024
+      ],
+      "alphaRange": [
+        0,
+        254
+      ],
+      "variants": [
+        {
+          "file": "headset-circular-320.webp",
+          "bytes": 21582,
+          "size": [
+            320,
+            213
+          ],
+          "sha256": "dacb334262123ee2672ceb4bbabcb4bf2c75ce95a68bdb919c5f8474809ba130"
+        },
+        {
+          "file": "headset-circular-640.webp",
+          "bytes": 60344,
+          "size": [
+            640,
+            427
+          ],
+          "sha256": "f799a20689cae67b2b94f3c2f44daef68280b6157a71daabced28740497a0397"
+        }
+      ]
+    },
+    {
+      "key": "relogio-preto",
+      "source": "Imagem do ChatGPT 5 de dez. de 2026, 08_41_39-6.png",
+      "sourceBytes": 992034,
+      "sourceSha256": "8f0bc33e90d4ca20091cb0f5cbc800398979dc3478295fc8bbe706ceaba83342",
+      "size": [
+        1254,
+        1254
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "variants": [
+        {
+          "file": "relogio-preto-320.webp",
+          "bytes": 18338,
+          "size": [
+            320,
+            320
+          ],
+          "sha256": "9be883e799c8f9e78ea181454bad4e7c5f2fcabd92a7051400f1d4e9b52aa8b8"
+        },
+        {
+          "file": "relogio-preto-640.webp",
+          "bytes": 44566,
+          "size": [
+            640,
+            640
+          ],
+          "sha256": "e37962ea0deb8a64993718a693884223afb68d577659ba66c383f27d1a74b559"
+        }
+      ]
+    },
+    {
+      "key": "som-cilindrico",
+      "source": "Imagem do ChatGPT 5 de dez. de 2026, 08_41_42-8.png",
+      "sourceBytes": 2071970,
+      "sourceSha256": "e91e56f91cbab0405d906d4b969a54b64f1d33bbcff21d8f1295388dee4d58df",
+      "size": [
+        1254,
+        1254
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "variants": [
+        {
+          "file": "som-cilindrico-320.webp",
+          "bytes": 41590,
+          "size": [
+            320,
+            320
+          ],
+          "sha256": "31a5b911a7418114762b6ad858eab0ee5b4eed5309b7a51a08da01adcb7aa63c"
+        },
+        {
+          "file": "som-cilindrico-640.webp",
+          "bytes": 147302,
+          "size": [
+            640,
+            640
+          ],
+          "sha256": "7c01e5fca00f6fc89fc7e654c52daa7c087f4181655187adfacdc76c316660a0"
+        }
+      ]
+    },
+    {
+      "key": "microfone-base",
+      "source": "Microfone RGB Preto com Base Redonda-2.png",
+      "sourceBytes": 1002013,
+      "sourceSha256": "59a82fa49ad5a653055a8499a7a3f4f4ca3f06869aefc523fe9261d5add1b72f",
+      "size": [
+        1218,
+        1292
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "variants": [
+        {
+          "file": "microfone-base-320.webp",
+          "bytes": 23680,
+          "size": [
+            302,
+            320
+          ],
+          "sha256": "4a08f61514b08b7d0ebeaf75f284e1ced218f9d9affabbffdface929b7ab49b6"
+        },
+        {
+          "file": "microfone-base-640.webp",
+          "bytes": 67798,
+          "size": [
+            603,
+            640
+          ],
+          "sha256": "863726254d6f211e697b28ebf98a6edeb0250a387c7dcef1a3479bf843eac8dd"
+        }
+      ]
+    }
+  ],
+  "excluded": [
+    {
+      "source": "Smartwatch moderno com tela colorida-6.png",
+      "reason": "Resíduos brancos/cinzentos extensos no fundo em volta do relógio; não utilizado nem alterado."
+    },
+    {
+      "source": "Prancha Preta com Detalhes Rose Gold-5.png",
+      "reason": "Resíduo branco e contorno irregular no fim do cabo; não utilizada nem corrigida artificialmente."
+    }
+  ],
+  "hero": {
+    "source": "01 Estação gamer neon com RGB.png",
+    "sourceBytes": 1770934,
+    "sourceSha256": "69c165efa4afb9c253ccdffe912188158ae47c837fa254800c6c60f58b6c26c8",
+    "size": [
+      1672,
+      941
+    ],
+    "file": "games-hero-premium.webp",
+    "bytes": 181880,
+    "sha256": "e727fd80435dcfa23c15ae740047ef2e930b6be363edca6925062f48f4bb954b"
+  },
+  "associations": [
+    {
+      "id": 230,
+      "name": "ALTÂNTICO ELETRÔNICO",
+      "code": "F139",
+      "key": "headset-neon"
+    },
+    {
+      "id": 171,
+      "name": "ATACADO 25",
+      "code": "F120",
+      "key": "secador-magenta"
+    },
+    {
+      "id": 272,
+      "name": "ÁTOMO",
+      "code": "F173",
+      "key": "som-duplo"
+    },
+    {
+      "id": 212,
+      "name": "COCO MIX",
+      "code": "F124",
+      "key": "mouse-rgb"
+    },
+    {
+      "id": 358,
+      "name": "DAFU",
+      "code": "F001",
+      "key": "secador-preto"
+    },
+    {
+      "id": 274,
+      "name": "DAHORA RELOGIOS",
+      "code": "F174",
+      "key": "relogio-preto"
+    },
+    {
+      "id": 87,
+      "name": "DISTRIBUIDORA UNI ATACADO",
+      "code": "F077",
+      "key": "som-alca"
+    },
+    {
+      "id": 86,
+      "name": "DISTRIBUIDORA XNAMAI",
+      "code": "F076",
+      "key": "controle-branco"
+    },
+    {
+      "id": 296,
+      "name": "ECOODA OFFICIAL",
+      "code": "F015",
+      "key": "fone-branco"
+    },
+    {
+      "id": 276,
+      "name": "ESFERIUM",
+      "code": "F176",
+      "key": "volante-pedais"
+    },
+    {
+      "id": 325,
+      "name": "FLY ATACADISTA",
+      "code": "F180",
+      "key": "headset-vermelho"
+    },
+    {
+      "id": 233,
+      "name": "INOVA",
+      "code": "F141",
+      "key": "som-cilindrico"
+    },
+    {
+      "id": 245,
+      "name": "LASER TECH",
+      "code": "F150",
+      "key": "secador-magenta"
+    },
+    {
+      "id": 248,
+      "name": "LC DISTRIBUIDORA OFICIAL",
+      "code": "F151",
+      "key": "prancha-rosa"
+    },
+    {
+      "id": 249,
+      "name": "LC DISTRIBUIDORA OFICIAL",
+      "code": "F151",
+      "key": "som-oval"
+    },
+    {
+      "id": 312,
+      "name": "MUNDO DAS NOVIDADES",
+      "code": "F031",
+      "key": "headset-circular"
+    },
+    {
+      "id": 327,
+      "name": "MX ELETRÔNICOS",
+      "code": "F181",
+      "key": "mouse-rgb"
+    },
+    {
+      "id": 352,
+      "name": "NOVA CANAÃ",
+      "code": "F205",
+      "key": "console-portatil"
+    },
+    {
+      "id": 260,
+      "name": "PAULISTA INFO",
+      "code": "F162",
+      "key": "teclado-rgb"
+    },
+    {
+      "id": 342,
+      "name": "PEINING",
+      "code": "F195",
+      "key": "som-duplo"
+    },
+    {
+      "id": 353,
+      "name": "PEINING_BRAS",
+      "code": "F206",
+      "key": "microfone-suporte"
+    },
+    {
+      "id": 310,
+      "name": "POWER BOX",
+      "code": "F028",
+      "key": "secador-preto"
+    },
+    {
+      "id": 213,
+      "name": "QUIKI GAMES",
+      "code": "F125",
+      "key": "console-portatil"
+    },
+    {
+      "id": 354,
+      "name": "QUIKI IMPORTADOS",
+      "code": "F207",
+      "key": "som-alca"
+    },
+    {
+      "id": 356,
+      "name": "QUIKI IMPORTADOS",
+      "code": "F207",
+      "key": "controle-branco"
+    },
+    {
+      "id": 311,
+      "name": "SUNCHAN ATACADO OFICIAL",
+      "code": "F030",
+      "key": "prancha-rosa"
+    },
+    {
+      "id": 324,
+      "name": "WEST SHOP CELULARES",
+      "code": "F179",
+      "key": "smartphone-roxo"
+    },
+    {
+      "id": 457,
+      "name": "BEIRUT CAPAS",
+      "code": "F305",
+      "key": "smartphone-roxo"
+    },
+    {
+      "id": 461,
+      "name": "KHOSTAR IMPORTADORA",
+      "code": "F309",
+      "key": "microfone-base"
+    },
+    {
+      "id": 458,
+      "name": "MARESIAS CAPAS",
+      "code": "F306",
+      "key": "fone-branco"
+    },
+    {
+      "id": 465,
+      "name": "SKK RELÓGIOS",
+      "code": "F313",
+      "key": "relogio-preto"
+    },
+    {
+      "id": 468,
+      "name": "ZOEMEX IMPORTADORA",
+      "code": "F316",
+      "key": "headset-vermelho"
+    }
+  ]
+}

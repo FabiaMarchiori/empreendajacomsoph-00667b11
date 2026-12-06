@@ -1,0 +1,418 @@
+{
+  "products": [
+    {
+      "key": "sacola-kraft",
+      "source": "Sacola Kraft com Alças Rosa Vibrantes-3.png",
+      "sourceBytes": 1884557,
+      "sourceSha256": "dd46f3cccd87301384778792c4477e7e7e26f76970fb5e874be103b49a85a612",
+      "size": [
+        1312,
+        1199
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "variants": [
+        {
+          "file": "sacola-kraft-320.webp",
+          "bytes": 22794,
+          "size": [
+            320,
+            292
+          ],
+          "sha256": "f09d392b14fb04e198905aa18d268369ab4957572ad42e82a2405c9abcf55dc2"
+        },
+        {
+          "file": "sacola-kraft-640.webp",
+          "bytes": 87528,
+          "size": [
+            640,
+            585
+          ],
+          "sha256": "4df64cc59a2d0071b4ab2dfd9ba47e63c79f1d202f76b371a1c98353610cce34"
+        }
+      ]
+    },
+    {
+      "key": "caixa-rosa-doces",
+      "source": "Caixa Rosa de Brigadeiros Elegantes-3.png",
+      "sourceBytes": 2327159,
+      "sourceSha256": "5170d5af278d044df3652b4d6fcb99fd0455d6ab580b68ce5ac16c2b9f1ed438",
+      "size": [
+        1312,
+        1199
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "variants": [
+        {
+          "file": "caixa-rosa-doces-320.webp",
+          "bytes": 41944,
+          "size": [
+            320,
+            292
+          ],
+          "sha256": "2b3d88b86a577d1b955ac030e6385213acd6a09e5f66f1d53ca7d3c35ec4195e"
+        },
+        {
+          "file": "caixa-rosa-doces-640.webp",
+          "bytes": 134756,
+          "size": [
+            640,
+            585
+          ],
+          "sha256": "6edffd2395fde1638fe4bcdd8fc4bade01c9d21e5958bf6dd432f7ca47b6ce74"
+        }
+      ]
+    },
+    {
+      "key": "sacola-metalizada",
+      "source": "Sacola Metálica Rosa Brilhante-4.png",
+      "sourceBytes": 1508671,
+      "sourceSha256": "513f84825443dba27d5f0be642bc100f5266fb132066d21eb722d7e3493a92c9",
+      "size": [
+        1199,
+        1312
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "variants": [
+        {
+          "file": "sacola-metalizada-320.webp",
+          "bytes": 28262,
+          "size": [
+            292,
+            320
+          ],
+          "sha256": "4e4830fb079d036cbea90a65c80fc06492d27d9267b5443e55a8c5ee3d916c18"
+        },
+        {
+          "file": "sacola-metalizada-640.webp",
+          "bytes": 82074,
+          "size": [
+            585,
+            640
+          ],
+          "sha256": "4a6027c0297dba752b315dfe5dc1472b06a673198aadb286ec0ee137a4a93498"
+        }
+      ]
+    },
+    {
+      "key": "caixa-roxa-presente",
+      "source": "Caixa de Presente Roxa com Laço de Cetim-2.png",
+      "sourceBytes": 2246683,
+      "sourceSha256": "9b916ac508b60f441a861dfb075726517d5863e8e91fb6504abe0ce5106c0090",
+      "size": [
+        1536,
+        1024
+      ],
+      "alphaRange": [
+        0,
+        254
+      ],
+      "variants": [
+        {
+          "file": "caixa-roxa-presente-320.webp",
+          "bytes": 17448,
+          "size": [
+            320,
+            213
+          ],
+          "sha256": "d7de7b9220b60b35f57907b3f320156301ad521af6f38a3764d2205f638328e0"
+        },
+        {
+          "file": "caixa-roxa-presente-640.webp",
+          "bytes": 51772,
+          "size": [
+            640,
+            427
+          ],
+          "sha256": "809d2b669c798c04dc0b33418be62da96ab62f6c1e5b75f983c1c05fbce6ebce"
+        }
+      ]
+    },
+    {
+      "key": "kraft-zip-visor",
+      "source": "Sachê Kraft com Laço Rosa-4.png",
+      "sourceBytes": 1910263,
+      "sourceSha256": "250b202ee69bb361ee7b0a27aa908ae1077e1eb8e382fc2d3e484944f229d8d1",
+      "size": [
+        1177,
+        1337
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "variants": [
+        {
+          "file": "kraft-zip-visor-320.webp",
+          "bytes": 20730,
+          "size": [
+            282,
+            320
+          ],
+          "sha256": "9e53f0788e2c79c6bf74b6e1b9e0810f5b79437809613cccf2e7b115a74b02a7"
+        },
+        {
+          "file": "kraft-zip-visor-640.webp",
+          "bytes": 70112,
+          "size": [
+            563,
+            640
+          ],
+          "sha256": "be064022d185450675f340a542fd95616ca1dc0020a652e90a93d40234629848"
+        }
+      ]
+    },
+    {
+      "key": "sacola-roxa",
+      "source": "Sacola Roxa com Laço de Cetim-2.png",
+      "sourceBytes": 1710565,
+      "sourceSha256": "68324a6af1441973fb6b0a026ead1d141509193ba1528a1adebe9b93c7d67bed",
+      "size": [
+        1201,
+        1310
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "variants": [
+        {
+          "file": "sacola-roxa-320.webp",
+          "bytes": 25066,
+          "size": [
+            293,
+            320
+          ],
+          "sha256": "90a64daddd7af137f528d527281d02948cc281d4609c5d233ce80e27145bd307"
+        },
+        {
+          "file": "sacola-roxa-640.webp",
+          "bytes": 76472,
+          "size": [
+            587,
+            640
+          ],
+          "sha256": "5430481e5488c5602111f9e6d66837e4cc281f8a38a6e6e4e440be4139f26d9c"
+        }
+      ]
+    },
+    {
+      "key": "caixa-magenta-presente",
+      "source": "Caixa de Presente Magenta com Laço Dourado-1.png",
+      "sourceBytes": 1818930,
+      "sourceSha256": "f7dc22904d9806ccb503707909ddddb077d972efd7158d63a7978bff4fe0dada",
+      "size": [
+        1312,
+        1199
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "variants": [
+        {
+          "file": "caixa-magenta-presente-320.webp",
+          "bytes": 23610,
+          "size": [
+            320,
+            292
+          ],
+          "sha256": "a632f4c8c5a3ff707fb4f2bac2f7fdfa5d913a2771dfa0aae9aa27e387924bb8"
+        },
+        {
+          "file": "caixa-magenta-presente-640.webp",
+          "bytes": 70734,
+          "size": [
+            640,
+            585
+          ],
+          "sha256": "db493b20f365a5a35a0d5246700c22dcbf1c48c05ca30dac056b2aeb78d4ae66"
+        }
+      ]
+    },
+    {
+      "key": "envelope-metalizado",
+      "source": "Envelope Bolha Metalizado Rosa Vibrante-5.png",
+      "sourceBytes": 1813113,
+      "sourceSha256": "a8e156a100e714bb9ba1d17dceefede920e0d6376abf2f2765c0dfc6f1a09af1",
+      "size": [
+        1312,
+        1199
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "variants": [
+        {
+          "file": "envelope-metalizado-320.webp",
+          "bytes": 35436,
+          "size": [
+            320,
+            292
+          ],
+          "sha256": "0b29f1560b71dadedb0a3e1516e1cca6517c4c86262bd405185de21a61d8b43b"
+        },
+        {
+          "file": "envelope-metalizado-640.webp",
+          "bytes": 111122,
+          "size": [
+            640,
+            585
+          ],
+          "sha256": "337777e68d8a73ba8d290fea87a422c5c29ed0b2f54147533cd98672db94723a"
+        }
+      ]
+    },
+    {
+      "key": "sacola-turquesa",
+      "source": "Sacola turquesa com alça vazada-5.png",
+      "sourceBytes": 1377033,
+      "sourceSha256": "8eb02100c31d1d535b24b0377bfccdaa9c6abe1da599ed5680108f7d56d31eea",
+      "size": [
+        1185,
+        1327
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "variants": [
+        {
+          "file": "sacola-turquesa-320.webp",
+          "bytes": 16926,
+          "size": [
+            286,
+            320
+          ],
+          "sha256": "e572dad009d937d2cadc7cc9696a6d293c28e61a56ce99b00ff16787d8d2235e"
+        },
+        {
+          "file": "sacola-turquesa-640.webp",
+          "bytes": 44746,
+          "size": [
+            572,
+            640
+          ],
+          "sha256": "b83d0ad653fc71d24a0ae0eeee8b329e745d7c64cc72641bf87bcfb826f7dad4"
+        }
+      ]
+    },
+    {
+      "key": "caixa-coral-doces",
+      "source": "Caixa Coral de Brigadeiros com Laço-3.png",
+      "sourceBytes": 2404771,
+      "sourceSha256": "9cadaa069b4f807fbc6a2de6f68660b1eda81d0b8dd1f214aaa123d815b880f9",
+      "size": [
+        1536,
+        1024
+      ],
+      "alphaRange": [
+        0,
+        254
+      ],
+      "variants": [
+        {
+          "file": "caixa-coral-doces-320.webp",
+          "bytes": 25032,
+          "size": [
+            320,
+            213
+          ],
+          "sha256": "aba73bf55e0c296823e4a0baee8b918e1f190ae0d7f4a3270b9c2f593c450a51"
+        },
+        {
+          "file": "caixa-coral-doces-640.webp",
+          "bytes": 78162,
+          "size": [
+            640,
+            427
+          ],
+          "sha256": "c70d13f25d58f691db08453063b0bcf09cbfa79bdb61ea689fab7280d6b5c1ac"
+        }
+      ]
+    }
+  ],
+  "hero": {
+    "source": "01 Embalagens para Presentes em Brilho Elegante.png",
+    "sourceBytes": 1820014,
+    "sourceSha256": "fcf7fa018b5cf36361f42c1a4bc3df7c80e51c1c916375c42b4e565f8cbe4ae9",
+    "size": [
+      1672,
+      941
+    ],
+    "file": "embalagens-hero-premium.webp",
+    "bytes": 206310,
+    "sha256": "5439475ecfa9da0ce748e192b2927dc8dfa185a9c44834421e82a5083249cf8f"
+  },
+  "associations": [
+    {
+      "id": 346,
+      "name": "EMBALAGENS DUBAI",
+      "code": "F199",
+      "key": "caixa-magenta-presente"
+    },
+    {
+      "id": 137,
+      "name": "FOUR STAR IMPORTADORA",
+      "code": "F089",
+      "key": "kraft-zip-visor"
+    },
+    {
+      "id": 136,
+      "name": "ISSAM DISTRIBUIDORA",
+      "code": "F009",
+      "key": "caixa-coral-doces"
+    },
+    {
+      "id": 139,
+      "name": "KDU EMBALAGEM",
+      "code": "F091",
+      "key": "sacola-metalizada"
+    },
+    {
+      "id": 301,
+      "name": "NIPO CENTER ATACADISTA",
+      "code": "F018",
+      "key": "caixa-roxa-presente"
+    },
+    {
+      "id": 138,
+      "name": "O REI DAS EMBALAGENS",
+      "code": "F090",
+      "key": "sacola-kraft"
+    },
+    {
+      "id": 224,
+      "name": "PAPEL MANIA EMBALAGENS",
+      "code": "F135",
+      "key": "envelope-metalizado"
+    },
+    {
+      "id": 141,
+      "name": "RIZZO EMBALAGENS E FESTAS",
+      "code": "F082",
+      "key": "sacola-roxa"
+    },
+    {
+      "id": 454,
+      "name": "SOLIDER",
+      "code": "F303",
+      "key": "caixa-rosa-doces"
+    },
+    {
+      "id": 140,
+      "name": "VIP EMBALAGENS",
+      "code": "F092",
+      "key": "sacola-turquesa"
+    }
+  ]
+}

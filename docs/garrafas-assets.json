@@ -1,0 +1,677 @@
+{
+  "products": [
+    {
+      "key": "copo-unicornio",
+      "source": "Copo Infantil de Unicórnio Colorido-2.png",
+      "sourceBytes": 1375275,
+      "sourceSha256": "bf79ae8f2f3a93da9631bdc03c070e04501fac396e72d968ad5b1b58bca47c37",
+      "size": [
+        1086,
+        1448
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "variants": [
+        {
+          "file": "copo-unicornio-320.webp",
+          "bytes": 27172,
+          "size": [
+            240,
+            320
+          ],
+          "sha256": "4bee628706d5d4cf304656fb15955d84683e2fecb36c0eb89e4f38791f4f128f"
+        },
+        {
+          "file": "copo-unicornio-640.webp",
+          "bytes": 70038,
+          "size": [
+            480,
+            640
+          ],
+          "sha256": "c7019166fc896a19a9c598dfcfa4ca66c571415ac773347c8a6c7590cb578331"
+        }
+      ]
+    },
+    {
+      "key": "garrafa-submarino",
+      "source": "Garrafinha Infantil Submarino Rosa e Azul.png",
+      "sourceBytes": 1530783,
+      "sourceSha256": "e98387c0e13d019ae471ed6855556d5cfcb3a6ffb43c606881a65cb7fedac29f",
+      "size": [
+        1312,
+        1199
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "variants": [
+        {
+          "file": "garrafa-submarino-320.webp",
+          "bytes": 31778,
+          "size": [
+            320,
+            292
+          ],
+          "sha256": "9a77ce169530dd7f2b2f9462d1f77e47fe21eb7208aa191c5b74abf312d62650"
+        },
+        {
+          "file": "garrafa-submarino-640.webp",
+          "bytes": 95556,
+          "size": [
+            640,
+            585
+          ],
+          "sha256": "6474f6012ad8ff09316d759f7397b1fe0808895e3d93ac9ee97c66bd45bef263"
+        }
+      ]
+    },
+    {
+      "key": "copo-unicornio-transparente",
+      "source": "Copo infantil de unicórnio com canudo e chaveiro-3.png",
+      "sourceBytes": 1166055,
+      "sourceSha256": "45371b02fb5739237c5b52c29f5281206b9be64fc81f38c33ff603437d53362d",
+      "size": [
+        1199,
+        1312
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "variants": [
+        {
+          "file": "copo-unicornio-transparente-320.webp",
+          "bytes": 30546,
+          "size": [
+            292,
+            320
+          ],
+          "sha256": "380b7a6b8eae7be82e24df99205b41229243f166577b4f2dc206f23c1debe8d2"
+        },
+        {
+          "file": "copo-unicornio-transparente-640.webp",
+          "bytes": 81042,
+          "size": [
+            585,
+            640
+          ],
+          "sha256": "3cac8314538a522efba7075f57eeb30b12ce01717e52b0a456f12e00591dd223"
+        }
+      ]
+    },
+    {
+      "key": "garrafa-submarino-lilas",
+      "source": "Imagem do ChatGPT 5 de dez. de 2026, 10_11_43-1.png",
+      "sourceBytes": 1708400,
+      "sourceSha256": "cf349226abfbce65c40be3924556b73c42a812927f8aa2ac40bf28b875091703",
+      "size": [
+        1254,
+        1254
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "variants": [
+        {
+          "file": "garrafa-submarino-lilas-320.webp",
+          "bytes": 44130,
+          "size": [
+            320,
+            320
+          ],
+          "sha256": "e7781b104c8ea20070f82b7c86a6ddc45f87c2981b0c085e359c2897400b9063"
+        },
+        {
+          "file": "garrafa-submarino-lilas-640.webp",
+          "bytes": 132582,
+          "size": [
+            640,
+            640
+          ],
+          "sha256": "c9d56bf2efa5d1f8848663d1c58d3be28fb6039454155b2f623c2fc559d6fadc"
+        }
+      ]
+    },
+    {
+      "key": "marmitas-modulares",
+      "source": "Imagem do ChatGPT 5 de dez. de 2026, 10_12_01-10.png",
+      "sourceBytes": 1132958,
+      "sourceSha256": "8a7b504a2f0eaf884fae3ba7fb2f98323f73aa97fb680bc3b6fd6c1488f1feae",
+      "size": [
+        1254,
+        1254
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "variants": [
+        {
+          "file": "marmitas-modulares-320.webp",
+          "bytes": 22886,
+          "size": [
+            320,
+            320
+          ],
+          "sha256": "b92c0759a502edd95e002a7ac2af2c27c3a3d72bc87f98705dd69dbcedf1d8ef"
+        },
+        {
+          "file": "marmitas-modulares-640.webp",
+          "bytes": 59802,
+          "size": [
+            640,
+            640
+          ],
+          "sha256": "3c215f950f4f9367a26bd6b1d893e90ef1025a5e6abfb27011e6ba152d640b61"
+        }
+      ]
+    },
+    {
+      "key": "garrafa-termica-unicornio",
+      "source": "Garrafa Térmica Unicórnio Pastel com Alça-4.png",
+      "sourceBytes": 1328213,
+      "sourceSha256": "ddcb16c7143fd873714250f5dbfd4c77b386463446b37607ecc2450880106102",
+      "size": [
+        1198,
+        1313
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "variants": [
+        {
+          "file": "garrafa-termica-unicornio-320.webp",
+          "bytes": 30374,
+          "size": [
+            292,
+            320
+          ],
+          "sha256": "f5306ec9bed092ee4d4f8cc76a12ac6f60c08e840c2680a1db22f51fe32e70ed"
+        },
+        {
+          "file": "garrafa-termica-unicornio-640.webp",
+          "bytes": 84510,
+          "size": [
+            584,
+            640
+          ],
+          "sha256": "61969d3571b255a7f3c72c496fb59481f12610bc381ae6781e5a6d32826abaff"
+        }
+      ]
+    },
+    {
+      "key": "marmita-chocolate",
+      "source": "Lancheira Bento de Chocolate Kawaii-4.png",
+      "sourceBytes": 1693447,
+      "sourceSha256": "6af5fd3465bc42940803ad3f747f403412d000d4d86d35898e05407d1d2b45b5",
+      "size": [
+        1448,
+        1086
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "variants": [
+        {
+          "file": "marmita-chocolate-320.webp",
+          "bytes": 24358,
+          "size": [
+            320,
+            240
+          ],
+          "sha256": "8877239e1eae57cb5f66609e56150249b4277de8afd5adbf60774d8c8fb58a1b"
+        },
+        {
+          "file": "marmita-chocolate-640.webp",
+          "bytes": 62270,
+          "size": [
+            640,
+            480
+          ],
+          "sha256": "67dc9176d8d797e26527cb7d6f72f1466bc2030fc0353a348c7f1f08bc7c0b07"
+        }
+      ]
+    },
+    {
+      "key": "marmita-nuvem",
+      "source": "Imagem do ChatGPT 5 de dez. de 2026, 10_11_56-7.png",
+      "sourceBytes": 1190435,
+      "sourceSha256": "a9b44b773a6b91a245be8dea1dcf7f651ef612a953fac1c35fd1a99e12318170",
+      "size": [
+        1254,
+        1254
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "variants": [
+        {
+          "file": "marmita-nuvem-320.webp",
+          "bytes": 24260,
+          "size": [
+            320,
+            320
+          ],
+          "sha256": "786ba8c3765068dd63f3d4b536743699f3d2bc3a9f14a818ac1ae3295ebad27f"
+        },
+        {
+          "file": "marmita-nuvem-640.webp",
+          "bytes": 64098,
+          "size": [
+            640,
+            640
+          ],
+          "sha256": "d434e4ed4e9681c4e299e4a75f1d68717cbf07eb343ca5e90301cbea07a78fa3"
+        }
+      ]
+    },
+    {
+      "key": "marmita-unicornio-aberta",
+      "source": "Marmita Unicórnio Pastel com Frutas-6.png",
+      "sourceBytes": 1226039,
+      "sourceSha256": "f4befe7e335da1a53eebd4155cfee03891bad5cb9addded6edd4eaf9b76b227c",
+      "size": [
+        1448,
+        1086
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "variants": [
+        {
+          "file": "marmita-unicornio-aberta-320.webp",
+          "bytes": 23336,
+          "size": [
+            320,
+            240
+          ],
+          "sha256": "f126a6aa40ead72a827c57eb40088370f19e85b1333afee3b880e0be8d0027f0"
+        },
+        {
+          "file": "marmita-unicornio-aberta-640.webp",
+          "bytes": 61902,
+          "size": [
+            640,
+            480
+          ],
+          "sha256": "18d9e3ab3f566229cb80a2ee4edbabb7587a8a53c7fc307455bf7d3dfd4d9d90"
+        }
+      ]
+    },
+    {
+      "key": "marmita-ursinho-rosa",
+      "source": "Imagem do ChatGPT 5 de dez. de 2026, 10_11_58-8.png",
+      "sourceBytes": 1595287,
+      "sourceSha256": "27f3421ef62e53011068f2713f7b17ac05e8d5f8c3c4fc01e41ede4f29185597",
+      "size": [
+        1254,
+        1254
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "variants": [
+        {
+          "file": "marmita-ursinho-rosa-320.webp",
+          "bytes": 22458,
+          "size": [
+            320,
+            320
+          ],
+          "sha256": "222e90e7bc19a8b3177765047ef48cd9924dfa815b32ae76a1eca65c42f4e6e1"
+        },
+        {
+          "file": "marmita-ursinho-rosa-640.webp",
+          "bytes": 57986,
+          "size": [
+            640,
+            640
+          ],
+          "sha256": "86ddc77411e8413f9a050cad3c5df7b8d93d42487f82b614d6b7f6ebbc5880c0"
+        }
+      ]
+    },
+    {
+      "key": "marmita-astronauta",
+      "source": "Marmita Infantil Astronauta Espacial-6.png",
+      "sourceBytes": 1714468,
+      "sourceSha256": "1c185aecc92ea86b879eb1196fa3b456c8d2776a417a801d232ba7ecfa601cfe",
+      "size": [
+        1448,
+        1086
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "variants": [
+        {
+          "file": "marmita-astronauta-320.webp",
+          "bytes": 26220,
+          "size": [
+            320,
+            240
+          ],
+          "sha256": "5f672b3eb8c0bab074bea272038093268e15bea73d483ec64e85e70390b45d4f"
+        },
+        {
+          "file": "marmita-astronauta-640.webp",
+          "bytes": 67492,
+          "size": [
+            640,
+            480
+          ],
+          "sha256": "b4822e9b06958d5a178d73acb4c63aee30d92270bd4775c87b9b641ec68cb43d"
+        }
+      ]
+    },
+    {
+      "key": "copo-gatinhos",
+      "source": "Imagem do ChatGPT 5 de dez. de 2026, 10_11_45-2.png",
+      "sourceBytes": 1039572,
+      "sourceSha256": "c69c574e4e725520c7310baf8bd67005dafb790fc7f6c5e5c3d34ca2568741ec",
+      "size": [
+        1254,
+        1254
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "variants": [
+        {
+          "file": "copo-gatinhos-320.webp",
+          "bytes": 23454,
+          "size": [
+            320,
+            320
+          ],
+          "sha256": "43dca3dcb0b36b0fe04239202c46884d3950db8c939fdf847fc9ab38177e772d"
+        },
+        {
+          "file": "copo-gatinhos-640.webp",
+          "bytes": 58594,
+          "size": [
+            640,
+            640
+          ],
+          "sha256": "ba212b79ab45fb00251d3e5bc9585869e61769d40cb162f58f339bf53be83c02"
+        }
+      ]
+    },
+    {
+      "key": "copo-transparente",
+      "source": "Imagem do ChatGPT 5 de dez. de 2026, 10_11_51-4.png",
+      "sourceBytes": 1070476,
+      "sourceSha256": "81317151cc166e41cb9780d5710b80b6ab6bd1e7e9250ae2ce8c496f0dffffd3",
+      "size": [
+        1254,
+        1254
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "variants": [
+        {
+          "file": "copo-transparente-320.webp",
+          "bytes": 27966,
+          "size": [
+            320,
+            320
+          ],
+          "sha256": "38f61a6dea8f1b7a2e407f72873c92940d27f3d6cefde93a7c45340f9017729e"
+        },
+        {
+          "file": "copo-transparente-640.webp",
+          "bytes": 73220,
+          "size": [
+            640,
+            640
+          ],
+          "sha256": "2c4ed9e17beed84b9653654351acffb375389b05f2cf0cd29d14c7380b762fdc"
+        }
+      ]
+    },
+    {
+      "key": "marmita-picole",
+      "source": "Imagem do ChatGPT 5 de dez. de 2026, 10_12_00-9.png",
+      "sourceBytes": 982099,
+      "sourceSha256": "f1aa9ae9906b5c4ede3c16087a67778ce9686827465b8bc9cedecb1808bb6727",
+      "size": [
+        1254,
+        1254
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "variants": [
+        {
+          "file": "marmita-picole-320.webp",
+          "bytes": 18248,
+          "size": [
+            320,
+            320
+          ],
+          "sha256": "36857d964e5a73b96435bb0bd3e9d739844cf0d38d54fd96fa9028ccc142089d"
+        },
+        {
+          "file": "marmita-picole-640.webp",
+          "bytes": 45588,
+          "size": [
+            640,
+            640
+          ],
+          "sha256": "db6e140947f31eb2fe6a5a683b028ce0d800845dd550dbc7b6d6182470847309"
+        }
+      ]
+    },
+    {
+      "key": "marmita-batata",
+      "source": "Lancheira Sorridente em Forma de Batata Frita-3.png",
+      "sourceBytes": 1501441,
+      "sourceSha256": "45dc5987470142dd7603bae962cae044ba8d4e831c1fe7bcf9c40357660cb003",
+      "size": [
+        1374,
+        1145
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "variants": [
+        {
+          "file": "marmita-batata-320.webp",
+          "bytes": 26040,
+          "size": [
+            320,
+            267
+          ],
+          "sha256": "4edbebbc871520dc3f9909286fcd7b19771048c3fd14d51c61d031d0599674b4"
+        },
+        {
+          "file": "marmita-batata-640.webp",
+          "bytes": 64086,
+          "size": [
+            640,
+            533
+          ],
+          "sha256": "56fc2ef3881f8f6e5032a1e05fff04784a1f04d95cd37644d2d2ed75b48be4a7"
+        }
+      ]
+    }
+  ],
+  "hero": {
+    "status": "supplied",
+    "source": "Conjunto Kawaii em Brilho Neon.png",
+    "sourceSha256": "ccf3f3df9cabad2ed5c0f09e2e7387ccc68f711777c963196c911b8cc0b22725",
+    "size": [
+      2172,
+      724
+    ],
+    "file": "garrafas-hero-premium.webp",
+    "bytes": 141716,
+    "sha256": "cc7070f0beafa329814f6bfe71fbce71401ab857ff0c216f37727aa7677f9c72"
+  },
+  "excluded": [
+    {
+      "source": "Marmita Infantil de Unicórnio Pastel-5.png",
+      "reason": "Halo luminoso branco/colorido amplo fora do produto; descartado sem modificar o arquivo."
+    },
+    {
+      "source": "Garrafa Submarino Colorida com Alça-1.png",
+      "reason": "Halo luminoso branco/colorido amplo fora do produto; descartado sem modificar o arquivo."
+    },
+    {
+      "source": "Marmita de ursinho amarelo e azul-2.png",
+      "reason": "Halo luminoso branco/colorido amplo fora do produto; descartado sem modificar o arquivo."
+    },
+    {
+      "source": "Lancheira Bento de Panda Adorável-1.png",
+      "reason": "Halo luminoso branco/colorido amplo fora do produto; descartado sem modificar o arquivo."
+    },
+    {
+      "source": "Imagem do ChatGPT 5 de dez. de 2026, 10_11_53-5.png",
+      "reason": "Resíduos brancos/cinzentos fora das bordas do kit azul."
+    },
+    {
+      "source": "Imagem do ChatGPT 5 de dez. de 2026, 10_11_54-6.png",
+      "reason": "Resíduos brancos/cinzentos amplos ao redor do kit rosa."
+    },
+    {
+      "source": "Marmita Infantil Unicórnio Colorida-5.png",
+      "reason": "Halo amplo ao redor de toda a marmita."
+    }
+  ],
+  "associations": [
+    {
+      "id": 29,
+      "name": "ABU BRASIL",
+      "code": "F027",
+      "key": "garrafa-submarino"
+    },
+    {
+      "id": 305,
+      "name": "BRASWU",
+      "code": "F021",
+      "key": "copo-unicornio"
+    },
+    {
+      "id": 289,
+      "name": "CASA NOBRE",
+      "code": "F010",
+      "key": "marmita-nuvem"
+    },
+    {
+      "id": 291,
+      "name": "CASANOVA",
+      "code": "F013",
+      "key": "marmitas-modulares"
+    },
+    {
+      "id": 279,
+      "name": "DAFU",
+      "code": "F001",
+      "key": "marmita-astronauta"
+    },
+    {
+      "id": 273,
+      "name": "DAHORA RELOGIOS",
+      "code": "F174",
+      "key": "copo-transparente"
+    },
+    {
+      "id": 313,
+      "name": "DU CARECA",
+      "code": "F036",
+      "key": "copo-unicornio-transparente"
+    },
+    {
+      "id": 227,
+      "name": "E MI ACESSÓRIOS",
+      "code": "F136",
+      "key": "marmita-ursinho-rosa"
+    },
+    {
+      "id": 277,
+      "name": "ESFERIUM",
+      "code": "F176",
+      "key": "marmita-astronauta"
+    },
+    {
+      "id": 285,
+      "name": "ISSAM DISTRIBUIDORA",
+      "code": "F009",
+      "key": "garrafa-submarino-lilas"
+    },
+    {
+      "id": 31,
+      "name": "KAKA ACESSÓRIOS E GARRAFAS",
+      "code": "F029",
+      "key": "copo-transparente"
+    },
+    {
+      "id": 247,
+      "name": "LASER TECH",
+      "code": "F150",
+      "key": "garrafa-termica-unicornio"
+    },
+    {
+      "id": 33,
+      "name": "MUNDO DAS NOVIDADES",
+      "code": "F031",
+      "key": "copo-gatinhos"
+    },
+    {
+      "id": 299,
+      "name": "NIPO CENTER ATACADISTA",
+      "code": "F018",
+      "key": "marmitas-modulares"
+    },
+    {
+      "id": 30,
+      "name": "POWER BOX",
+      "code": "F028",
+      "key": "marmita-chocolate"
+    },
+    {
+      "id": 319,
+      "name": "RIZZO EMBALAGENS E FESTAS",
+      "code": "F082",
+      "key": "marmita-picole"
+    },
+    {
+      "id": 32,
+      "name": "SUNCHAN ATACADO OFICIAL",
+      "code": "F030",
+      "key": "marmita-unicornio-aberta"
+    },
+    {
+      "id": 238,
+      "name": "TABATA ATACADO (JUSTIN CHEN)",
+      "code": "F144",
+      "key": "marmita-nuvem"
+    },
+    {
+      "id": 295,
+      "name": "VPA ATACADISTA",
+      "code": "F014",
+      "key": "marmita-batata"
+    }
+  ],
+  "duplicateResubmission": {
+    "source": "Marmita Unicórnio Pastel com Frutas-6.png",
+    "sha256": "f4befe7e335da1a53eebd4155cfee03891bad5cb9addded6edd4eaf9b76b227c",
+    "alreadyUsedAs": "marmita-unicornio-aberta"
+  }
+}
