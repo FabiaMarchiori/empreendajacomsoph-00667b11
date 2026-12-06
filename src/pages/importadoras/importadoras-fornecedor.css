@@ -247,3 +247,7 @@
 }
 
 .supplier-profile.supplier-profile--premium .supplier-profile-contact--instagram .supplier-profile-handle-long { font-size: 12px; line-height: 1.4; }
+
+@container supplier-profile (min-width:1000px) {
+  .supplier-profile.supplier-profile--premium .supplier-profile-contact--instagram .supplier-profile-handle-long { font-size: 11px; }
+}

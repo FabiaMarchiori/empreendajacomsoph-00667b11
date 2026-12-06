@@ -163,7 +163,9 @@ export default function ImportadorasFornecedor() {
             />
             <span className="supplier-profile-contact-copy">
               <span className={cn("supplier-profile-contact-title", instagramHandle.length > 22 && "supplier-profile-handle-long")}>
-                @{instagramHandle}
+                @{instagramHandle.split(/(?<=[._])/).map((part, index) => (
+                  <span key={index}>{part}<wbr /></span>
+                ))}
               </span>
               <span className="supplier-profile-contact-action">
                 Ver página
