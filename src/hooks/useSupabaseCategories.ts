@@ -32,6 +32,7 @@ const temporarilyHiddenCategorySlugs = new Set([
   "pedras-naturais",
   "guarda-chuvas-e-sombrinhas",
   "pet-shop",
+  "produtos-shopee",
 ]);
 
 export function useSupabaseCategories() {
