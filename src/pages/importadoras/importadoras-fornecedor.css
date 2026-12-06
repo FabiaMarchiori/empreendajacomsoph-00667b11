@@ -230,8 +230,8 @@
 
 
 
-/* Desktop layout follows the viewport, not the sidebar-reduced container width. */
-@media(min-width:1024px) {
+/* Include notebook CSS viewports reduced by OS display scaling at browser zoom 100%. */
+@media(min-width:1024px), (min-width:900px) and (hover:hover) and (pointer:fine) {
   .supplier-profile.supplier-profile--premium .supplier-profile-contacts {
     grid-template-columns: repeat(3,minmax(0,1fr));
   }
@@ -244,7 +244,7 @@
   .supplier-profile.supplier-profile--premium .supplier-profile-contact {
     min-height: 132px;
   }
-  @container supplier-profile (max-width:900px) {
+  @container supplier-profile (max-width:1000px) {
     .supplier-profile.supplier-profile--premium .supplier-profile-contact {
       grid-template-columns: 28px minmax(0,1fr) 30px;
       gap: 8px;
@@ -255,8 +255,18 @@
     .supplier-profile.supplier-profile--premium .supplier-profile-contact--instagram .supplier-profile-contact-title { font-size: 12px; }
     .supplier-profile.supplier-profile--premium .supplier-profile-contact--map .supplier-profile-contact-title { font-size: 12px; }
   }
+  @container supplier-profile (max-width:760px) {
+    .supplier-profile.supplier-profile--premium .supplier-profile-contact { grid-template-columns: 28px minmax(0,1fr); }
+    .supplier-profile.supplier-profile--premium .supplier-profile-contact-arrow { position: absolute; right: 12px; bottom: 12px; }
+    .supplier-profile.supplier-profile--premium .supplier-profile-contact-action { padding-right: 30px; font-size: 12px; }
+  }
+  @container supplier-profile (max-width:650px) {
+    .supplier-profile.supplier-profile--premium .supplier-profile-contact--instagram { grid-template-columns: minmax(0,1fr); }
+    .supplier-profile.supplier-profile--premium .supplier-profile-contact--instagram .supplier-profile-contact-icon { position: absolute; left: 12px; top: 16px; }
+    .supplier-profile.supplier-profile--premium .supplier-profile-contact--instagram .supplier-profile-contact-copy { border-left: 0; padding-left: 0; padding-top: 36px; }
+  }
 }
-@media(min-width:768px) and (max-width:1023px) {
+@media(min-width:768px) and (max-width:899px), (min-width:768px) and (max-width:1023px) and (hover:none) {
   @container supplier-profile (min-width:650px) {
     .supplier-profile.supplier-profile--premium .supplier-profile-contacts:not(:has(> a:only-child)) {
       grid-template-columns: repeat(2,minmax(0,1fr));

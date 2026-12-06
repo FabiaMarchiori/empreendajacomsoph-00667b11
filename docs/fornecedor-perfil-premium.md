@@ -61,3 +61,11 @@ Correção: desktop a partir de 1024 CSS px mantém três colunas quando há tr�
 Degradês, luzes, cores, ícones, setas, moldura e mídia não foram alterados. Somente dimensões internas responsivas e regras de texto foram ajustadas. Dados, contatos, rotas, favoritos e permissões intactos.
 
 Validação desta correção: 16 testes aplicáveis, TypeScript app/node, lint do escopo e build. Navegador cobre 375/402/430/768/1093/1366/1440/1920 px; desktop 1366×768, 1440×900 e 1920×1080, escala visual 1, ambas as posições da sidebar. Quatro fornecedores reais; um/dois contatos simulados somente no tráfego interceptado. Capturas de primeira dobra e completas, sem escrita no banco. Falhas jurídicas conhecidas permanecem fora do escopo.
+
+### Notebook abaixo de 1024 CSS px
+
+A captura posterior mostrou especificamente o layout de duas colunas: a regra de tablet ainda cobria 900–1023 CSS px, independentemente do dispositivo de entrada. A resolução física e zoom do navegador não determinam sozinhos a largura CSS; a escala do sistema pode reduzi-la. Não foi medida diretamente a configuração do computador da usuária.
+
+Notebook com ponteiro preciso e hover agora mantém três contatos por linha a partir de 900 CSS px; a regra de tablet dessa faixa fica restrita a dispositivos sem hover. A regra normal de três colunas a partir de 1024 px permanece. Em conteúdo estreito, o layout interno adapta ícone/texto/seta sem alterar cores, imagens, links ou o tamanho da seta. Em celulares permanece uma coluna. Nos cards muito estreitos, a seta ocupa a região inferior direita, com espaço reservado no texto da ação.
+
+Validado também com deviceScaleFactor 1,333333 e visualViewport.scale 1 (zoom visual 100%), nas larguras CSS 900/1008/1023/1366, sidebar expandida/recolhida e quatro fornecedores reais. Essa simulação é uma verificação adicional, não uma medição da escala da máquina da usuária.
