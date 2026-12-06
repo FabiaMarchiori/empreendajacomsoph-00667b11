@@ -147,7 +147,7 @@ describe("Perfil compartilhado do fornecedor", () => {
     expect(screen.getByRole("img", { name: "Fornecedor de Teste" })).toHaveAttribute("role", "img");
     expect(screen.getAllByRole("link")).toHaveLength(1);
     expect(document.querySelector(".supplier-profile-media")).toBeNull();
-    expect(document.querySelector(".supplier-profile-curves")).toHaveAttribute("aria-hidden", "true");
+    expect(document.querySelector(".supplier-profile-curves")).toBeNull();
   });
   it("usa o mesmo ID e callback para favorito ativo e inativo", () => {
     fixture.supplier = supplier();

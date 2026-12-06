@@ -11,7 +11,7 @@ Não há implementação específica por fornecedor. BIG NUNES é somente a refe
 
 ## Apresentação
 
-- Fundo navy local, luz radial e curvas SVG decorativas com gradiente, faixa difusa e `pointer-events:none` atrás do conteúdo.
+- Fundo navy local e iluminação radial suave atrás do logotipo. Curvas SVG superior/inferior removidas na correção posterior; aro e luz circular preservados.
 - Logo original centralizado, aro CSS luminoso, imagem `contain` exclusivamente no perfil e fallback original inalterado. Favoritos continuam no mesmo callback/ID e com aria-pressed.
 - Nome e categoria reais; linhas decorativas laterais; botão Voltar com rótulo e histórico original.
 - Contatos verde, magenta e azul: quatro camadas de gradiente, luz radial e superfície inferior, bordas iluminadas, divisória e seta translúcida. O ícone WhatsApp usa o mesmo path de marca já presente nos cards. Sem novos assets.
@@ -39,3 +39,25 @@ Desempenho: nenhuma dependência ou requisição de imagem adicional; mídia man
 Capturas completas podem ocultar o menu fixo exclusivamente durante a captura, para não encobrir a imagem no meio da página longa. Capturas de viewport mostram o menu original presente, sem duplicação.
 
 Sem merge ou publicação em produção. PR #36 Draft, preview-36.
+
+
+## Correção pontual de fundo e responsividade
+
+As curvas foram removidas do JSX e do CSS. Permanecem os gradientes radiais locais, aro, favoritos, nome/categoria e linhas laterais da categoria.
+
+Causa técnica confirmada: a consulta de container entre 701 e 900 px impunha uma coluna, mesmo em viewports desktop. Com sidebar expandida, o conteúdo pode entrar nessa faixa; recolher a sidebar muda novamente o resultado. Diagnóstico anterior a esta correção, zoom/escala 1:
+
+| Viewport CSS | Sidebar | Container útil | Colunas anteriores |
+|---|---|---:|---:|
+| 1366×768 | Expandida | 1062 px | 3 |
+| 1366×768 | Recolhida | 1112 px | 3 |
+| 1093×768 | Expandida | 789 px | 1 |
+| 1093×768 | Recolhida | 989 px | 3 |
+
+O empilhamento relatado não se reproduziu em 1366 CSS px no ambiente automatizado. O diagnóstico comprova o conflito responsivo, mas não determina a largura efetiva ou a configuração da sessão original da usuária; não se atribuiu a causa ao zoom. Capturas anteriores tinham 1366×900, enquanto a nova validação usa obrigatoriamente 1366×768 e registra a primeira dobra.
+
+Correção: desktop a partir de 1024 CSS px mantém três colunas quando há três contatos, duas quando há dois e uma quando há um. Queries do container ajustam o conteúdo interno; não rebaixam o desktop inteiro para uma coluna. Altura mínima desktop de 132 px, sem limitar texto/endereço real. Tablet usa uma ou duas colunas conforme espaço útil; mobile mantém uma coluna compacta. Perfil Instagram usa quebras nos separadores originais, fonte local legível e balanceamento; retirada a exceção que reduzia os perfis extensos a 11 px no desktop amplo.
+
+Degradês, luzes, cores, ícones, setas, moldura e mídia não foram alterados. Somente dimensões internas responsivas e regras de texto foram ajustadas. Dados, contatos, rotas, favoritos e permissões intactos.
+
+Validação desta correção: 16 testes aplicáveis, TypeScript app/node, lint do escopo e build. Navegador cobre 375/402/430/768/1093/1366/1440/1920 px; desktop 1366×768, 1440×900 e 1920×1080, escala visual 1, ambas as posições da sidebar. Quatro fornecedores reais; um/dois contatos simulados somente no tráfego interceptado. Capturas de primeira dobra e completas, sem escrita no banco. Falhas jurídicas conhecidas permanecem fora do escopo.

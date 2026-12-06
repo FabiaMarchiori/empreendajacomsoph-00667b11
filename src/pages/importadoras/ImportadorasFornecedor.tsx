@@ -57,20 +57,6 @@ export default function ImportadorasFornecedor() {
 
   return (
     <div className="supplier-profile supplier-profile--premium">
-      <svg className="supplier-profile-curves" viewBox="0 0 1200 1400" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-        <defs>
-          <linearGradient id="supplier-curve-light" x1="0" x2="1" y1="1" y2="0">
-            <stop stopColor="#00eaff" stopOpacity="0" />
-            <stop offset=".28" stopColor="#00eaff" stopOpacity=".75" />
-            <stop offset=".5" stopColor="#00eaff" stopOpacity=".2" />
-            <stop offset=".82" stopColor="#59faff" stopOpacity=".95" />
-            <stop offset="1" stopColor="#00c9e8" stopOpacity=".1" />
-          </linearGradient>
-        </defs>
-        <path className="supplier-profile-curve-wash" d="M-100 240 Q180 88 430 160 T940 180 Q1140 140 1250 -90" />
-        <path d="M-100 240 Q180 88 430 160 T940 180 Q1140 140 1250 -90" />
-        <path d="M750 1250 Q1120 1230 1270 950" />
-      </svg>
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
