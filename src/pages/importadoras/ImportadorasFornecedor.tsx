@@ -2,7 +2,6 @@ import { motion } from "framer-motion";
 import {
   ArrowLeft,
   Heart,
-  Phone,
   Instagram,
   MapPin,
   Loader2,
@@ -57,7 +56,21 @@ export default function ImportadorasFornecedor() {
     : null;
 
   return (
-    <div className="supplier-profile">
+    <div className="supplier-profile supplier-profile--premium">
+      <svg className="supplier-profile-curves" viewBox="0 0 1200 1400" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id="supplier-curve-light" x1="0" x2="1" y1="1" y2="0">
+            <stop stopColor="#00eaff" stopOpacity="0" />
+            <stop offset=".28" stopColor="#00eaff" stopOpacity=".75" />
+            <stop offset=".5" stopColor="#00eaff" stopOpacity=".2" />
+            <stop offset=".82" stopColor="#59faff" stopOpacity=".95" />
+            <stop offset="1" stopColor="#00c9e8" stopOpacity=".1" />
+          </linearGradient>
+        </defs>
+        <path className="supplier-profile-curve-wash" d="M-100 240 Q180 88 430 160 T940 180 Q1140 140 1250 -90" />
+        <path d="M-100 240 Q180 88 430 160 T940 180 Q1140 140 1250 -90" />
+        <path d="M750 1250 Q1120 1230 1270 950" />
+      </svg>
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
@@ -69,7 +82,7 @@ export default function ImportadorasFornecedor() {
           className="supplier-profile-back"
           aria-label="Voltar"
         >
-          <ArrowLeft size={23} />
+          <ArrowLeft size={23} aria-hidden="true" /><span>Voltar</span>
         </button>
       </motion.div>
 
@@ -78,9 +91,8 @@ export default function ImportadorasFornecedor() {
         animate={{ opacity: 1, y: 0 }}
         className="supplier-profile-identity"
       >
-        {/* Preserve the existing logo frame, image and favorite presentation. */}
-        <div className="relative">
-          <div className="h-36 w-36 rounded-full border-[3px] border-primary/40 bg-card flex items-center justify-center overflow-hidden shadow-glow">
+        <div className="supplier-profile-logo-wrap">
+          <div className="supplier-profile-logo">
             <SupplierLogo name={name} logo={supplier.logo_url} large />
           </div>
           <button
@@ -90,12 +102,12 @@ export default function ImportadorasFornecedor() {
             }
             aria-pressed={fav}
             onClick={() => toggle(numId)}
-            className="absolute -bottom-1 -right-1 h-10 w-10 rounded-full bg-card border-2 border-border/60 flex items-center justify-center hover:border-primary/40 transition-colors"
+            className="supplier-profile-favorite"
           >
             <Heart
               className={cn(
                 "h-4 w-4 transition-colors",
-                fav ? "fill-[#00EFFF] text-[#00EFFF]" : "text-white/40",
+                fav ? "fill-[#00EFFF] text-[#00EFFF]" : "text-white",
               )}
             />
           </button>
@@ -122,10 +134,7 @@ export default function ImportadorasFornecedor() {
             className="supplier-profile-contact supplier-profile-contact--whatsapp"
             aria-label={`WhatsApp de ${name}`}
           >
-            <Phone
-              className="supplier-profile-contact-icon"
-              aria-hidden="true"
-            />
+            <svg className="supplier-profile-contact-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.85 11.85 0 0 0 12.04 0C5.45 0 .1 5.35.1 11.94c0 2.1.55 4.15 1.6 5.96L0 24l6.26-1.64a11.9 11.9 0 0 0 5.78 1.47h.01c6.59 0 11.95-5.35 11.95-11.94 0-3.19-1.24-6.18-3.48-8.41ZM12.05 21.8a9.86 9.86 0 0 1-5.02-1.37l-.36-.21-3.72.97.99-3.63-.24-.37a9.86 9.86 0 0 1-1.51-5.25c0-5.47 4.45-9.92 9.92-9.92a9.85 9.85 0 0 1 7.02 2.91 9.86 9.86 0 0 1 2.9 7.02c0 5.47-4.45 9.92-9.98 9.85Zm5.44-7.4c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.8-1.49-1.78-1.66-2.08-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.49s1.07 2.89 1.22 3.09c.15.2 2.1 3.2 5.1 4.49.71.31 1.27.49 1.71.63.72.23 1.37.2 1.88.12.57-.08 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.13-.27-.2-.57-.35Z" /></svg>
             <span className="supplier-profile-contact-copy">
               <span className="supplier-profile-contact-title">WhatsApp</span>
               <span className="supplier-profile-contact-detail">
@@ -153,7 +162,7 @@ export default function ImportadorasFornecedor() {
               aria-hidden="true"
             />
             <span className="supplier-profile-contact-copy">
-              <span className="supplier-profile-contact-title">
+              <span className={cn("supplier-profile-contact-title", instagramHandle.length > 22 && "supplier-profile-handle-long")}>
                 @{instagramHandle}
               </span>
               <span className="supplier-profile-contact-action">
@@ -199,7 +208,7 @@ export default function ImportadorasFornecedor() {
           transition={{ delay: 0.2 }}
           className="supplier-profile-media"
         >
-          {/* Display the complete individual file; it may already contain a phone. */}
+          {/* Decorative frame only: the complete original file remains unchanged. */}
           <img
             src={supplier.mockup_url}
             alt={`Imagem de ${name}`}

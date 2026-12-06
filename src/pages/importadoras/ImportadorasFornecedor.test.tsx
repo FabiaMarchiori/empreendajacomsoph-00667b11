@@ -128,7 +128,7 @@ describe("Perfil compartilhado do fornecedor", () => {
       screen.queryByRole("img", { name: /^Imagem de/ }),
     ).not.toBeInTheDocument();
   });
-  it("renderiza o arquivo individual inteiro, sem criar outra moldura de celular", () => {
+  it("mantém a captura original inteira dentro da moldura exclusivamente decorativa", () => {
     fixture.supplier = supplier();
     setup();
     const image = screen.getByRole("img", {
@@ -140,6 +140,14 @@ describe("Perfil compartilhado do fornecedor", () => {
     expect(
       screen.queryByText("Imagem do fornecedor indisponível."),
     ).not.toBeInTheDocument();
+  });
+  it("mantém fallback da marca e somente os contatos cadastrados", () => {
+    fixture.supplier = { ...supplier(), logo_url: null, mockup_url: null, Whatsapp: null, Endereco: null };
+    setup();
+    expect(screen.getByRole("img", { name: "Fornecedor de Teste" })).toHaveAttribute("role", "img");
+    expect(screen.getAllByRole("link")).toHaveLength(1);
+    expect(document.querySelector(".supplier-profile-media")).toBeNull();
+    expect(document.querySelector(".supplier-profile-curves")).toHaveAttribute("aria-hidden", "true");
   });
   it("usa o mesmo ID e callback para favorito ativo e inativo", () => {
     fixture.supplier = supplier();
@@ -158,12 +166,12 @@ describe("Perfil compartilhado do fornecedor", () => {
       screen.getByRole("button", { name: "Adicionar aos favoritos" }),
     ).toHaveAttribute("aria-pressed", "false");
   });
-  it("preserva o retorno pelo histórico nas duas áreas", () => {
+  it.each(["/fornecedores/importadoras-25", "/fornecedores/bolsas-mochilas-malas"])("preserva o retorno pelo histórico em %s", (base) => {
     fixture.supplier = supplier();
-    setup("/fornecedores/bolsas-mochilas-malas");
+    setup(base);
     fireEvent.click(screen.getByRole("button", { name: "Voltar" }));
     expect(screen.getByLabelText("Rota atual")).toHaveTextContent(
-      "/fornecedores/bolsas-mochilas-malas/lista",
+      base.endsWith("bolsas-mochilas-malas") ? `${base}/lista` : `${base}/categorias`,
     );
   });
   it("preserva carregamento, erro e fornecedor não encontrado", () => {
