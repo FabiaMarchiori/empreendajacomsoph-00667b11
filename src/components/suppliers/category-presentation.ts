@@ -1,3 +1,5 @@
+import utilidadesHero from "@/assets/suppliers/categories/utilidades/utilidades-hero-premium.webp";
+import { utilidadesIllustrations, utilidadesApprovedArtwork } from "./utilidades-assets";
 import unhasHero from "@/assets/suppliers/categories/unhas/unhas-hero-premium.webp";
 import { unhasIllustrations, unhasApprovedArtwork } from "./unhas-assets";
 import cabelosHero from "@/assets/suppliers/categories/cabelos/cabelos-hero-premium.webp";
@@ -42,6 +44,12 @@ interface SupplierCategoryPresentation {
   productFit?: { extraHeight: number; bottom: number; captionGap: number };
 }
 const categoryPresentations: Record<string, SupplierCategoryPresentation> = {
+  "utilidades-domesticas": {
+    illustrations: utilidadesIllustrations, hero: utilidadesHero,
+    title: "Utilidades Domésticas", heroSize: [2172, 724], preloadHero: true,
+    approvedArtwork: utilidadesApprovedArtwork,
+    productFit: { extraHeight: 15, bottom: -10, captionGap: 36 },
+  },
   "unhas-e-cilios": {
     illustrations: unhasIllustrations, hero: unhasHero,
     title: "Unhas e Cílios", heroSize: [1774, 887], preloadHero: true,
