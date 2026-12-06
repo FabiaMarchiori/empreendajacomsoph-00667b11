@@ -7,7 +7,7 @@ Rota real: `/fornecedores/importadoras-25/categorias`; componente `ImportadorasC
 | Categoria | PNG | Tom |
 |---|---|---|
 | Acessórios e Laços | Laço Rosa com Presilhas Douradas e Pérolas-1.png | turquoise |
-| Aviamentos, Armarinhos e Artesanato | Ausente — imagem pendente | emerald |
+| Aviamentos, Armarinhos e Artesanato | Kit de Costura Colorido em Destaque-2.png | emerald |
 | Bijouterias e Semijoias | Joias Douradas com Pérolas e Gemas-3.png | blue |
 | Bolsas, Mochilas e Malas | Bolsa Quilted e Mala Rose Gold-2.png | magenta |
 | Cosméticos e Perfumes | Trio de Cosméticos em Rosa e Dourado-3.png | coral |
@@ -22,11 +22,11 @@ Rota real: `/fornecedores/importadoras-25/categorias`; componente `ImportadorasC
 | Unhas e Cílios | Conjunto de Cílios e Glitter Rosa-2.png | emerald |
 | Utilidades Domésticas | Conjunto de Cozinha Rosa com Potes e Utensílios-3.png | blue |
 
-**Pendência:** a imagem de Aviamentos, Armarinhos e Artesanato não veio no RAR. O card permanece navegável e com contagem/estado reais, sem ilustração. Não se reutilizou ícone 3D, imagem de outra categoria, recorte do protótipo ou imagem gerada.
+As 15 composições foram fornecidas e aplicadas. Aviamentos recebeu posteriormente `Kit de Costura Colorido em Destaque-2.png`, preservando o layout, o selo e os dados reais.
 
 Hero: 03 Sacolas e Presente em Neon.png. Protótipo somente referência: 01 Categorias de Importadoras  Oficial.png.
 
-Todos os 14 produtos avaliados individualmente sobre azul-marinho; alfa real e sombras naturais preservados. WebP 320/640 com alfa conferido byte a byte contra PNG redimensionado. Sem filtros, recoloração, brilho artificial, recortes ou deformação. Fontes/hashes: categorias-vitrine-assets.json.
+Todos os 15 produtos avaliados individualmente sobre azul-marinho; alfa real e sombras naturais preservados. WebP 320/640 com alfa conferido byte a byte contra PNG redimensionado. Sem filtros, recoloração, brilho artificial, recortes ou deformação. Fontes/hashes: categorias-vitrine-assets.json.
 
 Estilos restritos à raiz `.importadoras-categories`; técnicas/tons de estúdio de Aviamentos reaproveitados sem modificar o CSS dos fornecedores. Contagem, seta circular e NOVA em pérola azulada #E0F2F9/85%, texto #0B3045 opaco. Card é um botão nativo, sem controles aninhados; foco visível/teclado e rotas existentes preservados.
 

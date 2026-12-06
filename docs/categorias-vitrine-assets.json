@@ -35,6 +35,40 @@
       ]
     },
     {
+      "slug": "aviamentos-armarinhos-e-artesanato",
+      "title": "Aviamentos, Armarinhos e Artesanato",
+      "source": "Kit de Costura Colorido em Destaque-2.png",
+      "sourceSha256": "a13dbbdc6c9bf473d0ca7ac301e35c5ba0e2c63805703d99a75184da056c5ff9",
+      "size": [
+        1536,
+        1024
+      ],
+      "alphaRange": [
+        0,
+        254
+      ],
+      "variants": [
+        {
+          "file": "aviamentos-armarinhos-e-artesanato-320.webp",
+          "size": [
+            320,
+            213
+          ],
+          "bytes": 28656,
+          "sha256": "b38070fcbe3ce43835faa1e5751f0be78cbf45f46fb473b5ad5faad5883c1cbb"
+        },
+        {
+          "file": "aviamentos-armarinhos-e-artesanato-640.webp",
+          "size": [
+            640,
+            427
+          ],
+          "bytes": 91490,
+          "sha256": "7c6eebddd16cab3e1dafb7573bafa4fc02b7b046d4e78efabaf1cd59a325fb1f"
+        }
+      ]
+    },
+    {
       "slug": "bijouterias-e-semijoias",
       "title": "Bijouterias e Semijoias",
       "source": "Joias Douradas com Pérolas e Gemas-3.png",
@@ -477,13 +511,7 @@
       ]
     }
   ],
-  "missing": [
-    {
-      "slug": "aviamentos-armarinhos-e-artesanato",
-      "title": "Aviamentos, Armarinhos e Artesanato",
-      "reason": "Composição de linhas, tesoura e fita métrica não consta no RAR. Card preservado sem ilustração; nenhum ícone antigo usado."
-    }
-  ],
+  "missing": [],
   "reference": "01 Categorias de Importadoras  Oficial.png",
   "hero": {
     "source": "03 Sacolas e Presente em Neon.png",

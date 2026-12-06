@@ -25,11 +25,11 @@ describe("category storefront preserves live behavior", () => {
   state={data:[],isLoading:false,error:new Error("offline")};rerender(<ImportadorasCategorias />);expect(screen.getByRole("alert")).toBeTruthy();
   state={data:[],isLoading:false,error:null};rerender(<ImportadorasCategorias />);expect(screen.getByText("Nenhuma categoria disponível no momento.")).toBeTruthy();
  });
- it("registers the 15 real presentations, without fabricating a missing photograph", () => {
+ it("registers the 15 real presentations, with all supplied photographs", () => {
   expect(categoryShowcaseVisuals).toHaveLength(15);expect(new Set(categoryShowcaseVisuals.map(v=>v.slug)).size).toBe(15);
-  expect(categoryShowcaseVisuals.filter(v=>v.image&&v.retina)).toHaveLength(14);
-  const missing=categoryShowcaseVisuals.filter(v=>!v.image);expect(missing.map(v=>v.slug)).toEqual(["aviamentos-armarinhos-e-artesanato"]);
-  setup();state.data=[{id:501,slug:missing[0].slug,categoria:"AVIAMENTOS, ARMARINHOS E ARTESANATO",count:6,isNew:false}];render(<ImportadorasCategorias />);
-  const card=document.querySelector<HTMLButtonElement>(".importadoras-category-card")!;expect(card.querySelector("img")).toBeNull();fireEvent.click(card);expect(navigate).toHaveBeenCalledWith("/fornecedores/importadoras-25/categoria/aviamentos-armarinhos-e-artesanato");
+  expect(categoryShowcaseVisuals.filter(v=>v.image&&v.retina)).toHaveLength(15);
+  const missing=categoryShowcaseVisuals.filter(v=>!v.image);expect(missing).toEqual([]);
+  setup();state.data=[{id:501,slug:"aviamentos-armarinhos-e-artesanato",categoria:"AVIAMENTOS, ARMARINHOS E ARTESANATO",count:6,isNew:false}];render(<ImportadorasCategorias />);
+  const card=document.querySelector<HTMLButtonElement>(".importadoras-category-card")!;expect(card.querySelector("img")?.getAttribute("src")).toContain("aviamentos-armarinhos-e-artesanato");fireEvent.click(card);expect(navigate).toHaveBeenCalledWith("/fornecedores/importadoras-25/categoria/aviamentos-armarinhos-e-artesanato");
  });
 });

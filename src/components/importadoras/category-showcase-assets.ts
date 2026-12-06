@@ -1,3 +1,5 @@
+import aviamentos320 from "@/assets/importadoras/showcase/aviamentos-armarinhos-e-artesanato-320.webp";
+import aviamentos640 from "@/assets/importadoras/showcase/aviamentos-armarinhos-e-artesanato-640.webp";
 import image0_0 from "@/assets/importadoras/showcase/acessorios-e-lacos-320.webp";
 import image0_1 from "@/assets/importadoras/showcase/acessorios-e-lacos-640.webp";
 import image2_0 from "@/assets/importadoras/showcase/bijouterias-e-semijoias-320.webp";
@@ -32,7 +34,7 @@ export const categoryShowcaseHero = hero;
 export interface CategoryShowcaseVisual { slug: string; title: string; tone: string; image?: string; retina?: string }
 export const categoryShowcaseVisuals: readonly CategoryShowcaseVisual[] = [
   { slug: "acessorios-e-lacos", title: "Acessórios e Laços", tone: "turquoise", image: image0_0, retina: image0_1 },
-  { slug: "aviamentos-armarinhos-e-artesanato", title: "Aviamentos, Armarinhos e Artesanato", tone: "emerald" },
+  { slug: "aviamentos-armarinhos-e-artesanato", title: "Aviamentos, Armarinhos e Artesanato", tone: "emerald", image: aviamentos320, retina: aviamentos640 },
   { slug: "bijouterias-e-semijoias", title: "Bijouterias e Semijoias", tone: "blue", image: image2_0, retina: image2_1 },
   { slug: "bolsas-mochilas-e-malas", title: "Bolsas, Mochilas e Malas", tone: "magenta", image: image3_0, retina: image3_1 },
   { slug: "cosmeticos-e-perfumes", title: "Cosméticos e Perfumes", tone: "coral", image: image4_0, retina: image4_1 },

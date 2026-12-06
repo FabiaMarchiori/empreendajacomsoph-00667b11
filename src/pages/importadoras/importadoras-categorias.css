@@ -407,3 +407,9 @@
     }
   }
 }
+/* Leave the long Aviamentos title clear while preserving the complete composition. */
+@media(max-width:767px) {
+  .importadoras-categories.importadoras-categories--showcase .importadoras-category-card[data-category-slug="aviamentos-armarinhos-e-artesanato"] .importadoras-category-art {
+    height: 90px;
+  }
+}
