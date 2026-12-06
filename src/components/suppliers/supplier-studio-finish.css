@@ -96,3 +96,32 @@
     transform: var(--supplier-hero-copy-compact-transform, var(--supplier-hero-copy-transform, none));
   }
 }
+
+
+/* Unhas e Cílios: match the approved panoramic header without cropping or
+   stretching the original 2:1 artwork. Keep every other category untouched. */
+.supplier-pilot[data-category="unhas-e-cilios"] .importadoras-nicho-header {
+  aspect-ratio: 3 / 1;
+  background: #0a192f;
+}
+.supplier-pilot[data-category="unhas-e-cilios"] .supplier-pilot-hero-background {
+  background-size: auto 100%;
+  background-position: right center;
+  background-color: transparent;
+  mask-image: linear-gradient(90deg, transparent 32%, #000 48%);
+}
+.supplier-pilot[data-category="unhas-e-cilios"] .importadoras-nicho-heading,
+.supplier-pilot[data-category="unhas-e-cilios"] .importadoras-nicho-back {
+  transform: none;
+}
+@media (max-width: 767px) {
+  .supplier-pilot[data-category="unhas-e-cilios"] .importadoras-nicho-header {
+    aspect-ratio: auto;
+    padding-bottom: calc((100cqw + 32px) / 3 + 6px);
+  }
+  .supplier-pilot[data-category="unhas-e-cilios"] .supplier-pilot-hero-background {
+    background-size: auto calc((100cqw + 32px) / 3);
+    background-position: right bottom;
+    mask-image: linear-gradient(90deg, transparent 28%, #000 46%);
+  }
+}
