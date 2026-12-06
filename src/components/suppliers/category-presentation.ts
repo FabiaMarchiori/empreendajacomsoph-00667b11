@@ -1,3 +1,5 @@
+import joiasHero from "@/assets/suppliers/categories/joias/joias-hero-premium.webp";
+import { joiasIllustrations, joiasApprovedArtwork } from "./joias-assets";
 import presentesHero from "@/assets/suppliers/categories/presentes/presentes-hero-premium.webp";
 import { presentesIllustrations, presentesApprovedArtwork } from "./presentes-assets";
 import utilidadesHero from "@/assets/suppliers/categories/utilidades/utilidades-hero-premium.webp";
@@ -46,6 +48,12 @@ interface SupplierCategoryPresentation {
   productFit?: { extraHeight: number; bottom: number; captionGap: number };
 }
 const categoryPresentations: Record<string, SupplierCategoryPresentation> = {
+  "bijouterias-e-semijoias": {
+    illustrations: joiasIllustrations, hero: joiasHero,
+    title: "Bijouterias e Semijoias", heroSize: [2172, 724], preloadHero: true,
+    approvedArtwork: joiasApprovedArtwork,
+    productFit: { extraHeight: 15, bottom: -10, captionGap: 36 },
+  },
   "presentes-e-pelucias": {
     illustrations: presentesIllustrations, hero: presentesHero,
     title: "Presentes e Pelúcias", heroSize: [2172, 724], preloadHero: true,

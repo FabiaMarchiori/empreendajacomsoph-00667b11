@@ -18,6 +18,7 @@ describe('isolated supplier category pilot', () => {
     expect(isSupplierCardPilot('peliculas-e-capinhas')).toBe(true);
     expect(isSupplierCardPilot('perucas-e-cabelos')).toBe(true);
     expect(isSupplierCardPilot('unhas-e-cilios')).toBe(true);
+    expect(isSupplierCardPilot('bijouterias-e-semijoias')).toBe(true);
     expect(isSupplierCardPilot('presentes-e-pelucias')).toBe(true);
     expect(isSupplierCardPilot('utilidades-domesticas')).toBe(true);
   for(const slug of ['pet-shop','bijuterias-semijoias','bolsas-mochilas-malas','constructor','toString',undefined]) expect(isSupplierCardPilot(slug)).toBe(false);
