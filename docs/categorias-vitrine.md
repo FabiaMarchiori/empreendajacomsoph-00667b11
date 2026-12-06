@@ -28,6 +28,14 @@ Hero: 03 Sacolas e Presente em Neon.png. Protótipo somente referência: 01 Cate
 
 Todos os 15 produtos avaliados individualmente sobre azul-marinho; alfa real e sombras naturais preservados. WebP 320/640 com alfa conferido byte a byte contra PNG redimensionado. Sem filtros, recoloração, brilho artificial, recortes ou deformação. Fontes/hashes: categorias-vitrine-assets.json.
 
-Estilos restritos à raiz `.importadoras-categories`; técnicas/tons de estúdio de Aviamentos reaproveitados sem modificar o CSS dos fornecedores. Contagem, seta circular e NOVA em pérola azulada #E0F2F9/85%, texto #0B3045 opaco. Card é um botão nativo, sem controles aninhados; foco visível/teclado e rotas existentes preservados.
+Estilos restritos à raiz `.importadoras-categories`; técnicas/tons de estúdio de Aviamentos reaproveitados sem modificar o CSS dos fornecedores. Contagem, seta circular e NOVA em degradê perolado #E7F6FC/95%, texto #0B3045 opaco. Contagem semibold, altura mínima 30 px e largura pelo conteúdo; seta de 33 px. A área de interação continua sendo o card inteiro (botão nativo). Card é um botão nativo, sem controles aninhados; foco visível/teclado e rotas existentes preservados.
 
 Nenhuma das 15 páginas individuais, Hero/cards/associações/logos de fornecedores, Home, Central, sidebar, cabeçalho, menu inferior, rodapé, autenticação ou permissões alterada. PR36 Draft; sem merge/produção.
+
+Refinamento final: integração da mesma Hero por máscara suave; seis camadas de degradê com iluminação central, superfície e borda superior na cor de cada card. Escala óptica ajustada somente onde há espaço; Embalagens e Presentes no desktop preservam a escala anterior para evitar invasão do título. Nenhum asset ou página individual alterado.
+
+## Validação do refinamento
+
+Build e TypeScript app/node passaram. Lint dos três TS/TSX da vitrine passou. Suíte completa: 259 testes passaram, nove ignorados e duas falhas preexistentes em `src/legal/legal.test.tsx` (cadastro sem chamada esperada e data antiga no texto jurídico). Ambas reproduzidas no commit anterior `1519190`, em worktree separado. Lint global: 25 erros e 13 avisos em arquivos não alterados; sem correções fora do escopo. Aviso preexistente de chunk maior que 500 kB no build.
+
+Navegador: contagens de snapshot real e tráfego de autenticação/contatos interceptado, sem escrita externa. Verificados 15 cards/fotos, sete categorias ocultas, nomes e ordem, NOVA real, `contain` sem filtros, sem overflow ou produto sobre texto. Larguras 320/360/375/390/430/768/1366/1440 px; desktop três colunas com ambas as posições da sidebar. Nenhuma mudança de dimensões, breakpoints ou espaçamento da grade. As páginas individuais, componentes compartilhados, dados e todos os assets permanecem idênticos ao commit anterior.
