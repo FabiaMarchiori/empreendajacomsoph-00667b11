@@ -113,6 +113,8 @@
 .supplier-profile.supplier-profile--premium .supplier-profile-contacts {
   display: grid;
   grid-template-columns: repeat(3,minmax(0,1fr));
+  grid-auto-rows: 1fr;
+  align-items: stretch;
   gap: 18px;
   margin-top: 4px;
 }
@@ -126,12 +128,12 @@
   position: relative;
   isolation: isolate;
   display: grid;
-  grid-template-columns: 42px minmax(0,1fr) 30px;
+  grid-template-columns: 30px minmax(0,1fr) 28px;
   align-items: center;
-  gap: 14px;
+  gap: 8px;
   min-width: 0;
-  min-height: 132px;
-  padding: 20px;
+  min-height: 116px;
+  padding: 8px 10px;
   border: 1px solid rgba(var(--contact-rgb),.85);
   border-radius: 23px;
   color: #fff;
@@ -141,25 +143,23 @@
 }
 .supplier-profile.supplier-profile--premium .supplier-profile-contact--instagram { --contact-rgb: 255,102,228; --contact-light: #b92e98; --contact-main: #6b235f; --contact-dark: #301334; }
 .supplier-profile.supplier-profile--premium .supplier-profile-contact--map { --contact-rgb: 70,208,255; --contact-light: #067ab7; --contact-main: #074677; --contact-dark: #032843; }
-.supplier-profile.supplier-profile--premium .supplier-profile-contact-icon { width: 42px; height: 42px; stroke-width: 1.8; }
+.supplier-profile.supplier-profile--premium .supplier-profile-contact-icon { width: 30px; height: 30px; stroke-width: 1.8; }
 .supplier-profile.supplier-profile--premium .supplier-profile-contact-copy {
   display: flex;
   flex-direction: column;
-  gap: 7px;
+  gap: 4px;
   min-width: 0;
-  padding-left: 14px;
+  padding-left: 8px;
   border-left: 1px solid rgba(var(--contact-rgb),.7);
 }
-.supplier-profile.supplier-profile--premium .supplier-profile-contact-title { font-size: 20px; line-height: 1.25; font-weight: 700; letter-spacing: -.4px; word-break: normal; overflow-wrap: break-word; text-shadow: 0 1px 3px #001b4040; }
-.supplier-profile.supplier-profile--premium .supplier-profile-contact--instagram .supplier-profile-contact-title { font-size: clamp(12px,1.6cqw,18px); overflow-wrap: anywhere; }
-.supplier-profile.supplier-profile--premium .supplier-profile-contact--map .supplier-profile-contact-title { font-size: 15px; letter-spacing: -.2px; }
-.supplier-profile.supplier-profile--premium .supplier-profile-contact-detail { font-size: 14px; line-height: 1.4; overflow-wrap: anywhere; }
-.supplier-profile.supplier-profile--premium .supplier-profile-contact-action { font-size: 14px; line-height: 1.4; }
+.supplier-profile.supplier-profile--premium .supplier-profile-contact-title { font-size: 20px; line-height: 1.1; font-weight: 700; letter-spacing: -.4px; word-break: normal; overflow-wrap: break-word; text-shadow: 0 1px 3px #001b4040; }
+.supplier-profile.supplier-profile--premium .supplier-profile-contact-detail { font-size: 16px; line-height: 1.2; font-weight: 600; word-break: normal; overflow-wrap: break-word; text-wrap: balance; }
+.supplier-profile.supplier-profile--premium .supplier-profile-contact-action { font-size: 15px; line-height: 1.2; font-weight: 500; }
 .supplier-profile.supplier-profile--premium .supplier-profile-contact-arrow {
   display: grid;
   place-items: center;
-  width: 30px;
-  height: 30px;
+  width: 28px;
+  height: 28px;
   border: 1px solid rgba(var(--contact-rgb),.45);
   border-radius: 50%;
   background: rgba(var(--contact-rgb),.12);
@@ -194,20 +194,9 @@
 .supplier-profile-state { display: flex; align-items: center; justify-content: center; gap: 12px; padding: 80px 16px; color: #c4e4ed; font-size: 14px; text-align: center; }
 .supplier-profile-state--missing { flex-direction: column; }
 .supplier-profile-state--missing button { color: #00efff; text-decoration: underline; }
-@container supplier-profile (max-width:900px) {
-  .supplier-profile.supplier-profile--premium .supplier-profile-contact { grid-template-columns: 32px minmax(0,1fr) 26px; gap: 10px; padding: 18px 14px; }
-  .supplier-profile.supplier-profile--premium .supplier-profile-contact-icon { width: 32px; height: 32px; }
-  .supplier-profile.supplier-profile--premium .supplier-profile-contact-copy { padding-left: 10px; }
-  .supplier-profile.supplier-profile--premium .supplier-profile-contact-title { font-size: 18px; }
-  .supplier-profile.supplier-profile--premium .supplier-profile-contact--instagram .supplier-profile-contact-title { font-size: 13px; }
-  .supplier-profile.supplier-profile--premium .supplier-profile-contact--map .supplier-profile-contact-title { font-size: 13px; }
-}
+
 @container supplier-profile (max-width:700px) {
   .supplier-profile.supplier-profile--premium .supplier-profile-contacts { grid-template-columns: minmax(0,1fr); gap: 14px; }
-  .supplier-profile.supplier-profile--premium .supplier-profile-contact { grid-template-columns: 40px minmax(0,1fr) 30px; gap: 16px; min-height: 108px; padding: 16px 20px; }
-  .supplier-profile.supplier-profile--premium .supplier-profile-contact-icon { width: 40px; height: 40px; }
-  .supplier-profile.supplier-profile--premium .supplier-profile-contact--instagram .supplier-profile-contact-title { font-size: 18px; }
-  .supplier-profile.supplier-profile--premium .supplier-profile-contact--map .supplier-profile-contact-title { font-size: 16px; }
   .supplier-profile-identity { margin-top: 12px; }
 }
 @container supplier-profile (max-width:480px) {
@@ -217,18 +206,10 @@
   .supplier-profile-identity { gap: 18px; padding-bottom: 24px; }
   .supplier-profile-heading p { gap: 10px; font-size: 15px; }
   .supplier-profile-heading p::before,.supplier-profile-heading p::after { flex-basis: 32px; }
-  .supplier-profile.supplier-profile--premium .supplier-profile-contact { padding: 16px 14px; gap: 10px; }
-  .supplier-profile.supplier-profile--premium .supplier-profile-contact--instagram .supplier-profile-contact-title { font-size: 16px; }
   .supplier-profile-media { width: min(100%,370px); padding: 8px; border-radius: 29px; margin-top: 32px; }
 }
 @media(max-width:767px) { .supplier-profile { padding: 16px 16px 40px; } }
 @media(prefers-reduced-motion:reduce) { .supplier-profile :is(button,a) { transition: none; } }
-
-
-
-.supplier-profile.supplier-profile--premium .supplier-profile-contact--instagram .supplier-profile-handle-long { font-size: 12px; line-height: 1.4; }
-
-
 
 /* Include notebook CSS viewports reduced by OS display scaling at browser zoom 100%. */
 @media(min-width:1024px), (min-width:900px) and (hover:hover) and (pointer:fine) {
@@ -241,48 +222,34 @@
   .supplier-profile.supplier-profile--premium .supplier-profile-contacts:where(:has(> a:nth-child(2):last-child)) {
     grid-template-columns: repeat(2,minmax(0,1fr));
   }
-  .supplier-profile.supplier-profile--premium .supplier-profile-contact {
-    min-height: 132px;
-  }
-  @container supplier-profile (max-width:1000px) {
-    .supplier-profile.supplier-profile--premium .supplier-profile-contact {
-      grid-template-columns: 28px minmax(0,1fr) 30px;
-      gap: 8px;
-      padding: 16px 12px;
-    }
-    .supplier-profile.supplier-profile--premium .supplier-profile-contact-icon { width: 28px; height: 28px; }
-    .supplier-profile.supplier-profile--premium .supplier-profile-contact-title { font-size: 16px; }
-    .supplier-profile.supplier-profile--premium .supplier-profile-contact--instagram .supplier-profile-contact-title { font-size: 12px; }
-    .supplier-profile.supplier-profile--premium .supplier-profile-contact--map .supplier-profile-contact-title { font-size: 12px; }
-  }
-  @container supplier-profile (max-width:760px) {
-    .supplier-profile.supplier-profile--premium .supplier-profile-contact { grid-template-columns: 28px minmax(0,1fr); }
-    .supplier-profile.supplier-profile--premium .supplier-profile-contact-arrow { position: absolute; right: 12px; bottom: 12px; }
-    .supplier-profile.supplier-profile--premium .supplier-profile-contact-action { padding-right: 30px; font-size: 12px; }
-  }
-  @container supplier-profile (max-width:650px) {
-    .supplier-profile.supplier-profile--premium .supplier-profile-contact--instagram { grid-template-columns: minmax(0,1fr); }
-    .supplier-profile.supplier-profile--premium .supplier-profile-contact--instagram .supplier-profile-contact-icon { position: absolute; left: 12px; top: 16px; }
-    .supplier-profile.supplier-profile--premium .supplier-profile-contact--instagram .supplier-profile-contact-copy { border-left: 0; padding-left: 0; padding-top: 36px; }
-  }
+
 }
 @media(min-width:768px) and (max-width:899px), (min-width:768px) and (max-width:1023px) and (hover:none) {
   @container supplier-profile (min-width:650px) {
     .supplier-profile.supplier-profile--premium .supplier-profile-contacts:not(:has(> a:only-child)) {
       grid-template-columns: repeat(2,minmax(0,1fr));
     }
-    .supplier-profile.supplier-profile--premium .supplier-profile-contact {
-      grid-template-columns: 32px minmax(0,1fr) 30px;
-      gap: 10px;
-      padding: 16px 14px;
-    }
-    .supplier-profile.supplier-profile--premium .supplier-profile-contact-icon { width: 32px; height: 32px; }
-    .supplier-profile.supplier-profile--premium .supplier-profile-contact--instagram .supplier-profile-contact-title { font-size: 14px; }
-    .supplier-profile.supplier-profile--premium .supplier-profile-contact--instagram .supplier-profile-handle-long { font-size: 12px; }
   }
 }
-.supplier-profile.supplier-profile--premium .supplier-profile-contact--instagram .supplier-profile-contact-title {
-  word-break: normal;
-  overflow-wrap: normal;
-  text-wrap: balance;
+
+/* Consistent type hierarchy; only the internal composition adapts on narrow columns. */
+.supplier-profile.supplier-profile--premium .supplier-profile-contact-handle { overflow-wrap: normal; text-wrap: balance; }
+@media(max-width:767px) {
+  .supplier-profile.supplier-profile--premium .supplier-profile-contact { min-height: 104px; }
+}
+@media(min-width:1024px), (min-width:900px) and (hover:hover) and (pointer:fine) {
+  @container supplier-profile (max-width:760px) {
+    .supplier-profile.supplier-profile--premium .supplier-profile-contact {
+      grid-template-columns: 28px minmax(0,1fr) 28px;
+      grid-template-rows: auto auto auto;
+      align-content: center;
+      gap: 4px 8px;
+    }
+    .supplier-profile.supplier-profile--premium .supplier-profile-contact-copy { display: contents; }
+    .supplier-profile.supplier-profile--premium .supplier-profile-contact-icon { grid-column: 1; grid-row: 1; width: 28px; height: 28px; }
+    .supplier-profile.supplier-profile--premium .supplier-profile-contact-title { grid-column: 2; grid-row: 1; font-size: 18px; }
+    .supplier-profile.supplier-profile--premium .supplier-profile-contact-arrow { grid-column: 3; grid-row: 1; }
+    .supplier-profile.supplier-profile--premium .supplier-profile-contact-detail { grid-column: 1/-1; grid-row: 2; }
+    .supplier-profile.supplier-profile--premium .supplier-profile-contact-action { grid-column: 1/-1; grid-row: 3; }
+  }
 }

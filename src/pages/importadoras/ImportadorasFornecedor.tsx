@@ -55,6 +55,13 @@ export default function ImportadorasFornecedor() {
       ).replace(/\/$/, "")
     : null;
 
+  const handleParts = instagramHandle?.split(/(?<=[._])/).flatMap((part) => {
+    if (part.length <= 16) return [part];
+    const count = Math.ceil(part.length / 16);
+    const size = Math.ceil(part.length / count);
+    return Array.from({ length: count }, (_, index) => part.slice(index * size, (index + 1) * size));
+  });
+
   return (
     <div className="supplier-profile supplier-profile--premium">
       <motion.div
@@ -148,8 +155,9 @@ export default function ImportadorasFornecedor() {
               aria-hidden="true"
             />
             <span className="supplier-profile-contact-copy">
-              <span className={cn("supplier-profile-contact-title", instagramHandle.length > 22 && "supplier-profile-handle-long")}>
-                @{instagramHandle.split(/(?<=[._])/).map((part, index) => (
+              <span className="supplier-profile-contact-title">Instagram</span>
+              <span className="supplier-profile-contact-detail supplier-profile-contact-handle">
+                @{handleParts?.map((part, index) => (
                   <span key={index}>{part}<wbr /></span>
                 ))}
               </span>
@@ -175,7 +183,8 @@ export default function ImportadorasFornecedor() {
               aria-hidden="true"
             />
             <span className="supplier-profile-contact-copy">
-              <span className="supplier-profile-contact-title">
+              <span className="supplier-profile-contact-title">Endereço</span>
+              <span className="supplier-profile-contact-detail">
                 {supplier.Endereco}
               </span>
               <span className="supplier-profile-contact-action">

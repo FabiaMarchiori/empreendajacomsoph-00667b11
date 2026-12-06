@@ -69,3 +69,15 @@ A captura posterior mostrou especificamente o layout de duas colunas: a regra de
 Notebook com ponteiro preciso e hover agora mantém três contatos por linha a partir de 900 CSS px; a regra de tablet dessa faixa fica restrita a dispositivos sem hover. A regra normal de três colunas a partir de 1024 px permanece. Em conteúdo estreito, o layout interno adapta ícone/texto/seta sem alterar cores, imagens, links ou o tamanho da seta. Em celulares permanece uma coluna. Nos cards muito estreitos, a seta ocupa a região inferior direita, com espaço reservado no texto da ação.
 
 Validado também com deviceScaleFactor 1,333333 e visualViewport.scale 1 (zoom visual 100%), nas larguras CSS 900/1008/1023/1366, sidebar expandida/recolhida e quatro fornecedores reais. Essa simulação é uma verificação adicional, não uma medição da escala da máquina da usuária.
+
+## Refinamento de proporção e hierarquia dos contatos
+
+Os três cards passam a ter a mesma composição: título (WhatsApp / Instagram / Endereço), informação real e ação. O número, perfil e endereço não foram alterados; somente receberam classes/posição visual consistentes.
+
+Hierarquia atual: título 20 px/700 (18 px na composição de colunas estreitas), informação 16 px/600 e ação 15 px/500. Foram removidas as exceções que reduziam Instagram e endereço a 12 px. Perfis extensos mantêm todos os caracteres, com quebras opcionais nos separadores e trechos longos balanceados; nenhuma reticência ou informação substituta.
+
+Cards com min-height 116 px no desktop e 104 px no mobile, padding 8×10 px, gap interno de 8 px e linhas de texto com gap de 4 px. As linhas do grid usam 1fr para manter os três cards na mesma altura, crescendo conjuntamente somente quando os dados reais exigem espaço. Ícones e setas ficam centralizados na mesma linha; seta de 28 px. Conteúdo amplo usa ícone / texto / seta. Nas colunas mais estreitas, os três compartilham um cabeçalho com ícone, título e seta, seguido da informação e ação, mantendo a legibilidade sem diminuir fontes.
+
+As regras externas de uma/duas/três colunas e a cobertura de notebook com escala de tela foram preservadas. Fundo, degradês, brilho, aro do logo, smartphone, capturas, links e hooks permanecem intactos. As regras antigas e conflitantes de tipografia interna foram retiradas em vez de acumuladas.
+
+Verificação: TypeScript app/node, build e lint do escopo; testes do perfil, vitrine e card de fornecedor. Navegador com quatro fornecedores, sidebar expandida/recolhida, zoom visual 1 e escala de tela 1,333333: larguras CSS 375/402/430/768/900/1008/1023/1093/1366/1440/1920. Conferência de alturas uniformes, mesmas fontes para os três títulos, informações 16 px, ações 15 px e ausência de overflow. Disponibilidade de um/dois contatos simulada somente em respostas interceptadas, sem escrita externa.

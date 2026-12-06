@@ -104,6 +104,9 @@ describe("Perfil compartilhado do fornecedor", () => {
         `https://maps.google.com/maps?q=${encodeURIComponent(supplier().Endereco)}`,
       ],
     ];
+    expect(screen.getByText(supplier().Whatsapp)).toBeInTheDocument();
+    expect(screen.getByText(supplier().Endereco)).toBeInTheDocument();
+    expect(document.querySelector(".supplier-profile-contact--instagram .supplier-profile-contact-detail")?.textContent).toBe("@perfil.teste");
     for (const [name, href] of links) {
       const link = screen.getByRole("link", { name });
       expect(link).toHaveAttribute("href", href);
