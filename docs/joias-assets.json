@@ -876,15 +876,15 @@
     }
   ],
   "hero": {
-    "source": "Joias Luxuosas em Brilho Neon.png",
-    "sourceSha256": "c1063f75f89d819192e2db22652d0e54c1f0cf41e9202d63159bf26c93f94202",
+    "source": "01 Joias Luxuosas em Tons de Azul.png",
+    "sourceSha256": "3f2bc230927cc91078fa02b56c5de1554ad0d8871714032bfdcd7f0f3d279aec",
     "size": [
       2172,
       724
     ],
     "file": "joias-hero-premium.webp",
-    "bytes": 400482,
-    "sha256": "16dba6149f8f4c9885394a7e1506c32550d657a9c384f3c9b1b56a22d537dd5c"
+    "bytes": 314634,
+    "sha256": "3609347f2d8735fb27a4596f1a81390bc3dd06e5c96d72629550fdca57821843"
   },
   "associations": [
     {
