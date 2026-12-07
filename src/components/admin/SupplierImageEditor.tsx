@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { ClipboardEvent, ChangeEvent } from "react";
 import { toast } from "sonner";
+import { Image, Smartphone, ClipboardPaste, Upload, Trash2 } from "lucide-react";
 
 export type ImageKind = "logo" | "mockup";
 export type ImageDraft = { image: HTMLImageElement; zoom: number; x: number; y: number };
@@ -88,22 +89,25 @@ export function SupplierImageEditor({ kind, draft, current, onChange, disabled }
     if (file) void load(file);
     event.target.value = "";
   }
-  return <section className="min-w-0 rounded-2xl border border-cyan-900 bg-[#0b2238] p-4 space-y-4" onPaste={paste}>
-    <h2 className="text-xl font-bold">{title}</h2>
-    <p className="text-sm text-slate-300">{current ? "Imagem cadastrada" : "Sem imagem cadastrada"} · {kind === "logo" ? "400 × 400 px" : "720 × 1280 px"}</p>
-    <div className="flex flex-wrap gap-4 items-start justify-center">
-      {current && <div className="text-center text-xs text-slate-300 space-y-2"><p>Atual</p><img src={current} alt={title + " atual"} referrerPolicy="no-referrer" className={kind === "logo" ? "w-24 h-24 object-contain rounded-full bg-white" : "w-28 h-48 object-contain rounded-lg bg-white"} /></div>}
-      {draft && <div className="text-center text-xs text-slate-300 space-y-2"><p>Nova prévia</p><canvas ref={canvas} aria-label={"Prévia de " + title} className={kind === "logo" ? "w-36 h-36 rounded-full bg-[#041326]" : "w-36 h-64 rounded-xl border-4 border-slate-600 bg-white"} /></div>}
+  const PreviewIcon = kind === "logo" ? Image : Smartphone;
+  const previewClass = kind === "logo" ? "smw-logo" : "smw-phone";
+  return <section className="smw-editor" onPaste={paste}>
+    <div className="smw-editor-heading"><span><PreviewIcon size={20}/></span><div><h2>{title}</h2><p>{current ? "Cadastrado" : "Pendente"} · {kind === "logo" ? "400 × 400 px" : "720 × 1280 px"}</p></div></div>
+    <div className="smw-preview">
+      {current && <figure><img src={current} alt={title + " atual"} referrerPolicy="no-referrer" className={previewClass}/><figcaption>Imagem atual</figcaption></figure>}
+      {draft && <figure><canvas ref={canvas} aria-label={"Prévia de " + title} className={previewClass}/><figcaption>Nova prévia</figcaption></figure>}
+      {!current && !draft && <div className="smw-placeholder"><div className="smw-placeholder-shape" data-kind={kind}><PreviewIcon size={30} strokeWidth={1.4}/></div><span>Nenhuma imagem cadastrada</span></div>}
     </div>
-    <div tabIndex={disabled ? -1 : 0} onDragOver={event => event.preventDefault()} onDrop={event => { event.preventDefault(); if (event.dataTransfer.files[0]) void load(event.dataTransfer.files[0]); }} className="rounded-xl border border-dashed border-cyan-500 p-4 text-center focus:outline focus:outline-cyan-300">
-      <p className="font-semibold">Clique aqui e cole o print (Ctrl + V)</p>
-      <p className="text-xs text-slate-300 my-2">Ou arraste uma imagem. Selecione somente conteúdo público do perfil.</p>
-      <label className="block cursor-pointer text-sm text-cyan-200 underline">Selecionar arquivo<input className="block mx-auto mt-2 max-w-full text-xs" type="file" accept="image/png,image/jpeg,image/webp" onChange={fileChange} disabled={disabled || reading} /></label>
+    <div tabIndex={disabled ? -1 : 0} onClick={event => event.currentTarget.focus()} onDragOver={event => event.preventDefault()} onDrop={event => { event.preventDefault(); if (event.dataTransfer.files[0]) void load(event.dataTransfer.files[0]); }} className="smw-drop" aria-label={"Colar print de " + title}>
+      <ClipboardPaste size={24} strokeWidth={1.6}/>
+      <p>{reading ? "Carregando imagem…" : "Clique e cole com Ctrl + V"}</p>
+      <small>Ou arraste e solte um arquivo aqui</small>
+      <label onClick={event=>event.stopPropagation()}><Upload size={13}/> Selecionar arquivo<input aria-label={"Selecionar arquivo de " + title} type="file" accept="image/png,image/jpeg,image/webp" onChange={fileChange} disabled={disabled || reading}/></label>
     </div>
-    {draft && <fieldset className="space-y-2" disabled={disabled || reading}>
-      {([{ label: "Zoom", key: "zoom", min: 1, max: 5, step: 0.01 }, { label: "Posição horizontal", key: "x", min: 0, max: 100, step: 1 }, { label: "Posição vertical", key: "y", min: 0, max: 100, step: 1 }] as const).map(control => <label key={control.key} className="block text-sm">{control.label}<input className="block w-full accent-cyan-400" type="range" min={control.min} max={control.max} step={control.step} value={draft[control.key]} onChange={event => onChange({ ...draft, [control.key]: Number(event.target.value) })} /></label>)}
-      <p className="text-xs text-slate-300">Confira o recorte, a legibilidade e se não há mensagens ou dados pessoais no print.</p>
-      <button type="button" className="text-cyan-200 underline text-sm" onClick={() => onChange(null)}>Descartar nova imagem</button>
+    {draft && <fieldset className="smw-controls" disabled={disabled || reading}>
+      {([{ label: "Zoom", key: "zoom", min: 1, max: 5, step: 0.01 }, { label: "Posição horizontal", key: "x", min: 0, max: 100, step: 1 }, { label: "Posição vertical", key: "y", min: 0, max: 100, step: 1 }] as const).map(control => <label key={control.key}><span>{control.label}<b>{control.key==="zoom"?draft.zoom.toFixed(2)+"×":Math.round(draft[control.key])+"%"}</b></span><input type="range" min={control.min} max={control.max} step={control.step} value={draft[control.key]} onChange={event => onChange({ ...draft, [control.key]: Number(event.target.value) })}/></label>)}
+      <p>Confira a nitidez e remova dados pessoais do print.</p>
+      <div className="flex flex-wrap gap-3"><button type="button" className="text-xs text-cyan-200 underline" onClick={()=>onChange(newDraft(draft.image))}>Reiniciar recorte</button><button type="button" className="inline-flex items-center gap-1 text-xs text-rose-200" onClick={() => onChange(null)}><Trash2 size={12}/> Descartar</button></div>
     </fieldset>}
   </section>;
 }
