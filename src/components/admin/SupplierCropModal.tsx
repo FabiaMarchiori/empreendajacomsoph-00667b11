@@ -23,7 +23,7 @@ export function SupplierCropModal({ kind, open, draft, loading, error, onCancel,
     if (!drag.current || drag.current.id !== event.pointerId || processing) return;
     const previous=drag.current; drag.current={id:event.pointerId,x:event.clientX,y:event.clientY};
     const rect=event.currentTarget.getBoundingClientRect();
-    setValue(current=>current ? panDraft(current,event.clientX-previous.x,event.clientY-previous.y,rect.width,rect.height) : null);
+    setValue(current=>current ? panDraft(current,event.clientX-previous.x,event.clientY-previous.y,rect.width,rect.height,kind) : null);
   }
   async function apply() {
     if(!value || processing) return;
@@ -38,9 +38,9 @@ export function SupplierCropModal({ kind, open, draft, loading, error, onCancel,
       if (key !== "zoom") return {...current,[key]:number};
       const [width,height] = dimensions[kind];
       const iw=current.image.naturalWidth, ih=current.image.naturalHeight;
-      const bounds=cropBounds(iw,ih,width,height,current.zoom,current.x,current.y);
+      const bounds=cropBounds(iw,ih,width,height,current.zoom,current.x,current.y,current.fit);
       const zoom=clamp(number,1,maxZoom);
-      return {...current,zoom,...centerCrop(iw,ih,width,height,zoom,bounds.sx+bounds.sw/2,bounds.sy+bounds.sh/2)};
+      return {...current,zoom,...centerCrop(iw,ih,width,height,zoom,bounds.sx+bounds.sw/2,bounds.sy+bounds.sh/2,current.fit)};
     });
   }
   return <Dialog open={open} onOpenChange={next=>{if(!next && !processing)onCancel();}}>
@@ -57,13 +57,17 @@ export function SupplierCropModal({ kind, open, draft, loading, error, onCancel,
             onPointerMove={move} onPointerUp={()=>{drag.current=null;}} onPointerCancel={()=>{drag.current=null;}} onLostPointerCapture={()=>{drag.current=null;}} />
         </div>
         <fieldset className="smw-controls" disabled={processing}>
+          {kind === "mockup" && <div className="smw-fit-options" role="group" aria-label="Enquadramento do mockup">
+            <button type="button" aria-pressed={value.fit === "contain"} onClick={()=>setValue({...value,fit:"contain",zoom:1,x:50,y:50})}>Encaixar inteiro</button>
+            <button type="button" aria-pressed={value.fit !== "contain"} onClick={()=>setValue({...value,fit:"cover",zoom:1,x:50,y:50})}>Preencher tela</button>
+          </div>}
           <div className="smw-crop-zoom">
-            <button type="button" aria-label="Diminuir zoom" disabled={value.zoom<=1} onClick={()=>update("zoom",clamp(value.zoom-.1,1,5))}><Minus size={18}/></button>
+            <button type="button" aria-label="Diminuir zoom" disabled={value.zoom<=1} onClick={()=>update("zoom",clamp(value.zoom-.1,1,maxZoom))}><Minus size={18}/></button>
             <label><span>Zoom <b>{value.zoom.toFixed(2)}×</b></span><input aria-label="Zoom da edição" type="range" min="1" max={maxZoom} step=".01" value={value.zoom} onChange={event=>update("zoom",Number(event.target.value))}/></label>
             <button type="button" aria-label="Aumentar zoom" disabled={value.zoom>=maxZoom} onClick={()=>update("zoom",clamp(value.zoom+.1,1,maxZoom))}><Plus size={18}/></button>
           </div>
           {([['x','Posição horizontal'],['y','Posição vertical']] as const).map(([key,label])=><label key={key}><span>{label}<b>{Math.round(value[key])}%</b></span><input aria-label={label+" da edição"} type="range" min="0" max="100" step="1" value={value[key]} onChange={event=>update(key,Number(event.target.value))}/></label>)}
-          <button type="button" className="smw-crop-reset" onClick={()=>setValue({...newDraft(value.image),sourceURL:value.sourceURL})}><RotateCcw size={14}/> Reiniciar enquadramento</button>
+          <button type="button" className="smw-crop-reset" onClick={()=>setValue({...newDraft(value.image,kind),sourceURL:value.sourceURL})}><RotateCcw size={14}/> Reiniciar enquadramento</button>
         </fieldset>
       </>}
       {saveError && <p role="alert">{saveError}</p>}
