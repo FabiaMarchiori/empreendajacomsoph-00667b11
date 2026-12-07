@@ -1,12 +1,11 @@
 import { motion } from "framer-motion";
-import { ArrowLeft, Heart, Loader2 } from "lucide-react";
-import { useNavigate } from "react-router-dom";
+import { Heart, Loader2 } from "lucide-react";
 import { useSupabaseSuppliers } from "@/hooks/useSupabaseSuppliers";
-import { SupplierCircle } from "@/components/SupplierCircle";
+import { SupplierDirectoryGrid } from "@/components/suppliers/SupplierDirectoryGrid";
+import { SupplierDirectoryHeader } from "@/components/suppliers/SupplierDirectoryHeader";
 import { useSupabaseFavorites } from "@/hooks/useSupabaseFavorites";
 
 export default function ImportadorasFavoritos() {
-  const navigate = useNavigate();
   const { favorites, toggle, isFavorite, isLoading: loadingFavs } = useSupabaseFavorites();
   const { data: allSuppliers, isLoading: loadingSuppliers } = useSupabaseSuppliers();
 
@@ -14,16 +13,9 @@ export default function ImportadorasFavoritos() {
   const favSuppliers = (allSuppliers || []).filter((s) => favorites.includes(s.id));
 
   return (
-    <div className="importadoras-favorites p-6 lg:p-10 max-w-5xl mx-auto space-y-8">
-      <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="flex items-center gap-3">
-        <button onClick={() => navigate("/fornecedores/importadoras-25")} className="h-9 w-9 rounded-xl bg-card border border-border/60 flex items-center justify-center text-white/60 hover:text-white hover:border-primary/40 transition-colors">
-          <ArrowLeft className="h-4 w-4" />
-        </button>
-        <div>
-          <h1 className="font-display text-2xl lg:text-3xl font-extrabold text-white tracking-tight">Meus Favoritos</h1>
-          <p className="text-xs text-white/60">{favSuppliers.length} importadoras salvas</p>
-        </div>
-      </motion.div>
+    <div className="importadoras-favorites supplier-directory">
+      <SupplierDirectoryHeader favorites />
+      <p className="supplier-directory-count" aria-live="polite"><Heart size={18} aria-hidden="true" />{favSuppliers.length} importadoras salvas</p>
 
       {isLoading && (
         <div className="flex items-center justify-center py-16">
@@ -40,20 +32,7 @@ export default function ImportadorasFavoritos() {
       )}
 
       {!isLoading && favSuppliers.length > 0 && (
-        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-6 gap-4 sm:gap-6">
-          {favSuppliers.map((s) => (
-            <SupplierCircle
-              key={s.id}
-              id={String(s.id)}
-              name={s.nome_loja}
-              code={s.codigo_fornecedor || undefined}
-              isNew={s.isNew}
-              logo={s.logo_url || undefined}
-              isFavorite={isFavorite(s.id)}
-              onToggleFavorite={() => toggle(s.id)}
-            />
-          ))}
-        </motion.div>
+        <SupplierDirectoryGrid catalog={allSuppliers || []} suppliers={favSuppliers} isFavorite={s => isFavorite(s.id)} onToggleFavorite={id => toggle(id)} />
       )}
     </div>
   );
