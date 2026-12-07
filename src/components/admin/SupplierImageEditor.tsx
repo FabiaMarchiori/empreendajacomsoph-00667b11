@@ -3,70 +3,13 @@ import type { ClipboardEvent, ChangeEvent, PointerEvent, KeyboardEvent } from "r
 import { toast } from "sonner";
 import { Image as ImageIcon, Smartphone, ClipboardPaste, Upload, Trash2, Move, ZoomIn, ZoomOut, ScanLine } from "lucide-react";
 
-export type ImageKind = "logo" | "mockup";
-export type ImageDraft = { image: HTMLImageElement; zoom: number; x: number; y: number };
-export const newDraft = (image: HTMLImageElement): ImageDraft => ({ image, zoom: 1, x: 50, y: 50 });
-const dimensions = { logo: [400, 400], mockup: [720, 1280] } as const;
+import { drawCrop, newDraft, cropBounds, centerCrop, panCrop, dimensions, clampPercent } from "./supplier-image-crop";
+import type { ImageDraft, ImageKind } from "./supplier-image-crop";
+import { SupplierCropModal } from "./SupplierCropModal";
+import { loadSavedSupplierImage } from "./supplier-image-source";
 
-export function cropBounds(iw: number, ih: number, width: number, height: number, zoom: number, x: number, y: number) {
-  const scale = Math.max(width / iw, height / ih) * zoom;
-  const sw = width / scale, sh = height / scale;
-  return { sx: (iw - sw) * x / 100, sy: (ih - sh) * y / 100, sw, sh };
-}
-
-const clampPercent = (value: number) => Math.min(100, Math.max(0, value));
-
-export function panCrop(iw: number, ih: number, width: number, height: number, zoom: number, x: number, y: number, dx: number, dy: number, displayWidth: number, displayHeight: number) {
-  const { sx, sy, sw, sh } = cropBounds(iw, ih, width, height, zoom, x, y);
-  const maxX = Math.max(0, iw - sw), maxY = Math.max(0, ih - sh);
-  return {
-    x: maxX > 0.0001 ? clampPercent((sx - dx / Math.max(1, displayWidth) * sw) / maxX * 100) : x,
-    y: maxY > 0.0001 ? clampPercent((sy - dy / Math.max(1, displayHeight) * sh) / maxY * 100) : y,
-  };
-}
-export function centerCrop(iw: number, ih: number, width: number, height: number, zoom: number, cx: number, cy: number) {
-  const { sw, sh } = cropBounds(iw, ih, width, height, zoom, 50, 50);
-  return {
-    x: iw-sw > 0.0001 ? clampPercent((cx-sw/2)/(iw-sw)*100) : 50,
-    y: ih-sh > 0.0001 ? clampPercent((cy-sh/2)/(ih-sh)*100) : 50,
-  };
-}
-
-function drawCrop(canvas: HTMLCanvasElement, draft: ImageDraft, kind: ImageKind) {
-  const [width, height] = dimensions[kind];
-  canvas.width = width;
-  canvas.height = height;
-  const ctx = canvas.getContext("2d");
-  if (!ctx) throw new Error("Não foi possível processar a imagem.");
-  const { image, zoom, x, y } = draft;
-  const { sx, sy, sw, sh } = cropBounds(image.naturalWidth, image.naturalHeight, width, height, zoom, x, y);
-  ctx.imageSmoothingQuality = "high";
-  if (kind === "logo") {
-    ctx.beginPath();
-    ctx.arc(width / 2, height / 2, width / 2, 0, Math.PI * 2);
-    ctx.clip();
-  } else {
-    ctx.fillStyle = "#fff";
-    ctx.fillRect(0, 0, width, height);
-  }
-  ctx.drawImage(image, sx, sy, sw, sh, 0, 0, width, height);
-}
-
-export async function exportImage(draft: ImageDraft, kind: ImageKind): Promise<Blob> {
-  const canvas = document.createElement("canvas");
-  drawCrop(canvas, draft, kind);
-  const encode = (quality: number) => new Promise<Blob>((resolve, reject) => {
-    canvas.toBlob(blob => blob && blob.type === "image/webp" ? resolve(blob) : reject(new Error("Este navegador não conseguiu gerar WebP.")), "image/webp", quality);
-  });
-  const limit = kind === "logo" ? 160_000 : 600_000;
-  for (const q of [0.92, 0.84, 0.75, 0.65]) {
-    const blob = await encode(q);
-    if (blob.size <= limit) return blob;
-  }
-  throw new Error("A imagem ficou acima do limite. Tente um print mais simples.");
-}
-
-export function SupplierImageEditor({ kind, draft, current, onChange, disabled }: {
+export function SupplierImageEditor({ kind, draft, current, onChange, disabled, supplierId }: {
+  supplierId: number;
   kind: ImageKind;
   draft: ImageDraft | null;
   current: string | null;
@@ -83,9 +26,31 @@ export function SupplierImageEditor({ kind, draft, current, onChange, disabled }
   const [cropWidth, cropHeight] = dimensions[kind];
   const sequence = useRef(0);
   const [reading, setReading] = useState(false);
+  const [editing, setEditing] = useState(false);
+  const [editDraft, setEditDraft] = useState<ImageDraft | null>(null);
+  const [editError, setEditError] = useState("");
+  const controller = useRef<AbortController | null>(null);
+  async function editExisting() {
+    if (!current || disabled || reading) return;
+    setEditing(true); setEditError(""); setEditDraft(null);
+    if (draft) { setEditDraft({ ...draft }); return; }
+    const token = ++sequence.current;
+    controller.current?.abort();
+    controller.current = new AbortController();
+    setReading(true);
+    try {
+      const image = await loadSavedSupplierImage(supplierId, kind, controller.current.signal);
+      if (token === sequence.current) setEditDraft({ ...newDraft(image), sourceURL: current });
+    } catch (error) {
+      if (token === sequence.current) setEditError(error instanceof Error ? error.message : "Não foi possível abrir a imagem.");
+    } finally { if (token === sequence.current) setReading(false); }
+  }
+  function closeEditor() {
+    ++sequence.current; controller.current?.abort(); setReading(false); setEditing(false); setEditDraft(null); setEditError("");
+  }
   const title = kind === "logo" ? "Logotipo" : "Mockup do Instagram";
   useEffect(() => { if (draft && canvas.current) drawCrop(canvas.current, draft, kind); }, [draft, kind]);
-  useEffect(() => () => { sequence.current++; }, []);
+  useEffect(() => () => { sequence.current++; controller.current?.abort(); }, []);
   useEffect(() => {
     if (!draft || !showOverview || !overviewCanvas.current) return;
     const target = overviewCanvas.current;
@@ -234,6 +199,8 @@ export function SupplierImageEditor({ kind, draft, current, onChange, disabled }
       {showOverview && <div className="smw-overview"><p>Clique no ponto do print que deseja centralizar.</p><canvas ref={overviewCanvas} onPointerDown={locateCrop} aria-label="Print inteiro com indicação da área recortada"/></div>}
       <p>Arraste para posicionar. Use o zoom para aproximar.</p>
     </fieldset>}
+    {current && <button type="button" className="smw-edit-existing" disabled={disabled || reading} onClick={()=>void editExisting()}>{kind === "logo" ? "Editar logo" : "Editar mockup"}</button>}
+    <SupplierCropModal kind={kind} open={editing} draft={editDraft} loading={reading} error={editError} onCancel={closeEditor} onRetry={()=>void editExisting()} onConfirm={value=>{onChange(value);closeEditor();toast.success("Edição aplicada à prévia. Nenhuma alteração foi gravada no cadastro.");}} />
     <div ref={pasteZone} tabIndex={disabled ? -1 : 0} onClick={event => event.currentTarget.focus()} onDragOver={event => event.preventDefault()} onDrop={event => { event.preventDefault(); if (event.dataTransfer.files[0]) void load(event.dataTransfer.files[0]); }} className="smw-drop" aria-label={"Colar print de " + title}>
       <ClipboardPaste size={24} strokeWidth={1.6}/>
       <p>{reading ? "Carregando imagem…" : "Cole o print ou selecione um arquivo"}</p>

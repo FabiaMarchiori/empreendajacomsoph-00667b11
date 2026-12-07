@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 vi.mock("@/integrations/supabase/client", () => ({ supabase: {} }));
-import { cropBounds, panCrop, centerCrop } from "@/components/admin/SupplierImageEditor";
+import { cropBounds, panCrop, centerCrop } from "@/components/admin/supplier-image-crop";
 import { linkedSuppliers, categoryKey, categoryOptions } from "@/pages/admin/SupplierMediaAdmin";
 import type { Database } from "@/integrations/supabase/types";
 type Supplier = Database["public"]["Tables"]["fornecedores"]["Row"];

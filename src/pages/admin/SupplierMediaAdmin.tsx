@@ -6,16 +6,15 @@ import "./supplier-media-workspace.css";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/AuthContext";
 import { toast } from "sonner";
-import { SupplierImageEditor, exportImage, newDraft } from "@/components/admin/SupplierImageEditor";
-import type { ImageDraft, ImageKind } from "@/components/admin/SupplierImageEditor";
+import { SupplierImageEditor } from "@/components/admin/SupplierImageEditor";
+import { exportImage, newDraft } from "@/components/admin/supplier-image-crop";
+import type { ImageDraft, ImageKind } from "@/components/admin/supplier-image-crop";
 import type { Database } from "@/integrations/supabase/types";
 
 type Supplier = Database["public"]["Tables"]["fornecedores"]["Row"];
 type ImagePatch = { logo_url?: string; mockup_url?: string };
-// The administrator approved a first real save from this exact preview.
-// This flag prevents accidental activation on other hosts; Supabase RLS is the security boundary.
-const WRITE_ENABLED = import.meta.env.VITE_SUPPLIER_MEDIA_WRITES === "true" ||
-  (typeof window !== "undefined" && window.location.origin === "https://deploy-preview-37--appempreendajacomsoph.netlify.app");
+// Hard lock for PR #37 validation, even if an environment flag was set accidentally.
+const WRITE_ENABLED = false;
 const normalize = (value: string | null) => (value ?? "").trim().toLowerCase();
 const searchText = (value: string | null) => normalize(value).normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 export function categoryKey(value: string | null) {
@@ -150,7 +149,7 @@ export default function SupplierMediaAdmin() {
           <p className="smw-subtitle">Cadastre e substitua logos e mockups dos fornecedores.</p>
         </div>
       </header>
-      <p role="status" className="smw-notice">{WRITE_ENABLED ? "Salvamento habilitado · As imagens salvas aqui serão atualizadas no catálogo real. Confira o fornecedor antes de confirmar." : "Modo de validação · Teste os recortes e as prévias. Salvamento real desativado."}</p>
+      <p role="status" className="smw-notice">{WRITE_ENABLED ? "Catálogo real conectado. Confira os registros antes de salvar." : "Modo de validação · Teste os recortes e as prévias. Salvamento real desativado."}</p>
       <div className="smw-stats">
         {([{label:"Registros",value:rows.length,icon:Store,tone:"blue"},{label:"Sem logo",value:rows.filter(r=>missing(r.logo_url)).length,icon:Image,tone:"pink"},{label:"Sem mockup",value:rows.filter(r=>missing(r.mockup_url)).length,icon:Smartphone,tone:"violet"},{label:"Completos",value:complete,icon:CheckCircle2,tone:"green"}] as const).map(s=><div key={s.label} className="smw-stat" data-tone={s.tone}><span className="smw-stat-icon"><s.icon size={22}/></span><div><strong>{s.value}</strong><span>{s.label}</span></div></div>)}
       </div>
@@ -182,8 +181,8 @@ export default function SupplierMediaAdmin() {
             {linked.length>1 && <p className="smw-muted text-xs mt-2">Registros selecionados: {targets.map(t=>t.categoria+" (#"+t.id+")").join(", ")}.</p>}
           </div>
           <div className="smw-editors">
-            <SupplierImageEditor key={selected.id+"logo"} kind="logo" current={selected.logo_url} draft={logo} onChange={setLogo} disabled={saving}/>
-            <SupplierImageEditor key={selected.id+"mockup"} kind="mockup" current={selected.mockup_url} draft={mockup} onChange={setMockup} disabled={saving}/>
+            <SupplierImageEditor key={selected.id+"logo"} supplierId={selected.id} kind="logo" current={selected.logo_url} draft={logo} onChange={setLogo} disabled={saving}/>
+            <SupplierImageEditor key={selected.id+"mockup"} supplierId={selected.id} kind="mockup" current={selected.mockup_url} draft={mockup} onChange={setMockup} disabled={saving}/>
           </div>
           {(logo || mockup) && <div className="smw-reuse">
             {mockup && <button className="underline text-cyan-200" disabled={saving} onClick={()=>setLogo(newDraft(mockup.image))}>Usar print do mockup para a logo</button>}
