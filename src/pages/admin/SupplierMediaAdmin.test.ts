@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 vi.mock("@/integrations/supabase/client", () => ({ supabase: {} }));
 import { cropBounds } from "@/components/admin/SupplierImageEditor";
-import { linkedSuppliers } from "@/pages/admin/SupplierMediaAdmin";
+import { linkedSuppliers, categoryKey, categoryOptions } from "@/pages/admin/SupplierMediaAdmin";
 import type { Database } from "@/integrations/supabase/types";
 type Supplier = Database["public"]["Tables"]["fornecedores"]["Row"];
 function row(id: number, patch: Partial<Supplier> = {}): Supplier {
@@ -34,5 +34,21 @@ describe("image crop geometry", () => {
     expect(crop.sx+crop.sw).toBeCloseTo(1000);
     expect(crop.sy+crop.sh).toBeCloseTo(1200);
     expect(crop.sw/crop.sh).toBeCloseTo(720/1280);
+  });
+});
+
+describe("category filter normalization", () => {
+  it("combines invisible whitespace, casing and accent variants without losing records", () => {
+    const rows = [
+      row(1, { categoria: "ACESSÓRIOS E LAÇOS " }),
+      row(2, { categoria: "acessorios e lacos" }),
+      row(3, { categoria: " ACESSÓRIOS  E LAÇOS" }),
+      row(4, { categoria: "EMBALAGENS PERSONALIZADAS" }),
+    ];
+    expect(categoryOptions(rows)).toEqual([
+      { value: "acessorios e lacos", label: "ACESSÓRIOS E LAÇOS" },
+      { value: "embalagens personalizadas", label: "EMBALAGENS PERSONALIZADAS" },
+    ]);
+    expect(rows.filter(r=>categoryKey(r.categoria)==="acessorios e lacos").map(r=>r.id)).toEqual([1,2,3]);
   });
 });
