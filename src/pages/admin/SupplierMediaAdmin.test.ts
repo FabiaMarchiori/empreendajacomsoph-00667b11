@@ -1,4 +1,5 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
+vi.mock("@/integrations/supabase/client", () => ({ supabase: {} }));
 import { cropBounds } from "@/components/admin/SupplierImageEditor";
 import { linkedSuppliers } from "@/pages/admin/SupplierMediaAdmin";
 import type { Database } from "@/integrations/supabase/types";
