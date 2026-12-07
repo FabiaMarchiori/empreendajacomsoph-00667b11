@@ -186,7 +186,7 @@ export default function SupplierMediaAdmin() {
           </div>
           {(logo || mockup) && <div className="smw-reuse">
             {mockup && <button className="underline text-cyan-200" disabled={saving} onClick={()=>setLogo(newDraft(mockup.image))}>Usar print do mockup para a logo</button>}
-            {logo && <button className="underline text-cyan-200" disabled={saving} onClick={()=>setMockup(newDraft(logo.image))}>Usar print da logo para o mockup</button>}
+            {logo && <button className="underline text-cyan-200" disabled={saving} onClick={()=>setMockup(newDraft(logo.image,"mockup"))}>Usar print da logo para o mockup</button>}
           </div>}
           <div className="smw-actions">{([{kind:"logo",label:"Salvar logo",disabled:!logo},{kind:"mockup",label:"Salvar mockup",disabled:!mockup},{kind:"both",label:"Salvar imagens",disabled:!logo&&!mockup}] as const).map(b=><button key={b.kind} disabled={!WRITE_ENABLED||saving||b.disabled} onClick={()=>void save(b.kind)}>{b.label}</button>)}<button className="smw-next" disabled={!WRITE_ENABLED||saving||(!logo&&!mockup)} onClick={()=>void save("both",true)}>Salvar e próximo <ArrowRight size={15}/></button></div>
           {saving && <p role="status">Salvando…</p>}
