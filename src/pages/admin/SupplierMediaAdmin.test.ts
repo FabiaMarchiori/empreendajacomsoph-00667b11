@@ -1,0 +1,37 @@
+import { describe, expect, it } from "vitest";
+import { cropBounds } from "@/components/admin/SupplierImageEditor";
+import { linkedSuppliers } from "@/pages/admin/SupplierMediaAdmin";
+import type { Database } from "@/integrations/supabase/types";
+type Supplier = Database["public"]["Tables"]["fornecedores"]["Row"];
+function row(id: number, patch: Partial<Supplier> = {}): Supplier {
+  return { id, nome_loja: "Loja Exemplo", codigo_fornecedor: "F001", categoria: "A", Instagram_url: "https://www.instagram.com/exemplo/", logo_url: null, mockup_url: null, created_at: "2026-01-01", Endereco: null, Whatsapp: null, ...patch };
+}
+describe("supplier media association", () => {
+  it("includes the same verified supplier across categories", () => {
+    const a = row(1), b = row(2, { categoria: "B" }), c = row(3, { codigo_fornecedor: "F002" });
+    expect(linkedSuppliers([a,b,c],a).map(x=>x.id)).toEqual([1,2]);
+  });
+  it("does not propagate an ambiguous code", () => {
+    const a = row(1), b = row(2,{ nome_loja: "Outra loja" });
+    expect(linkedSuppliers([a,b],a)).toEqual([a]);
+  });
+  it("does not propagate conflicting Instagram profiles", () => {
+    const a = row(1), b = row(2,{ Instagram_url: "https://www.instagram.com/outra/" });
+    expect(linkedSuppliers([a,b],a)).toEqual([a]);
+  });
+  it("does not match empty codes or just the shop name", () => {
+    const a = row(1,{ codigo_fornecedor: null }), b = row(2,{ codigo_fornecedor: null });
+    expect(linkedSuppliers([a,b],a)).toEqual([a]);
+  });
+});
+describe("image crop geometry", () => {
+  it("crops a wide print into a centered square without stretching", () => {
+    expect(cropBounds(1200,800,400,400,1,50,50)).toEqual({sx:200,sy:0,sw:800,sh:800});
+  });
+  it("keeps a portrait crop within source bounds at maximum pan", () => {
+    const crop = cropBounds(1000,1200,720,1280,2,100,100);
+    expect(crop.sx+crop.sw).toBeCloseTo(1000);
+    expect(crop.sy+crop.sh).toBeCloseTo(1200);
+    expect(crop.sw/crop.sh).toBeCloseTo(720/1280);
+  });
+});
