@@ -14,17 +14,17 @@
   },
   {
     "key": "bolsas",
-    "source": "Bagagens Rosa em Parede de Tijolos.png",
+    "source": "Bolsas Luxuosas e Mala Rosa-2.png",
     "original": [
-      1774,
-      887
+      1536,
+      1024
     ],
     "output": [
       800,
-      400
+      543
     ],
-    "bytes": 448056,
-    "trim_note": "Full supplied artwork, brick background retained; edge blending via CSS only"
+    "bytes": 418858,
+    "trim_note": "New supplied transparent composition, no bricks. Only zero-alpha margins removed; lossless encode after proportional resize."
   },
   {
     "key": "feminina",

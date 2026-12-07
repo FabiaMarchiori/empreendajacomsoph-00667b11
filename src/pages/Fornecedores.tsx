@@ -2,17 +2,17 @@ import { SupplierNewsBanner as SupplierNews } from "@/components/importadoras/Su
 import "@/styles/header-artwork.css";
 import { motion } from "framer-motion";
 import { Search, Lock, X } from "lucide-react";
-import { centralPremiumAssets as artwork } from "@/components/suppliers/central-premium-assets";
+import { centralPremiumAssets as artwork, centralPremiumBackgrounds as backgrounds } from "@/components/suppliers/central-premium-assets";
 
 import "@/components/suppliers/suppliers-central.css";
 import "@/components/suppliers/central-premium.css";
 import { ProductCard } from "@/components/ProductCard";
-import { useState } from "react";
+import { useState, type CSSProperties } from "react";
 import { useNavigate } from "react-router-dom";
 import { usePlanAccess } from "@/hooks/usePlanAccess";
 
 function CentralArtwork({ kind }: { kind: keyof typeof artwork }) {
-  return <img className="central-premium-art" src={artwork[kind]} alt="" aria-hidden="true" decoding="async" loading={kind === "hero" ? "eager" : "lazy"} />;
+  return <img className={`central-premium-art central-premium-art--${kind}`} src={artwork[kind]} alt="" aria-hidden="true" decoding="async" loading={kind === "hero" ? "eager" : "lazy"} />;
 }
 
 const categories = [
@@ -186,7 +186,11 @@ export default function FornecedoresPage() {
   };
 
   return (
-    <div className="suppliers-central suppliers-central--premium">
+    <div className="suppliers-central suppliers-central--premium" style={{
+      "--central-available-background": `url("${backgrounds.available}")`,
+      "--central-upcoming-background": `url("${backgrounds.upcoming}")`,
+      "--central-news-background": `url("${backgrounds.news}")`,
+    } as CSSProperties}>
       <motion.header
         initial={{ opacity: 0, y: 8 }}
         animate={{ opacity: 1, y: 0 }}

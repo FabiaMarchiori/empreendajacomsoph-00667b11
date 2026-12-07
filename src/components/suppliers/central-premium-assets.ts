@@ -15,3 +15,8 @@ import cart from "@/assets/suppliers/central-premium/cart.webp";
 import hero from "@/assets/suppliers/central-premium/hero.webp";
 
 export const centralPremiumAssets = { importadoras, bolsas, feminina, masculina, infantil, intima, fitness, jau, serrana, birigui, sul, semijoias, fabricantes, cart, hero };
+
+import availableBackground from "@/assets/suppliers/central-premium/available-background.webp";
+import upcomingBackground from "@/assets/suppliers/central-premium/upcoming-background.webp";
+import newsBackground from "@/assets/suppliers/central-premium/news-background.webp";
+export const centralPremiumBackgrounds = { available: availableBackground, upcoming: upcomingBackground, news: newsBackground };
