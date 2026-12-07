@@ -196,7 +196,7 @@ describe("Saudação mobile com perfil existente", () => {
   ])("valida %s sem usar e-mail como nome", (input, expected) => {
     expect(getFirstName(input)).toBe(expected);
   });
-  it("apresenta o primeiro nome e a mensagem curta", () => {
+  it("apresenta o primeiro nome e a descrição aprovada", () => {
     profile.first_name = "Maria Clara";
     renderHome();
     expect(document.querySelector("h1 .premium-hero-mobile")!.textContent).toBe(
@@ -206,7 +206,7 @@ describe("Saudação mobile com perfil existente", () => {
       document.querySelector("h1 .premium-hero-desktop")!.textContent,
     ).toBe("Olá, Maria! 👋");
     expect(
-      screen.getAllByText("Tudo para fazer seu negócio crescer."),
+      screen.getAllByText("Encontre fornecedores, ferramentas e oportunidades para transformar suas ideias em negócios reais."),
     ).toHaveLength(2);
     expect(
       screen.queryByText("Explorar novas soluções"),

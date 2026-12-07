@@ -1,0 +1,1275 @@
+{
+  "products": [
+    {
+      "key": "pulseira-flor",
+      "source": "10_pulseira_perolas_flor.png",
+      "sourceSha256": "4b001eabb90c59437f0a9ba1df66b06b534d16ba04dbbd7867f72b8c6f66462f",
+      "size": [
+        315,
+        327
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "variants": [
+        {
+          "file": "pulseira-flor-320.webp",
+          "size": [
+            308,
+            320
+          ],
+          "bytes": 31334,
+          "sha256": "e9fc7e9d4735cd2e8d0d18548b4b7c2aecac2d4dbf254855de8e63b3b047b8b3"
+        },
+        {
+          "file": "pulseira-flor-640.webp",
+          "size": [
+            315,
+            327
+          ],
+          "bytes": 26846,
+          "sha256": "ba79536a591e38e1442da021bb356b921de700fb7dc5e831de09a484fb426d4d"
+        }
+      ]
+    },
+    {
+      "key": "colar-turquesa",
+      "source": "Imagem do ChatGPT 6 de dez. de 2026, 11_13_37-1.png",
+      "sourceSha256": "dfba78cde9d0ad8e12212e52ee8b5c2667b40487ccf085fa1e95ee1c2c87fc59",
+      "size": [
+        1254,
+        1254
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "variants": [
+        {
+          "file": "colar-turquesa-320.webp",
+          "size": [
+            320,
+            320
+          ],
+          "bytes": 38878,
+          "sha256": "408f21c59ba694f2b5e9bd4724abbac1aa7ef20a40886b2284fcd832b48239c1"
+        },
+        {
+          "file": "colar-turquesa-640.webp",
+          "size": [
+            640,
+            640
+          ],
+          "bytes": 111658,
+          "sha256": "0f1cb74ed564cff008714850ac1e65986255bfda9abdfa30d3a9dfe43f5c5f89"
+        }
+      ]
+    },
+    {
+      "key": "brincos-gota-perola",
+      "source": "Brincos Dourados com Pérolas e Zircões-4.png",
+      "sourceSha256": "b58c95bcef7ea2534edd3c16077641573ac9b5d4986a0e649c8bab629e82afc2",
+      "size": [
+        1024,
+        1536
+      ],
+      "alphaRange": [
+        0,
+        254
+      ],
+      "variants": [
+        {
+          "file": "brincos-gota-perola-320.webp",
+          "size": [
+            213,
+            320
+          ],
+          "bytes": 36510,
+          "sha256": "9b49794e6ce84de15edb1447841091c626670fff00cb63a22977830fd158b6b9"
+        },
+        {
+          "file": "brincos-gota-perola-640.webp",
+          "size": [
+            427,
+            640
+          ],
+          "bytes": 109358,
+          "sha256": "28366ae443e7ab180e3127062b4a075ef8b68fd1b9fac00f4d3574eeaf574498"
+        }
+      ]
+    },
+    {
+      "key": "brincos-argola-perola",
+      "source": "Brincos Dourados com Pérolas e Brilho-1.png",
+      "sourceSha256": "2ac12afe28eaf4a496740fdcf0e9e6333ee0d5e4049ac0d164380e4a005b62e0",
+      "size": [
+        1536,
+        1024
+      ],
+      "alphaRange": [
+        0,
+        254
+      ],
+      "variants": [
+        {
+          "file": "brincos-argola-perola-320.webp",
+          "size": [
+            320,
+            213
+          ],
+          "bytes": 20970,
+          "sha256": "6b2101d06539705d6209e73e0305052a49e77254c908544d8ba3d1169699be3f"
+        },
+        {
+          "file": "brincos-argola-perola-640.webp",
+          "size": [
+            640,
+            427
+          ],
+          "bytes": 58640,
+          "sha256": "691d3570d3a9c8bdc030a0b7261fe436f1b274d3762b05bf1633a867a094b273"
+        }
+      ]
+    },
+    {
+      "key": "anel-turquesa",
+      "source": "Imagem do ChatGPT 6 de dez. de 2026, 11_13_44-4.png",
+      "sourceSha256": "deed464a52e8c6dcdefa1849ff864b3c6945825a962513e66ee00ba40f7a3780",
+      "size": [
+        1254,
+        1254
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "variants": [
+        {
+          "file": "anel-turquesa-320.webp",
+          "size": [
+            320,
+            320
+          ],
+          "bytes": 33350,
+          "sha256": "90e2751a2bdcef49a9df9cdc73775c0d0f9b4b82931ad4b56841d63fa90cde0f"
+        },
+        {
+          "file": "anel-turquesa-640.webp",
+          "size": [
+            640,
+            640
+          ],
+          "bytes": 109770,
+          "sha256": "7522c98bbb803fa57424ae89bd283f5246367f3a377b6d7851504be93fe456bf"
+        }
+      ]
+    },
+    {
+      "key": "pulseira-pedras-ovais",
+      "source": "Pulseira de Diamantes com Fecho Polido-4.png",
+      "sourceSha256": "90019d4b213e95c0a6f2bb7632fcce213da20cd1c792a7107553533a08c2ce38",
+      "size": [
+        1536,
+        1024
+      ],
+      "alphaRange": [
+        0,
+        254
+      ],
+      "variants": [
+        {
+          "file": "pulseira-pedras-ovais-320.webp",
+          "size": [
+            320,
+            213
+          ],
+          "bytes": 24772,
+          "sha256": "5ffb542538e5f015fdd3dafdbcea6da04dd6c95f55c4eece4044533707a1a1c6"
+        },
+        {
+          "file": "pulseira-pedras-ovais-640.webp",
+          "size": [
+            640,
+            427
+          ],
+          "bytes": 76804,
+          "sha256": "c4ea7e6d26b7d02de8562c8f640eda1cea91714aec6687f31b39f5ba4be714de"
+        }
+      ]
+    },
+    {
+      "key": "pulseira-contas-turquesa",
+      "source": "Imagem do ChatGPT 6 de dez. de 2026, 11_13_39-2.png",
+      "sourceSha256": "b78654098d080cc90151e2adf749eac8123211e7e32df65c4c3858c14e04b852",
+      "size": [
+        1254,
+        1254
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "variants": [
+        {
+          "file": "pulseira-contas-turquesa-320.webp",
+          "size": [
+            320,
+            320
+          ],
+          "bytes": 31988,
+          "sha256": "b3c1579899ede23be08d76e1f284c6e9fc045f0811c7da3fc4a55286af57ced3"
+        },
+        {
+          "file": "pulseira-contas-turquesa-640.webp",
+          "size": [
+            640,
+            640
+          ],
+          "bytes": 89226,
+          "sha256": "ffa0ca46f18ad8e76efc3377d4023cabd9dc60f3ae2b573f7c476de292a3303e"
+        }
+      ]
+    },
+    {
+      "key": "anel-gota",
+      "source": "Anel de Halo com Pedra Pera reluzente-3.png",
+      "sourceSha256": "131005d950936e49b0df4d9187e42c739ca0822ace5e50067f8f4198a36dcc51",
+      "size": [
+        1536,
+        1024
+      ],
+      "alphaRange": [
+        0,
+        254
+      ],
+      "variants": [
+        {
+          "file": "anel-gota-320.webp",
+          "size": [
+            320,
+            213
+          ],
+          "bytes": 31546,
+          "sha256": "e9247557f2d63c4de85fe7cc51381487f8b03b7e1921d78ce21abf5c13579135"
+        },
+        {
+          "file": "anel-gota-640.webp",
+          "size": [
+            640,
+            427
+          ],
+          "bytes": 100682,
+          "sha256": "825879a6f00aec4735657a759d58f356eac36d7deaee089eb76c5262a783dfd0"
+        }
+      ]
+    },
+    {
+      "key": "pulseira-classica",
+      "source": "08_pulseira_perolas_classica.png",
+      "sourceSha256": "b484622814b50f6e4035866af44b2b83340434c0c9b7f6a5009c8415e87c91e1",
+      "size": [
+        305,
+        252
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "variants": [
+        {
+          "file": "pulseira-classica-320.webp",
+          "size": [
+            305,
+            252
+          ],
+          "bytes": 20336,
+          "sha256": "2e95dde4a95b55b73b56132c79bd0b08fee363fcafbe65faf6607dbcfebf0bc1"
+        },
+        {
+          "file": "pulseira-classica-640.webp",
+          "size": [
+            305,
+            252
+          ],
+          "bytes": 20336,
+          "sha256": "2e95dde4a95b55b73b56132c79bd0b08fee363fcafbe65faf6607dbcfebf0bc1"
+        }
+      ]
+    },
+    {
+      "key": "pulseira-medalha",
+      "source": "07_pulseira_perolas_medalha.png",
+      "sourceSha256": "7245d73730969c667a49c117f1e507eadcb941ec8bec690b370388b0614ecbec",
+      "size": [
+        308,
+        329
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "variants": [
+        {
+          "file": "pulseira-medalha-320.webp",
+          "size": [
+            300,
+            320
+          ],
+          "bytes": 36316,
+          "sha256": "a2acc726178c45c3ac5a878340139557145e535ed70b6383bbc92e86c881f1df"
+        },
+        {
+          "file": "pulseira-medalha-640.webp",
+          "size": [
+            308,
+            329
+          ],
+          "bytes": 32218,
+          "sha256": "27ddca5d916f965c920f40ff9efa8fa41ab972caee143bd31a2deb79a4657283"
+        }
+      ]
+    },
+    {
+      "key": "colar-duplo-azul",
+      "source": "Imagem do ChatGPT 6 de dez. de 2026, 11_13_49-6.png",
+      "sourceSha256": "58c9b840f9ac3c6fbb31492b345abd0bc8b14277164b2ed7f93fc263134cba9c",
+      "size": [
+        1254,
+        1254
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "variants": [
+        {
+          "file": "colar-duplo-azul-320.webp",
+          "size": [
+            320,
+            320
+          ],
+          "bytes": 43430,
+          "sha256": "38f1b7264f47529256700e940326ec3e0d3ec4b0741d18b09c73db27a1c2a8d7"
+        },
+        {
+          "file": "colar-duplo-azul-640.webp",
+          "size": [
+            640,
+            640
+          ],
+          "bytes": 134382,
+          "sha256": "0f83d87e363e7c3f6b3ce238a9e1a9110dddca60c9b7b678e5e88718c3e22339"
+        }
+      ]
+    },
+    {
+      "key": "brincos-flor-perola",
+      "source": "Brincos Dourados com Pérolas e Flores de Cristais-3.png",
+      "sourceSha256": "dc45f375df8b2dd6d830bad773ff1f40921ae1c9180287c988c46f42b4e75473",
+      "size": [
+        1536,
+        1024
+      ],
+      "alphaRange": [
+        0,
+        254
+      ],
+      "variants": [
+        {
+          "file": "brincos-flor-perola-320.webp",
+          "size": [
+            320,
+            213
+          ],
+          "bytes": 23326,
+          "sha256": "e2bb267348113c2b7fb0e6dc3c891c3ee7529839dbf237ac312d95fa76cbbb4a"
+        },
+        {
+          "file": "brincos-flor-perola-640.webp",
+          "size": [
+            640,
+            427
+          ],
+          "bytes": 69704,
+          "sha256": "05c223bc289378d206da1b51a93e614708a3d95511bef71c4fededfc74ce1aaa"
+        }
+      ]
+    },
+    {
+      "key": "brincos-gota-azul",
+      "source": "Imagem do ChatGPT 6 de dez. de 2026, 11_13_42-3.png",
+      "sourceSha256": "91adab430c857392e7d8ce3e43e29bd2b90bf9c52e18ebaf7a0809e77c4fe23d",
+      "size": [
+        1254,
+        1254
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "variants": [
+        {
+          "file": "brincos-gota-azul-320.webp",
+          "size": [
+            320,
+            320
+          ],
+          "bytes": 37278,
+          "sha256": "c4f41455bb18de4fb58e9c5b0c8475e2f3a623d0b2fc85e2d106aa4eb181cebf"
+        },
+        {
+          "file": "brincos-gota-azul-640.webp",
+          "size": [
+            640,
+            640
+          ],
+          "bytes": 116852,
+          "sha256": "b175e480d2a869b743f8ace979621f1cd150d30a5d485cbadce086127b5e0aba"
+        }
+      ]
+    },
+    {
+      "key": "pulseira-riviera",
+      "source": "Pulseira Tennis de Diamantes Brilhantes-1.png",
+      "sourceSha256": "7efcf4770660a2bdda4bfafc7d766559aba18c4209d61ba1205becee37905545",
+      "size": [
+        1536,
+        1024
+      ],
+      "alphaRange": [
+        0,
+        254
+      ],
+      "variants": [
+        {
+          "file": "pulseira-riviera-320.webp",
+          "size": [
+            320,
+            213
+          ],
+          "bytes": 22412,
+          "sha256": "e1a4d42cf3d3d5d43011e16743bf4dc5c8b62efae6ce221d4661a0654e6db249"
+        },
+        {
+          "file": "pulseira-riviera-640.webp",
+          "size": [
+            640,
+            427
+          ],
+          "bytes": 70056,
+          "sha256": "a107d8c7f7c135b190ada1836a533a121c4aa51e573d1143b7035f3987ca01f8"
+        }
+      ]
+    },
+    {
+      "key": "brincos-flor-azul",
+      "source": "Imagem do ChatGPT 6 de dez. de 2026, 11_13_47-5.png",
+      "sourceSha256": "da36c837e80311584f934006390e34e8f534c97e332a4d4f41b5c4722be4131b",
+      "size": [
+        1254,
+        1254
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "variants": [
+        {
+          "file": "brincos-flor-azul-320.webp",
+          "size": [
+            320,
+            320
+          ],
+          "bytes": 31386,
+          "sha256": "72738084e6a1bdaf73526a7f0937c3099912075d750a8050a33f19c6d9173905"
+        },
+        {
+          "file": "brincos-flor-azul-640.webp",
+          "size": [
+            640,
+            640
+          ],
+          "bytes": 93928,
+          "sha256": "52540b5bc14226560380e4c3bd0ff30fc59b7957f9103586d27a74304cd41732"
+        }
+      ]
+    },
+    {
+      "key": "anel-solitario",
+      "source": "Anel de diamante brilhante em ouro branco-2.png",
+      "sourceSha256": "308dd28b0ab95ea6cc38ac54a753f18d3c3b8b414e5959b503d2be5f5c60c9e1",
+      "size": [
+        1536,
+        1024
+      ],
+      "alphaRange": [
+        0,
+        254
+      ],
+      "variants": [
+        {
+          "file": "anel-solitario-320.webp",
+          "size": [
+            320,
+            213
+          ],
+          "bytes": 29320,
+          "sha256": "ca1ca416de92addc430a2ef789aff389e79eb8a2592ea2ff889442e080df3455"
+        },
+        {
+          "file": "anel-solitario-640.webp",
+          "size": [
+            640,
+            427
+          ],
+          "bytes": 91570,
+          "sha256": "46ef51a9180c208a15da94c8aa8d5cd9c79fda9afe03f7797cb8af0dee2fd897"
+        }
+      ]
+    },
+    {
+      "key": "colar-pingente",
+      "source": "Colar de Pérolas com Pingente Dourado-5.png",
+      "sourceSha256": "0c25a1a773346c6ba29f5967b0fad3a0b0fd91f523eb2bfa9aed11c9423414d3",
+      "size": [
+        1290,
+        1219
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "variants": [
+        {
+          "file": "colar-pingente-320.webp",
+          "size": [
+            320,
+            302
+          ],
+          "bytes": 27072,
+          "sha256": "c3494fbff5fedb7d7207a3e1e36d3bee681ead1216a57f1263e87809bff51df8"
+        },
+        {
+          "file": "colar-pingente-640.webp",
+          "size": [
+            640,
+            605
+          ],
+          "bytes": 75512,
+          "sha256": "f530d25ccc3ab7ad80b750c85d4918fee0f1885d3d0bc7b26ea0ed40fc3fcab1"
+        }
+      ]
+    },
+    {
+      "key": "brincos-abelha-verde",
+      "source": "03_brincos_abelha_verde.png",
+      "sourceSha256": "efd309e68532bf9f3b9083d4cbf0e21311ff2ca22a8a71148dbfb2cb234756c7",
+      "size": [
+        315,
+        188
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "variants": [
+        {
+          "file": "brincos-abelha-verde-320.webp",
+          "size": [
+            315,
+            188
+          ],
+          "bytes": 24468,
+          "sha256": "8e9a0775bad7ba791949aec2b05b515458380b59cebe69e2d203619bd45db398"
+        },
+        {
+          "file": "brincos-abelha-verde-640.webp",
+          "size": [
+            315,
+            188
+          ],
+          "bytes": 24468,
+          "sha256": "8e9a0775bad7ba791949aec2b05b515458380b59cebe69e2d203619bd45db398"
+        }
+      ]
+    },
+    {
+      "key": "conjunto-perolas",
+      "source": "Conjunto de joias dourado com pérolas-2.png",
+      "sourceSha256": "d73698d1e819d5029d0d93ed8c2a889220e1757729c86363bcc06ba983761120",
+      "size": [
+        1536,
+        1024
+      ],
+      "alphaRange": [
+        0,
+        254
+      ],
+      "variants": [
+        {
+          "file": "conjunto-perolas-320.webp",
+          "size": [
+            320,
+            213
+          ],
+          "bytes": 23592,
+          "sha256": "f1df4bdb4cf264104529b12cf39aa5878e5bfb9de92fdb4dce65c0a1be756584"
+        },
+        {
+          "file": "conjunto-perolas-640.webp",
+          "size": [
+            640,
+            427
+          ],
+          "bytes": 64868,
+          "sha256": "38a600fb4686352892126fb06af2c6ef9a1ee81e234a3492a3da218476ffbc74"
+        }
+      ]
+    },
+    {
+      "key": "colar-perolas",
+      "source": "Colar de pérolas com fecho dourado-2.png",
+      "sourceSha256": "5bc97737650b3fe8a830250515a35c63cb86635bc0766256a5c5ad30c24f372d",
+      "size": [
+        1312,
+        1199
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "variants": [
+        {
+          "file": "colar-perolas-320.webp",
+          "size": [
+            320,
+            292
+          ],
+          "bytes": 42788,
+          "sha256": "9c824a1fbbc3212c1eac759ba31787d4b697260fc84d718b26b3d7b2ce30e6de"
+        },
+        {
+          "file": "colar-perolas-640.webp",
+          "size": [
+            640,
+            585
+          ],
+          "bytes": 126586,
+          "sha256": "8aefe092cfaf0e8f8a6737c2b87a3e3e5ed847462f6f9ba2df8ca8232c657ab3"
+        }
+      ]
+    },
+    {
+      "key": "colar-espacado",
+      "source": "Colar de pérolas com detalhes dourados-4.png",
+      "sourceSha256": "bad5711807a53c12bd74942a5d710b34462f3c3a2d45b4d2ef2a8c2f7a8a2355",
+      "size": [
+        1323,
+        1189
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "variants": [
+        {
+          "file": "colar-espacado-320.webp",
+          "size": [
+            320,
+            288
+          ],
+          "bytes": 28852,
+          "sha256": "e2d35ad1b98a77fbef45272fc18486e60d776d00e6ce0ad58deeef69472b67ff"
+        },
+        {
+          "file": "colar-espacado-640.webp",
+          "size": [
+            640,
+            575
+          ],
+          "bytes": 76736,
+          "sha256": "97732f61cd51b0da9697eb47214f5cf9b176c3ff62cc1b0ef54dec9f1bb12a16"
+        }
+      ]
+    },
+    {
+      "key": "abelha-preta",
+      "source": "13_abelha_cristais_pretos.png",
+      "sourceSha256": "76e0b5ec877d2a16c94f82173aaf3cb41dd7427dd73ac5164cf0cc421e5a563e",
+      "size": [
+        475,
+        429
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "variants": [
+        {
+          "file": "abelha-preta-320.webp",
+          "size": [
+            320,
+            289
+          ],
+          "bytes": 43702,
+          "sha256": "121d73d983d063bf2e5dcfd214df8fb3b175291ac4a7a7c4cb5b1a7ebe814470"
+        },
+        {
+          "file": "abelha-preta-640.webp",
+          "size": [
+            475,
+            429
+          ],
+          "bytes": 76002,
+          "sha256": "0bf69275e13debf948967b87f6629a3280ca4f74b22f0181d265eb08fc5956ae"
+        }
+      ]
+    },
+    {
+      "key": "pulseira-tripla",
+      "source": "06_pulseira_perolas_tripla.png",
+      "sourceSha256": "7c89e0ffc62e6d325c91fd694b3f8540dce52293478f9637ef2f5e3cc4c2dfa7",
+      "size": [
+        307,
+        248
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "variants": [
+        {
+          "file": "pulseira-tripla-320.webp",
+          "size": [
+            307,
+            248
+          ],
+          "bytes": 33650,
+          "sha256": "b98df021a71c33bedf65e1d360a72683b581fcf87e5259b4839008d4e6f6a36d"
+        },
+        {
+          "file": "pulseira-tripla-640.webp",
+          "size": [
+            307,
+            248
+          ],
+          "bytes": 33650,
+          "sha256": "b98df021a71c33bedf65e1d360a72683b581fcf87e5259b4839008d4e6f6a36d"
+        }
+      ]
+    },
+    {
+      "key": "abelha-vazada",
+      "source": "11_abelha_vazada.png",
+      "sourceSha256": "8d36b0ce88e568e9668dd09ef51c3e3c3461d3d569a23af9f023a32ee3d230b6",
+      "size": [
+        505,
+        383
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "variants": [
+        {
+          "file": "abelha-vazada-320.webp",
+          "size": [
+            320,
+            243
+          ],
+          "bytes": 42068,
+          "sha256": "675e380ed4d5b07720f39347442bcd13a02b6698ebd87b97919219f736e80a6e"
+        },
+        {
+          "file": "abelha-vazada-640.webp",
+          "size": [
+            505,
+            383
+          ],
+          "bytes": 75372,
+          "sha256": "8bd114511bda5c8326a560a10299163269ce219e0e641c03337eeb3a6196ee73"
+        }
+      ]
+    }
+  ],
+  "excluded": [
+    {
+      "source": "01_brincos_abelha_perola.png",
+      "reason": "Variante semelhante; priorizada alternância entre tipos de peças e acabamentos, reduzindo abelhas e pérolas semelhantes."
+    },
+    {
+      "source": "Pulseira Dourada com Flor e Pérolas-1.png",
+      "reason": "Variante semelhante; priorizada alternância entre tipos de peças e acabamentos, reduzindo abelhas e pérolas semelhantes."
+    },
+    {
+      "source": "Brincos de Abelha Dourados com Cristais-5.png",
+      "reason": "Variante semelhante; priorizada alternância entre tipos de peças e acabamentos, reduzindo abelhas e pérolas semelhantes."
+    },
+    {
+      "source": "15_abelha_verde_perola.png",
+      "reason": "Variante semelhante; priorizada alternância entre tipos de peças e acabamentos, reduzindo abelhas e pérolas semelhantes."
+    },
+    {
+      "source": "04_brincos_abelha_cravejada_perola.png",
+      "reason": "Variante semelhante; priorizada alternância entre tipos de peças e acabamentos, reduzindo abelhas e pérolas semelhantes."
+    },
+    {
+      "source": "Colar de Pérolas com Fecho Dourado-3.png",
+      "reason": "Halo/resíduo luminoso visível no contorno superior; preservada a peça original sem limpeza agressiva."
+    },
+    {
+      "source": "12_abelha_cravejada.png",
+      "reason": "Variante semelhante; priorizada alternância entre tipos de peças e acabamentos, reduzindo abelhas e pérolas semelhantes."
+    },
+    {
+      "source": "Brincos de abelha dourados com asas azuis-3.png",
+      "reason": "Variante semelhante; priorizada alternância entre tipos de peças e acabamentos, reduzindo abelhas e pérolas semelhantes."
+    },
+    {
+      "source": "Pulseira de Pérolas com Pingente de Abelha Dourada-6.png",
+      "reason": "Variante semelhante; priorizada alternância entre tipos de peças e acabamentos, reduzindo abelhas e pérolas semelhantes."
+    },
+    {
+      "source": "09_pulseira_perolas_abelha.png",
+      "reason": "Variante semelhante; priorizada alternância entre tipos de peças e acabamentos, reduzindo abelhas e pérolas semelhantes."
+    },
+    {
+      "source": "Conjunto de joias com pérolas douradas-6.png",
+      "reason": "Variante semelhante; priorizada alternância entre tipos de peças e acabamentos, reduzindo abelhas e pérolas semelhantes."
+    },
+    {
+      "source": "02_brincos_abelha_preta.png",
+      "reason": "Variante semelhante; priorizada alternância entre tipos de peças e acabamentos, reduzindo abelhas e pérolas semelhantes."
+    },
+    {
+      "source": "05_brincos_abelha_dourada.png",
+      "reason": "Variante semelhante; priorizada alternância entre tipos de peças e acabamentos, reduzindo abelhas e pérolas semelhantes."
+    },
+    {
+      "source": "Brincos de Abelha Dourados com Cristais-1.png",
+      "reason": "Variante semelhante; priorizada alternância entre tipos de peças e acabamentos, reduzindo abelhas e pérolas semelhantes."
+    },
+    {
+      "source": "Pulseira de Pérolas com Pingente de Abelha Dourada-4.png",
+      "reason": "Variante semelhante; priorizada alternância entre tipos de peças e acabamentos, reduzindo abelhas e pérolas semelhantes."
+    },
+    {
+      "source": "Pulseira de Pérolas com Pingente de Abelha Dourada-2.png",
+      "reason": "Variante semelhante; priorizada alternância entre tipos de peças e acabamentos, reduzindo abelhas e pérolas semelhantes."
+    },
+    {
+      "source": "Pulseira de Pérolas com Flor Dourada-5.png",
+      "reason": "Halo/resíduo luminoso visível no contorno superior; preservada a peça original sem limpeza agressiva."
+    },
+    {
+      "source": "16_abelha_asas_cravejadas_perola.png",
+      "reason": "Variante semelhante; priorizada alternância entre tipos de peças e acabamentos, reduzindo abelhas e pérolas semelhantes."
+    },
+    {
+      "source": "14_abelha_zirconias.png",
+      "reason": "Variante semelhante; priorizada alternância entre tipos de peças e acabamentos, reduzindo abelhas e pérolas semelhantes."
+    },
+    {
+      "source": "Marketplace Neon de Joias Premium.png",
+      "reason": "Protótipo somente referência."
+    }
+  ],
+  "hero": {
+    "source": "01 Joias Luxuosas em Tons de Azul.png",
+    "sourceSha256": "3f2bc230927cc91078fa02b56c5de1554ad0d8871714032bfdcd7f0f3d279aec",
+    "size": [
+      2172,
+      724
+    ],
+    "file": "joias-hero-premium.webp",
+    "bytes": 314634,
+    "sha256": "3609347f2d8735fb27a4596f1a81390bc3dd06e5c96d72629550fdca57821843"
+  },
+  "associations": [
+    {
+      "id": 221,
+      "name": "24K FOLHEADOS",
+      "code": "F132",
+      "key": "brincos-argola-perola"
+    },
+    {
+      "id": 50,
+      "name": "ALEXANDRE BIJUX",
+      "code": "F046",
+      "key": "colar-perolas"
+    },
+    {
+      "id": 416,
+      "name": "ARTHUR FOLHEADOS",
+      "code": "F265",
+      "key": "colar-turquesa"
+    },
+    {
+      "id": 417,
+      "name": "BIJU TOTAL",
+      "code": "F266",
+      "key": "abelha-preta"
+    },
+    {
+      "id": 341,
+      "name": "BRAZZAN",
+      "code": "F194",
+      "key": "pulseira-flor"
+    },
+    {
+      "id": 290,
+      "name": "C&B BIJOUX OFICIAL",
+      "code": "F011",
+      "key": "brincos-flor-perola"
+    },
+    {
+      "id": 337,
+      "name": "CELIA & JUNIOR ACESSORIOS",
+      "code": "F190",
+      "key": "brincos-flor-azul"
+    },
+    {
+      "id": 418,
+      "name": "CELY FOLHEADOS",
+      "code": "F267",
+      "key": "brincos-abelha-verde"
+    },
+    {
+      "id": 331,
+      "name": "CLAUDIA BIJOUTERIAS",
+      "code": "F184",
+      "key": "anel-gota"
+    },
+    {
+      "id": 351,
+      "name": "CRIATIVA BIJOUX",
+      "code": "F204",
+      "key": "colar-pingente"
+    },
+    {
+      "id": 280,
+      "name": "DAFU",
+      "code": "F001",
+      "key": "brincos-gota-perola"
+    },
+    {
+      "id": 214,
+      "name": "DANILO BIJOUTERIAS",
+      "code": "F126",
+      "key": "anel-turquesa"
+    },
+    {
+      "id": 419,
+      "name": "DANILO BIJUTERIA",
+      "code": "F268",
+      "key": "pulseira-classica"
+    },
+    {
+      "id": 348,
+      "name": "DAYANNE BIJUS",
+      "code": "F201",
+      "key": "conjunto-perolas"
+    },
+    {
+      "id": 420,
+      "name": "DEL PRATA",
+      "code": "F269",
+      "key": "anel-solitario"
+    },
+    {
+      "id": 340,
+      "name": "DEUSA BIJOUTERIAS",
+      "code": "F193",
+      "key": "brincos-gota-azul"
+    },
+    {
+      "id": 434,
+      "name": "E&M AÇO INOXIDÁVEL",
+      "code": "F283",
+      "key": "pulseira-tripla"
+    },
+    {
+      "id": 267,
+      "name": "ESCALANTE ACESSORIOS E BIJOUX",
+      "code": "F169",
+      "key": "pulseira-riviera"
+    },
+    {
+      "id": 228,
+      "name": "FELICITY ACESSORIOS",
+      "code": "F137",
+      "key": "colar-espacado"
+    },
+    {
+      "id": 333,
+      "name": "GABYJOIAS",
+      "code": "F186",
+      "key": "colar-turquesa"
+    },
+    {
+      "id": 52,
+      "name": "GEMERSON BIJOUX",
+      "code": "F048",
+      "key": "pulseira-medalha"
+    },
+    {
+      "id": 258,
+      "name": "HEBROM JOIAS",
+      "code": "F160",
+      "key": "brincos-flor-perola"
+    },
+    {
+      "id": 45,
+      "name": "HLL BIJOUX OFICIAL",
+      "code": "F017",
+      "key": "abelha-preta"
+    },
+    {
+      "id": 44,
+      "name": "IAMO",
+      "code": "F016",
+      "key": "pulseira-pedras-ovais"
+    },
+    {
+      "id": 421,
+      "name": "JC IMPORT",
+      "code": "F270",
+      "key": "pulseira-flor"
+    },
+    {
+      "id": 425,
+      "name": "JOÃO & MARIA FOLHEADOS",
+      "code": "F274",
+      "key": "pulseira-contas-turquesa"
+    },
+    {
+      "id": 422,
+      "name": "JOHN BIJUS",
+      "code": "F271",
+      "key": "brincos-argola-perola"
+    },
+    {
+      "id": 475,
+      "name": "JONALISSA BIJOUX",
+      "code": "F322",
+      "key": "colar-perolas"
+    },
+    {
+      "id": 423,
+      "name": "JOTA BRUTOS E ACESSÓRIOS",
+      "code": "F272",
+      "key": "abelha-vazada"
+    },
+    {
+      "id": 426,
+      "name": "JUNPRESS BIJOUX",
+      "code": "F275",
+      "key": "anel-gota"
+    },
+    {
+      "id": 255,
+      "name": "JY SEMIJOIAS",
+      "code": "F157",
+      "key": "pulseira-classica"
+    },
+    {
+      "id": 330,
+      "name": "LAURA BIJOUX",
+      "code": "F183",
+      "key": "colar-duplo-azul"
+    },
+    {
+      "id": 253,
+      "name": "LÉO BIJOUX",
+      "code": "F155",
+      "key": "brincos-gota-perola"
+    },
+    {
+      "id": 51,
+      "name": "LOKAL BIJU",
+      "code": "F047",
+      "key": "pulseira-riviera"
+    },
+    {
+      "id": 222,
+      "name": "MAJU FOLHEADOS",
+      "code": "F133",
+      "key": "colar-pingente"
+    },
+    {
+      "id": 42,
+      "name": "MAMA BIJOUX E ACESSÓRIOS",
+      "code": "F040",
+      "key": "conjunto-perolas"
+    },
+    {
+      "id": 339,
+      "name": "MARCIA BIJUTERIAS",
+      "code": "F192",
+      "key": "pulseira-tripla"
+    },
+    {
+      "id": 229,
+      "name": "MARIANABIJUS",
+      "code": "F138",
+      "key": "brincos-abelha-verde"
+    },
+    {
+      "id": 263,
+      "name": "MELL BIJOUX",
+      "code": "F165",
+      "key": "brincos-flor-perola"
+    },
+    {
+      "id": 427,
+      "name": "MILENA BIJOUX",
+      "code": "F276",
+      "key": "brincos-gota-azul"
+    },
+    {
+      "id": 46,
+      "name": "MONALISA BIJUTERIAS",
+      "code": "F042",
+      "key": "pulseira-medalha"
+    },
+    {
+      "id": 428,
+      "name": "NEGO BIJOUX",
+      "code": "F277",
+      "key": "colar-espacado"
+    },
+    {
+      "id": 43,
+      "name": "NITESCOBELEZA",
+      "code": "F041",
+      "key": "pulseira-pedras-ovais"
+    },
+    {
+      "id": 441,
+      "name": "ÓTIMO BIJUX",
+      "code": "F290",
+      "key": "brincos-flor-azul"
+    },
+    {
+      "id": 332,
+      "name": "PANDA GLOW",
+      "code": "F185",
+      "key": "abelha-vazada"
+    },
+    {
+      "id": 429,
+      "name": "PHD BIJUTERIAS",
+      "code": "F278",
+      "key": "anel-solitario"
+    },
+    {
+      "id": 430,
+      "name": "PIMENTA ROSA",
+      "code": "F279",
+      "key": "brincos-argola-perola"
+    },
+    {
+      "id": 431,
+      "name": "PLB IMPORTADORA",
+      "code": "F280",
+      "key": "anel-turquesa"
+    },
+    {
+      "id": 432,
+      "name": "PONTO DO BERLOQUE",
+      "code": "F281",
+      "key": "pulseira-flor"
+    },
+    {
+      "id": 433,
+      "name": "PRAIMUS",
+      "code": "F282",
+      "key": "colar-perolas"
+    },
+    {
+      "id": 54,
+      "name": "PRATA DE 15 REAIS",
+      "code": "F050",
+      "key": "pulseira-riviera"
+    },
+    {
+      "id": 235,
+      "name": "PRATAMANIA",
+      "code": "F143",
+      "key": "anel-gota"
+    },
+    {
+      "id": 435,
+      "name": "R. A. I. BIJOUX",
+      "code": "F284",
+      "key": "pulseira-classica"
+    },
+    {
+      "id": 436,
+      "name": "RAINHA BIJOUX",
+      "code": "F285",
+      "key": "colar-pingente"
+    },
+    {
+      "id": 254,
+      "name": "SHUYI FOLHEADOS",
+      "code": "F156",
+      "key": "brincos-gota-perola"
+    },
+    {
+      "id": 53,
+      "name": "SKY FOLHEADOS",
+      "code": "F049",
+      "key": "colar-duplo-azul"
+    },
+    {
+      "id": 41,
+      "name": "SOCORRO BIJOUX",
+      "code": "F039",
+      "key": "brincos-abelha-verde"
+    },
+    {
+      "id": 437,
+      "name": "SOPHIE FUNDIÇÃO",
+      "code": "F286",
+      "key": "pulseira-tripla"
+    },
+    {
+      "id": 438,
+      "name": "SUNDAY ACESSÓRIOS",
+      "code": "F287",
+      "key": "pulseira-pedras-ovais"
+    },
+    {
+      "id": 49,
+      "name": "TOP SEMIJOIAS OFICIAL",
+      "code": "F045",
+      "key": "pulseira-contas-turquesa"
+    },
+    {
+      "id": 48,
+      "name": "VITÓRIA BRUTO",
+      "code": "F044",
+      "key": "colar-espacado"
+    },
+    {
+      "id": 349,
+      "name": "WILL BIJOUX",
+      "code": "F202",
+      "key": "conjunto-perolas"
+    },
+    {
+      "id": 338,
+      "name": "YI-WU BIJUTERIAS",
+      "code": "F191",
+      "key": "pulseira-medalha"
+    },
+    {
+      "id": 440,
+      "name": "YZL 105",
+      "code": "F289",
+      "key": "anel-solitario"
+    }
+  ]
+}

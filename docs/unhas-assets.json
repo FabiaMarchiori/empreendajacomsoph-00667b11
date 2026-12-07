@@ -1,0 +1,427 @@
+{
+  "products": [
+    {
+      "key": "esmaltes-coloridos",
+      "source": "Coleção de Esmaltes Coloridos em Estúdio-2.png",
+      "sourceSha256": "045944b252eac022a26bd1b4efe86756512d50e9181ce49e3e49b8deee0fe03f",
+      "size": [
+        1536,
+        1024
+      ],
+      "alphaRange": [
+        0,
+        254
+      ],
+      "variants": [
+        {
+          "file": "esmaltes-coloridos-320.webp",
+          "size": [
+            320,
+            213
+          ],
+          "bytes": 23350,
+          "sha256": "ee54d0db42e8401323d544b3899b3f7715eb35166a8b30b7433cec6ef8913aa7"
+        },
+        {
+          "file": "esmaltes-coloridos-640.webp",
+          "size": [
+            640,
+            427
+          ],
+          "bytes": 65474,
+          "sha256": "896b45c02d9ee7126a3d29e9124bf3414bb1ac6a49f4513dce12fddf6c4fcd39"
+        }
+      ]
+    },
+    {
+      "key": "cilios-posticos",
+      "source": "Cílios Postiços Volumosos em Leque-4.png",
+      "sourceSha256": "bf7746038bc92ebf457e4f372b84582d1e18389b474b1dd59ebc893987573dc2",
+      "size": [
+        2172,
+        724
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "variants": [
+        {
+          "file": "cilios-posticos-320.webp",
+          "size": [
+            320,
+            107
+          ],
+          "bytes": 16674,
+          "sha256": "15659f08702ffe67e4d77b0714cb6a99f8b7f102f5ebf3bdff314c04c4f32845"
+        },
+        {
+          "file": "cilios-posticos-640.webp",
+          "size": [
+            640,
+            213
+          ],
+          "bytes": 55512,
+          "sha256": "c04d6f397a96cae234272f8fd6fcf61d97adc9d27f652e28f2ddb21855463536"
+        }
+      ]
+    },
+    {
+      "key": "unhas-vermelhas",
+      "source": "Leque de Unhas Vermelhas Brilhantes-2.png",
+      "sourceSha256": "4f76aac1f832cdc16f80c816fd78e78f71f0a4d0138b47e47cbe1dbbaf95defe",
+      "size": [
+        1536,
+        1024
+      ],
+      "alphaRange": [
+        0,
+        254
+      ],
+      "variants": [
+        {
+          "file": "unhas-vermelhas-320.webp",
+          "size": [
+            320,
+            213
+          ],
+          "bytes": 25806,
+          "sha256": "815c65e4b8f2aac8e043bfa09a34a942c0533ad43b64a58b2a336c3c12688118"
+        },
+        {
+          "file": "unhas-vermelhas-640.webp",
+          "size": [
+            640,
+            427
+          ],
+          "bytes": 63850,
+          "sha256": "d778aa30584e979e1f18eccc6a83528475c95f870b7f60ef5d677342b3df2b03"
+        }
+      ]
+    },
+    {
+      "key": "curvex",
+      "source": "Curvador de cílios rosé metálico-6.png",
+      "sourceSha256": "99b54b0b8bfb41d3d8aeed001abe0e2a06772da690fa9b932ff0e7796f6ee55b",
+      "size": [
+        1024,
+        1536
+      ],
+      "alphaRange": [
+        0,
+        254
+      ],
+      "variants": [
+        {
+          "file": "curvex-320.webp",
+          "size": [
+            213,
+            320
+          ],
+          "bytes": 22366,
+          "sha256": "72848718626e61603beb5b067b49686f39b8427d4f319a8dfd8a2f781a5d2607"
+        },
+        {
+          "file": "curvex-640.webp",
+          "size": [
+            427,
+            640
+          ],
+          "bytes": 58068,
+          "sha256": "2e0dc5bfb49683635378a7ad26385d5009bca8b94172c2841de52371061feab2"
+        }
+      ]
+    },
+    {
+      "key": "pinca-profissional",
+      "source": "Pinça de cílios rose gold metálica-5.png",
+      "sourceSha256": "0266efb30d5c1f6af7e91567907bfda188a59c0231b9242c399aaa7153a8f104",
+      "size": [
+        2172,
+        724
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "variants": [
+        {
+          "file": "pinca-profissional-320.webp",
+          "size": [
+            320,
+            107
+          ],
+          "bytes": 6354,
+          "sha256": "5aeaad33e035e80e397e6ab16b8434cc1d5bb806b450a9eb550c722328c43ae3"
+        },
+        {
+          "file": "pinca-profissional-640.webp",
+          "size": [
+            640,
+            213
+          ],
+          "bytes": 16448,
+          "sha256": "aff513d643423dd10fa8c3e77839fc92cb742823131f28f784f80268e53d9ec6"
+        }
+      ]
+    },
+    {
+      "key": "glitter-rosa",
+      "source": "Pote de Glitter Rosa Iridescente-3.png",
+      "sourceSha256": "39edfbb5c5d5a14208f00871b3e3f2a136eb3385fbf83e983b9d34f69f011958",
+      "size": [
+        1536,
+        1024
+      ],
+      "alphaRange": [
+        0,
+        254
+      ],
+      "variants": [
+        {
+          "file": "glitter-rosa-320.webp",
+          "size": [
+            320,
+            213
+          ],
+          "bytes": 28446,
+          "sha256": "719d6d68478bc353b00d97a6e47feeb1eb0ba7ded6ebc0005edca59b061b5f97"
+        },
+        {
+          "file": "glitter-rosa-640.webp",
+          "size": [
+            640,
+            427
+          ],
+          "bytes": 100748,
+          "sha256": "31aa98e639508e21a592e7151ec4f582a34cbe063e8f879ec0faed07a838dcb3"
+        }
+      ]
+    },
+    {
+      "key": "unhas-lilas",
+      "source": "Unhas Lilás Florais com Brilho Dourado-5.png",
+      "sourceSha256": "2c8e3cf1dd951ab694009e9283e891181c1f3db1b9bcc3702b676ece7d0cee48",
+      "size": [
+        1774,
+        887
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "variants": [
+        {
+          "file": "unhas-lilas-320.webp",
+          "size": [
+            320,
+            160
+          ],
+          "bytes": 28452,
+          "sha256": "34b1ff3ce170076a4e16711344e93c9edcc278c3167ed998d3b77bf1c302b288"
+        },
+        {
+          "file": "unhas-lilas-640.webp",
+          "size": [
+            640,
+            320
+          ],
+          "bytes": 76534,
+          "sha256": "47792d8ffcfd18211e38e92672505b46f65ae45e1bb65fb5c9e87ba85ba1a0eb"
+        }
+      ]
+    },
+    {
+      "key": "bandeja-cilios",
+      "source": "Bandeja Rosa com Cílios Volumosos-6.png",
+      "sourceSha256": "2b749d79f672f2c51e122268046865b4e3a47ec4b355424462058c2fa9333efd",
+      "size": [
+        1217,
+        1293
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "variants": [
+        {
+          "file": "bandeja-cilios-320.webp",
+          "size": [
+            301,
+            320
+          ],
+          "bytes": 39732,
+          "sha256": "69e037aaa5d20ca9766f47bebf3f6bfd6fd7d32db69bb9e48da23df38bd90930"
+        },
+        {
+          "file": "bandeja-cilios-640.webp",
+          "size": [
+            602,
+            640
+          ],
+          "bytes": 130654,
+          "sha256": "7d3c04883d506dc726f6f850bcfeac8e48a10894adb8eb4ec5353d5324b36401"
+        }
+      ]
+    },
+    {
+      "key": "cabine-uv-led",
+      "source": "Luminária UV LED Rosa com Display-1.png",
+      "sourceSha256": "a9b8b2cca5b4b7d6d3ae231e2e5ff80c815e080db3bef64aba33c03e781fa312",
+      "size": [
+        1536,
+        1024
+      ],
+      "alphaRange": [
+        0,
+        254
+      ],
+      "variants": [
+        {
+          "file": "cabine-uv-led-320.webp",
+          "size": [
+            320,
+            213
+          ],
+          "bytes": 17264,
+          "sha256": "85a4e153e3b638b3ab68cbd669e7fbd69e77169a2659f7f4dc7f0421233c464a"
+        },
+        {
+          "file": "cabine-uv-led-640.webp",
+          "size": [
+            640,
+            427
+          ],
+          "bytes": 41142,
+          "sha256": "3b23b5e727729ae64f1b83970014f62c98c135bac11c88aca2501b7f7879eb8f"
+        }
+      ]
+    },
+    {
+      "key": "unhas-francesinhas",
+      "source": "Unhas Francesinhas Rosé Brilhantes-1.png",
+      "sourceSha256": "03dea86726768209e5520a43dbac2d76a7e626f4232b6373e555020271eaebae",
+      "size": [
+        1536,
+        1024
+      ],
+      "alphaRange": [
+        0,
+        254
+      ],
+      "variants": [
+        {
+          "file": "unhas-francesinhas-320.webp",
+          "size": [
+            320,
+            213
+          ],
+          "bytes": 20104,
+          "sha256": "7f5d8f39576f7b3f36ce1802da372282f6cf2d05a6e6036b56493add2543b4f3"
+        },
+        {
+          "file": "unhas-francesinhas-640.webp",
+          "size": [
+            640,
+            427
+          ],
+          "bytes": 49172,
+          "sha256": "693f8ca09dd954dc58a02d4ce3d612ef9d67fb1e530f5cfde229bc7e2516cb3c"
+        }
+      ]
+    }
+  ],
+  "excluded": [
+    {
+      "source": "Unhas Press-On Rosa Perolado com Dourado-4.png",
+      "reason": "Variante semelhante de unhas postiças; priorizada diversidade de produtos."
+    },
+    {
+      "source": "Unhas postiças rosa nude brilhantes-3.png",
+      "reason": "Variante semelhante de unhas postiças; priorizada diversidade de produtos."
+    },
+    {
+      "source": "Diretório Neon de Unhas e Cílios.png",
+      "reason": "Protótipo completo: somente referência."
+    }
+  ],
+  "hero": {
+    "source": "Kit de Unhas e Cílios Luminoso.png",
+    "sourceSha256": "0a3d7bef72db8fd6d524e9a0d2520bdc698ce99db4dab929eac4f8aee9f7fdc9",
+    "size": [
+      1774,
+      887
+    ],
+    "file": "unhas-hero-premium.webp",
+    "bytes": 318192,
+    "sha256": "3f0b63f6f39d66349893631741e8a308383742f9c9cf2afae7aead21e5bb2d0b"
+  },
+  "associations": [
+    {
+      "id": 307,
+      "name": "CHARME 25 SP",
+      "code": "F023",
+      "key": "cabine-uv-led"
+    },
+    {
+      "id": 281,
+      "name": "DAFU",
+      "code": "F001",
+      "key": "glitter-rosa"
+    },
+    {
+      "id": 489,
+      "name": "DHY UNHAS",
+      "code": "F336",
+      "key": "unhas-lilas"
+    },
+    {
+      "id": 490,
+      "name": "DOM DOCA ESMALTERIA",
+      "code": "F337",
+      "key": "esmaltes-coloridos"
+    },
+    {
+      "id": 166,
+      "name": "LOJA X&D",
+      "code": "F115",
+      "key": "cilios-posticos"
+    },
+    {
+      "id": 492,
+      "name": "LOJA X&D",
+      "code": "F115",
+      "key": "unhas-vermelhas"
+    },
+    {
+      "id": 215,
+      "name": "MIMI LALA",
+      "code": "F127",
+      "key": "pinca-profissional"
+    },
+    {
+      "id": 243,
+      "name": "NITESCOBELEZA",
+      "code": "F041",
+      "key": "unhas-francesinhas"
+    },
+    {
+      "id": 491,
+      "name": "OUTLET UNHAS E CÍLIOS",
+      "code": "F338",
+      "key": "bandeja-cilios"
+    },
+    {
+      "id": 162,
+      "name": "QIU BIJOUX",
+      "code": "F112",
+      "key": "curvex"
+    },
+    {
+      "id": 282,
+      "name": "TOP WORLD",
+      "code": "F007",
+      "key": "cabine-uv-led"
+    }
+  ]
+}

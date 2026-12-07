@@ -2,12 +2,18 @@ import { SupplierNewsBanner as SupplierNews } from "@/components/importadoras/Su
 import "@/styles/header-artwork.css";
 import { motion } from "framer-motion";
 import { Search, Lock, X } from "lucide-react";
-import { SupplierArtwork } from "@/components/suppliers/SupplierArtwork";
+import { centralPremiumAssets as artwork, centralPremiumBackgrounds as backgrounds } from "@/components/suppliers/central-premium-assets";
+
 import "@/components/suppliers/suppliers-central.css";
+import "@/components/suppliers/central-premium.css";
 import { ProductCard } from "@/components/ProductCard";
-import { useState } from "react";
+import { useState, type CSSProperties } from "react";
 import { useNavigate } from "react-router-dom";
 import { usePlanAccess } from "@/hooks/usePlanAccess";
+
+function CentralArtwork({ kind }: { kind: keyof typeof artwork }) {
+  return <img className={`central-premium-art central-premium-art--${kind}`} src={artwork[kind]} alt="" aria-hidden="true" decoding="async" loading={kind === "hero" ? "eager" : "lazy"} />;
+}
 
 const categories = [
   { label: "Todos", key: "Todos" },
@@ -26,7 +32,7 @@ const suppliers = [
     desc: "Produtos importados direto das melhores importadoras de SP",
     status: "liberado" as const,
     cat: "Importadoras 25 de Março",
-    icon: <SupplierArtwork kind="importadoras" />,
+    icon: <CentralArtwork kind="importadoras" />,
     isPremium: true,
     route: "/fornecedores/importadoras-25",
   },
@@ -36,7 +42,7 @@ const suppliers = [
     desc: "Fornecedores curados do nicho de bolsas, mochilas e malas",
     status: "liberado" as const,
     cat: "Bolsas, Mochilas e Malas",
-    icon: <SupplierArtwork kind="bolsas" />,
+    icon: <CentralArtwork kind="bolsas" />,
     isPremium: true,
     route: "/fornecedores/bolsas-mochilas-malas",
   },
@@ -46,7 +52,7 @@ const suppliers = [
     desc: "Fornecedores de moda feminina no Brás",
     status: "em_breve" as const,
     cat: "Moda Brás",
-    icon: <SupplierArtwork kind="feminina" />,
+    icon: <CentralArtwork kind="feminina" />,
     isPremium: false,
   },
   {
@@ -54,7 +60,7 @@ const suppliers = [
     desc: "Fornecedores de moda masculina no Brás",
     status: "em_breve" as const,
     cat: "Moda Brás",
-    icon: <SupplierArtwork kind="masculina" />,
+    icon: <CentralArtwork kind="masculina" />,
     isPremium: false,
   },
   {
@@ -62,7 +68,7 @@ const suppliers = [
     desc: "Fornecedores de moda infantil no Brás",
     status: "em_breve" as const,
     cat: "Moda Brás",
-    icon: <SupplierArtwork kind="infantil" />,
+    icon: <CentralArtwork kind="infantil" />,
     isPremium: false,
   },
   {
@@ -70,7 +76,7 @@ const suppliers = [
     desc: "Fornecedores de moda íntima no Brás",
     status: "em_breve" as const,
     cat: "Moda Brás",
-    icon: <SupplierArtwork kind="intima" />,
+    icon: <CentralArtwork kind="intima" />,
     isPremium: false,
   },
   {
@@ -78,7 +84,7 @@ const suppliers = [
     desc: "Fornecedores de moda fitness no Brás",
     status: "em_breve" as const,
     cat: "Moda Brás",
-    icon: <SupplierArtwork kind="fitness" />,
+    icon: <CentralArtwork kind="fitness" />,
     isPremium: false,
   },
   // Calçados subcards
@@ -87,7 +93,7 @@ const suppliers = [
     desc: "Polo calçadista de Jaú — SP",
     status: "em_breve" as const,
     cat: "Calçados Atacadistas",
-    icon: <SupplierArtwork kind="localizacao" />,
+    icon: <CentralArtwork kind="jau" />,
     isPremium: false,
   },
   {
@@ -95,7 +101,7 @@ const suppliers = [
     desc: "Polo calçadista de Nova Serrana — MG",
     status: "em_breve" as const,
     cat: "Calçados Atacadistas",
-    icon: <SupplierArtwork kind="localizacao" />,
+    icon: <CentralArtwork kind="serrana" />,
     isPremium: false,
   },
   {
@@ -103,7 +109,7 @@ const suppliers = [
     desc: "Polo calçadista de Birigui — SP",
     status: "em_breve" as const,
     cat: "Calçados Atacadistas",
-    icon: <SupplierArtwork kind="localizacao" />,
+    icon: <CentralArtwork kind="birigui" />,
     isPremium: false,
   },
   {
@@ -111,7 +117,7 @@ const suppliers = [
     desc: "Polo calçadista da Região Sul do Brasil",
     status: "em_breve" as const,
     cat: "Calçados Atacadistas",
-    icon: <SupplierArtwork kind="sul" />,
+    icon: <CentralArtwork kind="sul" />,
     isPremium: false,
   },
   // Semi-jóias
@@ -120,7 +126,7 @@ const suppliers = [
     desc: "Fabricantes de semi-jóias direto do polo de Limeira",
     status: "em_breve" as const,
     cat: "Semi-jóias de Limeira",
-    icon: <SupplierArtwork kind="semijoias" />,
+    icon: <CentralArtwork kind="semijoias" />,
     isPremium: false,
   },
   // Fabricantes Nacionais
@@ -129,7 +135,7 @@ const suppliers = [
     desc: "Brinquedos, Decoração, Eletrônicos e outros nichos nacionais",
     status: "em_breve" as const,
     cat: "Fabricantes Nacionais",
-    icon: <SupplierArtwork kind="fabricantes" />,
+    icon: <CentralArtwork kind="fabricantes" />,
     isPremium: false,
   },
 ];
@@ -180,7 +186,11 @@ export default function FornecedoresPage() {
   };
 
   return (
-    <div className="suppliers-central">
+    <div className="suppliers-central suppliers-central--premium" style={{
+      "--central-available-background": `url("${backgrounds.available}")`,
+      "--central-upcoming-background": `url("${backgrounds.upcoming}")`,
+      "--central-news-background": `url("${backgrounds.news}")`,
+    } as CSSProperties}>
       <motion.header
         initial={{ opacity: 0, y: 8 }}
         animate={{ opacity: 1, y: 0 }}
@@ -193,11 +203,11 @@ export default function FornecedoresPage() {
           <p>Encontre fornecedores e novas oportunidades para o seu negócio.</p>
         </div>
         <div className="suppliers-central-banner-art">
-          <SupplierArtwork kind="banner" />
+          <CentralArtwork kind="hero" />
         </div>
       </motion.header>
 
-      {hasEcosystemAccess && <SupplierNews />}
+      {hasEcosystemAccess && <div className="central-premium-news"><SupplierNews artworkSrc={artwork.cart} /></div>}
       <div className="suppliers-central-search">
         <Search aria-hidden="true" size={20} />
         <input

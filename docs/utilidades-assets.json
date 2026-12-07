@@ -1,0 +1,752 @@
+{
+  "products": [
+    {
+      "key": "escorredor-rose",
+      "source": "Escorredor de Louça Colorido em Rose Gold-1.png",
+      "sourceSha256": "789d5ff788b5d6c0eb698f378f06ce41181239b8658f1a9f03f0b3910d77ea82",
+      "size": [
+        1536,
+        1024
+      ],
+      "alphaRange": [
+        0,
+        254
+      ],
+      "variants": [
+        {
+          "file": "escorredor-rose-320.webp",
+          "size": [
+            320,
+            213
+          ],
+          "bytes": 31628,
+          "sha256": "29f7bd78635c12cb70fe475c2139089d9dc19114153ed62ff8713b0b0e61a6a4"
+        },
+        {
+          "file": "escorredor-rose-640.webp",
+          "size": [
+            640,
+            427
+          ],
+          "bytes": 92498,
+          "sha256": "e37d08d644ee1e18c66d9380676ee1cb004ff9989b3a1c8963dcaba7d715163f"
+        }
+      ]
+    },
+    {
+      "key": "utensilios-turquesa",
+      "source": "Conjunto de Utensílios de Cozinha Turquesa-2.png",
+      "sourceSha256": "473661379e924749d5b92cfb50cc986f7bfb395e2614ad94f0819b3c5d2c91e6",
+      "size": [
+        1316,
+        1195
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "variants": [
+        {
+          "file": "utensilios-turquesa-320.webp",
+          "size": [
+            320,
+            291
+          ],
+          "bytes": 31060,
+          "sha256": "b650d7b2c61970c2c0bcb07a298bfafa52a3ed89d4a40b161e14e4468a65e20c"
+        },
+        {
+          "file": "utensilios-turquesa-640.webp",
+          "size": [
+            640,
+            581
+          ],
+          "bytes": 79698,
+          "sha256": "26ad7e0b2167efbadcc38e5972dd5e4d239f02e36e710348c0a40789846a08e5"
+        }
+      ]
+    },
+    {
+      "key": "mop-giratorio",
+      "source": "Kit Mop Giratório Cinza e Turquesa-1.png",
+      "sourceSha256": "22cc21dbdfa79669746a17ec4aece7cf2e62f5fa1fe569ef610b069b69fc7a1c",
+      "size": [
+        1316,
+        1195
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "variants": [
+        {
+          "file": "mop-giratorio-320.webp",
+          "size": [
+            320,
+            291
+          ],
+          "bytes": 23520,
+          "sha256": "8927cc7f5a9905129862021b3282954282e709ed75502aa9479d41335bf45e60"
+        },
+        {
+          "file": "mop-giratorio-640.webp",
+          "size": [
+            640,
+            581
+          ],
+          "bytes": 63086,
+          "sha256": "53e1d305ebd6a3790f00d4412ee32300e33f5a031acca2f943f74e8200f1530e"
+        }
+      ]
+    },
+    {
+      "key": "panela-creme",
+      "source": "Panela Creme com Detalhes Dourados-3.png",
+      "sourceSha256": "ec43540c346403bd9f37f911b0a00d1c388f3c146665c392a89f0ab9c243e281",
+      "size": [
+        1536,
+        1024
+      ],
+      "alphaRange": [
+        0,
+        254
+      ],
+      "variants": [
+        {
+          "file": "panela-creme-320.webp",
+          "size": [
+            320,
+            213
+          ],
+          "bytes": 19322,
+          "sha256": "eec26ecbe7a126dfbfbcbf9caaa0943c3c1378688490067446d2ad34808aaed4"
+        },
+        {
+          "file": "panela-creme-640.webp",
+          "size": [
+            640,
+            427
+          ],
+          "bytes": 49826,
+          "sha256": "cf4a9fe4cd294da17eb9b5abe1d73afdb0065f8b86018bb3660a80dcc102352b"
+        }
+      ]
+    },
+    {
+      "key": "organizador-legumes",
+      "source": "Organizador Transparente com Legumes Frescos-5.png",
+      "sourceSha256": "42cadb83e41449cfea34c2a4cef7686159405122679bd6d0becf9336caed7980",
+      "size": [
+        1536,
+        1024
+      ],
+      "alphaRange": [
+        0,
+        254
+      ],
+      "variants": [
+        {
+          "file": "organizador-legumes-320.webp",
+          "size": [
+            320,
+            213
+          ],
+          "bytes": 32150,
+          "sha256": "745074b9e0582ac4438a80802de1a3e90d3a6bbe6cf54dceb6dbc3bd5ff9a1ac"
+        },
+        {
+          "file": "organizador-legumes-640.webp",
+          "size": [
+            640,
+            427
+          ],
+          "bytes": 104034,
+          "sha256": "81a46ae123c3ab1d4df04e05efc3e37ed2c4fccffa13ec37535a0cc14baacb3d"
+        }
+      ]
+    },
+    {
+      "key": "fatiador-manual",
+      "source": "Fatiador de Legumes Coral Multifuncional-4.png",
+      "sourceSha256": "0456a77cf32af48852a7c082ccfdda0a2db50d4b7b1ffd50c843ec9dee45ce34",
+      "size": [
+        1312,
+        1199
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "variants": [
+        {
+          "file": "fatiador-manual-320.webp",
+          "size": [
+            320,
+            292
+          ],
+          "bytes": 35178,
+          "sha256": "b430419b36f72d2606cdac44855793470938d22962180a1d2b6fdb9a243b782e"
+        },
+        {
+          "file": "fatiador-manual-640.webp",
+          "size": [
+            640,
+            585
+          ],
+          "bytes": 102922,
+          "sha256": "6bdccac0f52f23d3d07fd03bf3f1b7d4683a58f702fcfacbe204c51c8290f566"
+        }
+      ]
+    },
+    {
+      "key": "organizador-petiscos",
+      "source": "Organizador Transparente com Frutas e Petiscos-3.png",
+      "sourceSha256": "2e45bcec33062140f48c4c2b6033109435302609436997e4cdf0cedc164dbef7",
+      "size": [
+        1536,
+        1024
+      ],
+      "alphaRange": [
+        0,
+        254
+      ],
+      "variants": [
+        {
+          "file": "organizador-petiscos-320.webp",
+          "size": [
+            320,
+            213
+          ],
+          "bytes": 24146,
+          "sha256": "00f09f94469cc5ae98929acf7cd36c0131814621ea1aa20df017599086aee219"
+        },
+        {
+          "file": "organizador-petiscos-640.webp",
+          "size": [
+            640,
+            427
+          ],
+          "bytes": 73208,
+          "sha256": "98a6b20a4420bae84c2478734ded2f82dc45aa8a3d51a04c15c4dea95477571f"
+        }
+      ]
+    },
+    {
+      "key": "porta-temperos",
+      "source": "Potes de Temperos com Tampas de Bambu-2.png",
+      "sourceSha256": "3de049d8376d82d2de2ab4edbd0b35a738ec4b0d9cc62e7f2d3e5ae91eb5d910",
+      "size": [
+        1536,
+        1024
+      ],
+      "alphaRange": [
+        0,
+        254
+      ],
+      "variants": [
+        {
+          "file": "porta-temperos-320.webp",
+          "size": [
+            320,
+            213
+          ],
+          "bytes": 37534,
+          "sha256": "56cb179737d0b196ad33022983efd1e372e88c5697ec985ea3cda8779cc14ea3"
+        },
+        {
+          "file": "porta-temperos-640.webp",
+          "size": [
+            640,
+            427
+          ],
+          "bytes": 130420,
+          "sha256": "8369de5c3c6fe502240e3d1eca27e16da7e11023c8b929b0daa453feee7fe729"
+        }
+      ]
+    },
+    {
+      "key": "panelas-vermelhas",
+      "source": "Conjunto de Panelas Vermelhas com Ensopado-4.png",
+      "sourceSha256": "ae3d13275ad5b019937dc0ebf5e08b8534152418682332a2d3ec612828d2069c",
+      "size": [
+        1536,
+        1024
+      ],
+      "alphaRange": [
+        0,
+        254
+      ],
+      "variants": [
+        {
+          "file": "panelas-vermelhas-320.webp",
+          "size": [
+            320,
+            213
+          ],
+          "bytes": 26278,
+          "sha256": "5c5318c040ed99ed1bbb723890a9d4057e4dc64713149b521f257cf66ea1ba3a"
+        },
+        {
+          "file": "panelas-vermelhas-640.webp",
+          "size": [
+            640,
+            427
+          ],
+          "bytes": 73926,
+          "sha256": "1477162de887a5fea4697c8963be3fcafd40b1738dda7cef3bdc3a6cebe55b8c"
+        }
+      ]
+    },
+    {
+      "key": "tabua-bambu",
+      "source": "Tábua de bambu com canaleta e alça-5.png",
+      "sourceSha256": "82b8abec07e0158ead2655ed2032daca7029acd401071c3ce2ee72bb0b145fe9",
+      "size": [
+        1536,
+        1024
+      ],
+      "alphaRange": [
+        0,
+        254
+      ],
+      "variants": [
+        {
+          "file": "tabua-bambu-320.webp",
+          "size": [
+            320,
+            213
+          ],
+          "bytes": 18204,
+          "sha256": "ced557161bbbb7522a01c5216e2bd883e9720052fa1fe7fe8cbd4172b3a19a3a"
+        },
+        {
+          "file": "tabua-bambu-640.webp",
+          "size": [
+            640,
+            427
+          ],
+          "bytes": 60156,
+          "sha256": "b2e1d053d930f56222df2504640414d1aa396d03160aebd0356609403ceea415"
+        }
+      ]
+    },
+    {
+      "key": "escovas-limpeza",
+      "source": "Trio de utensílios de limpeza em bege-6.png",
+      "sourceSha256": "17a313b91f7e8e3306f19f476109cc6b467467de5139e7d11c741071ec4ebdf2",
+      "size": [
+        2149,
+        732
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "variants": [
+        {
+          "file": "escovas-limpeza-320.webp",
+          "size": [
+            320,
+            109
+          ],
+          "bytes": 17048,
+          "sha256": "e4f0413dbbfc7db617f386f5fe19ca27560a00e36a9551f04496bece1fa78626"
+        },
+        {
+          "file": "escovas-limpeza-640.webp",
+          "size": [
+            640,
+            218
+          ],
+          "bytes": 44010,
+          "sha256": "e4f266b9e47933028f041e1e87b13c8f9738309aa81a40a3f534f086a2931858"
+        }
+      ]
+    },
+    {
+      "key": "taca-ambar",
+      "source": "Taça de vidro com esfera âmbar borbulhante-2.png",
+      "sourceSha256": "12e8ef51fab38044159d583adef3ae3979f36923fb6ff8c33c49988624cb6113",
+      "size": [
+        1272,
+        1236
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "variants": [
+        {
+          "file": "taca-ambar-320.webp",
+          "size": [
+            320,
+            311
+          ],
+          "bytes": 21574,
+          "sha256": "875f07540b80970c5cb3ae536087c170df0417462fc7758b8efbf7ed3e325336"
+        },
+        {
+          "file": "taca-ambar-640.webp",
+          "size": [
+            640,
+            622
+          ],
+          "bytes": 63440,
+          "sha256": "b00d251d935b71639ab3aa371d8d8b48b8d4a9e8d55108b7ec58ae9f66858bae"
+        }
+      ]
+    },
+    {
+      "key": "cortador-coral",
+      "source": "Fatiador Coral com Acessórios Intercambiáveis-6.png",
+      "sourceSha256": "de5ce9124073b30578357a28877c47737f55aeea0771b09d686b6a2d49ea2e29",
+      "size": [
+        1448,
+        1086
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "variants": [
+        {
+          "file": "cortador-coral-320.webp",
+          "size": [
+            320,
+            240
+          ],
+          "bytes": 42736,
+          "sha256": "6d90ead06f4b5ab52420a1bbac69d0c353be50736d71a228fd79da1b122ef992"
+        },
+        {
+          "file": "cortador-coral-640.webp",
+          "size": [
+            640,
+            480
+          ],
+          "bytes": 125144,
+          "sha256": "d1256e3dc00f3b46555e4a54816490520f0e18fae604b454b9274f08c7d8af0b"
+        }
+      ]
+    },
+    {
+      "key": "pote-vidro",
+      "source": "Pote de Vidro com Tomates Cereja frescos-1.png",
+      "sourceSha256": "a5b17134bf7606ccd4cc9788b2589e0326e7a8bc4a67532d8fdfb987ef9a05e7",
+      "size": [
+        1536,
+        1024
+      ],
+      "alphaRange": [
+        0,
+        254
+      ],
+      "variants": [
+        {
+          "file": "pote-vidro-320.webp",
+          "size": [
+            320,
+            213
+          ],
+          "bytes": 21604,
+          "sha256": "fdd0ce191dceca97cd2120795c333fbdbfeb5d388322cc5c73007ff211c0d63f"
+        },
+        {
+          "file": "pote-vidro-640.webp",
+          "size": [
+            640,
+            427
+          ],
+          "bytes": 62254,
+          "sha256": "3b265f41d7b625cd5d160e0e0d4ee3bc5e50dffa085e8db2d66aaabfa2eae863"
+        }
+      ]
+    },
+    {
+      "key": "dispenser-coral",
+      "source": "Organizador de Pia Coral com Dispenser-2.png",
+      "sourceSha256": "c08a9737e192bfb876fddfb046846e7b92e3cc3dfe3665f051f8f336f9395e38",
+      "size": [
+        1337,
+        1176
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "variants": [
+        {
+          "file": "dispenser-coral-320.webp",
+          "size": [
+            320,
+            281
+          ],
+          "bytes": 23510,
+          "sha256": "14683ea76c1a54302e588c61229bb198e906d153df064be25ab3fb95132f3824"
+        },
+        {
+          "file": "dispenser-coral-640.webp",
+          "size": [
+            640,
+            563
+          ],
+          "bytes": 73256,
+          "sha256": "19fdd7bc3acc2709e6e964a330f2a6af714df3dda1042aa0fe00b9cf98768842"
+        }
+      ]
+    },
+    {
+      "key": "dispenser-verde",
+      "source": "Dispensador Verde com Suporte para Esponja-6.png",
+      "sourceSha256": "a3b802f54ddeccb874fabe794574c4879924379830f1d52b897381b870d11d03",
+      "size": [
+        1313,
+        1198
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "variants": [
+        {
+          "file": "dispenser-verde-320.webp",
+          "size": [
+            320,
+            292
+          ],
+          "bytes": 26442,
+          "sha256": "b40eead6ac1ed4ec1e16c88da788add60bd315d105fc771d60a0e82aec3ec951"
+        },
+        {
+          "file": "dispenser-verde-640.webp",
+          "size": [
+            640,
+            584
+          ],
+          "bytes": 80106,
+          "sha256": "a2b14356718ad1bbe649e805c3ec01fde98d4fc211e8b4ba3410e2b065ae60f4"
+        }
+      ]
+    },
+    {
+      "key": "xicara-borboletas",
+      "source": "Xícara de Porcelana com Borboletas Pastel-3.png",
+      "sourceSha256": "75eea97af0df27ab99da3a18761e3fe4597dfd70ab110c333d74a9c48e90978f",
+      "size": [
+        1536,
+        1024
+      ],
+      "alphaRange": [
+        0,
+        254
+      ],
+      "variants": [
+        {
+          "file": "xicara-borboletas-320.webp",
+          "size": [
+            320,
+            213
+          ],
+          "bytes": 19680,
+          "sha256": "70d7e21731e9395b4229a4d98b0f7dbf557535add3b9baa87c94e7375eb23580"
+        },
+        {
+          "file": "xicara-borboletas-640.webp",
+          "size": [
+            640,
+            427
+          ],
+          "bytes": 49544,
+          "sha256": "eac0c74730e84a512642f34928c34fd09da345727ca941b1bd4fee31ce354c02"
+        }
+      ]
+    }
+  ],
+  "excluded": [
+    {
+      "source": "Escorredor de Louças Transparente com Utensílios-5.png",
+      "reason": "Variante semelhante de produto; priorizada diversidade."
+    },
+    {
+      "source": "Conjunto de Utensílios de Cozinha Turquesa-4.png",
+      "reason": "Variante semelhante de produto; priorizada diversidade."
+    },
+    {
+      "source": "Panela Esmaltada Creme com Detalhes Dourados-1.png",
+      "reason": "Variante semelhante de produto; priorizada diversidade."
+    },
+    {
+      "source": "EmpreendaJá_ Utilidades Domésticas Neon.png",
+      "reason": "Protótipo: somente referência."
+    }
+  ],
+  "hero": {
+    "source": "Cozinha Vibrante em Reflexo Glossy.png",
+    "sourceSha256": "40f660472c659dc40dc5efa0c02cdc0c4ea14b89e268be2f420406e08dfb175a",
+    "size": [
+      2172,
+      724
+    ],
+    "file": "utilidades-hero-premium.webp",
+    "bytes": 248226,
+    "sha256": "81555ef388707ea3538c2092783920b8e46ceffd2ebcbf3403fdc2c7106638ce"
+  },
+  "associations": [
+    {
+      "id": 493,
+      "name": "123ÚTIL",
+      "code": "F339",
+      "key": "utensilios-turquesa"
+    },
+    {
+      "id": 216,
+      "name": "A&E UTILIDADES",
+      "code": "F128",
+      "key": "panela-creme"
+    },
+    {
+      "id": 265,
+      "name": "AILTON DESIGN",
+      "code": "F167",
+      "key": "taca-ambar"
+    },
+    {
+      "id": 303,
+      "name": "ATEF DISTRIBUIDORA",
+      "code": "F019",
+      "key": "pote-vidro"
+    },
+    {
+      "id": 271,
+      "name": "ÁTOMO",
+      "code": "F173",
+      "key": "fatiador-manual"
+    },
+    {
+      "id": 494,
+      "name": "BM36 CIE LTDA",
+      "code": "F340",
+      "key": "escovas-limpeza"
+    },
+    {
+      "id": 304,
+      "name": "BRASWU",
+      "code": "F021",
+      "key": "dispenser-verde"
+    },
+    {
+      "id": 287,
+      "name": "CASA NOBRE",
+      "code": "F010",
+      "key": "porta-temperos"
+    },
+    {
+      "id": 292,
+      "name": "CASANOVA",
+      "code": "F013",
+      "key": "tabua-bambu"
+    },
+    {
+      "id": 343,
+      "name": "CAZA.Z",
+      "code": "F196",
+      "key": "mop-giratorio"
+    },
+    {
+      "id": 251,
+      "name": "COMERCIAL GOMES",
+      "code": "F153",
+      "key": "cortador-coral"
+    },
+    {
+      "id": 318,
+      "name": "DANTAS PRESENTES",
+      "code": "F074",
+      "key": "xicara-borboletas"
+    },
+    {
+      "id": 495,
+      "name": "DOURAL LOJAS",
+      "code": "F341",
+      "key": "organizador-petiscos"
+    },
+    {
+      "id": 297,
+      "name": "ECOODA OFFICIAL",
+      "code": "F015",
+      "key": "dispenser-coral"
+    },
+    {
+      "id": 266,
+      "name": "ESPACO AGORA AGORA",
+      "code": "F168",
+      "key": "panela-creme"
+    },
+    {
+      "id": 317,
+      "name": "FERNET",
+      "code": "F059",
+      "key": "fatiador-manual"
+    },
+    {
+      "id": 223,
+      "name": "GJ PRESENTES",
+      "code": "F134",
+      "key": "organizador-legumes"
+    },
+    {
+      "id": 320,
+      "name": "GOLDEN MAYA",
+      "code": "F083",
+      "key": "pote-vidro"
+    },
+    {
+      "id": 284,
+      "name": "ISSAM DISTRIBUIDORA",
+      "code": "F009",
+      "key": "escovas-limpeza"
+    },
+    {
+      "id": 497,
+      "name": "LILA HOME",
+      "code": "F343",
+      "key": "tabua-bambu"
+    },
+    {
+      "id": 264,
+      "name": "MARZZALLO PRESENTES",
+      "code": "F166",
+      "key": "dispenser-verde"
+    },
+    {
+      "id": 498,
+      "name": "NIAZI CHOHFI",
+      "code": "F344",
+      "key": "panelas-vermelhas"
+    },
+    {
+      "id": 300,
+      "name": "NIPO CENTER ATACADISTA",
+      "code": "F018",
+      "key": "utensilios-turquesa"
+    },
+    {
+      "id": 499,
+      "name": "WELLMIX",
+      "code": "F345",
+      "key": "porta-temperos"
+    },
+    {
+      "id": 259,
+      "name": "XDX INOX OFICIAL",
+      "code": "F161",
+      "key": "escorredor-rose"
+    },
+    {
+      "id": 467,
+      "name": "ZEIN IMPORTADORA",
+      "code": "F315",
+      "key": "mop-giratorio"
+    }
+  ]
+}

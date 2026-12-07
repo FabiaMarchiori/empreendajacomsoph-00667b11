@@ -1,0 +1,742 @@
+{
+  "images": [
+    {
+      "source": "Elástico de cabelo bege texturizado-3.png",
+      "label": "Elástico de cabelo bege texturizado",
+      "slug": "elastico-de-cabelo-bege-texturizado",
+      "kind": "scrunchie",
+      "color": "ivory",
+      "family": "scrunchie-ivory",
+      "originalBytes": 2700401,
+      "alphaRange": [
+        0,
+        254
+      ],
+      "sourceSha256": "f680fdd1e824d608f974b41683141732bf421f7b278eb1910b49fe9a5df757a9",
+      "outputs": [
+        {
+          "file": "src/assets/suppliers/categories/lacos/elastico-de-cabelo-bege-texturizado-320.webp",
+          "bytes": 29818,
+          "size": [
+            320,
+            213
+          ],
+          "sha256": "4ac576b5efe42d07bd3526a9af20833bc29b6669818035772285704656140470"
+        },
+        {
+          "file": "src/assets/suppliers/categories/lacos/elastico-de-cabelo-bege-texturizado-640.webp",
+          "bytes": 111328,
+          "size": [
+            640,
+            427
+          ],
+          "sha256": "cd21e2db5111ad9235b2c93d7db8745567e5654c3b2e568565e5edb1a00453f8"
+        }
+      ]
+    },
+    {
+      "source": "Laço Borgonha com Pérolas-5.png",
+      "label": "Laço Borgonha com Pérolas",
+      "slug": "laco-borgonha-com-perolas",
+      "kind": "bow",
+      "color": "burgundy",
+      "family": "bow-burgundy",
+      "originalBytes": 2924369,
+      "alphaRange": [
+        0,
+        254
+      ],
+      "sourceSha256": "7f70653123f92e663ba40c6d81639bd1f170e60fedfa886f649f5076aa703cf1",
+      "outputs": [
+        {
+          "file": "src/assets/suppliers/categories/lacos/laco-borgonha-com-perolas-320.webp",
+          "bytes": 23474,
+          "size": [
+            320,
+            213
+          ],
+          "sha256": "4c58baa99188fa6dad9fd01a2db158666b7d37271d4bdf4d6f378c457e5cc880"
+        },
+        {
+          "file": "src/assets/suppliers/categories/lacos/laco-borgonha-com-perolas-640.webp",
+          "bytes": 79132,
+          "size": [
+            640,
+            427
+          ],
+          "sha256": "7a66f89edc49d874a4d2fa60f8bce65550f114b10bcd6ec9f16aa63f71208881"
+        }
+      ]
+    },
+    {
+      "source": "Laço Esmeralda com Pérolas-6.png",
+      "label": "Laço Esmeralda com Pérolas",
+      "slug": "laco-esmeralda-com-perolas",
+      "kind": "bow",
+      "color": "green",
+      "family": "bow-green",
+      "originalBytes": 2668973,
+      "alphaRange": [
+        0,
+        254
+      ],
+      "sourceSha256": "533e3d337c5fdb6b2faf844e3fbc69ad5480cc12660e6483a1c57c547d77be8e",
+      "outputs": [
+        {
+          "file": "src/assets/suppliers/categories/lacos/laco-esmeralda-com-perolas-320.webp",
+          "bytes": 23912,
+          "size": [
+            320,
+            213
+          ],
+          "sha256": "5bcd397671777b1b1c856cd535d39f60278aba2794ff028e47c838d53e114911"
+        },
+        {
+          "file": "src/assets/suppliers/categories/lacos/laco-esmeralda-com-perolas-640.webp",
+          "bytes": 77464,
+          "size": [
+            640,
+            427
+          ],
+          "sha256": "a37ffebf1130e40932b3e0043e069999b0523b689d98cbd235a2ca14eb7ab3bb"
+        }
+      ]
+    },
+    {
+      "source": "Laço Preto de Cetim com Pérolas-1.png",
+      "label": "Laço Preto de Cetim com Pérolas",
+      "slug": "laco-preto-de-cetim-com-perolas",
+      "kind": "bow",
+      "color": "black",
+      "family": "bow-black",
+      "originalBytes": 2492930,
+      "alphaRange": [
+        0,
+        254
+      ],
+      "sourceSha256": "b1449e1f7f20f636f42bb394e5cf733c080fd377122d337f55c48adbfd4c1095",
+      "outputs": [
+        {
+          "file": "src/assets/suppliers/categories/lacos/laco-preto-de-cetim-com-perolas-320.webp",
+          "bytes": 16980,
+          "size": [
+            320,
+            213
+          ],
+          "sha256": "15fccc5b13e9b0f8d9f5bf1b114750c93d2d084d6e5959b71db3fef7f6c60486"
+        },
+        {
+          "file": "src/assets/suppliers/categories/lacos/laco-preto-de-cetim-com-perolas-640.webp",
+          "bytes": 56048,
+          "size": [
+            640,
+            427
+          ],
+          "sha256": "a8aa81d42d0425b1df85de62afffbe0a8327ce971b1180c7804953f455e10540"
+        }
+      ]
+    },
+    {
+      "source": "Laço de cetim azul-marinho com pérolas-4.png",
+      "label": "Laço de cetim azul-marinho com pérolas",
+      "slug": "laco-de-cetim-azul-marinho-com-perolas",
+      "kind": "bow",
+      "color": "navy",
+      "family": "bow-navy",
+      "originalBytes": 2619935,
+      "alphaRange": [
+        0,
+        254
+      ],
+      "sourceSha256": "ca5e1fe99894cf806058643d20eadeded6be6d11663faf4df7072e0795a63eac",
+      "outputs": [
+        {
+          "file": "src/assets/suppliers/categories/lacos/laco-de-cetim-azul-marinho-com-perolas-320.webp",
+          "bytes": 20624,
+          "size": [
+            320,
+            213
+          ],
+          "sha256": "b2e7fed90cbe28e5bbdf4ade6f61de47e3a7a803e05dd0c65120880d7766f498"
+        },
+        {
+          "file": "src/assets/suppliers/categories/lacos/laco-de-cetim-azul-marinho-com-perolas-640.webp",
+          "bytes": 61770,
+          "size": [
+            640,
+            427
+          ],
+          "sha256": "4245098fd2259c9fccc3d76c023ca24aa3de632976f7787c7b241a58e84a2726"
+        }
+      ]
+    },
+    {
+      "source": "Laço de cetim com pérolas acentuadas-5.png",
+      "label": "Laço de cetim com pérolas acentuadas",
+      "slug": "laco-de-cetim-com-perolas-acentuadas",
+      "kind": "scrunchie",
+      "color": "ivory",
+      "family": "scrunchie-ivory",
+      "originalBytes": 2151823,
+      "alphaRange": [
+        0,
+        254
+      ],
+      "sourceSha256": "b6c9045a3f2ed9d482e63c4eb886d96fb802979957bd21cc62c5b1cc6313f1ce",
+      "outputs": [
+        {
+          "file": "src/assets/suppliers/categories/lacos/laco-de-cetim-com-perolas-acentuadas-320.webp",
+          "bytes": 22590,
+          "size": [
+            320,
+            213
+          ],
+          "sha256": "c243ec5f9d2046293ea85434d9f6c52a399ba05c60ae42d6ffdeb2b8741b745c"
+        },
+        {
+          "file": "src/assets/suppliers/categories/lacos/laco-de-cetim-com-perolas-acentuadas-640.webp",
+          "bytes": 62962,
+          "size": [
+            640,
+            427
+          ],
+          "sha256": "efdffa6f61819988550192d48f08c8f72e72e5b37652aa6d0247d1ba38dc07cd"
+        }
+      ]
+    },
+    {
+      "source": "Laço de cetim marfim com pérolas 恒一-2.png",
+      "label": "Laço de cetim marfim com pérolas 恒一",
+      "slug": "laco-de-cetim-marfim-com-perolas",
+      "kind": "bow",
+      "color": "ivory",
+      "family": "bow-ivory",
+      "originalBytes": 2511057,
+      "alphaRange": [
+        0,
+        254
+      ],
+      "sourceSha256": "39f5bccbcd5e1f7a759a1924c9d1e80653a44b15081e76b32bddff9e5be248ea",
+      "outputs": [
+        {
+          "file": "src/assets/suppliers/categories/lacos/laco-de-cetim-marfim-com-perolas-320.webp",
+          "bytes": 22538,
+          "size": [
+            320,
+            213
+          ],
+          "sha256": "f2248bff042190a76a96ff283be19fe11b4df4020c9ed0f701c24679e019d7e4"
+        },
+        {
+          "file": "src/assets/suppliers/categories/lacos/laco-de-cetim-marfim-com-perolas-640.webp",
+          "bytes": 71170,
+          "size": [
+            640,
+            427
+          ],
+          "sha256": "7ae274674f079eccb79649cffea70a4ec3108675a9b1bd57614808be5969bbca"
+        }
+      ]
+    },
+    {
+      "source": "Laço de cetim rosa com pérolas-3.png",
+      "label": "Laço de cetim rosa com pérolas",
+      "slug": "laco-de-cetim-rosa-com-perolas",
+      "kind": "bow",
+      "color": "pink",
+      "family": "bow-pink",
+      "originalBytes": 2890049,
+      "alphaRange": [
+        0,
+        254
+      ],
+      "sourceSha256": "bf68d555419edbc464df22e77ec4f01856012cceb5aaa51ebab23f2f5009535a",
+      "outputs": [
+        {
+          "file": "src/assets/suppliers/categories/lacos/laco-de-cetim-rosa-com-perolas-320.webp",
+          "bytes": 28398,
+          "size": [
+            320,
+            213
+          ],
+          "sha256": "d4ac658e1eacdf244dbe82d2478d2f72350054d58e4d2a37bf83db88ea2d972c"
+        },
+        {
+          "file": "src/assets/suppliers/categories/lacos/laco-de-cetim-rosa-com-perolas-640.webp",
+          "bytes": 101878,
+          "size": [
+            640,
+            427
+          ],
+          "sha256": "6a895839abf687be98c5595f9bfe4d8ebd820f929a55c9a33710ff29e7919b5a"
+        }
+      ]
+    },
+    {
+      "source": "Presilha Dourada com Laço de Cetim e Pérolas-2.png",
+      "label": "Presilha Dourada com Laço de Cetim e Pérolas",
+      "slug": "presilha-dourada-com-laco-de-cetim-e-perolas",
+      "kind": "clip",
+      "color": "gold",
+      "family": "clip-gold",
+      "originalBytes": 1498139,
+      "alphaRange": [
+        0,
+        255
+      ],
+      "sourceSha256": "b0bc141aba9e34d1bfc329bd63fb67ac932702adfec63c72b133c2719fceb83a",
+      "outputs": [
+        {
+          "file": "src/assets/suppliers/categories/lacos/presilha-dourada-com-laco-de-cetim-e-perolas-320.webp",
+          "bytes": 17538,
+          "size": [
+            320,
+            160
+          ],
+          "sha256": "dc7fc8b580e6ba7d9b15f29a33a4e7af3d6c2dabf71449d8a92771924e8b8f05"
+        },
+        {
+          "file": "src/assets/suppliers/categories/lacos/presilha-dourada-com-laco-de-cetim-e-perolas-640.webp",
+          "bytes": 52258,
+          "size": [
+            640,
+            320
+          ],
+          "sha256": "9776edd9de19af57d9c178791d703edd6a9d7541ac92b7d3b1ee938ee0cb9e70"
+        }
+      ]
+    },
+    {
+      "source": "Presilha Dourada com Pérolas Elegantes-1.png",
+      "label": "Presilha Dourada com Pérolas Elegantes",
+      "slug": "presilha-dourada-com-perolas-elegantes",
+      "kind": "clip",
+      "color": "gold",
+      "family": "clip-gold",
+      "originalBytes": 1409075,
+      "alphaRange": [
+        0,
+        255
+      ],
+      "sourceSha256": "ae49e7a83359881a800a1d12ca584bfc6fa4c1e3eb7a37c1bb0ea5bec2298b13",
+      "outputs": [
+        {
+          "file": "src/assets/suppliers/categories/lacos/presilha-dourada-com-perolas-elegantes-320.webp",
+          "bytes": 21142,
+          "size": [
+            320,
+            160
+          ],
+          "sha256": "cfc80f2a1aa317a739e9590e45c0a7d35116ef62ca76d7a5109aee0e96999372"
+        },
+        {
+          "file": "src/assets/suppliers/categories/lacos/presilha-dourada-com-perolas-elegantes-640.webp",
+          "bytes": 59076,
+          "size": [
+            640,
+            320
+          ],
+          "sha256": "bbc6e957699d6237427162e228dbbe864f0bfd13e00754aaaf3eec1df0935e59"
+        }
+      ]
+    },
+    {
+      "source": "Presilha Ivory com Laço e Pérolas-3.png",
+      "label": "Presilha Ivory com Laço e Pérolas",
+      "slug": "presilha-ivory-com-laco-e-perolas",
+      "kind": "claw",
+      "color": "ivory",
+      "family": "claw-ivory",
+      "originalBytes": 1925358,
+      "alphaRange": [
+        0,
+        254
+      ],
+      "sourceSha256": "5fa891c2c910f3c2451360d794b831941c39873ab9cc3d8d5579211c193a4e89",
+      "outputs": [
+        {
+          "file": "src/assets/suppliers/categories/lacos/presilha-ivory-com-laco-e-perolas-320.webp",
+          "bytes": 23368,
+          "size": [
+            320,
+            213
+          ],
+          "sha256": "45e6c1cc95b6669177b37114ad3b4bb851fdd05487479fbcb61932e9995cd43b"
+        },
+        {
+          "file": "src/assets/suppliers/categories/lacos/presilha-ivory-com-laco-e-perolas-640.webp",
+          "bytes": 68074,
+          "size": [
+            640,
+            427
+          ],
+          "sha256": "8801934aeabc383c2aecd527a60fc2d305fbb533a8ae601fd5741e5f65d19720"
+        }
+      ]
+    },
+    {
+      "source": "Presilha Preta com Pérolas e Dourado-2.png",
+      "label": "Presilha Preta com Pérolas e Dourado",
+      "slug": "presilha-preta-com-perolas-e-dourado",
+      "kind": "claw",
+      "color": "black",
+      "family": "claw-black",
+      "originalBytes": 1926347,
+      "alphaRange": [
+        0,
+        254
+      ],
+      "sourceSha256": "4e0345439df35a22235d5924d656021ffb4da2930e912e39a007460ccb9046e8",
+      "outputs": [
+        {
+          "file": "src/assets/suppliers/categories/lacos/presilha-preta-com-perolas-e-dourado-320.webp",
+          "bytes": 25292,
+          "size": [
+            320,
+            213
+          ],
+          "sha256": "4e1b0d2d7c044de6a4d7b91b360ca84180a21d1c36feb890fc17c8eca522e2e8"
+        },
+        {
+          "file": "src/assets/suppliers/categories/lacos/presilha-preta-com-perolas-e-dourado-640.webp",
+          "bytes": 75230,
+          "size": [
+            640,
+            427
+          ],
+          "sha256": "db90a353f9a3c84f3cb6747210d752cf97d5c184794d73fb2b16f9027bda5374"
+        }
+      ]
+    },
+    {
+      "source": "Scrunchie de Cetim com Laço e Pérolas-4.png",
+      "label": "Scrunchie de Cetim com Laço e Pérolas",
+      "slug": "scrunchie-de-cetim-com-laco-e-perolas",
+      "kind": "scrunchie",
+      "color": "ivory",
+      "family": "scrunchie-ivory",
+      "originalBytes": 1972650,
+      "alphaRange": [
+        0,
+        255
+      ],
+      "sourceSha256": "02cfea93a8b6ffa460672fe0ce00a98acac05159db131a3d52ddd8b7e34830fa",
+      "outputs": [
+        {
+          "file": "src/assets/suppliers/categories/lacos/scrunchie-de-cetim-com-laco-e-perolas-320.webp",
+          "bytes": 29516,
+          "size": [
+            320,
+            291
+          ],
+          "sha256": "c171867354e1833cc47d9ffc401332ac906eb36d060fe7203e9bcd2eb6edd486"
+        },
+        {
+          "file": "src/assets/suppliers/categories/lacos/scrunchie-de-cetim-com-laco-e-perolas-640.webp",
+          "bytes": 94336,
+          "size": [
+            640,
+            582
+          ],
+          "sha256": "8cde24e388a766718172de40c66b863e53e252099089255dad709eac7a5745e4"
+        }
+      ]
+    },
+    {
+      "source": "Tiara Preta com Pérolas Douradas-1.png",
+      "label": "Tiara Preta com Pérolas Douradas",
+      "slug": "tiara-preta-com-perolas-douradas",
+      "kind": "headband",
+      "color": "black",
+      "family": "headband-black",
+      "originalBytes": 1563729,
+      "alphaRange": [
+        0,
+        254
+      ],
+      "sourceSha256": "06790706d062f577772a6dddb78fa4c49cc7f98eff51a2a60916a8fef3dc884f",
+      "outputs": [
+        {
+          "file": "src/assets/suppliers/categories/lacos/tiara-preta-com-perolas-douradas-320.webp",
+          "bytes": 17812,
+          "size": [
+            320,
+            213
+          ],
+          "sha256": "7be4e55d590d955dc68d22a31e869355ff93efdfdbfcad3631b7dee667ed48cd"
+        },
+        {
+          "file": "src/assets/suppliers/categories/lacos/tiara-preta-com-perolas-douradas-640.webp",
+          "bytes": 46678,
+          "size": [
+            640,
+            427
+          ],
+          "sha256": "ea6ae6fa08b0c2256d8485f9b08dc1d7bda3c2461d71d8862f5b8aee28479503"
+        }
+      ]
+    },
+    {
+      "source": "Tiara de Cetim com Laço e Pérolas-1.png",
+      "label": "Tiara de Cetim com Laço e Pérolas",
+      "slug": "tiara-de-cetim-com-laco-e-perolas",
+      "kind": "headband",
+      "color": "ivory",
+      "family": "headband-ivory",
+      "originalBytes": 1190037,
+      "alphaRange": [
+        0,
+        255
+      ],
+      "sourceSha256": "01d13dde7b049f59f9f089b634aff7be24a44ce0dac528824638e045c4800760",
+      "outputs": [
+        {
+          "file": "src/assets/suppliers/categories/lacos/tiara-de-cetim-com-laco-e-perolas-320.webp",
+          "bytes": 26970,
+          "size": [
+            320,
+            314
+          ],
+          "sha256": "d329ff41d33a3987bec4ededc2ccc9c3c32f468b61f9a2b26b586f67cdf56610"
+        },
+        {
+          "file": "src/assets/suppliers/categories/lacos/tiara-de-cetim-com-laco-e-perolas-640.webp",
+          "bytes": 80912,
+          "size": [
+            640,
+            628
+          ],
+          "sha256": "015733ce8bf8ad914297de19e4468f79011e2a66fbf3b573edc07b9dd6e0a18b"
+        }
+      ]
+    },
+    {
+      "source": "Tiara preta trançada com pérolas-2.png",
+      "label": "Tiara preta trançada com pérolas",
+      "slug": "tiara-preta-trancada-com-perolas",
+      "kind": "headband",
+      "color": "black",
+      "family": "headband-black",
+      "originalBytes": 1062142,
+      "alphaRange": [
+        0,
+        255
+      ],
+      "sourceSha256": "8bba9821697f1acbfee82a956d7baa2f79211e942bbc12cb1398bb4933002ca8",
+      "outputs": [
+        {
+          "file": "src/assets/suppliers/categories/lacos/tiara-preta-trancada-com-perolas-320.webp",
+          "bytes": 18008,
+          "size": [
+            320,
+            292
+          ],
+          "sha256": "4f91bd64fdb5b8ca17863dd6405ad7e0c4fef4278df72095e12d44208ddee342"
+        },
+        {
+          "file": "src/assets/suppliers/categories/lacos/tiara-preta-trancada-com-perolas-640.webp",
+          "bytes": 50304,
+          "size": [
+            640,
+            585
+          ],
+          "sha256": "187c3601bdbc8a8ff259f01f9311751d4b49c77e5b68bd122ef1a51eba3f972e"
+        }
+      ]
+    }
+  ],
+  "associations": [
+    {
+      "id": 405,
+      "name": "ALEXSANDRA FAIXAS",
+      "code": "F255",
+      "illustration": "Tiara de Cetim com Laço e Pérolas-1.png",
+      "kind": "headband",
+      "color": "ivory",
+      "basis": "Categoria real Acessórios e Laços; especialidade específica não informada nos campos disponíveis. Imagem apenas ilustrativa.",
+      "status": "aplicada como imagem ilustrativa"
+    },
+    {
+      "id": 308,
+      "name": "CHARME 25 SP",
+      "code": "F023",
+      "illustration": "Presilha Dourada com Laço de Cetim e Pérolas-2.png",
+      "kind": "clip",
+      "color": "gold",
+      "basis": "Categoria real Acessórios e Laços; especialidade específica não informada nos campos disponíveis. Imagem apenas ilustrativa.",
+      "status": "aplicada como imagem ilustrativa"
+    },
+    {
+      "id": 38,
+      "name": "DU CARECA",
+      "code": "F036",
+      "illustration": "Laço Preto de Cetim com Pérolas-1.png",
+      "kind": "bow",
+      "color": "black",
+      "basis": "Categoria real Acessórios e Laços; especialidade específica não informada nos campos disponíveis. Imagem apenas ilustrativa.",
+      "status": "aplicada como imagem ilustrativa"
+    },
+    {
+      "id": 39,
+      "name": "DU CARECA PETIT",
+      "code": "F037",
+      "illustration": "Scrunchie de Cetim com Laço e Pérolas-4.png",
+      "kind": "scrunchie",
+      "color": "ivory",
+      "basis": "Categoria real Acessórios e Laços; especialidade específica não informada nos campos disponíveis. Imagem apenas ilustrativa.",
+      "status": "aplicada como imagem ilustrativa"
+    },
+    {
+      "id": 226,
+      "name": "E MI ACESSÓRIOS",
+      "code": "F136",
+      "illustration": "Laço Borgonha com Pérolas-5.png",
+      "kind": "bow",
+      "color": "burgundy",
+      "basis": "Categoria real Acessórios e Laços; especialidade específica não informada nos campos disponíveis. Imagem apenas ilustrativa.",
+      "status": "aplicada como imagem ilustrativa"
+    },
+    {
+      "id": 40,
+      "name": "GALEGA ACESSÓRIOS",
+      "code": "F038",
+      "illustration": "Presilha Dourada com Pérolas Elegantes-1.png",
+      "kind": "clip",
+      "color": "gold",
+      "basis": "Categoria real Acessórios e Laços; especialidade específica não informada nos campos disponíveis. Imagem apenas ilustrativa.",
+      "status": "aplicada como imagem ilustrativa"
+    },
+    {
+      "id": 232,
+      "name": "GSA BIJOUTERIAS",
+      "code": "F140",
+      "illustration": "Presilha Preta com Pérolas e Dourado-2.png",
+      "kind": "claw",
+      "color": "black",
+      "basis": "Categoria real Acessórios e Laços; especialidade específica não informada nos campos disponíveis. Imagem apenas ilustrativa.",
+      "status": "aplicada como imagem ilustrativa"
+    },
+    {
+      "id": 408,
+      "name": "GSA LAÇOS",
+      "code": "F258",
+      "illustration": "Laço de cetim com pérolas acentuadas-5.png",
+      "kind": "scrunchie",
+      "color": "ivory",
+      "basis": "Referência literal a laços no nome; imagem ilustrativa, sem atribuição de estoque.",
+      "status": "aplicada como imagem ilustrativa"
+    },
+    {
+      "id": 35,
+      "name": "MANIAGO BIJOUX",
+      "code": "F033",
+      "illustration": "Laço de cetim rosa com pérolas-3.png",
+      "kind": "bow",
+      "color": "pink",
+      "basis": "Categoria real Acessórios e Laços; especialidade específica não informada nos campos disponíveis. Imagem apenas ilustrativa.",
+      "status": "aplicada como imagem ilustrativa"
+    },
+    {
+      "id": 47,
+      "name": "MARIANA BIJOUX",
+      "code": "F043",
+      "illustration": "Tiara preta trançada com pérolas-2.png",
+      "kind": "headband",
+      "color": "black",
+      "basis": "Categoria real Acessórios e Laços; especialidade específica não informada nos campos disponíveis. Imagem apenas ilustrativa.",
+      "status": "aplicada como imagem ilustrativa"
+    },
+    {
+      "id": 36,
+      "name": "MAVÍ FERRAMENTAS",
+      "code": "F034",
+      "illustration": "Laço Esmeralda com Pérolas-6.png",
+      "kind": "bow",
+      "color": "green",
+      "basis": "Categoria real Acessórios e Laços; especialidade específica não informada nos campos disponíveis. Imagem apenas ilustrativa.",
+      "status": "aplicada como imagem ilustrativa"
+    },
+    {
+      "id": 347,
+      "name": "MILTON CORTES",
+      "code": "F200",
+      "illustration": "Presilha Ivory com Laço e Pérolas-3.png",
+      "kind": "claw",
+      "color": "ivory",
+      "basis": "Categoria real Acessórios e Laços; especialidade específica não informada nos campos disponíveis. Imagem apenas ilustrativa.",
+      "status": "aplicada como imagem ilustrativa"
+    },
+    {
+      "id": 410,
+      "name": "MUNDO DO LAÇO",
+      "code": "F260",
+      "illustration": "Laço de cetim azul-marinho com pérolas-4.png",
+      "kind": "bow",
+      "color": "navy",
+      "basis": "Referência literal a laços no nome; imagem ilustrativa, sem atribuição de estoque.",
+      "status": "aplicada como imagem ilustrativa"
+    },
+    {
+      "id": 37,
+      "name": "PATRÍCIA LAÇOS",
+      "code": "F035",
+      "illustration": "Laço de cetim marfim com pérolas 恒一-2.png",
+      "kind": "bow",
+      "color": "ivory",
+      "basis": "Referência literal a laços no nome; imagem ilustrativa, sem atribuição de estoque.",
+      "status": "aplicada como imagem ilustrativa"
+    },
+    {
+      "id": 411,
+      "name": "PATRÍCIA LAÇOS",
+      "code": "F035",
+      "illustration": "Presilha Dourada com Laço de Cetim e Pérolas-2.png",
+      "kind": "clip",
+      "color": "gold",
+      "basis": "Referência literal a laços no nome; imagem ilustrativa, sem atribuição de estoque.",
+      "status": "aplicada como imagem ilustrativa"
+    },
+    {
+      "id": 414,
+      "name": "REINO DOS LAÇOS",
+      "code": "F263",
+      "illustration": "Tiara de Cetim com Laço e Pérolas-1.png",
+      "kind": "headband",
+      "color": "ivory",
+      "basis": "Referência literal a laços no nome; imagem ilustrativa, sem atribuição de estoque.",
+      "status": "aplicada como imagem ilustrativa"
+    },
+    {
+      "id": 34,
+      "name": "VANDIR BOTÕES",
+      "code": "F032",
+      "illustration": "Tiara Preta com Pérolas Douradas-1.png",
+      "kind": "headband",
+      "color": "black",
+      "basis": "Categoria real Acessórios e Laços; especialidade específica não informada nos campos disponíveis. Imagem apenas ilustrativa.",
+      "status": "aplicada como imagem ilustrativa"
+    },
+    {
+      "id": 217,
+      "name": "WEI WEI",
+      "code": "F129",
+      "illustration": "Elástico de cabelo bege texturizado-3.png",
+      "kind": "scrunchie",
+      "color": "ivory",
+      "basis": "Categoria real Acessórios e Laços; especialidade específica não informada nos campos disponíveis. Imagem apenas ilustrativa.",
+      "status": "aplicada como imagem ilustrativa"
+    }
+  ],
+  "hero": {
+    "source": "Acessórios de cabelo luxuosos em azul profundo.png",
+    "sourceSha256": "620a503be2967e575ca50b6d97424fb8ffd05f779edc9667ab85aaab82c9a3ee",
+    "file": "src/assets/suppliers/categories/lacos/acessorios-cabelo-hero-premium.webp",
+    "sha256": "8a4192341942e280d2e7713612708677a4df8e5cfc9806c8fb73a47c1908e532",
+    "size": [
+      2172,
+      724
+    ],
+    "bytes": 183800,
+    "optimization": "WebP quality 96; original composition and dimensions, no crop, recoloring or filters"
+  }
+}

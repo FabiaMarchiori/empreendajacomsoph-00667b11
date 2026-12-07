@@ -1,0 +1,893 @@
+{
+  "products": [
+    {
+      "key": "panda",
+      "source": "Urso panda de pelúcia com laço vermelho-4.png",
+      "sourceSha256": "33fab6bad6991b818f50a3ce804d03e625f6098c9c988798cce11c3c6b73b58c",
+      "size": [
+        1295,
+        1214
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "variants": [
+        {
+          "file": "panda-320.webp",
+          "size": [
+            320,
+            300
+          ],
+          "bytes": 31174,
+          "sha256": "abf69badf7e20ec7be68b9411108ddb55b51bb942dba0a27cdd818f04929ab08"
+        },
+        {
+          "file": "panda-640.webp",
+          "size": [
+            640,
+            600
+          ],
+          "bytes": 100266,
+          "sha256": "b17d63e327683dea48ebef04917a24d20e3f6012435b3eb4a78bb395c8b27d74"
+        }
+      ]
+    },
+    {
+      "key": "caneca-turquesa",
+      "source": "Caneca Turquesa com Detalhes Dourados-3.png",
+      "sourceSha256": "e58a15b70830909454ce1911710c7a07e527f93cd08626f6d21cef9a87302814",
+      "size": [
+        1448,
+        1086
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "variants": [
+        {
+          "file": "caneca-turquesa-320.webp",
+          "size": [
+            320,
+            240
+          ],
+          "bytes": 18464,
+          "sha256": "a666a46d0f1640686dd888a6be14ae943923cf16f6fa757e277fde2ff08e576a"
+        },
+        {
+          "file": "caneca-turquesa-640.webp",
+          "size": [
+            640,
+            480
+          ],
+          "bytes": 45672,
+          "sha256": "e749e9bcb7d3e891dbd637723f7b088c1c32ad2a96652d590429948432b1da95"
+        }
+      ]
+    },
+    {
+      "key": "capivara-bandana",
+      "source": "Capivara de Pelúcia com Bandana de Melancia-2.png",
+      "sourceSha256": "131a4053f4e7b63d79b31ac3618606e5cb67bf85e6d6d9f358fc3a8b4ba03a6b",
+      "size": [
+        1220,
+        1289
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "variants": [
+        {
+          "file": "capivara-bandana-320.webp",
+          "size": [
+            303,
+            320
+          ],
+          "bytes": 46054,
+          "sha256": "e3bcaaf9e0a2fc4a106d08401db75ce3cb1f0ba3dc9ef91ac0776d2b8f017dda"
+        },
+        {
+          "file": "capivara-bandana-640.webp",
+          "size": [
+            606,
+            640
+          ],
+          "bytes": 165752,
+          "sha256": "89106fe38bc7d477c20d949402b58475865e6e17e0fb012b3517ddc3e13b68fc"
+        }
+      ]
+    },
+    {
+      "key": "jogo-safari",
+      "source": "Jogo de Tabuleiro Safari Infantil-2.png",
+      "sourceSha256": "b07d621c9e0907338a1c6f6388e1ab86f46e314bc6e96365bb1b62afef035e7c",
+      "size": [
+        1536,
+        1024
+      ],
+      "alphaRange": [
+        0,
+        254
+      ],
+      "variants": [
+        {
+          "file": "jogo-safari-320.webp",
+          "size": [
+            320,
+            213
+          ],
+          "bytes": 28378,
+          "sha256": "2603190020cda9dac9151a501076c1ed57b4523e051f111e8f79e7dacfa5b960"
+        },
+        {
+          "file": "jogo-safari-640.webp",
+          "size": [
+            640,
+            427
+          ],
+          "bytes": 86190,
+          "sha256": "ff5c25692dd6183744b4ffca1446b00709628034c28e7839b5be17d257373dc3"
+        }
+      ]
+    },
+    {
+      "key": "gatinho-azul",
+      "source": "Gatinho de Pelúcia com Laço Azul-6.png",
+      "sourceSha256": "5246f56be9bd1c8c3175c54d7ecfd55d102dcfec7ccaa5ed02bfd9d0d03e7b22",
+      "size": [
+        1297,
+        1212
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "variants": [
+        {
+          "file": "gatinho-azul-320.webp",
+          "size": [
+            320,
+            299
+          ],
+          "bytes": 33490,
+          "sha256": "f1bb90efe8418baf5bff2684f9d4009f9fd9aec550564f216189bf05acca4d7f"
+        },
+        {
+          "file": "gatinho-azul-640.webp",
+          "size": [
+            640,
+            598
+          ],
+          "bytes": 114236,
+          "sha256": "65ff19bb9f7dab8f8ae522588f00b61ecfd3b789925c6a7d995e0c9a9be8eba3"
+        }
+      ]
+    },
+    {
+      "key": "labirinto-contas",
+      "source": "Brinquedo Colorido de Labirinto de Contas-1.png",
+      "sourceSha256": "91b4661034af7501ab7c570deb410c3a230e43bdf06908f34a623904cc5b9488",
+      "size": [
+        1408,
+        1117
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "variants": [
+        {
+          "file": "labirinto-contas-320.webp",
+          "size": [
+            320,
+            254
+          ],
+          "bytes": 35802,
+          "sha256": "a6ecc4d6fe08db3fbb3ff4564a5470702505a2ace25f841db7b1cfa63c59a018"
+        },
+        {
+          "file": "labirinto-contas-640.webp",
+          "size": [
+            640,
+            508
+          ],
+          "bytes": 99324,
+          "sha256": "d0949fd1917de338d12a6535495d2f372533ba45747f30dca526afb237086de6"
+        }
+      ]
+    },
+    {
+      "key": "patinha-glitter",
+      "source": "Patinha arco-íris brilhante com glitter-3.png",
+      "sourceSha256": "07ef556b206c8b853b98281a8fba371b2db10a3801e17f571d20792109fe2d13",
+      "size": [
+        1312,
+        1199
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "variants": [
+        {
+          "file": "patinha-glitter-320.webp",
+          "size": [
+            320,
+            292
+          ],
+          "bytes": 40788,
+          "sha256": "40df24cd707d4320e721e3d706879b6c8ac5d2e894f4059450104d2b59afa73e"
+        },
+        {
+          "file": "patinha-glitter-640.webp",
+          "size": [
+            640,
+            585
+          ],
+          "bytes": 138032,
+          "sha256": "142672b712811555e4fefdd6f9af771cbfc256cb29f714079458509aef18ca6f"
+        }
+      ]
+    },
+    {
+      "key": "coelho-branco",
+      "source": "Coelhinho de Pelúcia com Laço Rosa-3.png",
+      "sourceSha256": "93e20d6de9994338149e9916fce77b9cc0eea14927f738a7f2a6ad566245ef75",
+      "size": [
+        1199,
+        1312
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "variants": [
+        {
+          "file": "coelho-branco-320.webp",
+          "size": [
+            292,
+            320
+          ],
+          "bytes": 37112,
+          "sha256": "73e62f2a1519aa0440095d0e2040853b79c30bb4dc04dd0c20760687dfc26dc2"
+        },
+        {
+          "file": "coelho-branco-640.webp",
+          "size": [
+            585,
+            640
+          ],
+          "bytes": 122420,
+          "sha256": "71fb7161b65c2e0e297de90b0c9de425a707a0fdf74beeaef25d4c068c56b015"
+        }
+      ]
+    },
+    {
+      "key": "gatinho-vermelho",
+      "source": "Gatinho de Pelúcia com Laço Vermelho-5.png",
+      "sourceSha256": "e98dbf80894261055661b782679b05bed4266246b9ff1d8ac49d302b08f47567",
+      "size": [
+        1199,
+        1312
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "variants": [
+        {
+          "file": "gatinho-vermelho-320.webp",
+          "size": [
+            292,
+            320
+          ],
+          "bytes": 39982,
+          "sha256": "e74edf16f4c274a1ffcaccee4b8ec8aaf62a12e44b0df40069327de7ae29676d"
+        },
+        {
+          "file": "gatinho-vermelho-640.webp",
+          "size": [
+            585,
+            640
+          ],
+          "bytes": 141288,
+          "sha256": "1f6e53feddc817df243385f04c0eee5f5ae378b44e58161418aff7a8615d38f0"
+        }
+      ]
+    },
+    {
+      "key": "capivara-marrom",
+      "source": "Capivara de pelúcia em marrom suave-1.png",
+      "sourceSha256": "ce6daf890391e77247a8d438cbffacbe7841d7bc81178e4ac65424b9bc1d4a8f",
+      "size": [
+        1299,
+        1211
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "variants": [
+        {
+          "file": "capivara-marrom-320.webp",
+          "size": [
+            320,
+            298
+          ],
+          "bytes": 40670,
+          "sha256": "de4ffb1152172360fc9dec338d2fa77d8d35830450bccaed84fbffdd7edbb84a"
+        },
+        {
+          "file": "capivara-marrom-640.webp",
+          "size": [
+            640,
+            597
+          ],
+          "bytes": 153950,
+          "sha256": "6bd3b8371a1e492704c11fcc1ea975f63ce4fc40dfdb9bb8a11e78aacf93fc37"
+        }
+      ]
+    },
+    {
+      "key": "blocos-casinha",
+      "source": "Conjunto de Blocos Coloridos com Casinha-6.png",
+      "sourceSha256": "6f78e22a8188b64bebcb71dbdf81aa069e0511cb4e175a7845db15358ac9e963",
+      "size": [
+        1536,
+        1024
+      ],
+      "alphaRange": [
+        0,
+        254
+      ],
+      "variants": [
+        {
+          "file": "blocos-casinha-320.webp",
+          "size": [
+            320,
+            213
+          ],
+          "bytes": 36266,
+          "sha256": "74b2a4868e81f0f4076385eee5fc8d934c1ba337db690562da5c38625f72acea"
+        },
+        {
+          "file": "blocos-casinha-640.webp",
+          "size": [
+            640,
+            427
+          ],
+          "bytes": 95816,
+          "sha256": "c5948e80549cd202937d14f670827df6fdd7d3ae4aadeaab81be3de82c8abbc9"
+        }
+      ]
+    },
+    {
+      "key": "coelho-cinza",
+      "source": "Coelhinho de Pelúcia Cinza com Patinhas Rosa-2.png",
+      "sourceSha256": "0eb620cd764f7a60290dd38e324856ef6d5b5eb982e7a0349a0424c2ffdf3d65",
+      "size": [
+        1275,
+        1234
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "variants": [
+        {
+          "file": "coelho-cinza-320.webp",
+          "size": [
+            320,
+            310
+          ],
+          "bytes": 35932,
+          "sha256": "31613b90f3b04ae6e5f96de8e5e4503186bf552b14209e76d5b43f3f0aad93cc"
+        },
+        {
+          "file": "coelho-cinza-640.webp",
+          "size": [
+            640,
+            619
+          ],
+          "bytes": 117932,
+          "sha256": "7eb2bc8cfbe37753081122b7dbdda7b562bb2aa32b9223c688befb35f32b87ed"
+        }
+      ]
+    },
+    {
+      "key": "caixa-musica",
+      "source": "Caixa de Música Vintage com Bailarina-5.png",
+      "sourceSha256": "8c1c9d9f124a05b5630c64424dc5d4bf0b689bb19b38520e394b1971326aa4f3",
+      "size": [
+        1275,
+        1234
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "variants": [
+        {
+          "file": "caixa-musica-320.webp",
+          "size": [
+            320,
+            310
+          ],
+          "bytes": 28260,
+          "sha256": "bd890c0bc6968a41488ac7316d5e69e5c25ca3c6af04d5fe22d339b67d7285c0"
+        },
+        {
+          "file": "caixa-musica-640.webp",
+          "size": [
+            640,
+            619
+          ],
+          "bytes": 89194,
+          "sha256": "09ab19246a9dfe34dab8674671d1a07238f36f0c80e351fd3b315fa8d78a2de2"
+        }
+      ]
+    },
+    {
+      "key": "cachorrinho",
+      "source": "Cachorrinho de Pelúcia com Laço Marrom-6.png",
+      "sourceSha256": "4273223e0437c11735d1392babca16f50159d762e76717a9e70ea2ad41576c90",
+      "size": [
+        1295,
+        1214
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "variants": [
+        {
+          "file": "cachorrinho-320.webp",
+          "size": [
+            320,
+            300
+          ],
+          "bytes": 48164,
+          "sha256": "673e13df2e67d99c6544f729d29bb94e4d632d3383df2c45133414e103ad1649"
+        },
+        {
+          "file": "cachorrinho-640.webp",
+          "size": [
+            640,
+            600
+          ],
+          "bytes": 171128,
+          "sha256": "1398d4636ecc607d0a9d2b572b7e83f3f78d9c39ca0d1109cafa72b80a26f294"
+        }
+      ]
+    },
+    {
+      "key": "porta-joias",
+      "source": "Porta-Joias Rosa em Formato de Coração-4.png",
+      "sourceSha256": "2a60fc6a354b6f672da3f583ed3823c2c4f3bf67a62b0b899b514d87eef56243",
+      "size": [
+        1299,
+        1211
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "variants": [
+        {
+          "file": "porta-joias-320.webp",
+          "size": [
+            320,
+            298
+          ],
+          "bytes": 26496,
+          "sha256": "635663bec9a76de26c9feb1ae32e51431b5745c29ac68da4c5752488433c1ec1"
+        },
+        {
+          "file": "porta-joias-640.webp",
+          "size": [
+            640,
+            597
+          ],
+          "bytes": 92232,
+          "sha256": "792d3c44fdbc94943abb20c55ddfb32aeef9c689a01765d80aac73d1ffa57095"
+        }
+      ]
+    },
+    {
+      "key": "ursinho",
+      "source": "Ursinho de pelúcia com laço vermelho-1.png",
+      "sourceSha256": "22f64dae0a34ce73ead4efc839a82d569a71da2cd563b2c86cf5d1e5add2e643",
+      "size": [
+        1263,
+        1246
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "variants": [
+        {
+          "file": "ursinho-320.webp",
+          "size": [
+            320,
+            316
+          ],
+          "bytes": 50692,
+          "sha256": "2f3395e2ce08f9a47714eac7d3737caf93ba47f9ac0a6a8051bfb2f0bf3d8555"
+        },
+        {
+          "file": "ursinho-640.webp",
+          "size": [
+            640,
+            631
+          ],
+          "bytes": 180558,
+          "sha256": "12f27a0cb78894202ed305420024fd28023f1dcdc5e7259c020f1f253db7ce66"
+        }
+      ]
+    },
+    {
+      "key": "jogo-fantasia",
+      "source": "Jogo de Tabuleiro Fantasia Colorido-5.png",
+      "sourceSha256": "11e9b19350099c2e189784dd3cbe24778ef8dcee30dabf337a9320a5f6f18ebd",
+      "size": [
+        1536,
+        1024
+      ],
+      "alphaRange": [
+        0,
+        254
+      ],
+      "variants": [
+        {
+          "file": "jogo-fantasia-320.webp",
+          "size": [
+            320,
+            213
+          ],
+          "bytes": 29776,
+          "sha256": "5a3e841a363aa097929d4a04b69c72078fc3c09f26ce39143e3758bfc2aedc1e"
+        },
+        {
+          "file": "jogo-fantasia-640.webp",
+          "size": [
+            640,
+            427
+          ],
+          "bytes": 90966,
+          "sha256": "bfeea53da46416897a3dababafc45a800a7377554b8321de66b254928c4227a3"
+        }
+      ]
+    },
+    {
+      "key": "castelo-blocos",
+      "source": "Castelo Colorido de Blocos na Base Verde-3.png",
+      "sourceSha256": "856a01f331e627466a263ff6753a043bd5eef177383e66c476d54102426dc617",
+      "size": [
+        1536,
+        1024
+      ],
+      "alphaRange": [
+        0,
+        254
+      ],
+      "variants": [
+        {
+          "file": "castelo-blocos-320.webp",
+          "size": [
+            320,
+            213
+          ],
+          "bytes": 26298,
+          "sha256": "8b2a1fbc0bd7ffaf62f5d3478d4c1c61874dab416d8da2b2225c9df899e82f3f"
+        },
+        {
+          "file": "castelo-blocos-640.webp",
+          "size": [
+            640,
+            427
+          ],
+          "bytes": 66694,
+          "sha256": "b6a48d36a41879a811a5aa802f404ab0b6870ec8bf9162ccf729f606219291df"
+        }
+      ]
+    }
+  ],
+  "excluded": [
+    {
+      "source": "Bolinho Bao Roxo Kawaii-5.png",
+      "reason": "Acabamento estilizado; priorizados modelos fotográficos com textura de tecido e variedade de presentes."
+    },
+    {
+      "source": "Bolinhos Kawaii de Bao Rosa-4.png",
+      "reason": "Acabamento estilizado; priorizados modelos fotográficos com textura de tecido e variedade de presentes."
+    },
+    {
+      "source": "Bun Kawaii Rosa no Cesto de Bambu-4.png",
+      "reason": "Acabamento estilizado; priorizados modelos fotográficos com textura de tecido e variedade de presentes."
+    },
+    {
+      "source": "Bolinhos Bao Kawaii Pastel-6.png",
+      "reason": "Acabamento estilizado; priorizados modelos fotográficos com textura de tecido e variedade de presentes."
+    },
+    {
+      "source": "Kit de Blocos Coloridos com Casinha e Caminhão-4.png",
+      "reason": "Variante semelhante de produto; priorizada diversidade."
+    },
+    {
+      "source": "Bolinho Bao Kawaii Dourado-3 (1).png",
+      "reason": "Acabamento estilizado; priorizados modelos fotográficos com textura de tecido e variedade de presentes."
+    },
+    {
+      "source": "Diretório Neon de Presentes e Pelúcias.png",
+      "reason": "Protótipo: somente referência."
+    }
+  ],
+  "hero": {
+    "source": "Presentes e Pelúcias em Azul Noturno.png",
+    "sourceSha256": "d25e1984fe8020bb8f59d118336d3005f9c102b7d7b664087f4a650abb4a2277",
+    "size": [
+      2172,
+      724
+    ],
+    "file": "presentes-hero-premium.webp",
+    "bytes": 249902,
+    "sha256": "b3ba10b02dda0c9282e0918c27721777ca845a8f60e2122103d2510ae8dd2658"
+  },
+  "associations": [
+    {
+      "id": 481,
+      "name": "ADAY MODAS",
+      "code": "F328",
+      "key": "porta-joias"
+    },
+    {
+      "id": 453,
+      "name": "ARMARINHOS QUEIROZ",
+      "code": "F302",
+      "key": "jogo-safari"
+    },
+    {
+      "id": 80,
+      "name": "ATACADO BRINQUEDOS",
+      "code": "F072",
+      "key": "caixa-musica"
+    },
+    {
+      "id": 283,
+      "name": "ATACADO JANDAIA",
+      "code": "F008",
+      "key": "blocos-casinha"
+    },
+    {
+      "id": 82,
+      "name": "ATEF DISTRIBUIDORA",
+      "code": "F019",
+      "key": "ursinho"
+    },
+    {
+      "id": 306,
+      "name": "BRASWU",
+      "code": "F021",
+      "key": "patinha-glitter"
+    },
+    {
+      "id": 81,
+      "name": "BRINKANDO ATACADISTA",
+      "code": "F073",
+      "key": "labirinto-contas"
+    },
+    {
+      "id": 97,
+      "name": "BRINQUEDOS SÃO MARCUS",
+      "code": "F085",
+      "key": "jogo-fantasia"
+    },
+    {
+      "id": 288,
+      "name": "CASA NOBRE",
+      "code": "F010",
+      "key": "capivara-bandana"
+    },
+    {
+      "id": 293,
+      "name": "CASANOVA",
+      "code": "F013",
+      "key": "coelho-branco"
+    },
+    {
+      "id": 79,
+      "name": "CENTRAL DA PELÚCIA",
+      "code": "F071",
+      "key": "panda"
+    },
+    {
+      "id": 98,
+      "name": "CENTRAL DOS BRINQUEDOS",
+      "code": "F086",
+      "key": "castelo-blocos"
+    },
+    {
+      "id": 482,
+      "name": "CIM TOYS OFICIAL",
+      "code": "F329",
+      "key": "cachorrinho"
+    },
+    {
+      "id": 83,
+      "name": "DANTAS PRESENTES",
+      "code": "F074",
+      "key": "caneca-turquesa"
+    },
+    {
+      "id": 91,
+      "name": "DISTRIBUIDORA DE BRINQUEDOS",
+      "code": "F080",
+      "key": "jogo-safari"
+    },
+    {
+      "id": 424,
+      "name": "E•MI•ACESSÓRIOS",
+      "code": "F273",
+      "key": "porta-joias"
+    },
+    {
+      "id": 85,
+      "name": "ECOODA OFFICIAL",
+      "code": "F015",
+      "key": "coelho-cinza"
+    },
+    {
+      "id": 88,
+      "name": "FERNET",
+      "code": "F059",
+      "key": "capivara-marrom"
+    },
+    {
+      "id": 84,
+      "name": "FOFO BRINQUEDOS",
+      "code": "F075",
+      "key": "gatinho-azul"
+    },
+    {
+      "id": 99,
+      "name": "FREE FREE",
+      "code": "F087",
+      "key": "caixa-musica"
+    },
+    {
+      "id": 95,
+      "name": "GOLDEN MAYA",
+      "code": "F083",
+      "key": "labirinto-contas"
+    },
+    {
+      "id": 92,
+      "name": "ISSAM DISTRIBUIDORA",
+      "code": "F009",
+      "key": "coelho-branco"
+    },
+    {
+      "id": 93,
+      "name": "JCCOLECIONÁVEIS",
+      "code": "F081",
+      "key": "gatinho-vermelho"
+    },
+    {
+      "id": 242,
+      "name": "KIBICHINHOS",
+      "code": "F148",
+      "key": "capivara-bandana"
+    },
+    {
+      "id": 90,
+      "name": "LOJA DE UM TUDO",
+      "code": "F079",
+      "key": "blocos-casinha"
+    },
+    {
+      "id": 89,
+      "name": "MF BRINQUEDOS",
+      "code": "F078",
+      "key": "caneca-turquesa"
+    },
+    {
+      "id": 77,
+      "name": "MINAS DE PRESENTES",
+      "code": "F069",
+      "key": "patinha-glitter"
+    },
+    {
+      "id": 483,
+      "name": "MONISH IMPORTS (TOYKING OFICIAL)",
+      "code": "F330",
+      "key": "jogo-fantasia"
+    },
+    {
+      "id": 96,
+      "name": "MUNDO DOS BRINQUEDOS",
+      "code": "F084",
+      "key": "ursinho"
+    },
+    {
+      "id": 298,
+      "name": "NIPO CENTER ATACADISTA",
+      "code": "F018",
+      "key": "castelo-blocos"
+    },
+    {
+      "id": 487,
+      "name": "ɴᴀꜱꜱɪᴍ ɪᴍᴘᴏʀᴛꜱ | ɪᴍᴘᴏʀᴛᴀᴅᴏʀᴀ",
+      "code": "F334",
+      "key": "porta-joias"
+    },
+    {
+      "id": 323,
+      "name": "REI DOS COLECIONADORES",
+      "code": "F178",
+      "key": "caixa-musica"
+    },
+    {
+      "id": 94,
+      "name": "RIZZO EMBALAGENS E FESTAS",
+      "code": "F082",
+      "key": "capivara-marrom"
+    },
+    {
+      "id": 486,
+      "name": "SPIDER IMPORT",
+      "code": "F333",
+      "key": "panda"
+    },
+    {
+      "id": 239,
+      "name": "SUSU BRINQUEDO",
+      "code": "F145",
+      "key": "gatinho-azul"
+    },
+    {
+      "id": 237,
+      "name": "TABATA ATACADO (JUSTIN CHEN)",
+      "code": "F144",
+      "key": "labirinto-contas"
+    },
+    {
+      "id": 78,
+      "name": "TIKTOY",
+      "code": "F070",
+      "key": "cachorrinho"
+    },
+    {
+      "id": 219,
+      "name": "TONINHO PELÚCIA",
+      "code": "F130",
+      "key": "coelho-cinza"
+    },
+    {
+      "id": 294,
+      "name": "VPA ATACADISTA",
+      "code": "F014",
+      "key": "gatinho-vermelho"
+    },
+    {
+      "id": 218,
+      "name": "WEI WEI",
+      "code": "F129",
+      "key": "jogo-safari"
+    },
+    {
+      "id": 488,
+      "name": "WEI WEI VARIEDADES",
+      "code": "F335",
+      "key": "caneca-turquesa"
+    },
+    {
+      "id": 321,
+      "name": "YX ACESSORIOS",
+      "code": "F088",
+      "key": "castelo-blocos"
+    }
+  ]
+}

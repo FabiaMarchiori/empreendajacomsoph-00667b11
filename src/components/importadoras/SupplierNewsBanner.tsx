@@ -13,7 +13,7 @@ import centralMobile640 from "@/assets/suppliers/news/central-mobile-640.webp";
 import "./supplier-news-banner.css";
 
 /** Home and Central only; all figures remain derived from the existing catalog. */
-export function SupplierNewsBanner({ home = false }: { home?: boolean }) {
+export function SupplierNewsBanner({ home = false, artworkSrc }: { home?: boolean; artworkSrc?: string }) {
   const { hasNews, newSuppliers, newCategories } = useNovidades();
   const curveId = `news-${useId().replace(/:/g, "")}`;
   if (!hasNews) return null;
@@ -44,10 +44,10 @@ export function SupplierNewsBanner({ home = false }: { home?: boolean }) {
         </g>
       </svg>
       <picture className="supplier-news-banner-art" aria-hidden="true">
-        <source media="(max-width: 767px)" srcSet={home ? `${homeMobile320} 320w, ${homeMobile640} 640w` : `${centralMobile320} 320w, ${centralMobile640} 640w`} sizes={home ? "38vw" : "32vw"} />
+        {!artworkSrc && <source media="(max-width: 767px)" srcSet={home ? `${homeMobile320} 320w, ${homeMobile640} 640w` : `${centralMobile320} 320w, ${centralMobile640} 640w`} sizes={home ? "38vw" : "32vw"} />}
         <img
-          src={home ? homeDesktop320 : centralDesktop320}
-          srcSet={home ? `${homeDesktop320} 320w, ${homeDesktop640} 640w` : `${centralDesktop320} 320w, ${centralDesktop640} 640w`}
+          src={artworkSrc ?? (home ? homeDesktop320 : centralDesktop320)}
+          srcSet={artworkSrc ? undefined : home ? `${homeDesktop320} 320w, ${homeDesktop640} 640w` : `${centralDesktop320} 320w, ${centralDesktop640} 640w`}
           sizes={home ? "30vw" : "20vw"}
           alt=""
           width="320"

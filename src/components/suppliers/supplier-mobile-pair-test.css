@@ -1,0 +1,92 @@
+/* Preview-36 opt-in experiment. Remove supplier-pilot-mobile-pair-test from the
+   page root to restore the approved one-column mobile rules immediately.
+   At 320/360 px those original rules remain active, with no overrides. */
+@media (min-width: 375px) and (max-width: 767px) {
+  .supplier-pilot-mobile-pair-test .supplier-pilot-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 10px;
+    row-gap: 14px;
+  }
+  .supplier-pilot-mobile-pair-test .category-supplier-card {
+    height: 280px;
+    padding: 8px;
+    grid-template-columns: minmax(0, 1fr);
+    /* Let identity occupy only its actual height; give the remaining space to artwork. */
+    grid-template-rows: minmax(42px, max-content) minmax(0, 1fr) 90px;
+    grid-template-areas: "identity" "product" "actions";
+    gap: 4px;
+  }
+  .supplier-pilot-mobile-pair-test .category-supplier-card-main {
+    grid-template-columns: 42px minmax(0, 1fr);
+    column-gap: 6px;
+  }
+  .supplier-pilot-mobile-pair-test .category-supplier-card-logo {
+    width: 42px; height: 42px; margin-left: 0;
+  }
+  .supplier-pilot-mobile-pair-test .category-supplier-card h2,
+  .supplier-pilot-mobile-pair-test .category-supplier-card[data-supplier-id="68"] h2 {
+    font-size: 12px;
+  }
+  .supplier-pilot-mobile-pair-test .category-supplier-card-code {
+    margin-top: 4px; font-size: 10.5px;
+  }
+  .supplier-pilot-mobile-pair-test .category-supplier-card-product {
+    margin: 0;
+    align-self: stretch;
+  }
+  .supplier-pilot-mobile-pair-test .category-supplier-card-product img {
+    right: 0; bottom: 13px;
+    width: 100%; height: calc(100% - 13px);
+  }
+  .supplier-pilot-mobile-pair-test .category-supplier-card-product figcaption {
+    left: 0; right: 0; bottom: 0;
+    font-size: 9px; text-align: center;
+  }
+  .supplier-pilot-mobile-pair-test .category-supplier-card-product::before {
+    left: 12%; right: 8%; bottom: 10px;
+  }
+  .supplier-pilot-mobile-pair-test .category-supplier-card-product::after {
+    left: -2%; right: -2%; bottom: 0; height: 100%;
+  }
+  .supplier-pilot-mobile-pair-test .category-supplier-card-footer {
+    display: grid; grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 44px 44px; gap: 2px;
+  }
+  .supplier-pilot-mobile-pair-test .category-supplier-card-contacts {
+    width: 100%; justify-content: space-between;
+  }
+  .supplier-pilot-mobile-pair-test .category-supplier-card-contact {
+    flex: 1; width: auto; min-width: 36px; height: 44px;
+  }
+  .supplier-pilot-mobile-pair-test .category-supplier-card-contact > svg {
+    width: 24px; height: 24px;
+  }
+  .supplier-pilot-mobile-pair-test .category-supplier-card-action {
+    width: 100%; min-width: 0; height: 44px;
+    font-size: 12px; padding: 0 4px;
+  }
+  .supplier-pilot-mobile-pair-test .category-supplier-card-action::before {
+    inset: 0;
+  }
+  .supplier-pilot-mobile-pair-test .category-supplier-card-action > svg {
+    width: 14px;
+  }
+}
+
+/* Approved pearl-blue CTA, exclusively on the pilot's phone layouts. */
+@media (max-width: 767px) {
+  .supplier-pilot-mobile-pair-test .category-supplier-card-action {
+    --action-fill: #E0F2F9;
+    color: #0B3045;
+  }
+  .supplier-pilot-mobile-pair-test .category-supplier-card-action::before {
+    background: linear-gradient(180deg, #F0FAFF, var(--action-fill));
+    border-color: #FFFFFF80;
+  }
+  .supplier-pilot-mobile-pair-test .category-supplier-card-action:hover {
+    --action-fill: #D5EBF5;
+  }
+  .supplier-pilot-mobile-pair-test .category-supplier-card-action:active {
+    --action-fill: #C5DFEC;
+  }
+}

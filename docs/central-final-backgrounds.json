@@ -1,0 +1,58 @@
+[
+  {
+    "key": "available-background",
+    "source": "Imagem do ChatGPT 7 de dez. de 2026, 10_00_25-1.png",
+    "original": [
+      1896,
+      829
+    ],
+    "output": [
+      1896,
+      829
+    ],
+    "bytes": 811070,
+    "lossless": true
+  },
+  {
+    "key": "upcoming-background",
+    "source": "Imagem do ChatGPT 7 de dez. de 2026, 10_00_30-2.png",
+    "original": [
+      1896,
+      829
+    ],
+    "output": [
+      1896,
+      829
+    ],
+    "bytes": 821684,
+    "lossless": true
+  },
+  {
+    "key": "news-background",
+    "source": "Imagem do ChatGPT 7 de dez. de 2026, 10_00_30-3.png",
+    "original": [
+      2172,
+      724
+    ],
+    "output": [
+      2172,
+      724
+    ],
+    "bytes": 958482,
+    "lossless": true
+  },
+  {
+    "key": "bolsas",
+    "source": "Bolsas Luxuosas e Mala Rosa-2.png",
+    "original": [
+      1536,
+      1024
+    ],
+    "output": [
+      800,
+      543
+    ],
+    "bytes": 418858,
+    "lossless": true
+  }
+]

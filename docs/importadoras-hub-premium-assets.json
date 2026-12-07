@@ -1,0 +1,252 @@
+[
+  {
+    "key": "categories",
+    "source": "Ícone 3D de camadas em vidro neon turquesa-1.png",
+    "sourceSha256": "06d77a1aeb3825285429c4a6fe37af13410c7ab5051efce03abec91445241c01",
+    "sourceSize": [
+      1536,
+      1024
+    ],
+    "alpha": [
+      0,
+      254
+    ],
+    "variants": [
+      {
+        "file": "src/assets/importadoras/hub-premium/categories-320.webp",
+        "bytes": 37670,
+        "size": [
+          320,
+          213
+        ],
+        "sha256": "edcd40475a58fad96e41dab8b736bdf5dd93434b2dcfbb7525178f7df1b70da9"
+      },
+      {
+        "file": "src/assets/importadoras/hub-premium/categories-640.webp",
+        "bytes": 120018,
+        "size": [
+          640,
+          427
+        ],
+        "sha256": "2348c9d21ce791c75b1fc0def16f24a98cb9a14f8a500a41b8c55d4790947dd4"
+      }
+    ],
+    "resizedPixelsIdentical": true
+  },
+  {
+    "key": "stores",
+    "source": "Ícone de Loja Azul Neon-2.png",
+    "sourceSha256": "b11381d807b5e6c964e73e24b5137c0937f5d51e1549e618c4fc6b1e899aadff",
+    "sourceSize": [
+      1312,
+      1199
+    ],
+    "alpha": [
+      0,
+      255
+    ],
+    "variants": [
+      {
+        "file": "src/assets/importadoras/hub-premium/stores-320.webp",
+        "bytes": 50468,
+        "size": [
+          320,
+          292
+        ],
+        "sha256": "127974b5019f72d8495299757206ff9f96f91c2e730757e5f7fa940a1a48d14e"
+      },
+      {
+        "file": "src/assets/importadoras/hub-premium/stores-640.webp",
+        "bytes": 164168,
+        "size": [
+          640,
+          585
+        ],
+        "sha256": "98aa61a146f0669e9dfab2ef2605e9c7cec5cf189c17c786df79bd2be56d1ef7"
+      }
+    ],
+    "resizedPixelsIdentical": true
+  },
+  {
+    "key": "saved",
+    "source": "Coração de vidro rosa brilhante-3.png",
+    "sourceSha256": "17b4ac70c5c98ba307711274eeda4fe57021a10d9d21b276d32d58f45ff2fca9",
+    "sourceSize": [
+      1312,
+      1199
+    ],
+    "alpha": [
+      0,
+      255
+    ],
+    "variants": [
+      {
+        "file": "src/assets/importadoras/hub-premium/saved-320.webp",
+        "bytes": 69064,
+        "size": [
+          320,
+          292
+        ],
+        "sha256": "c3087485d45e37ed3c0c6b4929cb205b56392edbea5dcd72d7e637b702afd37d"
+      },
+      {
+        "file": "src/assets/importadoras/hub-premium/saved-640.webp",
+        "bytes": 236200,
+        "size": [
+          640,
+          585
+        ],
+        "sha256": "b00424fa19d365d644863dd69cc19a0864961be4f8f898bf3d5bb20b6c657a53"
+      }
+    ],
+    "resizedPixelsIdentical": true
+  },
+  {
+    "key": "explore",
+    "source": "Cesta roxa com sacolas coloridas-1.png",
+    "sourceSha256": "7d9c2d7c0b47f27374baec6b5e0946acee32930ab81c2aef84e3371a73d212b6",
+    "sourceSize": [
+      1362,
+      1155
+    ],
+    "alpha": [
+      0,
+      255
+    ],
+    "variants": [
+      {
+        "file": "src/assets/importadoras/hub-premium/explore-320.webp",
+        "bytes": 73522,
+        "size": [
+          320,
+          271
+        ],
+        "sha256": "5aa82ab5f492074f615cc4fe260d0e7c6261ef69c2310df2feb08aa9628830bc"
+      },
+      {
+        "file": "src/assets/importadoras/hub-premium/explore-640.webp",
+        "bytes": 243092,
+        "size": [
+          640,
+          543
+        ],
+        "sha256": "6127b82feb8bf8d3e463d16481576e4de356b0a96be9d5fc1e2f6eedf9ff8983"
+      }
+    ],
+    "resizedPixelsIdentical": true
+  },
+  {
+    "key": "search",
+    "source": "Lupa Dourada e Caixas de Envio-2.png",
+    "sourceSha256": "284b249554bd1b2dfd18ae41e98bacc763b1421450b0ced9cd0d91b4751434d6",
+    "sourceSize": [
+      1536,
+      1024
+    ],
+    "alpha": [
+      0,
+      254
+    ],
+    "variants": [
+      {
+        "file": "src/assets/importadoras/hub-premium/search-320.webp",
+        "bytes": 51380,
+        "size": [
+          320,
+          213
+        ],
+        "sha256": "03fd2a051704d5648446803077b4f86b0be228894c311aab350e15027752595c"
+      },
+      {
+        "file": "src/assets/importadoras/hub-premium/search-640.webp",
+        "bytes": 180880,
+        "size": [
+          640,
+          427
+        ],
+        "sha256": "1525ca69f364c44010616ae55a33e1fe0ef772a6f5888603d78226a7a95eeef5"
+      }
+    ],
+    "resizedPixelsIdentical": true
+  },
+  {
+    "key": "favorites",
+    "source": "Coração Magenta com Estrela Dourada Glossy-3.png",
+    "sourceSha256": "1fc2d69cfa85720f04e9c3b3031442d215c385167f5aa462ab8e76ac00ac1f75",
+    "sourceSize": [
+      1312,
+      1199
+    ],
+    "alpha": [
+      0,
+      255
+    ],
+    "variants": [
+      {
+        "file": "src/assets/importadoras/hub-premium/favorites-320.webp",
+        "bytes": 68524,
+        "size": [
+          320,
+          292
+        ],
+        "sha256": "b38c7904b4988fb2e01ed488d48546bbfa8e314f5aceaf981d79e10ca5731473"
+      },
+      {
+        "file": "src/assets/importadoras/hub-premium/favorites-640.webp",
+        "bytes": 236244,
+        "size": [
+          640,
+          585
+        ],
+        "sha256": "d329ffdefe883413cd8a731ec20c3c8bcfcc3c99c0ed7df6417b30a62e06aa0a"
+      }
+    ],
+    "resizedPixelsIdentical": true
+  },
+  {
+    "key": "back",
+    "source": "Seta Curva Rosa Brilhante-4.png",
+    "sourceSha256": "5397a7e32a6862db6420bd16b7b5a65d41875fef90357b0192d62f25258f29cc",
+    "sourceSize": [
+      1536,
+      1024
+    ],
+    "alpha": [
+      0,
+      254
+    ],
+    "variants": [
+      {
+        "file": "src/assets/importadoras/hub-premium/back-320.webp",
+        "bytes": 28540,
+        "size": [
+          320,
+          213
+        ],
+        "sha256": "17d6e038ec50a4e30fdb840630988290959fd05efde0ad903fa9cb919e9606dc"
+      },
+      {
+        "file": "src/assets/importadoras/hub-premium/back-640.webp",
+        "bytes": 88434,
+        "size": [
+          640,
+          427
+        ],
+        "sha256": "116152a097d2b2b693cb6e268dccb7811da11400f621c9754efb5ebc8fa85234"
+      }
+    ],
+    "resizedPixelsIdentical": true
+  },
+  {
+    "key": "hero",
+    "source": "Compras Rosa em Luz Neon.png",
+    "sourceSha256": "5bf84a111f07108e8926a6caa12ac2151b334a2b6be3471039f3b53ffaa652ab",
+    "size": [
+      2171,
+      724
+    ],
+    "file": "src/assets/importadoras/hub-premium/hero.webp",
+    "bytes": 1195220,
+    "pixelsIdentical": true
+  }
+]
