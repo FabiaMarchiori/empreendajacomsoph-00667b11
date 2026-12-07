@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { User, CreditCard, Key, History, HelpCircle, Mail, Shield, Wallet, CheckCircle, ExternalLink, Lock, FileText, Loader2, LogOut, Pencil, X, Save } from "lucide-react";
+import { User, CreditCard, Key, History, HelpCircle, Mail, Shield, Wallet, CheckCircle, ExternalLink, Lock, FileText, Loader2, LogOut, Pencil, X, Save, Images, ArrowRight, ShieldCheck } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { useProfile } from "@/hooks/useProfile";
 import { useSubscription } from "@/hooks/useSubscription";
@@ -9,7 +9,7 @@ import { format } from "date-fns";
 import { useState } from "react";
 import { toast } from "sonner";
 import { Input } from "@/components/ui/input";
-import { useQueryClient } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -90,7 +90,22 @@ function PasswordChangeModal({ open, onClose }: { open: boolean; onClose: () => 
 export default function ContaPage() {
   const navigate = useNavigate();
   const queryClient = useQueryClient();
-  const { signOut, user } = useAuth();
+  const { signOut, user, loading: authLoading } = useAuth();
+  const adminPermission = useQuery({
+    queryKey: ["supplier-media-admin-permission", user?.id],
+    enabled: !authLoading && !!user,
+    queryFn: async () => {
+      const { data, error } = await supabase.rpc("is_admin");
+      if (error) throw error;
+      return data === true;
+    },
+    staleTime: 0,
+    gcTime: 0,
+    retry: false,
+    refetchOnMount: "always",
+    refetchOnWindowFocus: true,
+  });
+  const showAdmin = !authLoading && !!user && !adminPermission.isFetching && !adminPermission.isError && adminPermission.data === true;
   const { data: profile, isLoading: loadingProfile } = useProfile();
   const { hasActive, subscriptions, isLoading: loadingSubs } = useSubscription();
 
@@ -157,6 +172,29 @@ export default function ContaPage() {
           <LogOut className="h-4 w-4" /> Sair
         </button>
       </motion.div>
+
+      {showAdmin && (
+        <motion.section variants={itemVariants} aria-label="Área administrativa" className="relative overflow-hidden rounded-2xl border border-cyan-400/40 bg-gradient-to-br from-[#0C3546] to-[#0A192F] p-5 sm:p-6">
+          <div className="flex items-center justify-between gap-3 mb-4">
+            <h2 className="flex items-center gap-2 font-display font-semibold text-cyan-200 text-base">
+              <ShieldCheck className="h-5 w-5" aria-hidden="true" /> Área administrativa
+            </h2>
+            <span className="flex items-center gap-1 text-xs text-cyan-100/80"><Lock className="h-3 w-3" aria-hidden="true" /> Acesso exclusivo</span>
+          </div>
+          <div className="flex flex-col sm:flex-row sm:items-center gap-4">
+            <div className="flex items-center gap-3 flex-1 min-w-0">
+              <div className="flex shrink-0 items-center justify-center w-14 h-14 rounded-xl bg-cyan-500/15 border border-cyan-300/20"><Images className="h-7 w-7 text-cyan-200" aria-hidden="true" /></div>
+              <div className="min-w-0">
+                <h3 className="text-white font-semibold">Gerenciador de Imagens dos Fornecedores</h3>
+                <p className="text-sm text-slate-200 mt-1">Cadastre e substitua logos e mockups em um só lugar.</p>
+              </div>
+            </div>
+            <button type="button" onClick={() => navigate("/admin/imagens-fornecedores")} className="inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 bg-[#E0F2F9] text-[#0B3045] font-semibold text-sm hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300">
+              Acessar gerenciador <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </button>
+          </div>
+        </motion.section>
+      )}
 
       {isLoading && (
         <div className="flex items-center justify-center py-16">
