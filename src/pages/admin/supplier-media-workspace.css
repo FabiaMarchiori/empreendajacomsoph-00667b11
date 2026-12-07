@@ -62,3 +62,26 @@
 .smw-controls input{accent-color:rgb(var(--smw-editor-accent))}
 .smw-instagram{background:linear-gradient(115deg,#794052,#62325f);border-color:#ba749a}
 .smw-actions .smw-next{background:linear-gradient(110deg,#0b797f,#087d89)}
+
+/* Direct crop interaction: live artwork and zoom remain adjacent. */
+.smw-preview[data-editing=true]{padding:12px 8px;align-items:center;min-height:180px;gap:12px}
+.smw-preview .smw-live-figure{flex:1 1 150px;min-width:0;max-width:100%}
+.smw-preview canvas.smw-live-crop{display:block;cursor:grab;touch-action:none;user-select:none;outline-offset:3px;box-shadow:0 0 0 2px rgba(var(--smw-editor-accent),.7);border:0;box-sizing:content-box}
+.smw-preview canvas.smw-live-crop[data-dragging=true]{cursor:grabbing}
+.smw-preview canvas.smw-live-crop:focus-visible{outline:2px solid rgb(var(--smw-editor-accent))}
+.smw-preview canvas.smw-logo.smw-live-crop{width:min(190px,100%);height:auto;aspect-ratio:1}
+.smw-preview canvas.smw-phone.smw-live-crop{width:min(125px,100%);height:auto;max-height:none;aspect-ratio:9/16;border-radius:12px}
+.smw-drag-hint{display:flex;align-items:center;justify-content:center;gap:5px;text-align:center;color:#e3f6fa!important}
+.smw-inline-crop-controls{border:1px solid rgba(var(--smw-editor-accent),.28);background:#081b2d;padding:10px;border-radius:10px;gap:7px}
+.smw-zoom-line{display:grid;grid-template-columns:32px minmax(0,1fr) 32px;align-items:center;gap:8px}
+.smw-zoom-line button{display:grid;place-items:center;width:32px;height:34px;background:rgba(var(--smw-editor-accent),.14);border:1px solid rgba(var(--smw-editor-accent),.4);color:#e0f2f9;border-radius:7px}
+.smw-zoom-line button:disabled{opacity:.35}
+.smw-zoom-line label{min-width:0}
+.smw-crop-tools{display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between;align-items:center}
+.smw-crop-tools button{display:inline-flex;align-items:center;gap:4px;padding:4px 0;font-size:11px;color:#d9eef8;text-decoration:underline;text-underline-offset:2px}
+.smw-crop-tools .smw-discard{color:#ffb7c8}
+.smw-overview{padding:7px;background:#10293d;border-radius:8px}
+.smw-overview p{margin-bottom:6px}
+.smw-overview canvas{display:block;width:auto;height:auto;max-width:100%;max-height:210px;object-fit:contain;cursor:crosshair;margin:auto;touch-action:manipulation}
+.smw-editor:has(.smw-inline-crop-controls) .smw-drop{padding:8px}
+.smw-editor:has(.smw-inline-crop-controls) .smw-drop>svg{display:none}
