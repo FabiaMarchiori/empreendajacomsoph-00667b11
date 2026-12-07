@@ -1,26 +1,27 @@
 export type ImageKind = "logo" | "mockup";
-export type ImageDraft = { image: HTMLImageElement; zoom: number; x: number; y: number; sourceURL?: string };
-export const newDraft = (image: HTMLImageElement): ImageDraft => ({ image, zoom: 1, x: 50, y: 50 });
+export type CropFit = "cover" | "contain";
+export type ImageDraft = { image: HTMLImageElement; zoom: number; x: number; y: number; sourceURL?: string; fit?: CropFit };
+export const newDraft = (image: HTMLImageElement, kind: ImageKind = "logo"): ImageDraft => ({ image, zoom: 1, x: 50, y: 50, fit: kind === "mockup" ? "contain" : "cover" });
 export const dimensions = { logo: [400, 400], mockup: [720, 1280] } as const;
 
-export function cropBounds(iw: number, ih: number, width: number, height: number, zoom: number, x: number, y: number) {
-  const scale = Math.max(width / iw, height / ih) * zoom;
+export function cropBounds(iw: number, ih: number, width: number, height: number, zoom: number, x: number, y: number, fit: CropFit = "cover") {
+  const scale = (fit === "contain" ? Math.min(width / iw, height / ih) : Math.max(width / iw, height / ih)) * zoom;
   const sw = width / scale, sh = height / scale;
-  return { sx: (iw - sw) * x / 100, sy: (ih - sh) * y / 100, sw, sh };
+  return { sx: (iw - sw) * (iw >= sw ? x / 100 : .5), sy: (ih - sh) * (ih >= sh ? y / 100 : .5), sw, sh };
 }
 
 export const clampPercent = (value: number) => Math.min(100, Math.max(0, value));
 
-export function panCrop(iw: number, ih: number, width: number, height: number, zoom: number, x: number, y: number, dx: number, dy: number, displayWidth: number, displayHeight: number) {
-  const { sx, sy, sw, sh } = cropBounds(iw, ih, width, height, zoom, x, y);
+export function panCrop(iw: number, ih: number, width: number, height: number, zoom: number, x: number, y: number, dx: number, dy: number, displayWidth: number, displayHeight: number, fit: CropFit = "cover") {
+  const { sx, sy, sw, sh } = cropBounds(iw, ih, width, height, zoom, x, y, fit);
   const maxX = Math.max(0, iw - sw), maxY = Math.max(0, ih - sh);
   return {
     x: maxX > 0.0001 ? clampPercent((sx - dx / Math.max(1, displayWidth) * sw) / maxX * 100) : x,
     y: maxY > 0.0001 ? clampPercent((sy - dy / Math.max(1, displayHeight) * sh) / maxY * 100) : y,
   };
 }
-export function centerCrop(iw: number, ih: number, width: number, height: number, zoom: number, cx: number, cy: number) {
-  const { sw, sh } = cropBounds(iw, ih, width, height, zoom, 50, 50);
+export function centerCrop(iw: number, ih: number, width: number, height: number, zoom: number, cx: number, cy: number, fit: CropFit = "cover") {
+  const { sw, sh } = cropBounds(iw, ih, width, height, zoom, 50, 50, fit);
   return {
     x: iw-sw > 0.0001 ? clampPercent((cx-sw/2)/(iw-sw)*100) : 50,
     y: ih-sh > 0.0001 ? clampPercent((cy-sh/2)/(ih-sh)*100) : 50,
@@ -34,7 +35,7 @@ export function drawCrop(canvas: HTMLCanvasElement, draft: ImageDraft, kind: Ima
   const ctx = canvas.getContext("2d");
   if (!ctx) throw new Error("Não foi possível processar a imagem.");
   const { image, zoom, x, y } = draft;
-  const { sx, sy, sw, sh } = cropBounds(image.naturalWidth, image.naturalHeight, width, height, zoom, x, y);
+  const { sx, sy, sw, sh } = cropBounds(image.naturalWidth, image.naturalHeight, width, height, zoom, x, y, kind === "mockup" ? draft.fit : "cover");
   ctx.imageSmoothingQuality = "high";
   if (kind === "logo") {
     ctx.beginPath();
@@ -44,7 +45,13 @@ export function drawCrop(canvas: HTMLCanvasElement, draft: ImageDraft, kind: Ima
     ctx.fillStyle = "#fff";
     ctx.fillRect(0, 0, width, height);
   }
-  ctx.drawImage(image, sx, sy, sw, sh, 0, 0, width, height);
+  // Explicit intersection keeps the original aspect ratio and centers white padding when needed.
+  const left = Math.max(0, sx), top = Math.max(0, sy);
+  const right = Math.min(image.naturalWidth, sx + sw), bottom = Math.min(image.naturalHeight, sy + sh);
+  if (right > left && bottom > top) {
+    ctx.drawImage(image, left, top, right-left, bottom-top,
+      (left-sx)/sw*width, (top-sy)/sh*height, (right-left)/sw*width, (bottom-top)/sh*height);
+  }
 }
 
 export async function exportImage(draft: ImageDraft, kind: ImageKind): Promise<Blob> {
@@ -65,10 +72,11 @@ export async function exportImage(draft: ImageDraft, kind: ImageKind): Promise<B
 export function cropRecipe(draft: ImageDraft, kind: ImageKind) {
   return { version: 1, kind, sourceURL: draft.sourceURL, sourceWidth: draft.image.naturalWidth,
     sourceHeight: draft.image.naturalHeight, outputWidth: dimensions[kind][0], outputHeight: dimensions[kind][1],
-    zoom: draft.zoom, x: draft.x, y: draft.y };
+    zoom: draft.zoom, x: draft.x, y: draft.y, fit: draft.fit ?? "cover" };
 }
 
-export function panDraft(draft: ImageDraft, dx: number, dy: number, width: number, height: number): ImageDraft {
-  return { ...draft, ...panCrop(draft.image.naturalWidth, draft.image.naturalHeight, width, height,
-    draft.zoom, draft.x, draft.y, dx, dy, width, height) };
+export function panDraft(draft: ImageDraft, dx: number, dy: number, width: number, height: number, kind: ImageKind = "logo"): ImageDraft {
+  const [outputWidth, outputHeight] = dimensions[kind];
+  return { ...draft, ...panCrop(draft.image.naturalWidth, draft.image.naturalHeight, outputWidth, outputHeight,
+    draft.zoom, draft.x, draft.y, dx, dy, width, height, kind === "mockup" ? draft.fit : "cover") };
 }
