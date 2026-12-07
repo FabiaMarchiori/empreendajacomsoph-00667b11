@@ -40,7 +40,7 @@ export function SupplierImageEditor({ kind, draft, current, onChange, disabled, 
     setReading(true);
     try {
       const image = await loadSavedSupplierImage(supplierId, kind, controller.current.signal);
-      if (token === sequence.current) setEditDraft({ ...newDraft(image), sourceURL: current });
+      if (token === sequence.current) setEditDraft({ ...newDraft(image, kind), sourceURL: current });
     } catch (error) {
       if (token === sequence.current) setEditError(error instanceof Error ? error.message : "Não foi possível abrir a imagem.");
     } finally { if (token === sequence.current) setReading(false); }
@@ -61,7 +61,7 @@ export function SupplierImageEditor({ kind, draft, current, onChange, disabled, 
     const ctx = target.getContext("2d");
     if (!ctx) return;
     ctx.drawImage(draft.image, 0, 0, target.width, target.height);
-    const { sx, sy, sw, sh } = cropBounds(iw, ih, cropWidth, cropHeight, draft.zoom, draft.x, draft.y);
+    const { sx, sy, sw, sh } = cropBounds(iw, ih, cropWidth, cropHeight, draft.zoom, draft.x, draft.y, draft.fit);
     const rx = sx / iw * target.width, ry = sy / ih * target.height, rw = sw / iw * target.width, rh = sh / ih * target.height;
     ctx.fillStyle = "rgba(0,0,0,.42)";
     ctx.fillRect(0, 0, target.width, target.height);
@@ -83,8 +83,8 @@ export function SupplierImageEditor({ kind, draft, current, onChange, disabled, 
     if (!draft || disabled || reading) return;
     const zoom = Math.max(1, Math.min(maxZoom, value));
     const iw = draft.image.naturalWidth, ih = draft.image.naturalHeight;
-    const bounds = cropBounds(iw, ih, cropWidth, cropHeight, draft.zoom, draft.x, draft.y);
-    const position = centerCrop(iw, ih, cropWidth, cropHeight, zoom, bounds.sx+bounds.sw/2, bounds.sy+bounds.sh/2);
+    const bounds = cropBounds(iw, ih, cropWidth, cropHeight, draft.zoom, draft.x, draft.y, draft.fit);
+    const position = centerCrop(iw, ih, cropWidth, cropHeight, zoom, bounds.sx+bounds.sw/2, bounds.sy+bounds.sh/2, draft.fit);
     onChange({ ...draft, zoom, ...position });
   }
   function startDrag(event: PointerEvent<HTMLCanvasElement>) {
@@ -100,7 +100,7 @@ export function SupplierImageEditor({ kind, draft, current, onChange, disabled, 
     const start = drag.current;
     if (!start || start.id !== event.pointerId || disabled || reading) return;
     const initial = start.draft;
-    const position = panCrop(initial.image.naturalWidth, initial.image.naturalHeight, cropWidth, cropHeight, initial.zoom, initial.x, initial.y, event.clientX-start.startX, event.clientY-start.startY, start.width, start.height);
+    const position = panCrop(initial.image.naturalWidth, initial.image.naturalHeight, cropWidth, cropHeight, initial.zoom, initial.x, initial.y, event.clientX-start.startX, event.clientY-start.startY, start.width, start.height, initial.fit);
     onChange({ ...initial, ...position });
   }
   function endDrag(event: PointerEvent<HTMLCanvasElement>) {
@@ -121,7 +121,7 @@ export function SupplierImageEditor({ kind, draft, current, onChange, disabled, 
     if (!draft || disabled || reading || event.button !== 0 || !event.isPrimary) return;
     const rect = event.currentTarget.getBoundingClientRect();
     const iw = draft.image.naturalWidth, ih = draft.image.naturalHeight;
-    onChange({ ...draft, ...centerCrop(iw, ih, cropWidth, cropHeight, draft.zoom, (event.clientX-rect.left)/rect.width*iw, (event.clientY-rect.top)/rect.height*ih) });
+    onChange({ ...draft, ...centerCrop(iw, ih, cropWidth, cropHeight, draft.zoom, (event.clientX-rect.left)/rect.width*iw, (event.clientY-rect.top)/rect.height*ih, draft.fit) });
   }
   async function load(file: File) {
     if (disabled) return;
@@ -139,7 +139,7 @@ export function SupplierImageEditor({ kind, draft, current, onChange, disabled, 
       await image.decode();
       if (!image.naturalWidth || !image.naturalHeight) throw new Error("Imagem sem dimensões válidas.");
       if (image.naturalWidth * image.naturalHeight > 30_000_000) throw new Error("Imagem muito grande.");
-      if (token === sequence.current) onChange(newDraft(image));
+      if (token === sequence.current) onChange(newDraft(image, kind));
     } catch { if (token === sequence.current) toast.error("Não foi possível abrir a imagem."); }
     finally { URL.revokeObjectURL(url); if (token === sequence.current) setReading(false); }
   }
@@ -194,8 +194,14 @@ export function SupplierImageEditor({ kind, draft, current, onChange, disabled, 
       {!current && !draft && <div className="smw-placeholder"><div className="smw-placeholder-shape" data-kind={kind}><PreviewIcon size={30} strokeWidth={1.4}/></div><span>Nenhuma imagem cadastrada</span></div>}
     </div>
     {draft && <fieldset className="smw-controls smw-inline-crop-controls" disabled={disabled || reading}>
+      {kind === "mockup" && <div className="smw-fit-options" role="group" aria-label="Enquadramento do mockup">
+        <button type="button" aria-pressed={draft.fit === "contain"} onClick={()=>onChange({...draft,fit:"contain",zoom:1,x:50,y:50})}>Encaixar inteiro</button>
+        <button type="button" aria-pressed={draft.fit !== "contain"} onClick={()=>onChange({...draft,fit:"cover",zoom:1,x:50,y:50})}>Preencher tela</button>
+        <p>{draft.fit === "contain" ? "A imagem inteira é preservada. Espaços livres ficam brancos." : "A imagem preenche a tela; arraste para ajustar o recorte."}</p>
+      </div>}
+      {kind === "mockup" && draft.image.naturalWidth >= draft.image.naturalHeight && <p className="smw-landscape-note">O print está horizontal. Para um perfil legível, prefira uma captura vertical só da área pública do Instagram.</p>}
       <div className="smw-zoom-line"><button type="button" aria-label="Diminuir zoom" disabled={draft.zoom<=1} onClick={()=>changeZoom(draft.zoom-.25)}><ZoomOut size={18}/></button><label><span>Zoom <b>{draft.zoom.toFixed(2)}×</b></span><input aria-label={"Zoom de "+title} type="range" min={1} max={maxZoom} step={0.01} value={draft.zoom} onChange={event=>changeZoom(Number(event.target.value))}/></label><button type="button" aria-label="Aumentar zoom" disabled={draft.zoom>=maxZoom} onClick={()=>changeZoom(draft.zoom+.25)}><ZoomIn size={18}/></button></div>
-      <div className="smw-crop-tools"><button type="button" onClick={()=>setShowOverview(value=>!value)} aria-expanded={showOverview}><ScanLine size={14}/> {showOverview?"Ocultar print inteiro":"Localizar no print"}</button><button type="button" onClick={()=>onChange(newDraft(draft.image))}>Reiniciar</button><button type="button" className="smw-discard" onClick={()=>{setShowOverview(false);onChange(null)}}><Trash2 size={13}/> Descartar</button></div>
+      <div className="smw-crop-tools"><button type="button" onClick={()=>setShowOverview(value=>!value)} aria-expanded={showOverview}><ScanLine size={14}/> {showOverview?"Ocultar print inteiro":"Localizar no print"}</button><button type="button" onClick={()=>onChange({ ...newDraft(draft.image, kind), sourceURL: draft.sourceURL })}>Reiniciar</button><button type="button" className="smw-discard" onClick={()=>{setShowOverview(false);onChange(null)}}><Trash2 size={13}/> Descartar</button></div>
       {showOverview && <div className="smw-overview"><p>Clique no ponto do print que deseja centralizar.</p><canvas ref={overviewCanvas} onPointerDown={locateCrop} aria-label="Print inteiro com indicação da área recortada"/></div>}
       <p>Arraste para posicionar. Use o zoom para aproximar.</p>
     </fieldset>}
@@ -204,7 +210,7 @@ export function SupplierImageEditor({ kind, draft, current, onChange, disabled, 
     <div ref={pasteZone} tabIndex={disabled ? -1 : 0} onClick={event => event.currentTarget.focus()} onDragOver={event => event.preventDefault()} onDrop={event => { event.preventDefault(); if (event.dataTransfer.files[0]) void load(event.dataTransfer.files[0]); }} className="smw-drop" aria-label={"Colar print de " + title}>
       <ClipboardPaste size={24} strokeWidth={1.6}/>
       <p>{reading ? "Carregando imagem…" : "Cole o print ou selecione um arquivo"}</p>
-      <small>Ctrl + V também funciona nesta área</small>
+      <small>{kind === "mockup" ? "Prefira um print vertical do perfil, sem as bordas do navegador." : "Ctrl + V também funciona nesta área"}</small>
       <button type="button" className="smw-paste-button inline-flex items-center gap-2 rounded-lg bg-[#E0F2F9] px-3 py-2 text-[#0B3045] text-xs font-semibold mr-2 mb-2 disabled:opacity-50" onClick={event => { event.stopPropagation(); void pasteFromClipboard(); }} disabled={disabled || reading}><ClipboardPaste size={15}/> Colar imagem</button>
       <label onClick={event=>event.stopPropagation()}><Upload size={13}/> Selecionar arquivo<input aria-label={"Selecionar arquivo de " + title} type="file" accept="image/png,image/jpeg,image/webp" onChange={fileChange} disabled={disabled || reading}/></label>
     </div>
