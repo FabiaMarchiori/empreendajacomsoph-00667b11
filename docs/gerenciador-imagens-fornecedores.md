@@ -16,3 +16,6 @@ Reutiliza fornecedores.logo_url, fornecedores.mockup_url, bucket supplier-images
 - Testar logo individual, mockup individual, ambos e grupo de mesmo código/nome/perfil. Conferir cards, busca, favoritos e detalhes após atualização. Testar falha de upload, falha no UPDATE e recuperação dos URLs anteriores.
 - Executar npm run build, npx tsc --noEmit, npm run lint e npm test.
 - Somente após aprovação e validação, configurar VITE_SUPPLIER_MEDIA_WRITES=true no ambiente autorizado e reconstruir. Não ativar no Preview 36 por padrão.
+
+## Acesso ao Deploy Preview
+O PR #37 tem destino main apenas para gerar o Deploy Preview. Não realizar merge para publicar. Primeiro entrar com a conta administrativa na página /login do próprio preview; depois abrir /admin/imagens-fornecedores. A sessão de outro ambiente pode não ser compartilhada. A tela de edição só aparece após a confirmação de is_admin() no servidor. A gravação permanece desativada.
