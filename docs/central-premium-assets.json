@@ -1,0 +1,197 @@
+[
+  {
+    "key": "importadoras",
+    "source": "Coleção Rosa de Beleza e Acessórios-1.png",
+    "original": [
+      1774,
+      887
+    ],
+    "output": [
+      800,
+      400
+    ],
+    "bytes": 326164
+  },
+  {
+    "key": "bolsas",
+    "source": "Bolsas Luxuosas e Mala Rosa-2.png",
+    "original": [
+      1536,
+      1024
+    ],
+    "output": [
+      800,
+      543
+    ],
+    "bytes": 418858
+  },
+  {
+    "key": "feminina",
+    "source": "Vestido Rosa em Cabide de Madeira-3.png",
+    "original": [
+      1219,
+      1290
+    ],
+    "output": [
+      751,
+      800
+    ],
+    "bytes": 313006
+  },
+  {
+    "key": "masculina",
+    "source": "Camisas sociais azuis dobradas em pilha-1.png",
+    "original": [
+      1536,
+      1024
+    ],
+    "output": [
+      800,
+      542
+    ],
+    "bytes": 366932
+  },
+  {
+    "key": "infantil",
+    "source": "Vestido Infantil Rosa com Estampa Floral-2.png",
+    "original": [
+      1305,
+      1206
+    ],
+    "output": [
+      800,
+      748
+    ],
+    "bytes": 633582
+  },
+  {
+    "key": "intima",
+    "source": "Sutiã Rosa-Choque de Renda Floral-3.png",
+    "original": [
+      1536,
+      1024
+    ],
+    "output": [
+      800,
+      540
+    ],
+    "bytes": 475908
+  },
+  {
+    "key": "fitness",
+    "source": "Haltere e Toalha Rosa Fitness-1.png",
+    "original": [
+      1536,
+      1024
+    ],
+    "output": [
+      800,
+      535
+    ],
+    "bytes": 386678
+  },
+  {
+    "key": "jau",
+    "source": "Sandálias Rosa de Salto Fino-2.png",
+    "original": [
+      1536,
+      1024
+    ],
+    "output": [
+      800,
+      535
+    ],
+    "bytes": 251812
+  },
+  {
+    "key": "serrana",
+    "source": "Tênis brancos com detalhes rosa em estúdio-3.png",
+    "original": [
+      1536,
+      1024
+    ],
+    "output": [
+      800,
+      538
+    ],
+    "bytes": 329436
+  },
+  {
+    "key": "birigui",
+    "source": "Tênis infantis brancos com estrelas brilhantes-1.png",
+    "original": [
+      1536,
+      1024
+    ],
+    "output": [
+      800,
+      526
+    ],
+    "bytes": 347596
+  },
+  {
+    "key": "sul",
+    "source": "Botas Pretas de Cano Alto com Fivela Dourada-2.png",
+    "original": [
+      1312,
+      1199
+    ],
+    "output": [
+      800,
+      782
+    ],
+    "bytes": 338516
+  },
+  {
+    "key": "semijoias",
+    "source": "Conjunto de Joias Douradas em Corações-3.png",
+    "original": [
+      1536,
+      1024
+    ],
+    "output": [
+      800,
+      538
+    ],
+    "bytes": 251144
+  },
+  {
+    "key": "fabricantes",
+    "source": "Caixa de Mudança com Toalhas Coloridas.png",
+    "original": [
+      1536,
+      1024
+    ],
+    "output": [
+      800,
+      540
+    ],
+    "bytes": 414926
+  },
+  {
+    "key": "cart",
+    "source": "Carrinho de Compras com Caixas de Envio-2.png",
+    "original": [
+      1536,
+      1024
+    ],
+    "output": [
+      800,
+      571
+    ],
+    "bytes": 289922
+  },
+  {
+    "key": "hero",
+    "source": "Compras e Moda em Neon Vibrante.png",
+    "original": [
+      2172,
+      724
+    ],
+    "output": [
+      2172,
+      724
+    ],
+    "bytes": 1316804
+  }
+]

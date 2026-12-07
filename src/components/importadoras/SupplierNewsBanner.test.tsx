@@ -22,6 +22,15 @@ describe("approved supplier-news flow", () => {
     expect(screen.getByRole("heading", { name: "Novidades na Central de Fornecedores" })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Ver categorias" })).toHaveAttribute("href", "/fornecedores/importadoras-25/categorias");
   });
+  it("uses the supplied Central art without changing the default Home artwork", () => {
+    const { container } = render(<MemoryRouter><SupplierNewsBanner artworkSrc="/approved-cart.webp" /><SupplierNewsBanner home /></MemoryRouter>);
+    const pictures = container.querySelectorAll("picture");
+    expect(pictures[0].querySelector("img")).toHaveAttribute("src", "/approved-cart.webp");
+    expect(pictures[0].querySelector("img")).not.toHaveAttribute("srcset");
+    expect(pictures[0].querySelector("source")).toBeNull();
+    expect(pictures[1].querySelector("source")).not.toBeNull();
+    expect(pictures[1].querySelector("img")?.getAttribute("src")).toContain("home-desktop");
+  });
   it("updates its counts from the hook without fixed figures", () => {
     const { rerender } = render(<MemoryRouter><SupplierNewsBanner /></MemoryRouter>);
     Object.assign(news, { newSuppliers: 1, newCategories: 0 });
