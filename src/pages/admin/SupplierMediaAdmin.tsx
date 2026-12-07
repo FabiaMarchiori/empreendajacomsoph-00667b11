@@ -12,7 +12,10 @@ import type { Database } from "@/integrations/supabase/types";
 
 type Supplier = Database["public"]["Tables"]["fornecedores"]["Row"];
 type ImagePatch = { logo_url?: string; mockup_url?: string };
-const WRITE_ENABLED = import.meta.env.VITE_SUPPLIER_MEDIA_WRITES === "true";
+// The administrator approved a first real save from this exact preview.
+// This flag prevents accidental activation on other hosts; Supabase RLS is the security boundary.
+const WRITE_ENABLED = import.meta.env.VITE_SUPPLIER_MEDIA_WRITES === "true" ||
+  (typeof window !== "undefined" && window.location.origin === "https://deploy-preview-37--appempreendajacomsoph.netlify.app");
 const normalize = (value: string | null) => (value ?? "").trim().toLowerCase();
 const searchText = (value: string | null) => normalize(value).normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 export function categoryKey(value: string | null) {
@@ -147,7 +150,7 @@ export default function SupplierMediaAdmin() {
           <p className="smw-subtitle">Cadastre e substitua logos e mockups dos fornecedores.</p>
         </div>
       </header>
-      <p role="status" className="smw-notice">{WRITE_ENABLED ? "Catálogo real conectado. Confira os registros antes de salvar." : "Modo de validação · Teste os recortes e as prévias. Salvamento real desativado."}</p>
+      <p role="status" className="smw-notice">{WRITE_ENABLED ? "Salvamento habilitado · As imagens salvas aqui serão atualizadas no catálogo real. Confira o fornecedor antes de confirmar." : "Modo de validação · Teste os recortes e as prévias. Salvamento real desativado."}</p>
       <div className="smw-stats">
         {([{label:"Registros",value:rows.length,icon:Store,tone:"blue"},{label:"Sem logo",value:rows.filter(r=>missing(r.logo_url)).length,icon:Image,tone:"pink"},{label:"Sem mockup",value:rows.filter(r=>missing(r.mockup_url)).length,icon:Smartphone,tone:"violet"},{label:"Completos",value:complete,icon:CheckCircle2,tone:"green"}] as const).map(s=><div key={s.label} className="smw-stat" data-tone={s.tone}><span className="smw-stat-icon"><s.icon size={22}/></span><div><strong>{s.value}</strong><span>{s.label}</span></div></div>)}
       </div>
