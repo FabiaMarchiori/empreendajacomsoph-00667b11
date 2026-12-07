@@ -173,5 +173,5 @@
  .home-premium.home-premium--approved .premium-categories { width:calc(100% + 24px); margin-inline:-12px; }
  .home-premium.home-premium--approved .premium-categories > a > span:last-child { font-size:12px; }
 }
-.home-premium.home-premium--approved .premium-categories .approved-category-circle--1 img { width:auto; height:74%; max-width:70%; }
-.home-premium.home-premium--approved .premium-categories .approved-category-circle--4 img { width:auto; height:76%; max-width:70%; }
+.home-premium.home-premium--approved .premium-categories .approved-category-circle--1 img { width:76.1%; height:86%; max-width:76.1%; min-width:0; min-height:0; clip-path:none; }
+.home-premium.home-premium--approved .premium-categories .approved-category-circle--4 img { width:69.3%; height:88%; max-width:69.3%; min-width:0; min-height:0; clip-path:none; }
