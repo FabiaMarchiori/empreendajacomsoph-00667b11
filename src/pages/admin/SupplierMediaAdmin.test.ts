@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 vi.mock("@/integrations/supabase/client", () => ({ supabase: {} }));
-import { cropBounds } from "@/components/admin/SupplierImageEditor";
+import { cropBounds, panCrop, centerCrop } from "@/components/admin/SupplierImageEditor";
 import { linkedSuppliers, categoryKey, categoryOptions } from "@/pages/admin/SupplierMediaAdmin";
 import type { Database } from "@/integrations/supabase/types";
 type Supplier = Database["public"]["Tables"]["fornecedores"]["Row"];
@@ -50,5 +50,28 @@ describe("category filter normalization", () => {
       { value: "embalagens personalizadas", label: "EMBALAGENS PERSONALIZADAS" },
     ]);
     expect(rows.filter(r=>categoryKey(r.categoria)==="acessorios e lacos").map(r=>r.id)).toEqual([1,2,3]);
+  });
+});
+
+describe("direct crop interaction", () => {
+  it("moves the artwork in the direction of the pointer without changing zoom", () => {
+    const start = cropBounds(1000,800,400,400,2,50,50);
+    const pos = panCrop(1000,800,400,400,2,50,50,30,-20,200,200);
+    const end = cropBounds(1000,800,400,400,2,pos.x,pos.y);
+    expect(end.sx).toBeCloseTo(start.sx - 60);
+    expect(end.sy).toBeCloseTo(start.sy + 40);
+    expect(end.sw).toBe(start.sw);
+  });
+  it("clamps extreme dragging to the image boundaries", () => {
+    expect(panCrop(1000,800,400,400,2,50,50,9999,-9999,200,200)).toEqual({x:0,y:100});
+  });
+  it("handles axes with no available movement", () => {
+    expect(panCrop(800,800,400,400,1,50,50,100,100,200,200)).toEqual({x:50,y:50});
+  });
+  it("centers the selected point from the full screenshot", () => {
+    const pos = centerCrop(1000,800,400,400,5,220,520);
+    const bounds = cropBounds(1000,800,400,400,5,pos.x,pos.y);
+    expect(bounds.sx + bounds.sw/2).toBeCloseTo(220);
+    expect(bounds.sy + bounds.sh/2).toBeCloseTo(520);
   });
 });
