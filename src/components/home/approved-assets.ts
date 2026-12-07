@@ -5,7 +5,7 @@ import boxes from "@/assets/home/approved/boxes.webp";
 import checklist from "@/assets/home/approved/checklist.webp";
 import cart from "@/assets/home/approved/cart.webp";
 import growth from "@/assets/home/approved/growth.webp";
-import sophCircle from "@/assets/home/approved/sophCircle.webp";
+import sophShortcut from "@/assets/home/approved/sophShortcut.webp";
 import suppliers from "@/assets/home/approved/suppliers.webp";
 import cnpj from "@/assets/home/approved/cnpj.webp";
 import identity from "@/assets/home/approved/identity.webp";
@@ -17,6 +17,6 @@ import pricing from "@/assets/home/approved/pricing.webp";
 import soph from "@/assets/home/approved/soph.webp";
 export const homeApprovedAssets = {
  hero: [hero, hero], news, footer,
- categories: [boxes, checklist, cart, growth, sophCircle],
+ categories: [boxes, checklist, cart, growth, sophShortcut],
  cards: [suppliers, cnpj, identity, brand, site, marketplaces, erp, pricing, soph],
 };

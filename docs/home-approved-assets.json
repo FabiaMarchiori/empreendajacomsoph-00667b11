@@ -123,23 +123,23 @@
     "bytes": 147156
   },
   {
-    "key": "sophCircle",
-    "source": "Robô Mascote S em Fundo Magenta-2.png",
+    "key": "sophShortcut",
+    "source": "Robô Mascote Sorridente com Fones Ciano.png",
     "original": [
       1254,
       1254
     ],
     "crop": [
-      0,
-      0,
-      1254,
-      1247
+      188,
+      70,
+      1046,
+      1159
     ],
     "output": [
-      512,
-      509
+      403,
+      512
     ],
-    "bytes": 218392
+    "bytes": 165752
   },
   {
     "key": "suppliers",
