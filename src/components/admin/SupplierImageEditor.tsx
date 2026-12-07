@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { ClipboardEvent, ChangeEvent } from "react";
 import { toast } from "sonner";
-import { Image, Smartphone, ClipboardPaste, Upload, Trash2 } from "lucide-react";
+import { Image as ImageIcon, Smartphone, ClipboardPaste, Upload, Trash2 } from "lucide-react";
 
 export type ImageKind = "logo" | "mockup";
 export type ImageDraft = { image: HTMLImageElement; zoom: number; x: number; y: number };
@@ -56,6 +56,7 @@ export function SupplierImageEditor({ kind, draft, current, onChange, disabled }
   disabled: boolean;
 }) {
   const canvas = useRef<HTMLCanvasElement>(null);
+  const pasteZone = useRef<HTMLDivElement>(null);
   const sequence = useRef(0);
   const [reading, setReading] = useState(false);
   const title = kind === "logo" ? "Logotipo" : "Mockup do Instagram";
@@ -71,25 +72,58 @@ export function SupplierImageEditor({ kind, draft, current, onChange, disabled }
     setReading(true);
     const url = URL.createObjectURL(file);
     try {
-      const image = new Image();
+      const image = new window.Image();
       image.src = url;
+      // Wait for the browser image decoder; never use the similarly named Lucide icon.
       await image.decode();
+      if (!image.naturalWidth || !image.naturalHeight) throw new Error("Imagem sem dimensões válidas.");
       if (image.naturalWidth * image.naturalHeight > 30_000_000) throw new Error("Imagem muito grande.");
       if (token === sequence.current) onChange(newDraft(image));
     } catch { if (token === sequence.current) toast.error("Não foi possível abrir a imagem."); }
     finally { URL.revokeObjectURL(url); if (token === sequence.current) setReading(false); }
   }
   function paste(event: ClipboardEvent<HTMLElement>) {
-    if (disabled) return;
-    const file = Array.from(event.clipboardData.items).find(item => item.kind === "file" && item.type.startsWith("image/"))?.getAsFile();
+    if (disabled || reading) return;
+    const file = Array.from(event.clipboardData.items).find(item => item.kind === "file" && item.type.startsWith("image/"))?.getAsFile()
+      ?? Array.from(event.clipboardData.files).find(item => item.type.startsWith("image/"));
     if (file) { event.preventDefault(); void load(file); }
+    else { toast.info("Copie uma captura de tela ou imagem antes de colar."); }
+  }
+  async function pasteFromClipboard() {
+    if (disabled || reading) return;
+    if (!navigator.clipboard?.read) {
+      pasteZone.current?.focus();
+      toast.info("Seu navegador precisa do atalho Ctrl + V. Cole aqui ou selecione um arquivo.");
+      return;
+    }
+    const token = ++sequence.current;
+    setReading(true);
+    try {
+      const items = await navigator.clipboard.read();
+      if (token !== sequence.current) return;
+      for (const item of items) {
+        const mime = ["image/png", "image/jpeg", "image/webp"].find(type => item.types.includes(type));
+        if (!mime) continue;
+        const blob = await item.getType(mime);
+        if (token !== sequence.current) return;
+        await load(new File([blob], "captura." + (mime === "image/jpeg" ? "jpg" : mime.split("/")[1]), { type: mime }));
+        return;
+      }
+      pasteZone.current?.focus();
+      toast.info("Nenhuma imagem encontrada. Faça o print e tente novamente.");
+    } catch {
+      if (token === sequence.current) {
+        pasteZone.current?.focus();
+        toast.info("A leitura da área de transferência não foi autorizada. Use Ctrl + V ou selecione um arquivo.");
+      }
+    } finally { if (token === sequence.current) setReading(false); }
   }
   function fileChange(event: ChangeEvent<HTMLInputElement>) {
     const file = event.target.files?.[0];
     if (file) void load(file);
     event.target.value = "";
   }
-  const PreviewIcon = kind === "logo" ? Image : Smartphone;
+  const PreviewIcon = kind === "logo" ? ImageIcon : Smartphone;
   const previewClass = kind === "logo" ? "smw-logo" : "smw-phone";
   return <section className="smw-editor" onPaste={paste}>
     <div className="smw-editor-heading"><span><PreviewIcon size={20}/></span><div><h2>{title}</h2><p>{current ? "Cadastrado" : "Pendente"} · {kind === "logo" ? "400 × 400 px" : "720 × 1280 px"}</p></div></div>
@@ -98,10 +132,11 @@ export function SupplierImageEditor({ kind, draft, current, onChange, disabled }
       {draft && <figure><canvas ref={canvas} aria-label={"Prévia de " + title} className={previewClass}/><figcaption>Nova prévia</figcaption></figure>}
       {!current && !draft && <div className="smw-placeholder"><div className="smw-placeholder-shape" data-kind={kind}><PreviewIcon size={30} strokeWidth={1.4}/></div><span>Nenhuma imagem cadastrada</span></div>}
     </div>
-    <div tabIndex={disabled ? -1 : 0} onClick={event => event.currentTarget.focus()} onDragOver={event => event.preventDefault()} onDrop={event => { event.preventDefault(); if (event.dataTransfer.files[0]) void load(event.dataTransfer.files[0]); }} className="smw-drop" aria-label={"Colar print de " + title}>
+    <div ref={pasteZone} tabIndex={disabled ? -1 : 0} onClick={event => event.currentTarget.focus()} onDragOver={event => event.preventDefault()} onDrop={event => { event.preventDefault(); if (event.dataTransfer.files[0]) void load(event.dataTransfer.files[0]); }} className="smw-drop" aria-label={"Colar print de " + title}>
       <ClipboardPaste size={24} strokeWidth={1.6}/>
-      <p>{reading ? "Carregando imagem…" : "Clique e cole com Ctrl + V"}</p>
-      <small>Ou arraste e solte um arquivo aqui</small>
+      <p>{reading ? "Carregando imagem…" : "Cole o print ou selecione um arquivo"}</p>
+      <small>Ctrl + V também funciona nesta área</small>
+      <button type="button" className="smw-paste-button inline-flex items-center gap-2 rounded-lg bg-[#E0F2F9] px-3 py-2 text-[#0B3045] text-xs font-semibold mr-2 mb-2 disabled:opacity-50" onClick={event => { event.stopPropagation(); void pasteFromClipboard(); }} disabled={disabled || reading}><ClipboardPaste size={15}/> Colar imagem</button>
       <label onClick={event=>event.stopPropagation()}><Upload size={13}/> Selecionar arquivo<input aria-label={"Selecionar arquivo de " + title} type="file" accept="image/png,image/jpeg,image/webp" onChange={fileChange} disabled={disabled || reading}/></label>
     </div>
     {draft && <fieldset className="smw-controls" disabled={disabled || reading}>
