@@ -75,3 +75,28 @@ describe("direct crop interaction", () => {
     expect(bounds.sy + bounds.sh/2).toBeCloseTo(520);
   });
 });
+
+describe("mockup fit geometry", () => {
+  it("preserves a tall screenshot with centered side padding", () => {
+    const b = cropBounds(400,900,720,1280,1,50,50,"contain");
+    expect(b.sy).toBeCloseTo(0);
+    expect(b.sh).toBeCloseTo(900);
+    expect(b.sw).toBeCloseTo(506.25);
+    expect(b.sx).toBeCloseTo(-53.125);
+  });
+  it("preserves a wide screenshot without stretching", () => {
+    const b = cropBounds(1200,600,720,1280,1,50,50,"contain");
+    expect(b.sw).toBeCloseTo(1200);
+    expect(b.sh).toBeCloseTo(2133.333333);
+    expect(b.sx).toBeCloseTo(0);
+    expect(b.sy).toBeLessThan(0);
+  });
+  it("keeps a 9:16 screenshot filling the output", () => {
+    expect(cropBounds(720,1280,720,1280,1,50,50,"contain")).toEqual({sx:0,sy:0,sw:720,sh:1280});
+  });
+  it("allows pan once the contained image is enlarged", () => {
+    const p = panCrop(400,900,720,1280,2,50,50,20,20,150,266.6667,"contain");
+    expect(p.x).toBeLessThan(50);
+    expect(p.y).toBeLessThan(50);
+  });
+});
