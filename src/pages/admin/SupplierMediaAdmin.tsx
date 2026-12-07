@@ -13,8 +13,8 @@ import type { Database } from "@/integrations/supabase/types";
 
 type Supplier = Database["public"]["Tables"]["fornecedores"]["Row"];
 type ImagePatch = { logo_url?: string; mockup_url?: string };
-// Hard lock for PR #37 validation, even if an environment flag was set accidentally.
-const WRITE_ENABLED = false;
+// Real catalog writes authorized for Preview 37 only; server-side RLS remains authoritative.
+const WRITE_ENABLED = typeof window !== "undefined" && window.location.origin === "https://deploy-preview-37--appempreendajacomsoph.netlify.app";
 const normalize = (value: string | null) => (value ?? "").trim().toLowerCase();
 const searchText = (value: string | null) => normalize(value).normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 export function categoryKey(value: string | null) {
@@ -137,6 +137,34 @@ export default function SupplierMediaAdmin() {
       await client.invalidateQueries({ queryKey: ["admin-supplier-media"] });
     } finally { setSaving(false); }
   }
+  async function removeImage(kind: ImageKind) {
+    if (!WRITE_ENABLED || saving || !selected) return;
+    const field = kind === "logo" ? "logo_url" : "mockup_url";
+    const original = selected[field];
+    if (!original) return;
+    const label = kind === "logo" ? "logo" : "mockup";
+    if (!window.confirm("Remover o " + label + " cadastrado de " + selected.nome_loja + " (registro #" + selected.id + ")? Apenas este registro será alterado no catálogo real. O arquivo anterior será preservado.")) return;
+    setSaving(true);
+    try {
+      const permission = await supabase.rpc("is_admin");
+      if (permission.error || permission.data !== true) throw new Error("Operação não autorizada.");
+      const fresh = await supabase.from("fornecedores").select(fields).eq("id", selected.id).single();
+      if (fresh.error) throw fresh.error;
+      if (fresh.data[field] !== original || fresh.data.nome_loja !== selected.nome_loja || fresh.data.codigo_fornecedor !== selected.codigo_fornecedor) throw new Error("O cadastro mudou. Atualize a lista antes de remover.");
+      setBackup(previous => [...previous, fresh.data]);
+      const patch = kind === "logo" ? { logo_url: null } : { mockup_url: null };
+      const result = await supabase.from("fornecedores").update(patch).eq("id", selected.id).eq(field, original).select("id,logo_url,mockup_url");
+      if (result.error) throw result.error;
+      if (result.data.length !== 1 || result.data[0][field] !== null) throw new Error("Não foi possível confirmar a remoção. Atualize a lista.");
+      if (kind === "logo") setLogo(null); else setMockup(null);
+      toast.success("Imagem removida do cadastro. O arquivo anterior foi preservado.");
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : "Não foi possível confirmar a remoção.");
+    } finally {
+      await Promise.all([client.invalidateQueries({queryKey:["admin-supplier-media"]}),client.invalidateQueries({queryKey:["supabase-suppliers"]}),client.invalidateQueries({queryKey:["supabase-supplier"]})]);
+      setSaving(false);
+    }
+  }
   const instagram = selected && profile(selected.Instagram_url);
   const complete = rows.filter(row => !missing(row.logo_url) && !missing(row.mockup_url)).length;
   return <main className="supplier-media-workspace min-h-screen text-white">
@@ -181,8 +209,8 @@ export default function SupplierMediaAdmin() {
             {linked.length>1 && <p className="smw-muted text-xs mt-2">Registros selecionados: {targets.map(t=>t.categoria+" (#"+t.id+")").join(", ")}.</p>}
           </div>
           <div className="smw-editors">
-            <SupplierImageEditor key={selected.id+"logo"} supplierId={selected.id} kind="logo" current={selected.logo_url} draft={logo} onChange={setLogo} disabled={saving}/>
-            <SupplierImageEditor key={selected.id+"mockup"} supplierId={selected.id} kind="mockup" current={selected.mockup_url} draft={mockup} onChange={setMockup} disabled={saving}/>
+            <SupplierImageEditor key={selected.id+"logo"} supplierId={selected.id} kind="logo" current={selected.logo_url} draft={logo} onChange={setLogo} disabled={saving} onRemove={WRITE_ENABLED ? ()=>void removeImage("logo") : undefined}/>
+            <SupplierImageEditor key={selected.id+"mockup"} supplierId={selected.id} kind="mockup" current={selected.mockup_url} draft={mockup} onChange={setMockup} disabled={saving} onRemove={WRITE_ENABLED ? ()=>void removeImage("mockup") : undefined}/>
           </div>
           {(logo || mockup) && <div className="smw-reuse">
             {mockup && <button className="underline text-cyan-200" disabled={saving} onClick={()=>setLogo(newDraft(mockup.image))}>Usar print do mockup para a logo</button>}
