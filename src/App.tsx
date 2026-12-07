@@ -54,6 +54,10 @@ import ObrigadoPage from "./pages/Obrigado";
 
 import { SophGestaoPreviewAccess } from "./features/soph-gestao/access/PreviewAccess";
 
+import { SupplierMediaAdminGate } from "@/components/SupplierMediaAdminGate";
+
+const SupplierMediaAdmin = lazy(() => import("./pages/admin/SupplierMediaAdmin"));
+
 const SophGestaoOverview = lazy(() => import("./features/soph-gestao/overview/Overview"));
 
 const queryClient = new QueryClient();
@@ -67,6 +71,7 @@ const App = () => (
         <BrowserRouter>
           <RouteScrollReset />
           <Routes>
+            <Route path="/admin/imagens-fornecedores" element={<SupplierMediaAdminGate><Suspense fallback={<p role="status">Carregando…</p>}><SupplierMediaAdmin /></Suspense></SupplierMediaAdminGate>} />
             <Route path="/login" element={<LoginPage />} />
             <Route path="/forgot-password" element={<ForgotPasswordPage />} />
             <Route path="/reset-password" element={<ResetPasswordPage />} />
