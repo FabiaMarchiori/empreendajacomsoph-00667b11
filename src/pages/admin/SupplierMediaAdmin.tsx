@@ -146,7 +146,6 @@ export default function SupplierMediaAdmin() {
           <h1>Gerenciador de Imagens</h1>
           <p className="smw-subtitle">Cadastre e substitua logos e mockups dos fornecedores.</p>
         </div>
-        <div className="smw-header-icon"><Images size={32} strokeWidth={1.6}/></div>
       </header>
       <p role="status" className="smw-notice">{WRITE_ENABLED ? "Catálogo real conectado. Confira os registros antes de salvar." : "Modo de validação · Teste os recortes e as prévias. Salvamento real desativado."}</p>
       <div className="smw-stats">
