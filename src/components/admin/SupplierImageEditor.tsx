@@ -3,18 +3,19 @@ import type { ClipboardEvent, ChangeEvent, PointerEvent, KeyboardEvent } from "r
 import { toast } from "sonner";
 import { Image as ImageIcon, Smartphone, ClipboardPaste, Upload, Trash2, Move, ZoomIn, ZoomOut, ScanLine } from "lucide-react";
 
-import { drawCrop, newDraft, cropBounds, centerCrop, panCrop, dimensions, clampPercent } from "./supplier-image-crop";
+import { drawCrop, newDraft, cropBounds, centerCrop, panCrop, dimensions } from "./supplier-image-crop";
 import type { ImageDraft, ImageKind } from "./supplier-image-crop";
 import { SupplierCropModal } from "./SupplierCropModal";
 import { loadSavedSupplierImage } from "./supplier-image-source";
 
-export function SupplierImageEditor({ kind, draft, current, onChange, disabled, supplierId }: {
+export function SupplierImageEditor({ kind, draft, current, onChange, disabled, supplierId, onRemove }: {
   supplierId: number;
   kind: ImageKind;
   draft: ImageDraft | null;
   current: string | null;
   onChange: (draft: ImageDraft | null) => void;
   disabled: boolean;
+  onRemove?: () => void;
 }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const pasteZone = useRef<HTMLDivElement>(null);
@@ -111,10 +112,10 @@ export function SupplierImageEditor({ kind, draft, current, onChange, disabled, 
   }
   function moveWithKeys(event: KeyboardEvent<HTMLCanvasElement>) {
     if (!draft || disabled || reading) return;
-    const step = event.shiftKey ? 8 : 2;
-    const directions: Record<string,[number,number]> = { ArrowLeft:[step,0], ArrowRight:[-step,0], ArrowUp:[0,step], ArrowDown:[0,-step] };
+    const step = event.shiftKey ? 16 : 4;
+    const directions: Record<string,[number,number]> = { ArrowLeft:[-step,0], ArrowRight:[step,0], ArrowUp:[0,-step], ArrowDown:[0,step] };
     const delta = directions[event.key];
-    if (delta) { event.preventDefault(); onChange({ ...draft, x:clampPercent(draft.x+delta[0]), y:clampPercent(draft.y+delta[1]) }); }
+    if (delta) { event.preventDefault(); const rect = event.currentTarget.getBoundingClientRect(); onChange({ ...draft, ...panCrop(draft.image.naturalWidth,draft.image.naturalHeight,cropWidth,cropHeight,draft.zoom,draft.x,draft.y,delta[0],delta[1],rect.width,rect.height,draft.fit) }); }
     else if (event.key === "+" || event.key === "=" || event.key === "-") { event.preventDefault(); changeZoom(draft.zoom + (event.key === "-" ? -.25 : .25)); }
   }
   function locateCrop(event: PointerEvent<HTMLCanvasElement>) {
@@ -196,16 +197,19 @@ export function SupplierImageEditor({ kind, draft, current, onChange, disabled, 
     {draft && <fieldset className="smw-controls smw-inline-crop-controls" disabled={disabled || reading}>
       {kind === "mockup" && <div className="smw-fit-options" role="group" aria-label="Enquadramento do mockup">
         <button type="button" aria-pressed={draft.fit === "contain"} onClick={()=>onChange({...draft,fit:"contain",zoom:1,x:50,y:50})}>Encaixar inteiro</button>
-        <button type="button" aria-pressed={draft.fit !== "contain"} onClick={()=>onChange({...draft,fit:"cover",zoom:1,x:50,y:50})}>Preencher tela</button>
-        <p>{draft.fit === "contain" ? "A imagem inteira é preservada. Espaços livres ficam brancos." : "A imagem preenche a tela; arraste para ajustar o recorte."}</p>
+        <button type="button" aria-pressed={draft.fit !== "contain"} onClick={()=>onChange({...draft,fit:"cover",zoom:1,x:50,y:0})}>Preencher tela</button>
+        <p>{draft.fit === "contain" ? "A imagem inteira fica visível, com margens brancas. Para retirar as margens, escolha Preencher tela." : "Sem margens. Arraste para cima ou para baixo para escolher a parte do perfil."}</p>
       </div>}
       {kind === "mockup" && draft.image.naturalWidth >= draft.image.naturalHeight && <p className="smw-landscape-note">O print está horizontal. Para um perfil legível, prefira uma captura vertical só da área pública do Instagram.</p>}
       <div className="smw-zoom-line"><button type="button" aria-label="Diminuir zoom" disabled={draft.zoom<=1} onClick={()=>changeZoom(draft.zoom-.25)}><ZoomOut size={18}/></button><label><span>Zoom <b>{draft.zoom.toFixed(2)}×</b></span><input aria-label={"Zoom de "+title} type="range" min={1} max={maxZoom} step={0.01} value={draft.zoom} onChange={event=>changeZoom(Number(event.target.value))}/></label><button type="button" aria-label="Aumentar zoom" disabled={draft.zoom>=maxZoom} onClick={()=>changeZoom(draft.zoom+.25)}><ZoomIn size={18}/></button></div>
-      <div className="smw-crop-tools"><button type="button" onClick={()=>setShowOverview(value=>!value)} aria-expanded={showOverview}><ScanLine size={14}/> {showOverview?"Ocultar print inteiro":"Localizar no print"}</button><button type="button" onClick={()=>onChange({ ...newDraft(draft.image, kind), sourceURL: draft.sourceURL })}>Reiniciar</button><button type="button" className="smw-discard" onClick={()=>{setShowOverview(false);onChange(null)}}><Trash2 size={13}/> Descartar</button></div>
+      <div className="smw-crop-tools"><button type="button" onClick={()=>setShowOverview(value=>!value)} aria-expanded={showOverview}><ScanLine size={14}/> {showOverview?"Ocultar print inteiro":"Localizar no print"}</button><button type="button" onClick={()=>onChange({ ...newDraft(draft.image, kind), sourceURL: draft.sourceURL })}>Reiniciar</button><button type="button" className="smw-discard" onClick={()=>{setShowOverview(false);onChange(null)}}><Trash2 size={13}/> Descartar prévia</button></div>
       {showOverview && <div className="smw-overview"><p>Clique no ponto do print que deseja centralizar.</p><canvas ref={overviewCanvas} onPointerDown={locateCrop} aria-label="Print inteiro com indicação da área recortada"/></div>}
-      <p>Arraste para posicionar. Use o zoom para aproximar.</p>
+      <p>{kind === "mockup" ? "Se não houver espaço para mover em uma direção, aumente o zoom. A imagem não será esticada." : "Arraste para posicionar. Use o zoom para aproximar."}</p>
     </fieldset>}
-    {current && <button type="button" className="smw-edit-existing" disabled={disabled || reading} onClick={()=>void editExisting()}>{kind === "logo" ? "Editar logo" : "Editar mockup"}</button>}
+    {current && <div className="flex flex-wrap items-center justify-center gap-2">
+      <button type="button" className="smw-edit-existing" disabled={disabled || reading} onClick={()=>void editExisting()}>{kind === "logo" ? "Editar logo" : "Editar mockup"}</button>
+      <button type="button" className="inline-flex items-center gap-2 rounded-lg border border-rose-400/50 px-3 py-2 text-xs font-semibold text-rose-200 disabled:opacity-40" disabled={disabled || reading || !onRemove} onClick={onRemove}><Trash2 size={15}/> {kind === "logo" ? "Remover logo" : "Remover mockup"}</button>
+    </div>}
     <SupplierCropModal kind={kind} open={editing} draft={editDraft} loading={reading} error={editError} onCancel={closeEditor} onRetry={()=>void editExisting()} onConfirm={value=>{onChange(value);closeEditor();toast.success("Edição aplicada à prévia. Nenhuma alteração foi gravada no cadastro.");}} />
     <div ref={pasteZone} tabIndex={disabled ? -1 : 0} onClick={event => event.currentTarget.focus()} onDragOver={event => event.preventDefault()} onDrop={event => { event.preventDefault(); if (event.dataTransfer.files[0]) void load(event.dataTransfer.files[0]); }} className="smw-drop" aria-label={"Colar print de " + title}>
       <ClipboardPaste size={24} strokeWidth={1.6}/>
