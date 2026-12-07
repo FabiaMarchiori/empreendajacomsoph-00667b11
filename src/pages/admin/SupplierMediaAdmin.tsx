@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
+import { ArrowLeft, ArrowRight, CheckCircle2, Image, Images, Instagram, Search, ShieldCheck, Smartphone, Store } from "lucide-react";
+import "./supplier-media-workspace.css";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/AuthContext";
 import { toast } from "sonner";
@@ -13,6 +15,21 @@ type ImagePatch = { logo_url?: string; mockup_url?: string };
 const WRITE_ENABLED = import.meta.env.VITE_SUPPLIER_MEDIA_WRITES === "true";
 const normalize = (value: string | null) => (value ?? "").trim().toLowerCase();
 const searchText = (value: string | null) => normalize(value).normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+export function categoryKey(value: string | null) {
+  return searchText(value).replace(/\s+/g, " ").trim();
+}
+export function categoryOptions(rows: Supplier[]) {
+  const options = new Map<string, string>();
+  for (const row of rows) {
+    const key = categoryKey(row.categoria);
+    if (!key) continue;
+    const label = (row.categoria ?? "").trim().replace(/\s+/g, " ").toLocaleUpperCase("pt-BR");
+    const previous = options.get(key);
+    // Prefer the accented spelling when otherwise equivalent.
+    if (!previous || label.normalize("NFD").length - label.length > previous.normalize("NFD").length - previous.length) options.set(key, label);
+  }
+  return [...options].map(([value,label]) => ({value,label})).sort((a,b)=>a.label.localeCompare(b.label,"pt-BR"));
+}
 function profile(value: string | null) {
   try {
     const url = new URL(value ?? "");
@@ -64,9 +81,9 @@ export default function SupplierMediaAdmin() {
   const selected = rows.find(row => row.id === selectedId);
   const linked = selected ? linkedSuppliers(rows, selected) : [];
   const targets = selected ? (allLinked ? linked : [selected]) : [];
-  const categories = [...new Set(rows.map(row => row.categoria).filter((value): value is string => !!value))].sort();
+  const categories = categoryOptions(rows);
   const needle = searchText(search);
-  const visible = rows.filter(row => (!category || row.categoria === category) && (!needle || [row.nome_loja, row.codigo_fornecedor].some(value => searchText(value).includes(needle))) && (filter === "all" || (filter === "logo" && missing(row.logo_url)) || (filter === "mockup" && missing(row.mockup_url)) || (filter === "complete" && !missing(row.logo_url) && !missing(row.mockup_url)))).sort((a,b) => (a.nome_loja ?? "").localeCompare(b.nome_loja ?? "", "pt-BR") || a.id-b.id);
+  const visible = rows.filter(row => (!category || categoryKey(row.categoria) === category) && (!needle || [row.nome_loja, row.codigo_fornecedor].some(value => searchText(value).includes(needle))) && (filter === "all" || (filter === "logo" && missing(row.logo_url)) || (filter === "mockup" && missing(row.mockup_url)) || (filter === "complete" && !missing(row.logo_url) && !missing(row.mockup_url)))).sort((a,b) => (a.nome_loja ?? "").localeCompare(b.nome_loja ?? "", "pt-BR") || a.id-b.id);
   function choose(id: number | null) {
     if (saving || (logo || mockup) && !window.confirm("Descartar os recortes ainda não salvos?")) return;
     setSelectedId(id); setLogo(null); setMockup(null); setAllLinked(true);
@@ -119,38 +136,63 @@ export default function SupplierMediaAdmin() {
     } finally { setSaving(false); }
   }
   const instagram = selected && profile(selected.Instagram_url);
-  return <main className="min-h-screen bg-[#07172b] text-white p-4 md:p-8">
-    <div className="max-w-7xl mx-auto space-y-5">
-      <Link to="/" className="text-sm text-cyan-200 underline">← Voltar ao aplicativo</Link>
-      <header><p className="text-cyan-300 font-semibold text-sm">ADMINISTRAÇÃO</p><h1 className="text-2xl md:text-3xl font-bold mt-1">Gerenciador de Imagens dos Fornecedores</h1><p className="text-slate-300 mt-2">Localize, recorte e substitua logos e mockups. Nenhuma imagem é alterada até salvar.</p></header>
-      {!WRITE_ENABLED && <p role="status" className="rounded-xl border border-amber-400/40 bg-amber-950/30 p-3 text-sm text-amber-200">Modo de validação: recortes e prévias disponíveis. O salvamento real está desativado nesta versão.</p>}
-      {WRITE_ENABLED && <p className="rounded-xl border border-amber-400/40 p-3 text-sm text-amber-200">Atenção: salvar altera o catálogo real conectado a este ambiente. Confira os registros e a imagem antes de confirmar.</p>}
-      <div className="grid grid-cols-3 gap-2 text-center">{[{label:"Registros",value:rows.length},{label:"Sem logo",value:rows.filter(r=>missing(r.logo_url)).length},{label:"Sem mockup",value:rows.filter(r=>missing(r.mockup_url)).length}].map(s=><div key={s.label} className="rounded-xl border border-cyan-900 bg-[#0b2238] p-3"><strong className="text-2xl text-cyan-200 block">{s.value}</strong><span className="text-xs">{s.label}</span></div>)}</div>
-      <div className="grid gap-3 md:grid-cols-3">
-        <label className="text-sm">Buscar por nome ou código<input className="block w-full mt-1 rounded-lg bg-[#0b2238] border border-cyan-900 p-3" value={search} onChange={event=>setSearch(event.target.value)} placeholder="Nome ou código" /></label>
-        <label className="text-sm">Categoria<select className="block w-full mt-1 rounded-lg bg-[#0b2238] border border-cyan-900 p-3" value={category} onChange={event=>setCategory(event.target.value)}><option value="">Todas</option>{categories.map(c=><option key={c}>{c}</option>)}</select></label>
-        <label className="text-sm">Situação<select className="block w-full mt-1 rounded-lg bg-[#0b2238] border border-cyan-900 p-3" value={filter} onChange={event=>setFilter(event.target.value)}><option value="all">Todos</option><option value="logo">Sem logotipo</option><option value="mockup">Sem mockup</option><option value="complete">Cadastro completo</option></select></label>
+  const complete = rows.filter(row => !missing(row.logo_url) && !missing(row.mockup_url)).length;
+  return <main className="supplier-media-workspace min-h-screen text-white">
+    <div className="smw-shell">
+      <header className="smw-header">
+        <div>
+          <Link to="/conta" className="smw-back"><ArrowLeft size={15}/> Conta / Plano</Link>
+          <p className="smw-eyebrow"><ShieldCheck size={15}/> ÁREA ADMINISTRATIVA</p>
+          <h1>Gerenciador de Imagens</h1>
+          <p className="smw-subtitle">Cadastre e substitua logos e mockups dos fornecedores.</p>
+        </div>
+        <div className="smw-header-icon"><Images size={32} strokeWidth={1.6}/></div>
+      </header>
+      <p role="status" className="smw-notice">{WRITE_ENABLED ? "Catálogo real conectado. Confira os registros antes de salvar." : "Modo de validação · Teste os recortes e as prévias. Salvamento real desativado."}</p>
+      <div className="smw-stats">
+        {([{label:"Registros",value:rows.length,icon:Store,tone:"blue"},{label:"Sem logo",value:rows.filter(r=>missing(r.logo_url)).length,icon:Image,tone:"pink"},{label:"Sem mockup",value:rows.filter(r=>missing(r.mockup_url)).length,icon:Smartphone,tone:"violet"},{label:"Completos",value:complete,icon:CheckCircle2,tone:"green"}] as const).map(s=><div key={s.label} className="smw-stat" data-tone={s.tone}><span className="smw-stat-icon"><s.icon size={22}/></span><div><strong>{s.value}</strong><span>{s.label}</span></div></div>)}
+      </div>
+      <div className="smw-filters">
+        <label>Buscar fornecedor<span className="smw-search"><Search size={17}/><input value={search} onChange={event=>setSearch(event.target.value)} placeholder="Nome ou código" /></span></label>
+        <label>Categoria<select value={category} onChange={event=>setCategory(event.target.value)}><option value="">Todas</option>{categories.map(c=><option key={c.value} value={c.value}>{c.label}</option>)}</select></label>
+        <label>Situação<select value={filter} onChange={event=>setFilter(event.target.value)}><option value="all">Todos</option><option value="logo">Sem logotipo</option><option value="mockup">Sem mockup</option><option value="complete">Cadastro completo</option></select></label>
       </div>
       {query.isPending && <p role="status">Carregando fornecedores…</p>}
       {query.isError && <p role="alert">Não foi possível carregar o catálogo. <button className="underline" onClick={()=>void query.refetch()}>Tentar novamente</button></p>}
-      <div className="grid lg:grid-cols-[300px_minmax(0,1fr)] gap-4">
-        <aside className="rounded-xl border border-cyan-900 bg-[#0b2238] p-3"><p className="text-sm mb-3">{visible.length} registro(s) encontrado(s)</p><div className="max-h-[55vh] overflow-y-auto space-y-1">{visible.map(row=><button type="button" disabled={saving} aria-pressed={row.id===selectedId} key={row.id} onClick={()=>choose(row.id)} className={"block text-left w-full rounded-lg p-2 text-sm border "+(row.id===selectedId?"border-cyan-400 bg-cyan-950":"border-transparent hover:bg-white/5")}><strong className="block">{row.nome_loja}</strong><span className="text-xs text-slate-300">{row.codigo_fornecedor ?? "Sem código"} · {row.categoria}</span><span className="block text-xs text-cyan-200">Logo: {missing(row.logo_url)?"pendente":"OK"} · Mockup: {missing(row.mockup_url)?"pendente":"OK"}</span></button>)}</div></aside>
-        {selected ? <section className="min-w-0 space-y-4">
-          <div className="rounded-xl border border-cyan-900 bg-[#0b2238] p-4"><h2 className="text-xl font-bold">{selected.nome_loja}</h2><p className="text-sm text-slate-300">{selected.codigo_fornecedor ?? "Sem código"}</p>{instagram && <a className="text-cyan-200 underline text-sm" href={instagram.href} target="_blank" rel="noopener noreferrer">Abrir Instagram ↗</a>}<label className="flex items-start gap-2 mt-3 text-sm"><input type="checkbox" className="mt-1 accent-cyan-400" checked={allLinked && linked.length>1} disabled={saving || linked.length<2} onChange={event=>setAllLinked(event.target.checked)} /> Atualizar todos os registros vinculados com identidade conferida ({linked.length})</label><p className="text-xs text-slate-300 mt-2">Registros que serão atualizados: {targets.map(t=>t.categoria+" (#"+t.id+")").join(", ")}.</p>{linked.length===1 && <p className="text-xs text-slate-300 mt-1">Sem vínculo múltiplo confirmado. Apenas o registro selecionado será atualizado.</p>}</div>
-          <div className="grid md:grid-cols-2 gap-3">
+      <div className="smw-workbench">
+        <aside className="smw-list">
+          <div className="smw-list-heading"><h2>Fornecedores</h2><span>{visible.length}</span></div>
+          <div className="smw-list-scroll">
+            {!visible.length && <p className="smw-muted p-3 text-sm">Nenhum registro encontrado.</p>}
+            {visible.map(row=><button type="button" disabled={saving} aria-pressed={row.id===selectedId} key={row.id} onClick={()=>choose(row.id)} className="smw-supplier">
+              <strong>{row.nome_loja || "Sem nome"}</strong>
+              <span className="smw-supplier-category">{row.codigo_fornecedor ?? "Sem código"} · {categories.find(c=>c.value===categoryKey(row.categoria))?.label ?? "Sem categoria"}</span>
+              <span className="smw-statuses"><span data-ok={!missing(row.logo_url)}>Logo {missing(row.logo_url)?"pendente":"OK"}</span><span data-ok={!missing(row.mockup_url)}>Mockup {missing(row.mockup_url)?"pendente":"OK"}</span></span>
+            </button>)}
+          </div>
+        </aside>
+        {selected ? <section className="smw-detail">
+          <div className="smw-identity">
+            <div className="smw-identity-top"><div><p className="smw-eyebrow">FORNECEDOR SELECIONADO</p><h2>{selected.nome_loja}</h2><p className="smw-muted text-sm">{selected.codigo_fornecedor ?? "Sem código"} · {selected.categoria?.trim()}</p></div>
+              {instagram && <a className="smw-instagram" href={instagram.href} target="_blank" rel="noopener noreferrer"><Instagram size={17}/> Abrir Instagram <ArrowRight size={14}/></a>}
+            </div>
+            {linked.length>1 ? <label className="smw-linked"><input type="checkbox" className="accent-cyan-400" checked={allLinked} disabled={saving} onChange={event=>setAllLinked(event.target.checked)} /> Atualizar todos os {linked.length} registros vinculados</label> : <p className="smw-muted text-xs mt-2">Atualização individual · registro #{selected.id}</p>}
+            {linked.length>1 && <p className="smw-muted text-xs mt-2">Registros selecionados: {targets.map(t=>t.categoria+" (#"+t.id+")").join(", ")}.</p>}
+          </div>
+          <div className="smw-editors">
             <SupplierImageEditor key={selected.id+"logo"} kind="logo" current={selected.logo_url} draft={logo} onChange={setLogo} disabled={saving}/>
             <SupplierImageEditor key={selected.id+"mockup"} kind="mockup" current={selected.mockup_url} draft={mockup} onChange={setMockup} disabled={saving}/>
           </div>
-          <div className="flex flex-wrap gap-2 text-sm">
+          {(logo || mockup) && <div className="smw-reuse">
             {mockup && <button className="underline text-cyan-200" disabled={saving} onClick={()=>setLogo(newDraft(mockup.image))}>Usar print do mockup para a logo</button>}
             {logo && <button className="underline text-cyan-200" disabled={saving} onClick={()=>setMockup(newDraft(logo.image))}>Usar print da logo para o mockup</button>}
-          </div>
-          <div className="flex flex-wrap gap-2">{([{kind:"logo",label:"Salvar logo",disabled:!logo},{kind:"mockup",label:"Salvar mockup",disabled:!mockup},{kind:"both",label:"Salvar imagens",disabled:!logo&&!mockup}] as const).map(b=><button key={b.kind} disabled={!WRITE_ENABLED||saving||b.disabled} onClick={()=>void save(b.kind)} className="rounded-xl bg-[#e0f2f9] text-[#0b3045] font-bold px-4 py-3 disabled:opacity-40">{b.label}</button>)}<button disabled={!WRITE_ENABLED||saving||(!logo&&!mockup)} onClick={()=>void save("both",true)} className="rounded-xl bg-cyan-700 px-4 py-3 font-semibold disabled:opacity-40">Salvar e ir para o próximo →</button></div>
+          </div>}
+          <div className="smw-actions">{([{kind:"logo",label:"Salvar logo",disabled:!logo},{kind:"mockup",label:"Salvar mockup",disabled:!mockup},{kind:"both",label:"Salvar imagens",disabled:!logo&&!mockup}] as const).map(b=><button key={b.kind} disabled={!WRITE_ENABLED||saving||b.disabled} onClick={()=>void save(b.kind)}>{b.label}</button>)}<button className="smw-next" disabled={!WRITE_ENABLED||saving||(!logo&&!mockup)} onClick={()=>void save("both",true)}>Salvar e próximo <ArrowRight size={15}/></button></div>
           {saving && <p role="status">Salvando…</p>}
-        </section> : <p className="text-slate-300 p-6">Selecione um fornecedor para visualizar ou substituir suas imagens.</p>}
+        </section> : <section className="smw-empty"><Images size={48} strokeWidth={1.4}/><h2>Selecione um fornecedor</h2><p>Escolha um registro da lista para visualizar, cadastrar ou substituir suas imagens.</p></section>}
       </div>
       {backup.length>0 && <button className="text-cyan-200 underline text-sm" onClick={()=>exportBackup(backup)}>Baixar backup dos endereços anteriores desta sessão</button>}
-      <p className="text-xs text-slate-400">O editor gera somente a área selecionada em WebP. As imagens antigas não são excluídas automaticamente. As imagens do catálogo são públicas por endereço; não inclua conteúdo privado.</p>
+      <p className="smw-footer">Apenas a área recortada é enviada em WebP. As imagens antigas são preservadas. Use somente conteúdo público do perfil.</p>
     </div>
   </main>;
 }
