@@ -7,24 +7,24 @@ export const dimensions = { logo: [400, 400], mockup: [720, 1280] } as const;
 export function cropBounds(iw: number, ih: number, width: number, height: number, zoom: number, x: number, y: number, fit: CropFit = "cover") {
   const scale = (fit === "contain" ? Math.min(width / iw, height / ih) : Math.max(width / iw, height / ih)) * zoom;
   const sw = width / scale, sh = height / scale;
-  return { sx: (iw - sw) * (iw >= sw ? x / 100 : .5), sy: (ih - sh) * (ih >= sh ? y / 100 : .5), sw, sh };
+  return { sx: (iw - sw) * x / 100, sy: (ih - sh) * y / 100, sw, sh };
 }
 
 export const clampPercent = (value: number) => Math.min(100, Math.max(0, value));
 
 export function panCrop(iw: number, ih: number, width: number, height: number, zoom: number, x: number, y: number, dx: number, dy: number, displayWidth: number, displayHeight: number, fit: CropFit = "cover") {
   const { sx, sy, sw, sh } = cropBounds(iw, ih, width, height, zoom, x, y, fit);
-  const maxX = Math.max(0, iw - sw), maxY = Math.max(0, ih - sh);
+  const maxX = iw - sw, maxY = ih - sh;
   return {
-    x: maxX > 0.0001 ? clampPercent((sx - dx / Math.max(1, displayWidth) * sw) / maxX * 100) : x,
-    y: maxY > 0.0001 ? clampPercent((sy - dy / Math.max(1, displayHeight) * sh) / maxY * 100) : y,
+    x: Math.abs(maxX) > 0.0001 ? clampPercent((sx - dx / Math.max(1, displayWidth) * sw) / maxX * 100) : x,
+    y: Math.abs(maxY) > 0.0001 ? clampPercent((sy - dy / Math.max(1, displayHeight) * sh) / maxY * 100) : y,
   };
 }
 export function centerCrop(iw: number, ih: number, width: number, height: number, zoom: number, cx: number, cy: number, fit: CropFit = "cover") {
   const { sw, sh } = cropBounds(iw, ih, width, height, zoom, 50, 50, fit);
   return {
-    x: iw-sw > 0.0001 ? clampPercent((cx-sw/2)/(iw-sw)*100) : 50,
-    y: ih-sh > 0.0001 ? clampPercent((cy-sh/2)/(ih-sh)*100) : 50,
+    x: Math.abs(iw-sw) > 0.0001 ? clampPercent((cx-sw/2)/(iw-sw)*100) : 50,
+    y: Math.abs(ih-sh) > 0.0001 ? clampPercent((cy-sh/2)/(ih-sh)*100) : 50,
   };
 }
 
