@@ -7,8 +7,9 @@ import { QuickActions } from "@/components/home/QuickActions";
 import { getFirstName } from "@/components/home/firstName";
 import { usePlanAccess } from "@/hooks/usePlanAccess";
 import { useErpAccess } from "@/hooks/useErpAccess";
-import { homeAssets } from "@/components/home/assets";
+import { homeApprovedAssets as homeAssets } from "@/components/home/approved-assets";
 import "@/components/home/home-premium.css";
+import "@/components/home/home-approved.css";
 
 const categories = [
   { title: "Fornecedores", to: "/fornecedores" },
@@ -96,21 +97,22 @@ export default function HomePage() {
   const firstName = getFirstName(profile?.first_name);
 
   return (
-    <div className="home-premium">
+    <div className="home-premium home-premium--approved">
       <section className="premium-hero" aria-labelledby="home-title">
         <picture>
           <source
             media="(min-width: 768px)"
             srcSet={homeAssets.hero[0]}
-            width="2172"
-            height="724"
+            width="1916"
+            height="821"
           />
           <img
             src={homeAssets.hero[1]}
-            width="1254"
-            height="1254"
-            alt="Caixa de fornecedores da 25 de Março com bolsas, presentes e outros produtos"
+            width="1916"
+            height="821"
+            alt="Bolsas, mochila, fone, perfume, carrinho e presentes"
             loading="eager"
+            fetchPriority="high"
           />
         </picture>
         <div
@@ -128,45 +130,39 @@ export default function HomePage() {
               <span className="premium-hero-wave">👋</span>
             </span>
             <span className="premium-hero-mobile">
-              {firstName ? `Olá, ${firstName}!` : "Olá!"}{" "}
+              {firstName ? <>Olá, <strong>{firstName}!</strong></> : "Olá!"}{" "}
               <span className="premium-hero-wave">👋</span>
             </span>
           </h1>
           <p className="premium-hero-desktop">
-            Tudo para fazer seu negócio crescer.
+            Encontre fornecedores, ferramentas e oportunidades para transformar suas ideias em negócios reais.
           </p>
           <p className="premium-hero-mobile">
-            Tudo para fazer seu negócio crescer.
+            Encontre fornecedores, ferramentas e oportunidades para transformar suas ideias em negócios reais.
           </p>
         </div>
       </section>
 
-      {hasEcosystemAccess && <SupplierNews home />}
+      {hasEcosystemAccess && <SupplierNews home artworkSrc={homeAssets.news} />}
 
       <nav className="premium-categories" aria-label="Seções da Home">
         {categories.map((category, index) => (
           <Link to={category.to} key={category.to}>
-            <img
-              src={homeAssets.categories[index]}
-              alt=""
-              width="512"
-              height="512"
-            />
-            <span>
-              {category.title === "Fornecedores" ? (
-                <>
-                  Fornece
-                  <wbr />
-                  dores
-                </>
-              ) : (
-                category.title
-              )}
+            <span className={`approved-category-circle approved-category-circle--${index}`}>
+              <img
+                src={homeAssets.categories[index]}
+                alt=""
+                width="512"
+                height="512"
+                loading="lazy"
+              />
             </span>
+            <span>{category.title}</span>
           </Link>
         ))}
       </nav>
 
+      <h2 className="approved-tools-heading">Ferramentas para <span>impulsionar o seu negócio</span></h2>
       <section
         aria-label="Ferramentas para empreender"
         className="premium-card-grid"

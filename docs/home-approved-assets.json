@@ -1,0 +1,315 @@
+[
+  {
+    "key": "hero",
+    "source": "Imagem do ChatGPT 7 de dez. de 2026, 09_32_29-1.png",
+    "original": [
+      1916,
+      821
+    ],
+    "crop": null,
+    "output": [
+      1916,
+      821
+    ],
+    "bytes": 1474316
+  },
+  {
+    "key": "news",
+    "source": "Imagem do ChatGPT 7 de dez. de 2026, 09_32_30-2.png",
+    "original": [
+      1254,
+      1254
+    ],
+    "crop": [
+      124,
+      202,
+      1128,
+      1106
+    ],
+    "output": [
+      512,
+      461
+    ],
+    "bytes": 136026
+  },
+  {
+    "key": "footer",
+    "source": "Imagem do ChatGPT 7 de dez. de 2026, 09_32_35-3.png",
+    "original": [
+      2172,
+      724
+    ],
+    "crop": null,
+    "output": [
+      2172,
+      724
+    ],
+    "bytes": 494300
+  },
+  {
+    "key": "boxes",
+    "source": "Caixas de Envio Empilhadas.png",
+    "original": [
+      1377,
+      1142
+    ],
+    "crop": [
+      139,
+      42,
+      1219,
+      1074
+    ],
+    "output": [
+      512,
+      489
+    ],
+    "bytes": 184272
+  },
+  {
+    "key": "checklist",
+    "source": "Prancheta Azul com Checklist e Caneta-2.png",
+    "original": [
+      1254,
+      1254
+    ],
+    "crop": [
+      186,
+      36,
+      1190,
+      1171
+    ],
+    "output": [
+      453,
+      512
+    ],
+    "bytes": 201634
+  },
+  {
+    "key": "cart",
+    "source": "Carrinho com Sacolas Coloridas-3.png",
+    "original": [
+      1292,
+      1217
+    ],
+    "crop": [
+      69,
+      45,
+      1168,
+      1164
+    ],
+    "output": [
+      503,
+      512
+    ],
+    "bytes": 203346
+  },
+  {
+    "key": "growth",
+    "source": "Ícone 3D de crescimento financeiro-1.png",
+    "original": [
+      1254,
+      1254
+    ],
+    "crop": [
+      107,
+      87,
+      1110,
+      1168
+    ],
+    "output": [
+      475,
+      512
+    ],
+    "bytes": 147156
+  },
+  {
+    "key": "sophCircle",
+    "source": "Robô Mascote S em Fundo Magenta-2.png",
+    "original": [
+      1254,
+      1254
+    ],
+    "crop": [
+      0,
+      0,
+      1254,
+      1247
+    ],
+    "output": [
+      512,
+      509
+    ],
+    "bytes": 218392
+  },
+  {
+    "key": "suppliers",
+    "source": "Caixa Kraft com Presente Dourado-3.png",
+    "original": [
+      1536,
+      1024
+    ],
+    "crop": [
+      170,
+      47,
+      1350,
+      1005
+    ],
+    "output": [
+      512,
+      416
+    ],
+    "bytes": 178982
+  },
+  {
+    "key": "cnpj",
+    "source": "Pranchetas Azuis com Caneta e Selo Dourado-1.png",
+    "original": [
+      1312,
+      1199
+    ],
+    "crop": [
+      108,
+      19,
+      1191,
+      1117
+    ],
+    "output": [
+      505,
+      512
+    ],
+    "bytes": 239878
+  },
+  {
+    "key": "identity",
+    "source": "Laptop com Paleta de Cores Criativa-2.png",
+    "original": [
+      1536,
+      1024
+    ],
+    "crop": [
+      230,
+      62,
+      1371,
+      988
+    ],
+    "output": [
+      512,
+      416
+    ],
+    "bytes": 180846
+  },
+  {
+    "key": "brand",
+    "source": "Escudo Dourado com Check Branco Magenta-3.png",
+    "original": [
+      1278,
+      1230
+    ],
+    "crop": [
+      126,
+      11,
+      1125,
+      1230
+    ],
+    "output": [
+      420,
+      512
+    ],
+    "bytes": 174280
+  },
+  {
+    "key": "site",
+    "source": "Laptop de e-commerce com carrinho-1.png",
+    "original": [
+      1398,
+      1125
+    ],
+    "crop": [
+      148,
+      41,
+      1314,
+      1068
+    ],
+    "output": [
+      512,
+      451
+    ],
+    "bytes": 190054
+  },
+  {
+    "key": "marketplaces",
+    "source": "Vitrine Colorida com Sacolas-2.png",
+    "original": [
+      1378,
+      1142
+    ],
+    "crop": [
+      112,
+      18,
+      1287,
+      1117
+    ],
+    "output": [
+      512,
+      479
+    ],
+    "bytes": 216416
+  },
+  {
+    "key": "erp",
+    "source": "Laptop com Dashboard de Crescimento-1.png",
+    "original": [
+      1536,
+      1024
+    ],
+    "crop": [
+      208,
+      76,
+      1330,
+      979
+    ],
+    "output": [
+      512,
+      412
+    ],
+    "bytes": 174970
+  },
+  {
+    "key": "pricing",
+    "source": "Calculadora Azul com Pilhas de Moedas Douradas-1.png",
+    "original": [
+      1536,
+      1024
+    ],
+    "crop": [
+      258,
+      54,
+      1222,
+      955
+    ],
+    "output": [
+      512,
+      479
+    ],
+    "bytes": 239000
+  },
+  {
+    "key": "soph",
+    "source": "Robô Soph IA Acenando-2.png",
+    "original": [
+      1359,
+      1158
+    ],
+    "crop": [
+      194,
+      0,
+      1242,
+      1147
+    ],
+    "output": [
+      468,
+      512
+    ],
+    "bytes": 179130
+  }
+]
