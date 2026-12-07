@@ -14,16 +14,17 @@
   },
   {
     "key": "bolsas",
-    "source": "Bolsas Luxuosas e Mala Rosa-2.png",
+    "source": "Bagagens Rosa em Parede de Tijolos.png",
     "original": [
-      1536,
-      1024
+      1774,
+      887
     ],
     "output": [
       800,
-      543
+      400
     ],
-    "bytes": 418858
+    "bytes": 448056,
+    "trim_note": "Full supplied artwork, brick background retained; edge blending via CSS only"
   },
   {
     "key": "feminina",
@@ -33,10 +34,17 @@
       1290
     ],
     "output": [
-      751,
+      590,
       800
     ],
-    "bytes": 313006
+    "bytes": 305154,
+    "crop": [
+      132,
+      0,
+      1084,
+      1290
+    ],
+    "trim_note": "Bounds alpha >=4/255 plus 0.9% safety margin; alpha not rewritten inside crop"
   },
   {
     "key": "masculina",
@@ -47,9 +55,16 @@
     ],
     "output": [
       800,
-      542
+      687
     ],
-    "bytes": 366932
+    "bytes": 614952,
+    "crop": [
+      162,
+      0,
+      1355,
+      1024
+    ],
+    "trim_note": "Bounds alpha >=4/255 plus 0.9% safety margin; alpha not rewritten inside crop"
   },
   {
     "key": "infantil",
@@ -60,9 +75,16 @@
     ],
     "output": [
       800,
-      748
+      749
     ],
-    "bytes": 633582
+    "bytes": 686896,
+    "crop": [
+      33,
+      26,
+      1268,
+      1183
+    ],
+    "trim_note": "Bounds alpha >=4/255 plus 0.9% safety margin; alpha not rewritten inside crop"
   },
   {
     "key": "intima",
@@ -73,9 +95,16 @@
     ],
     "output": [
       800,
-      540
+      591
     ],
-    "bytes": 475908
+    "bytes": 571252,
+    "crop": [
+      82,
+      0,
+      1467,
+      1024
+    ],
+    "trim_note": "Bounds alpha >=4/255 plus 0.9% safety margin; alpha not rewritten inside crop"
   },
   {
     "key": "fitness",
@@ -86,9 +115,16 @@
     ],
     "output": [
       800,
-      535
+      605
     ],
-    "bytes": 386678
+    "bytes": 489170,
+    "crop": [
+      76,
+      3,
+      1417,
+      1017
+    ],
+    "trim_note": "Bounds alpha >=4/255 plus 0.9% safety margin; alpha not rewritten inside crop"
   },
   {
     "key": "jau",
@@ -99,9 +135,16 @@
     ],
     "output": [
       800,
-      535
+      709
     ],
-    "bytes": 251812
+    "bytes": 427134,
+    "crop": [
+      232,
+      17,
+      1362,
+      1019
+    ],
+    "trim_note": "Bounds alpha >=4/255 plus 0.9% safety margin; alpha not rewritten inside crop"
   },
   {
     "key": "serrana",
@@ -112,9 +155,16 @@
     ],
     "output": [
       800,
-      538
+      524
     ],
-    "bytes": 329436
+    "bytes": 359658,
+    "crop": [
+      43,
+      51,
+      1500,
+      1005
+    ],
+    "trim_note": "Bounds alpha >=4/255 plus 0.9% safety margin; alpha not rewritten inside crop"
   },
   {
     "key": "birigui",
@@ -125,9 +175,16 @@
     ],
     "output": [
       800,
-      526
+      539
     ],
-    "bytes": 347596
+    "bytes": 403816,
+    "crop": [
+      50,
+      62,
+      1456,
+      1010
+    ],
+    "trim_note": "Bounds alpha >=4/255 plus 0.9% safety margin; alpha not rewritten inside crop"
   },
   {
     "key": "sul",
@@ -137,10 +194,17 @@
       1199
     ],
     "output": [
-      800,
-      782
+      546,
+      800
     ],
-    "bytes": 338516
+    "bytes": 357618,
+    "crop": [
+      194,
+      0,
+      1013,
+      1199
+    ],
+    "trim_note": "Bounds alpha >=4/255 plus 0.9% safety margin; alpha not rewritten inside crop"
   },
   {
     "key": "semijoias",
@@ -151,9 +215,16 @@
     ],
     "output": [
       800,
-      538
+      645
     ],
-    "bytes": 251144
+    "bytes": 385592,
+    "crop": [
+      184,
+      0,
+      1390,
+      973
+    ],
+    "trim_note": "Bounds alpha >=4/255 plus 0.9% safety margin; alpha not rewritten inside crop"
   },
   {
     "key": "fabricantes",
@@ -164,9 +235,16 @@
     ],
     "output": [
       800,
-      540
+      585
     ],
-    "bytes": 414926
+    "bytes": 484090,
+    "crop": [
+      43,
+      5,
+      1429,
+      1018
+    ],
+    "trim_note": "Bounds alpha >=4/255 plus 0.9% safety margin; alpha not rewritten inside crop"
   },
   {
     "key": "cart",
@@ -177,9 +255,16 @@
     ],
     "output": [
       800,
-      571
+      671
     ],
-    "bytes": 289922
+    "bytes": 400020,
+    "crop": [
+      127,
+      2,
+      1339,
+      1019
+    ],
+    "trim_note": "Bounds alpha >=4/255 plus 0.9% safety margin; alpha not rewritten inside crop"
   },
   {
     "key": "hero",
