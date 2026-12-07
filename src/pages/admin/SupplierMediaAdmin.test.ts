@@ -100,3 +100,22 @@ describe("mockup fit geometry", () => {
     expect(p.y).toBeLessThan(50);
   });
 });
+
+describe("contained mockup repositioning", () => {
+  it("moves a contained screenshot within its white margins", () => {
+    const initial = cropBounds(402,1200,720,1280,1,50,50,"contain");
+    const pos = panCrop(402,1200,720,1280,1,50,50,20,0,180,320,"contain");
+    const moved = cropBounds(402,1200,720,1280,1,pos.x,pos.y,"contain");
+    expect(moved.sx).toBeLessThan(initial.sx);
+    expect(moved.sx).toBeLessThanOrEqual(0);
+    expect(moved.sx+moved.sw).toBeGreaterThanOrEqual(402);
+    expect(pos.y).toBe(50);
+  });
+  it("starts a tall filled crop at the profile header", () => {
+    const b = cropBounds(402,1200,720,1280,1,50,0,"cover");
+    expect(b.sx).toBeCloseTo(0);
+    expect(b.sy).toBeCloseTo(0);
+    expect(b.sw).toBeCloseTo(402);
+    expect(b.sh).toBeLessThan(1200);
+  });
+});
