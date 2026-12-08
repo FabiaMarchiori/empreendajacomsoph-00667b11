@@ -200,11 +200,11 @@ describe("Saudação mobile com perfil existente", () => {
     profile.first_name = "Maria Clara";
     renderHome();
     expect(document.querySelector("h1 .premium-hero-mobile")!.textContent).toBe(
-      "Olá, Maria! 👋",
+      "Olá, Maria!",
     );
     expect(
       document.querySelector("h1 .premium-hero-desktop")!.textContent,
-    ).toBe("Olá, Maria! 👋");
+    ).toBe("Olá, Maria!");
     expect(
       screen.getAllByText("Encontre fornecedores, ferramentas e oportunidades para transformar suas ideias em negócios reais."),
     ).toHaveLength(2);
@@ -219,7 +219,7 @@ describe("Saudação mobile com perfil existente", () => {
     profile.first_name = "cliente@example.test";
     renderHome();
     expect(document.querySelector(".premium-hero-mobile")!.textContent).toBe(
-      "Olá! 👋",
+      "Olá!",
     );
     expect(screen.queryByText("cliente@example.test")).not.toBeInTheDocument();
   });
