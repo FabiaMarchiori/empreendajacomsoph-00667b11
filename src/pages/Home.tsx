@@ -51,6 +51,7 @@ const homeCards = [
     description: "Conheça os passos para proteger sua marca.",
     to: "/estrutura/registrar-marca",
     toolId: "brand-registration",
+    mobileTone: "navy",
     tone: "blackberry",
     access: "ecosystem",
   },
@@ -59,6 +60,7 @@ const homeCards = [
     description: "Prepare o endereço digital do seu negócio.",
     to: "/vendas/dominio-site",
     toolId: "domain-site",
+    mobileTone: "raspberry",
     tone: "navy",
     section: "home-vendas",
     access: "ecosystem",
@@ -68,6 +70,7 @@ const homeCards = [
     description: "Explore os canais para levar seus produtos mais longe.",
     to: "/vendas/marketplaces",
     toolId: "marketplaces",
+    mobileTone: "champagne",
     tone: "raspberry",
     access: "ecosystem",
   },
@@ -85,6 +88,7 @@ const homeCards = [
     description: "Calcule preços para proteger a sua margem.",
     to: "/gestao/precificacao",
     toolId: "pricing",
+    mobileTone: "blackberry",
     tone: "champagne",
     access: "ecosystem",
   },
@@ -198,6 +202,7 @@ export default function HomePage() {
               className="premium-tool-card"
               data-tool={card.toolId}
               data-tool-tone={card.tone}
+              data-mobile-tool-tone={card.mobileTone ?? card.tone}
               aria-describedby={status ? `home-access-${index}` : undefined}
             >
               <span className="premium-tool-art" aria-hidden="true"><img

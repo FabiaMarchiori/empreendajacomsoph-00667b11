@@ -106,3 +106,7 @@ Documentos complementares: [auditoria](docs/design-system/AUDITORIA.md), [invent
 ### Home — consolidação final do PR 39
 
 Os materiais por identidade e a verificação desktop/mobile estão em [HOME_FINAL.md](docs/design-system/HOME_FINAL.md). A logomarca transparente é exibida diretamente sobre marinho, sem placa. A versão com letras claras foi solicitada para resolver o contraste da arte fornecida; não aplicar filtros ou um novo fundo como compensação.
+
+### Alternância mobile da Home — revisão aprovada para teste
+
+A pedido da usuária, os materiais mobile agora alternam entre colunas de forma independente do desktop, por identidade da ferramenta. A sequência e a iluminação ampliada estão em [HOME_MOBILE_LIGHT.md](docs/design-system/HOME_MOBILE_LIGHT.md). Esta revisão substitui a exigência anterior de fundos idênticos entre os dois dispositivos; mantém a paleta e a estrutura.
