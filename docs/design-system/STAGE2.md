@@ -37,7 +37,7 @@ Sem mudanças em Supabase, RLS, autenticação, assinaturas, permissões, hooks 
 |---|---|---|
 | Central de Fornecedores | [Abrir](stage2/central-1366.jpg) | [Abrir](stage2/central-402.jpg) |
 | Importadoras 25 de Março | [Abrir](stage2/hub-1366.jpg) | [Abrir](stage2/hub-402.jpg) |
-| Categorias | [Abrir](stage2/categories-1366.jpg) | [Abrir](stage2/categories-402.jpg) |
+| Categorias | [Abrir](categories-desktop/desktop-closed.png) | [Abrir](stage2/categories-402.jpg) |
 | Listagem compartilhada — Bolsas | [Abrir](stage2/bags-1366.jpg) | [Abrir](stage2/bags-402.jpg) |
 
 As exportações mobile longas mantêm 402px de largura e posicionam o menu no final da imagem. Os [viewports reais](stage2/categories-402-viewport.jpg) de 402 × 874 também foram preservados. A listagem possui uma captura representativa, sem exportar todos os fornecedores.
@@ -45,3 +45,5 @@ As exportações mobile longas mantêm 402px de largura e posicionam o menu no f
 [Evidências responsivas](stage2/responsive-validation.json) · [Contraste](stage2/contrast.json) · [Preservação](stage2/preservation.json)
 
 Somente PR 39 / Deploy Preview 39. Nenhum merge ou deploy de produção realizado. PRs 37 e 38 preservados. Aprovação visual necessária antes de qualquer publicação.
+
+Refinamento posterior exclusivo do desktop de Categorias: [Hero em largura total e cards compactos](CATEGORIES_DESKTOP.md). Mobile preservado.

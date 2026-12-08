@@ -1,0 +1,1964 @@
+[
+  {
+    "text": "Acessórios e Laços",
+    "color": "rgb(250, 247, 243)",
+    "size": 20,
+    "weight": 800,
+    "rects": [
+      {
+        "x": 95,
+        "y": 519.375,
+        "width": 120.734375,
+        "height": 26
+      },
+      {
+        "x": 95,
+        "y": 543.375,
+        "width": 56.28125,
+        "height": 26
+      }
+    ],
+    "page": "categories",
+    "width": 1366,
+    "minContrast": 11.57,
+    "threshold": 3,
+    "pass": true,
+    "sidebar": "collapsed"
+  },
+  {
+    "text": "18",
+    "color": "rgb(8, 20, 33)",
+    "size": 13,
+    "weight": 600,
+    "rects": [
+      {
+        "x": 132,
+        "y": 664.90625,
+        "width": 12.75,
+        "height": 17
+      }
+    ],
+    "page": "categories",
+    "width": 1366,
+    "minContrast": 13.69,
+    "threshold": 4.5,
+    "pass": true,
+    "sidebar": "collapsed"
+  },
+  {
+    "text": "Importadoras",
+    "color": "rgb(8, 20, 33)",
+    "size": 13,
+    "weight": 600,
+    "rects": [
+      {
+        "x": 147.9375,
+        "y": 664.90625,
+        "width": 85.71875,
+        "height": 17
+      }
+    ],
+    "page": "categories",
+    "width": 1366,
+    "minContrast": 13.69,
+    "threshold": 4.5,
+    "pass": true,
+    "sidebar": "collapsed"
+  },
+  {
+    "text": "Aviamentos, Armarinhos e Artesanato",
+    "color": "rgb(250, 247, 243)",
+    "size": 20,
+    "weight": 800,
+    "rects": [
+      {
+        "x": 521.65625,
+        "y": 537.375,
+        "width": 117.53125,
+        "height": 26
+      },
+      {
+        "x": 521.65625,
+        "y": 561.375,
+        "width": 126.96875,
+        "height": 26
+      },
+      {
+        "x": 521.65625,
+        "y": 585.375,
+        "width": 106.515625,
+        "height": 26
+      }
+    ],
+    "page": "categories",
+    "width": 1366,
+    "minContrast": 4.28,
+    "threshold": 3,
+    "pass": true,
+    "sidebar": "collapsed"
+  },
+  {
+    "text": "6",
+    "color": "rgb(8, 20, 33)",
+    "size": 13,
+    "weight": 600,
+    "rects": [
+      {
+        "x": 558.65625,
+        "y": 664.90625,
+        "width": 8.21875,
+        "height": 17
+      }
+    ],
+    "page": "categories",
+    "width": 1366,
+    "minContrast": 15.23,
+    "threshold": 4.5,
+    "pass": true,
+    "sidebar": "collapsed"
+  },
+  {
+    "text": "Importadoras",
+    "color": "rgb(8, 20, 33)",
+    "size": 13,
+    "weight": 600,
+    "rects": [
+      {
+        "x": 570.0625,
+        "y": 664.90625,
+        "width": 85.71875,
+        "height": 17
+      }
+    ],
+    "page": "categories",
+    "width": 1366,
+    "minContrast": 15.23,
+    "threshold": 4.5,
+    "pass": true,
+    "sidebar": "collapsed"
+  },
+  {
+    "text": "Bijouterias e Semijoias",
+    "color": "rgb(8, 20, 33)",
+    "size": 20,
+    "weight": 800,
+    "rects": [
+      {
+        "x": 948.328125,
+        "y": 519.375,
+        "width": 117.265625,
+        "height": 26
+      },
+      {
+        "x": 948.328125,
+        "y": 543.375,
+        "width": 91.203125,
+        "height": 26
+      }
+    ],
+    "page": "categories",
+    "width": 1366,
+    "minContrast": 10.3,
+    "threshold": 3,
+    "pass": true,
+    "sidebar": "collapsed"
+  },
+  {
+    "text": "64",
+    "color": "rgb(8, 20, 33)",
+    "size": 13,
+    "weight": 600,
+    "rects": [
+      {
+        "x": 985.328125,
+        "y": 664.90625,
+        "width": 16.546875,
+        "height": 17
+      }
+    ],
+    "page": "categories",
+    "width": 1366,
+    "minContrast": 17.37,
+    "threshold": 4.5,
+    "pass": true,
+    "sidebar": "collapsed"
+  },
+  {
+    "text": "Importadoras",
+    "color": "rgb(8, 20, 33)",
+    "size": 13,
+    "weight": 600,
+    "rects": [
+      {
+        "x": 1005.0625,
+        "y": 664.90625,
+        "width": 85.71875,
+        "height": 17
+      }
+    ],
+    "page": "categories",
+    "width": 1366,
+    "minContrast": 17.37,
+    "threshold": 4.5,
+    "pass": true,
+    "sidebar": "collapsed"
+  },
+  {
+    "text": "Bolsas, Mochilas e Malas",
+    "color": "rgb(250, 247, 243)",
+    "size": 20,
+    "weight": 800,
+    "rects": [
+      {
+        "x": 95,
+        "y": 737.375,
+        "width": 155.453125,
+        "height": 26
+      },
+      {
+        "x": 95,
+        "y": 761.375,
+        "width": 71.71875,
+        "height": 26
+      }
+    ],
+    "page": "categories",
+    "width": 1366,
+    "minContrast": 9.13,
+    "threshold": 3,
+    "pass": true,
+    "sidebar": "collapsed"
+  },
+  {
+    "text": "72",
+    "color": "rgb(8, 20, 33)",
+    "size": 13,
+    "weight": 600,
+    "rects": [
+      {
+        "x": 132,
+        "y": 882.90625,
+        "width": 14.328125,
+        "height": 17
+      }
+    ],
+    "page": "categories",
+    "width": 1366,
+    "minContrast": 13.69,
+    "threshold": 4.5,
+    "pass": true,
+    "sidebar": "collapsed"
+  },
+  {
+    "text": "Importadoras",
+    "color": "rgb(8, 20, 33)",
+    "size": 13,
+    "weight": 600,
+    "rects": [
+      {
+        "x": 149.515625,
+        "y": 882.90625,
+        "width": 85.71875,
+        "height": 17
+      }
+    ],
+    "page": "categories",
+    "width": 1366,
+    "minContrast": 13.69,
+    "threshold": 4.5,
+    "pass": true,
+    "sidebar": "collapsed"
+  },
+  {
+    "text": "Cosméticos e Perfumes",
+    "color": "rgb(250, 247, 243)",
+    "size": 20,
+    "weight": 800,
+    "rects": [
+      {
+        "x": 521.65625,
+        "y": 737.375,
+        "width": 130.421875,
+        "height": 26
+      },
+      {
+        "x": 521.65625,
+        "y": 761.375,
+        "width": 90.8125,
+        "height": 26
+      }
+    ],
+    "page": "categories",
+    "width": 1366,
+    "minContrast": 11.55,
+    "threshold": 3,
+    "pass": true,
+    "sidebar": "collapsed"
+  },
+  {
+    "text": "29",
+    "color": "rgb(8, 20, 33)",
+    "size": 13,
+    "weight": 600,
+    "rects": [
+      {
+        "x": 558.65625,
+        "y": 882.90625,
+        "width": 15.703125,
+        "height": 17
+      }
+    ],
+    "page": "categories",
+    "width": 1366,
+    "minContrast": 15.23,
+    "threshold": 4.5,
+    "pass": true,
+    "sidebar": "collapsed"
+  },
+  {
+    "text": "Importadoras",
+    "color": "rgb(8, 20, 33)",
+    "size": 13,
+    "weight": 600,
+    "rects": [
+      {
+        "x": 577.546875,
+        "y": 882.90625,
+        "width": 85.71875,
+        "height": 17
+      }
+    ],
+    "page": "categories",
+    "width": 1366,
+    "minContrast": 15.23,
+    "threshold": 4.5,
+    "pass": true,
+    "sidebar": "collapsed"
+  },
+  {
+    "text": "Embalagens Personalizadas",
+    "color": "rgb(250, 247, 243)",
+    "size": 20,
+    "weight": 800,
+    "rects": [
+      {
+        "x": 948.328125,
+        "y": 737.375,
+        "width": 115.953125,
+        "height": 26
+      },
+      {
+        "x": 948.328125,
+        "y": 761.375,
+        "width": 142.28125,
+        "height": 26
+      }
+    ],
+    "page": "categories",
+    "width": 1366,
+    "minContrast": 7.41,
+    "threshold": 3,
+    "pass": true,
+    "sidebar": "collapsed"
+  },
+  {
+    "text": "10",
+    "color": "rgb(8, 20, 33)",
+    "size": 13,
+    "weight": 600,
+    "rects": [
+      {
+        "x": 985.328125,
+        "y": 882.90625,
+        "width": 13.625,
+        "height": 17
+      }
+    ],
+    "page": "categories",
+    "width": 1366,
+    "minContrast": 17.37,
+    "threshold": 4.5,
+    "pass": true,
+    "sidebar": "collapsed"
+  },
+  {
+    "text": "Importadoras",
+    "color": "rgb(8, 20, 33)",
+    "size": 13,
+    "weight": 600,
+    "rects": [
+      {
+        "x": 1002.140625,
+        "y": 882.90625,
+        "width": 85.71875,
+        "height": 17
+      }
+    ],
+    "page": "categories",
+    "width": 1366,
+    "minContrast": 17.37,
+    "threshold": 4.5,
+    "pass": true,
+    "sidebar": "collapsed"
+  },
+  {
+    "text": "Games e Eletrônicos",
+    "color": "rgb(8, 20, 33)",
+    "size": 20,
+    "weight": 800,
+    "rects": [
+      {
+        "x": 95,
+        "y": 955.375,
+        "width": 83.34375,
+        "height": 26
+      },
+      {
+        "x": 95,
+        "y": 979.375,
+        "width": 107.078125,
+        "height": 26
+      }
+    ],
+    "page": "categories",
+    "width": 1366,
+    "minContrast": 10.1,
+    "threshold": 3,
+    "pass": true,
+    "sidebar": "collapsed"
+  },
+  {
+    "text": "39",
+    "color": "rgb(8, 20, 33)",
+    "size": 13,
+    "weight": 600,
+    "rects": [
+      {
+        "x": 132,
+        "y": 1100.90625,
+        "width": 15.734375,
+        "height": 17
+      }
+    ],
+    "page": "categories",
+    "width": 1366,
+    "minContrast": 13.69,
+    "threshold": 4.5,
+    "pass": true,
+    "sidebar": "collapsed"
+  },
+  {
+    "text": "Importadoras",
+    "color": "rgb(8, 20, 33)",
+    "size": 13,
+    "weight": 600,
+    "rects": [
+      {
+        "x": 150.921875,
+        "y": 1100.90625,
+        "width": 85.71875,
+        "height": 17
+      }
+    ],
+    "page": "categories",
+    "width": 1366,
+    "minContrast": 13.69,
+    "threshold": 4.5,
+    "pass": true,
+    "sidebar": "collapsed"
+  },
+  {
+    "text": "Garrafas e Marmitas",
+    "color": "rgb(250, 247, 243)",
+    "size": 20,
+    "weight": 800,
+    "rects": [
+      {
+        "x": 521.65625,
+        "y": 955.375,
+        "width": 98.0625,
+        "height": 26
+      },
+      {
+        "x": 521.65625,
+        "y": 979.375,
+        "width": 90.5,
+        "height": 26
+      }
+    ],
+    "page": "categories",
+    "width": 1366,
+    "minContrast": 9.89,
+    "threshold": 3,
+    "pass": true,
+    "sidebar": "collapsed"
+  },
+  {
+    "text": "19",
+    "color": "rgb(8, 20, 33)",
+    "size": 13,
+    "weight": 600,
+    "rects": [
+      {
+        "x": 558.65625,
+        "y": 1100.90625,
+        "width": 12.859375,
+        "height": 17
+      }
+    ],
+    "page": "categories",
+    "width": 1366,
+    "minContrast": 15.23,
+    "threshold": 4.5,
+    "pass": true,
+    "sidebar": "collapsed"
+  },
+  {
+    "text": "Importadoras",
+    "color": "rgb(8, 20, 33)",
+    "size": 13,
+    "weight": 600,
+    "rects": [
+      {
+        "x": 574.703125,
+        "y": 1100.90625,
+        "width": 85.71875,
+        "height": 17
+      }
+    ],
+    "page": "categories",
+    "width": 1366,
+    "minContrast": 15.23,
+    "threshold": 4.5,
+    "pass": true,
+    "sidebar": "collapsed"
+  },
+  {
+    "text": "Maquiagem",
+    "color": "rgb(250, 247, 243)",
+    "size": 20,
+    "weight": 800,
+    "rects": [
+      {
+        "x": 948.328125,
+        "y": 955.375,
+        "width": 111.9375,
+        "height": 26
+      }
+    ],
+    "page": "categories",
+    "width": 1366,
+    "minContrast": 11.74,
+    "threshold": 3,
+    "pass": true,
+    "sidebar": "collapsed"
+  },
+  {
+    "text": "36",
+    "color": "rgb(8, 20, 33)",
+    "size": 13,
+    "weight": 600,
+    "rects": [
+      {
+        "x": 985.328125,
+        "y": 1100.90625,
+        "width": 16.046875,
+        "height": 17
+      }
+    ],
+    "page": "categories",
+    "width": 1366,
+    "minContrast": 17.37,
+    "threshold": 4.5,
+    "pass": true,
+    "sidebar": "collapsed"
+  },
+  {
+    "text": "Importadoras",
+    "color": "rgb(8, 20, 33)",
+    "size": 13,
+    "weight": 600,
+    "rects": [
+      {
+        "x": 1004.5625,
+        "y": 1100.90625,
+        "width": 85.71875,
+        "height": 17
+      }
+    ],
+    "page": "categories",
+    "width": 1366,
+    "minContrast": 17.37,
+    "threshold": 4.5,
+    "pass": true,
+    "sidebar": "collapsed"
+  },
+  {
+    "text": "Papelaria Fofa",
+    "color": "rgb(250, 247, 243)",
+    "size": 20,
+    "weight": 800,
+    "rects": [
+      {
+        "x": 95,
+        "y": 1173.375,
+        "width": 132.59375,
+        "height": 26
+      }
+    ],
+    "page": "categories",
+    "width": 1366,
+    "minContrast": 7.27,
+    "threshold": 3,
+    "pass": true,
+    "sidebar": "collapsed"
+  },
+  {
+    "text": "29",
+    "color": "rgb(8, 20, 33)",
+    "size": 13,
+    "weight": 600,
+    "rects": [
+      {
+        "x": 132,
+        "y": 1318.90625,
+        "width": 15.703125,
+        "height": 17
+      }
+    ],
+    "page": "categories",
+    "width": 1366,
+    "minContrast": 13.69,
+    "threshold": 4.5,
+    "pass": true,
+    "sidebar": "collapsed"
+  },
+  {
+    "text": "Importadoras",
+    "color": "rgb(8, 20, 33)",
+    "size": 13,
+    "weight": 600,
+    "rects": [
+      {
+        "x": 150.890625,
+        "y": 1318.90625,
+        "width": 85.71875,
+        "height": 17
+      }
+    ],
+    "page": "categories",
+    "width": 1366,
+    "minContrast": 13.69,
+    "threshold": 4.5,
+    "pass": true,
+    "sidebar": "collapsed"
+  },
+  {
+    "text": "Películas e Capinhas",
+    "color": "rgb(8, 20, 33)",
+    "size": 20,
+    "weight": 800,
+    "rects": [
+      {
+        "x": 521.65625,
+        "y": 1173.375,
+        "width": 100.03125,
+        "height": 26
+      },
+      {
+        "x": 521.65625,
+        "y": 1197.375,
+        "width": 89.640625,
+        "height": 26
+      }
+    ],
+    "page": "categories",
+    "width": 1366,
+    "minContrast": 10.42,
+    "threshold": 3,
+    "pass": true,
+    "sidebar": "collapsed"
+  },
+  {
+    "text": "6",
+    "color": "rgb(8, 20, 33)",
+    "size": 13,
+    "weight": 600,
+    "rects": [
+      {
+        "x": 558.65625,
+        "y": 1318.90625,
+        "width": 8.21875,
+        "height": 17
+      }
+    ],
+    "page": "categories",
+    "width": 1366,
+    "minContrast": 15.23,
+    "threshold": 4.5,
+    "pass": true,
+    "sidebar": "collapsed"
+  },
+  {
+    "text": "Importadoras",
+    "color": "rgb(8, 20, 33)",
+    "size": 13,
+    "weight": 600,
+    "rects": [
+      {
+        "x": 570.0625,
+        "y": 1318.90625,
+        "width": 85.71875,
+        "height": 17
+      }
+    ],
+    "page": "categories",
+    "width": 1366,
+    "minContrast": 15.23,
+    "threshold": 4.5,
+    "pass": true,
+    "sidebar": "collapsed"
+  },
+  {
+    "text": "Perucas e Cabelos",
+    "color": "rgb(250, 247, 243)",
+    "size": 20,
+    "weight": 800,
+    "rects": [
+      {
+        "x": 948.328125,
+        "y": 1173.375,
+        "width": 92.6875,
+        "height": 26
+      },
+      {
+        "x": 948.328125,
+        "y": 1197.375,
+        "width": 77.703125,
+        "height": 26
+      }
+    ],
+    "page": "categories",
+    "width": 1366,
+    "minContrast": 9.94,
+    "threshold": 3,
+    "pass": true,
+    "sidebar": "collapsed"
+  },
+  {
+    "text": "8",
+    "color": "rgb(8, 20, 33)",
+    "size": 13,
+    "weight": 600,
+    "rects": [
+      {
+        "x": 985.328125,
+        "y": 1318.90625,
+        "width": 8.125,
+        "height": 17
+      }
+    ],
+    "page": "categories",
+    "width": 1366,
+    "minContrast": 17.37,
+    "threshold": 4.5,
+    "pass": true,
+    "sidebar": "collapsed"
+  },
+  {
+    "text": "Importadoras",
+    "color": "rgb(8, 20, 33)",
+    "size": 13,
+    "weight": 600,
+    "rects": [
+      {
+        "x": 996.640625,
+        "y": 1318.90625,
+        "width": 85.71875,
+        "height": 17
+      }
+    ],
+    "page": "categories",
+    "width": 1366,
+    "minContrast": 17.37,
+    "threshold": 4.5,
+    "pass": true,
+    "sidebar": "collapsed"
+  },
+  {
+    "text": "Presentes e Pelúcias",
+    "color": "rgb(250, 247, 243)",
+    "size": 20,
+    "weight": 800,
+    "rects": [
+      {
+        "x": 95,
+        "y": 1391.375,
+        "width": 111.703125,
+        "height": 26
+      },
+      {
+        "x": 95,
+        "y": 1415.375,
+        "width": 79.0625,
+        "height": 26
+      }
+    ],
+    "page": "categories",
+    "width": 1366,
+    "minContrast": 11.97,
+    "threshold": 3,
+    "pass": true,
+    "sidebar": "collapsed"
+  },
+  {
+    "text": "42",
+    "color": "rgb(8, 20, 33)",
+    "size": 13,
+    "weight": 600,
+    "rects": [
+      {
+        "x": 132,
+        "y": 1536.90625,
+        "width": 15.875,
+        "height": 17
+      }
+    ],
+    "page": "categories",
+    "width": 1366,
+    "minContrast": 13.69,
+    "threshold": 4.5,
+    "pass": true,
+    "sidebar": "collapsed"
+  },
+  {
+    "text": "Importadoras",
+    "color": "rgb(8, 20, 33)",
+    "size": 13,
+    "weight": 600,
+    "rects": [
+      {
+        "x": 151.0625,
+        "y": 1536.90625,
+        "width": 85.71875,
+        "height": 17
+      }
+    ],
+    "page": "categories",
+    "width": 1366,
+    "minContrast": 13.69,
+    "threshold": 4.5,
+    "pass": true,
+    "sidebar": "collapsed"
+  },
+  {
+    "text": "Unhas e Cílios",
+    "color": "rgb(250, 247, 243)",
+    "size": 20,
+    "weight": 800,
+    "rects": [
+      {
+        "x": 521.65625,
+        "y": 1391.375,
+        "width": 131.40625,
+        "height": 26
+      }
+    ],
+    "page": "categories",
+    "width": 1366,
+    "minContrast": 7.27,
+    "threshold": 3,
+    "pass": true,
+    "sidebar": "collapsed"
+  },
+  {
+    "text": "11",
+    "color": "rgb(8, 20, 33)",
+    "size": 13,
+    "weight": 600,
+    "rects": [
+      {
+        "x": 558.65625,
+        "y": 1536.90625,
+        "width": 9.234375,
+        "height": 17
+      }
+    ],
+    "page": "categories",
+    "width": 1366,
+    "minContrast": 15.23,
+    "threshold": 4.5,
+    "pass": true,
+    "sidebar": "collapsed"
+  },
+  {
+    "text": "Importadoras",
+    "color": "rgb(8, 20, 33)",
+    "size": 13,
+    "weight": 600,
+    "rects": [
+      {
+        "x": 571.078125,
+        "y": 1536.90625,
+        "width": 85.71875,
+        "height": 17
+      }
+    ],
+    "page": "categories",
+    "width": 1366,
+    "minContrast": 15.23,
+    "threshold": 4.5,
+    "pass": true,
+    "sidebar": "collapsed"
+  },
+  {
+    "text": "Utilidades Domésticas",
+    "color": "rgb(8, 20, 33)",
+    "size": 20,
+    "weight": 800,
+    "rects": [
+      {
+        "x": 948.328125,
+        "y": 1391.375,
+        "width": 96.203125,
+        "height": 26
+      },
+      {
+        "x": 948.328125,
+        "y": 1415.375,
+        "width": 113.203125,
+        "height": 26
+      }
+    ],
+    "page": "categories",
+    "width": 1366,
+    "minContrast": 9.89,
+    "threshold": 3,
+    "pass": true,
+    "sidebar": "collapsed"
+  },
+  {
+    "text": "26",
+    "color": "rgb(8, 20, 33)",
+    "size": 13,
+    "weight": 600,
+    "rects": [
+      {
+        "x": 985.328125,
+        "y": 1536.90625,
+        "width": 15.765625,
+        "height": 17
+      }
+    ],
+    "page": "categories",
+    "width": 1366,
+    "minContrast": 17.37,
+    "threshold": 4.5,
+    "pass": true,
+    "sidebar": "collapsed"
+  },
+  {
+    "text": "Importadoras",
+    "color": "rgb(8, 20, 33)",
+    "size": 13,
+    "weight": 600,
+    "rects": [
+      {
+        "x": 1004.28125,
+        "y": 1536.90625,
+        "width": 85.71875,
+        "height": 17
+      }
+    ],
+    "page": "categories",
+    "width": 1366,
+    "minContrast": 17.37,
+    "threshold": 4.5,
+    "pass": true,
+    "sidebar": "collapsed"
+  },
+  {
+    "text": "Acessórios e Laços",
+    "color": "rgb(250, 247, 243)",
+    "size": 20,
+    "weight": 800,
+    "rects": [
+      {
+        "x": 295,
+        "y": 456.875,
+        "width": 120.734375,
+        "height": 26
+      },
+      {
+        "x": 295,
+        "y": 480.875,
+        "width": 56.28125,
+        "height": 26
+      }
+    ],
+    "page": "categories",
+    "width": 1366,
+    "minContrast": 11.22,
+    "threshold": 3,
+    "pass": true,
+    "sidebar": "expanded"
+  },
+  {
+    "text": "18",
+    "color": "rgb(8, 20, 33)",
+    "size": 13,
+    "weight": 600,
+    "rects": [
+      {
+        "x": 332,
+        "y": 602.40625,
+        "width": 12.75,
+        "height": 17
+      }
+    ],
+    "page": "categories",
+    "width": 1366,
+    "minContrast": 13.69,
+    "threshold": 4.5,
+    "pass": true,
+    "sidebar": "expanded"
+  },
+  {
+    "text": "Importadoras",
+    "color": "rgb(8, 20, 33)",
+    "size": 13,
+    "weight": 600,
+    "rects": [
+      {
+        "x": 347.9375,
+        "y": 602.40625,
+        "width": 85.71875,
+        "height": 17
+      }
+    ],
+    "page": "categories",
+    "width": 1366,
+    "minContrast": 13.69,
+    "threshold": 4.5,
+    "pass": true,
+    "sidebar": "expanded"
+  },
+  {
+    "text": "Aviamentos, Armarinhos e Artesanato",
+    "color": "rgb(250, 247, 243)",
+    "size": 20,
+    "weight": 800,
+    "rects": [
+      {
+        "x": 655,
+        "y": 474.875,
+        "width": 117.53125,
+        "height": 26
+      },
+      {
+        "x": 655,
+        "y": 498.875,
+        "width": 126.96875,
+        "height": 26
+      },
+      {
+        "x": 655,
+        "y": 522.875,
+        "width": 106.515625,
+        "height": 26
+      }
+    ],
+    "page": "categories",
+    "width": 1366,
+    "minContrast": 4.47,
+    "threshold": 3,
+    "pass": true,
+    "sidebar": "expanded"
+  },
+  {
+    "text": "6",
+    "color": "rgb(8, 20, 33)",
+    "size": 13,
+    "weight": 600,
+    "rects": [
+      {
+        "x": 692,
+        "y": 602.40625,
+        "width": 8.21875,
+        "height": 17
+      }
+    ],
+    "page": "categories",
+    "width": 1366,
+    "minContrast": 15.23,
+    "threshold": 4.5,
+    "pass": true,
+    "sidebar": "expanded"
+  },
+  {
+    "text": "Importadoras",
+    "color": "rgb(8, 20, 33)",
+    "size": 13,
+    "weight": 600,
+    "rects": [
+      {
+        "x": 703.40625,
+        "y": 602.40625,
+        "width": 85.71875,
+        "height": 17
+      }
+    ],
+    "page": "categories",
+    "width": 1366,
+    "minContrast": 15.23,
+    "threshold": 4.5,
+    "pass": true,
+    "sidebar": "expanded"
+  },
+  {
+    "text": "Bijouterias e Semijoias",
+    "color": "rgb(8, 20, 33)",
+    "size": 20,
+    "weight": 800,
+    "rects": [
+      {
+        "x": 1015,
+        "y": 456.875,
+        "width": 117.265625,
+        "height": 26
+      },
+      {
+        "x": 1015,
+        "y": 480.875,
+        "width": 91.203125,
+        "height": 26
+      }
+    ],
+    "page": "categories",
+    "width": 1366,
+    "minContrast": 9.92,
+    "threshold": 3,
+    "pass": true,
+    "sidebar": "expanded"
+  },
+  {
+    "text": "64",
+    "color": "rgb(8, 20, 33)",
+    "size": 13,
+    "weight": 600,
+    "rects": [
+      {
+        "x": 1052,
+        "y": 602.40625,
+        "width": 16.546875,
+        "height": 17
+      }
+    ],
+    "page": "categories",
+    "width": 1366,
+    "minContrast": 17.37,
+    "threshold": 4.5,
+    "pass": true,
+    "sidebar": "expanded"
+  },
+  {
+    "text": "Importadoras",
+    "color": "rgb(8, 20, 33)",
+    "size": 13,
+    "weight": 600,
+    "rects": [
+      {
+        "x": 1071.734375,
+        "y": 602.40625,
+        "width": 85.71875,
+        "height": 17
+      }
+    ],
+    "page": "categories",
+    "width": 1366,
+    "minContrast": 17.37,
+    "threshold": 4.5,
+    "pass": true,
+    "sidebar": "expanded"
+  },
+  {
+    "text": "Bolsas, Mochilas e Malas",
+    "color": "rgb(250, 247, 243)",
+    "size": 20,
+    "weight": 800,
+    "rects": [
+      {
+        "x": 295,
+        "y": 674.875,
+        "width": 66.015625,
+        "height": 26
+      },
+      {
+        "x": 295,
+        "y": 698.875,
+        "width": 101.203125,
+        "height": 26
+      },
+      {
+        "x": 295,
+        "y": 722.875,
+        "width": 55.671875,
+        "height": 26
+      }
+    ],
+    "page": "categories",
+    "width": 1366,
+    "minContrast": 7.77,
+    "threshold": 3,
+    "pass": true,
+    "sidebar": "expanded"
+  },
+  {
+    "text": "72",
+    "color": "rgb(8, 20, 33)",
+    "size": 13,
+    "weight": 600,
+    "rects": [
+      {
+        "x": 332,
+        "y": 820.40625,
+        "width": 14.328125,
+        "height": 17
+      }
+    ],
+    "page": "categories",
+    "width": 1366,
+    "minContrast": 13.69,
+    "threshold": 4.5,
+    "pass": true,
+    "sidebar": "expanded"
+  },
+  {
+    "text": "Importadoras",
+    "color": "rgb(8, 20, 33)",
+    "size": 13,
+    "weight": 600,
+    "rects": [
+      {
+        "x": 349.515625,
+        "y": 820.40625,
+        "width": 85.71875,
+        "height": 17
+      }
+    ],
+    "page": "categories",
+    "width": 1366,
+    "minContrast": 13.69,
+    "threshold": 4.5,
+    "pass": true,
+    "sidebar": "expanded"
+  },
+  {
+    "text": "Cosméticos e Perfumes",
+    "color": "rgb(250, 247, 243)",
+    "size": 20,
+    "weight": 800,
+    "rects": [
+      {
+        "x": 655,
+        "y": 674.875,
+        "width": 130.421875,
+        "height": 26
+      },
+      {
+        "x": 655,
+        "y": 698.875,
+        "width": 90.8125,
+        "height": 26
+      }
+    ],
+    "page": "categories",
+    "width": 1366,
+    "minContrast": 11.05,
+    "threshold": 3,
+    "pass": true,
+    "sidebar": "expanded"
+  },
+  {
+    "text": "29",
+    "color": "rgb(8, 20, 33)",
+    "size": 13,
+    "weight": 600,
+    "rects": [
+      {
+        "x": 692,
+        "y": 820.40625,
+        "width": 15.703125,
+        "height": 17
+      }
+    ],
+    "page": "categories",
+    "width": 1366,
+    "minContrast": 15.23,
+    "threshold": 4.5,
+    "pass": true,
+    "sidebar": "expanded"
+  },
+  {
+    "text": "Importadoras",
+    "color": "rgb(8, 20, 33)",
+    "size": 13,
+    "weight": 600,
+    "rects": [
+      {
+        "x": 710.890625,
+        "y": 820.40625,
+        "width": 85.71875,
+        "height": 17
+      }
+    ],
+    "page": "categories",
+    "width": 1366,
+    "minContrast": 15.23,
+    "threshold": 4.5,
+    "pass": true,
+    "sidebar": "expanded"
+  },
+  {
+    "text": "Embalagens Personalizadas",
+    "color": "rgb(250, 247, 243)",
+    "size": 20,
+    "weight": 800,
+    "rects": [
+      {
+        "x": 1015,
+        "y": 674.875,
+        "width": 115.953125,
+        "height": 26
+      },
+      {
+        "x": 1015,
+        "y": 698.875,
+        "width": 142.28125,
+        "height": 26
+      }
+    ],
+    "page": "categories",
+    "width": 1366,
+    "minContrast": 7.29,
+    "threshold": 3,
+    "pass": true,
+    "sidebar": "expanded"
+  },
+  {
+    "text": "10",
+    "color": "rgb(8, 20, 33)",
+    "size": 13,
+    "weight": 600,
+    "rects": [
+      {
+        "x": 1052,
+        "y": 820.40625,
+        "width": 13.625,
+        "height": 17
+      }
+    ],
+    "page": "categories",
+    "width": 1366,
+    "minContrast": 17.37,
+    "threshold": 4.5,
+    "pass": true,
+    "sidebar": "expanded"
+  },
+  {
+    "text": "Importadoras",
+    "color": "rgb(8, 20, 33)",
+    "size": 13,
+    "weight": 600,
+    "rects": [
+      {
+        "x": 1068.8125,
+        "y": 820.40625,
+        "width": 85.71875,
+        "height": 17
+      }
+    ],
+    "page": "categories",
+    "width": 1366,
+    "minContrast": 17.37,
+    "threshold": 4.5,
+    "pass": true,
+    "sidebar": "expanded"
+  },
+  {
+    "text": "Games e Eletrônicos",
+    "color": "rgb(8, 20, 33)",
+    "size": 20,
+    "weight": 800,
+    "rects": [
+      {
+        "x": 295,
+        "y": 892.875,
+        "width": 83.34375,
+        "height": 26
+      },
+      {
+        "x": 295,
+        "y": 916.875,
+        "width": 107.078125,
+        "height": 26
+      }
+    ],
+    "page": "categories",
+    "width": 1366,
+    "minContrast": 9.56,
+    "threshold": 3,
+    "pass": true,
+    "sidebar": "expanded"
+  },
+  {
+    "text": "39",
+    "color": "rgb(8, 20, 33)",
+    "size": 13,
+    "weight": 600,
+    "rects": [
+      {
+        "x": 332,
+        "y": 1038.40625,
+        "width": 15.734375,
+        "height": 17
+      }
+    ],
+    "page": "categories",
+    "width": 1366,
+    "minContrast": 13.69,
+    "threshold": 4.5,
+    "pass": true,
+    "sidebar": "expanded"
+  },
+  {
+    "text": "Importadoras",
+    "color": "rgb(8, 20, 33)",
+    "size": 13,
+    "weight": 600,
+    "rects": [
+      {
+        "x": 350.921875,
+        "y": 1038.40625,
+        "width": 85.71875,
+        "height": 17
+      }
+    ],
+    "page": "categories",
+    "width": 1366,
+    "minContrast": 13.69,
+    "threshold": 4.5,
+    "pass": true,
+    "sidebar": "expanded"
+  },
+  {
+    "text": "Garrafas e Marmitas",
+    "color": "rgb(250, 247, 243)",
+    "size": 20,
+    "weight": 800,
+    "rects": [
+      {
+        "x": 655,
+        "y": 892.875,
+        "width": 98.0625,
+        "height": 26
+      },
+      {
+        "x": 655,
+        "y": 916.875,
+        "width": 90.5,
+        "height": 26
+      }
+    ],
+    "page": "categories",
+    "width": 1366,
+    "minContrast": 9.74,
+    "threshold": 3,
+    "pass": true,
+    "sidebar": "expanded"
+  },
+  {
+    "text": "19",
+    "color": "rgb(8, 20, 33)",
+    "size": 13,
+    "weight": 600,
+    "rects": [
+      {
+        "x": 692,
+        "y": 1038.40625,
+        "width": 12.859375,
+        "height": 17
+      }
+    ],
+    "page": "categories",
+    "width": 1366,
+    "minContrast": 15.23,
+    "threshold": 4.5,
+    "pass": true,
+    "sidebar": "expanded"
+  },
+  {
+    "text": "Importadoras",
+    "color": "rgb(8, 20, 33)",
+    "size": 13,
+    "weight": 600,
+    "rects": [
+      {
+        "x": 708.046875,
+        "y": 1038.40625,
+        "width": 85.71875,
+        "height": 17
+      }
+    ],
+    "page": "categories",
+    "width": 1366,
+    "minContrast": 15.23,
+    "threshold": 4.5,
+    "pass": true,
+    "sidebar": "expanded"
+  },
+  {
+    "text": "Maquiagem",
+    "color": "rgb(250, 247, 243)",
+    "size": 20,
+    "weight": 800,
+    "rects": [
+      {
+        "x": 1015,
+        "y": 892.875,
+        "width": 111.9375,
+        "height": 26
+      }
+    ],
+    "page": "categories",
+    "width": 1366,
+    "minContrast": 11.35,
+    "threshold": 3,
+    "pass": true,
+    "sidebar": "expanded"
+  },
+  {
+    "text": "36",
+    "color": "rgb(8, 20, 33)",
+    "size": 13,
+    "weight": 600,
+    "rects": [
+      {
+        "x": 1052,
+        "y": 1038.40625,
+        "width": 16.046875,
+        "height": 17
+      }
+    ],
+    "page": "categories",
+    "width": 1366,
+    "minContrast": 17.37,
+    "threshold": 4.5,
+    "pass": true,
+    "sidebar": "expanded"
+  },
+  {
+    "text": "Importadoras",
+    "color": "rgb(8, 20, 33)",
+    "size": 13,
+    "weight": 600,
+    "rects": [
+      {
+        "x": 1071.234375,
+        "y": 1038.40625,
+        "width": 85.71875,
+        "height": 17
+      }
+    ],
+    "page": "categories",
+    "width": 1366,
+    "minContrast": 17.37,
+    "threshold": 4.5,
+    "pass": true,
+    "sidebar": "expanded"
+  },
+  {
+    "text": "Papelaria Fofa",
+    "color": "rgb(250, 247, 243)",
+    "size": 20,
+    "weight": 800,
+    "rects": [
+      {
+        "x": 295,
+        "y": 1110.875,
+        "width": 132.59375,
+        "height": 26
+      }
+    ],
+    "page": "categories",
+    "width": 1366,
+    "minContrast": 7.4,
+    "threshold": 3,
+    "pass": true,
+    "sidebar": "expanded"
+  },
+  {
+    "text": "29",
+    "color": "rgb(8, 20, 33)",
+    "size": 13,
+    "weight": 600,
+    "rects": [
+      {
+        "x": 332,
+        "y": 1256.40625,
+        "width": 15.703125,
+        "height": 17
+      }
+    ],
+    "page": "categories",
+    "width": 1366,
+    "minContrast": 13.69,
+    "threshold": 4.5,
+    "pass": true,
+    "sidebar": "expanded"
+  },
+  {
+    "text": "Importadoras",
+    "color": "rgb(8, 20, 33)",
+    "size": 13,
+    "weight": 600,
+    "rects": [
+      {
+        "x": 350.890625,
+        "y": 1256.40625,
+        "width": 85.71875,
+        "height": 17
+      }
+    ],
+    "page": "categories",
+    "width": 1366,
+    "minContrast": 13.69,
+    "threshold": 4.5,
+    "pass": true,
+    "sidebar": "expanded"
+  },
+  {
+    "text": "Películas e Capinhas",
+    "color": "rgb(8, 20, 33)",
+    "size": 20,
+    "weight": 800,
+    "rects": [
+      {
+        "x": 655,
+        "y": 1110.875,
+        "width": 100.03125,
+        "height": 26
+      },
+      {
+        "x": 655,
+        "y": 1134.875,
+        "width": 89.640625,
+        "height": 26
+      }
+    ],
+    "page": "categories",
+    "width": 1366,
+    "minContrast": 9.92,
+    "threshold": 3,
+    "pass": true,
+    "sidebar": "expanded"
+  },
+  {
+    "text": "6",
+    "color": "rgb(8, 20, 33)",
+    "size": 13,
+    "weight": 600,
+    "rects": [
+      {
+        "x": 692,
+        "y": 1256.40625,
+        "width": 8.21875,
+        "height": 17
+      }
+    ],
+    "page": "categories",
+    "width": 1366,
+    "minContrast": 15.23,
+    "threshold": 4.5,
+    "pass": true,
+    "sidebar": "expanded"
+  },
+  {
+    "text": "Importadoras",
+    "color": "rgb(8, 20, 33)",
+    "size": 13,
+    "weight": 600,
+    "rects": [
+      {
+        "x": 703.40625,
+        "y": 1256.40625,
+        "width": 85.71875,
+        "height": 17
+      }
+    ],
+    "page": "categories",
+    "width": 1366,
+    "minContrast": 15.23,
+    "threshold": 4.5,
+    "pass": true,
+    "sidebar": "expanded"
+  },
+  {
+    "text": "Perucas e Cabelos",
+    "color": "rgb(250, 247, 243)",
+    "size": 20,
+    "weight": 800,
+    "rects": [
+      {
+        "x": 1015,
+        "y": 1110.875,
+        "width": 92.6875,
+        "height": 26
+      },
+      {
+        "x": 1015,
+        "y": 1134.875,
+        "width": 77.703125,
+        "height": 26
+      }
+    ],
+    "page": "categories",
+    "width": 1366,
+    "minContrast": 9.62,
+    "threshold": 3,
+    "pass": true,
+    "sidebar": "expanded"
+  },
+  {
+    "text": "8",
+    "color": "rgb(8, 20, 33)",
+    "size": 13,
+    "weight": 600,
+    "rects": [
+      {
+        "x": 1052,
+        "y": 1256.40625,
+        "width": 8.125,
+        "height": 17
+      }
+    ],
+    "page": "categories",
+    "width": 1366,
+    "minContrast": 17.37,
+    "threshold": 4.5,
+    "pass": true,
+    "sidebar": "expanded"
+  },
+  {
+    "text": "Importadoras",
+    "color": "rgb(8, 20, 33)",
+    "size": 13,
+    "weight": 600,
+    "rects": [
+      {
+        "x": 1063.3125,
+        "y": 1256.40625,
+        "width": 85.71875,
+        "height": 17
+      }
+    ],
+    "page": "categories",
+    "width": 1366,
+    "minContrast": 17.37,
+    "threshold": 4.5,
+    "pass": true,
+    "sidebar": "expanded"
+  },
+  {
+    "text": "Presentes e Pelúcias",
+    "color": "rgb(250, 247, 243)",
+    "size": 20,
+    "weight": 800,
+    "rects": [
+      {
+        "x": 295,
+        "y": 1328.875,
+        "width": 111.703125,
+        "height": 26
+      },
+      {
+        "x": 295,
+        "y": 1352.875,
+        "width": 79.0625,
+        "height": 26
+      }
+    ],
+    "page": "categories",
+    "width": 1366,
+    "minContrast": 11.95,
+    "threshold": 3,
+    "pass": true,
+    "sidebar": "expanded"
+  },
+  {
+    "text": "42",
+    "color": "rgb(8, 20, 33)",
+    "size": 13,
+    "weight": 600,
+    "rects": [
+      {
+        "x": 332,
+        "y": 1474.40625,
+        "width": 15.875,
+        "height": 17
+      }
+    ],
+    "page": "categories",
+    "width": 1366,
+    "minContrast": 13.69,
+    "threshold": 4.5,
+    "pass": true,
+    "sidebar": "expanded"
+  },
+  {
+    "text": "Importadoras",
+    "color": "rgb(8, 20, 33)",
+    "size": 13,
+    "weight": 600,
+    "rects": [
+      {
+        "x": 351.0625,
+        "y": 1474.40625,
+        "width": 85.71875,
+        "height": 17
+      }
+    ],
+    "page": "categories",
+    "width": 1366,
+    "minContrast": 13.69,
+    "threshold": 4.5,
+    "pass": true,
+    "sidebar": "expanded"
+  },
+  {
+    "text": "Unhas e Cílios",
+    "color": "rgb(250, 247, 243)",
+    "size": 20,
+    "weight": 800,
+    "rects": [
+      {
+        "x": 655,
+        "y": 1328.875,
+        "width": 131.40625,
+        "height": 26
+      }
+    ],
+    "page": "categories",
+    "width": 1366,
+    "minContrast": 7.4,
+    "threshold": 3,
+    "pass": true,
+    "sidebar": "expanded"
+  },
+  {
+    "text": "11",
+    "color": "rgb(8, 20, 33)",
+    "size": 13,
+    "weight": 600,
+    "rects": [
+      {
+        "x": 692,
+        "y": 1474.40625,
+        "width": 9.234375,
+        "height": 17
+      }
+    ],
+    "page": "categories",
+    "width": 1366,
+    "minContrast": 15.23,
+    "threshold": 4.5,
+    "pass": true,
+    "sidebar": "expanded"
+  },
+  {
+    "text": "Importadoras",
+    "color": "rgb(8, 20, 33)",
+    "size": 13,
+    "weight": 600,
+    "rects": [
+      {
+        "x": 704.421875,
+        "y": 1474.40625,
+        "width": 85.71875,
+        "height": 17
+      }
+    ],
+    "page": "categories",
+    "width": 1366,
+    "minContrast": 15.23,
+    "threshold": 4.5,
+    "pass": true,
+    "sidebar": "expanded"
+  },
+  {
+    "text": "Utilidades Domésticas",
+    "color": "rgb(8, 20, 33)",
+    "size": 20,
+    "weight": 800,
+    "rects": [
+      {
+        "x": 1015,
+        "y": 1328.875,
+        "width": 96.203125,
+        "height": 26
+      },
+      {
+        "x": 1015,
+        "y": 1352.875,
+        "width": 113.203125,
+        "height": 26
+      }
+    ],
+    "page": "categories",
+    "width": 1366,
+    "minContrast": 9.55,
+    "threshold": 3,
+    "pass": true,
+    "sidebar": "expanded"
+  },
+  {
+    "text": "26",
+    "color": "rgb(8, 20, 33)",
+    "size": 13,
+    "weight": 600,
+    "rects": [
+      {
+        "x": 1052,
+        "y": 1474.40625,
+        "width": 15.765625,
+        "height": 17
+      }
+    ],
+    "page": "categories",
+    "width": 1366,
+    "minContrast": 17.37,
+    "threshold": 4.5,
+    "pass": true,
+    "sidebar": "expanded"
+  },
+  {
+    "text": "Importadoras",
+    "color": "rgb(8, 20, 33)",
+    "size": 13,
+    "weight": 600,
+    "rects": [
+      {
+        "x": 1070.953125,
+        "y": 1474.40625,
+        "width": 85.71875,
+        "height": 17
+      }
+    ],
+    "page": "categories",
+    "width": 1366,
+    "minContrast": 17.37,
+    "threshold": 4.5,
+    "pass": true,
+    "sidebar": "expanded"
+  }
+]
