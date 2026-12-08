@@ -79,7 +79,7 @@ export function MobileNavigation() {
       </nav>
       <SheetContent
         side="bottom"
-        className="rounded-t-3xl max-h-[85dvh] overflow-y-auto pb-[calc(24px+env(safe-area-inset-bottom))]"
+        className={`rounded-t-3xl max-h-[85dvh] overflow-y-auto pb-[calc(24px+env(safe-area-inset-bottom))]${pathname === "/" ? " home-official-more" : ""}`}
       >
         <SheetHeader>
           <SheetTitle>Mais do seu EmpreendaJá</SheetTitle>

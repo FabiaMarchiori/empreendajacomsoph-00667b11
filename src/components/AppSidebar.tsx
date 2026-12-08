@@ -25,6 +25,7 @@ import {
 import { SidebarAccountBlock } from "@/components/SidebarAccountBlock";
 import logoOficialCropped from "@/assets/logo-oficial-cropped.png";
 import iconeOficial from "@/assets/icone-oficial.png";
+import homeSymbol from "@/assets/home/official/symbol.webp";
 
 const mainItems = [
   { title: "Home", url: "/", icon: Home },
@@ -91,7 +92,7 @@ export function AppSidebar() {
       <SidebarHeader className={`flex items-center justify-center overflow-hidden ${collapsed ? "p-2" : "p-5"}`}>
         {collapsed ? (
           <img
-            src={iconeOficial}
+            src={location.pathname === "/" ? homeSymbol : iconeOficial}
             alt="EmpreendaJá"
             className="h-9 w-9 object-contain flex-shrink-0"
           />

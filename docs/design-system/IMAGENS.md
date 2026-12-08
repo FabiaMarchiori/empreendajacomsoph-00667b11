@@ -27,3 +27,13 @@ Nenhuma imagem é substituída nesta etapa de tipografia. Os protótipos anexado
 - Identificar também arte de menu inferior atualmente turquesa/azul se a migração global vier a abranger o shell. Fora da validação inicial.
 
 A luz champagne da base dos cards e os aros podem ser feitos em CSS; raios rasterizados e detalhes coloridos dentro de robôs/telas precisam de arte. A prioridade é substituir arquivos incompatíveis, não refazer todos os produtos. Lista deve ser confirmada visualmente por arquivo antes da futura aplicação.
+
+## Atualização — etapa 1 da Home
+
+O RAR `Imagens da nova paleta site.rar` foi recebido e conferido: 20 PNGs. A Hero, as ondas, os cinco atalhos, os nove ícones de ferramentas e o símbolo S foram otimizados em WebP para a Home. O protótipo foi arquivado como referência; a imagem adicional de carrinho é alternativa e não foi colocada em um novo elemento. O megafone rosa existente foi preservado, pois é compatível e não havia substituto específico no pacote.
+
+A marca horizontal enviada tem letras escuras em fundo transparente. Não foi recolorida, filtrada nem colocada em uma placa sem autorização: a pergunta sobre versão clara ou base champagne está pendente. A logomarca horizontal anterior é mantida temporariamente no cabeçalho mobile, sidebar expandida e rodapé. O S fornecido já é usado na sidebar recolhida, somente na Home.
+
+Os ícones 3D do menu inferior não têm novos arquivos correspondentes no RAR. Foram preservados, sem filtros, e apenas suas superfícies de navegação receberam a paleta. Há detalhes coloridos incorporados nesses PNGs legados; substituí-los fielmente exige novos arquivos oficiais, não SVG improvisado.
+
+Metadados e hashes dos PNGs de origem: `home-assets.json`. Os arquivos de outras páginas e as marcas/dados dos fornecedores não foram modificados.

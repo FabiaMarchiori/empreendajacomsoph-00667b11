@@ -1,0 +1,287 @@
+[
+  {
+    "source": "Caixa Aberta com Presente Dourado-12.png",
+    "sourceSha256": "1bf0c2cd6b6dafd9baac38ade6a5a7785e1c656e1156ec68601ee549e10465d5",
+    "originalSize": [
+      1536,
+      1024
+    ],
+    "optimized": "src/assets/home/official/suppliers.webp",
+    "size": [
+      640,
+      427
+    ],
+    "alpha": true,
+    "bytes": 37412
+  },
+  {
+    "source": "EmpreendaJá com Soph_ Negócios em Movimento.png",
+    "sourceSha256": "b7530cb740697cfe4f69219102312367988c4b440351109234f0d2422b84eea1",
+    "originalSize": [
+      1122,
+      1402
+    ],
+    "optimized": "docs/design-system/home-reference.webp",
+    "size": [
+      1122,
+      1402
+    ],
+    "alpha": false,
+    "bytes": 379050
+  },
+  {
+    "source": "Imagem do ChatGPT 8 de dez. de 2026, 11_10_35-1.png",
+    "sourceSha256": "b51da2b65bc83b26f6f9c870bcaae7d7f259f5f66ce33bbb06300d11fb96174c",
+    "originalSize": [
+      1916,
+      821
+    ],
+    "optimized": "src/assets/home/official/hero.webp",
+    "size": [
+      1916,
+      821
+    ],
+    "alpha": false,
+    "bytes": 209638
+  },
+  {
+    "source": "Imagem do ChatGPT 8 de dez. de 2026, 11_10_42-3.png",
+    "sourceSha256": "87193c84a54fd4ed15c8688b0fc72dfdc91ae756522621ba705692708ba7e825",
+    "originalSize": [
+      2172,
+      724
+    ],
+    "optimized": "src/assets/home/official/footer.webp",
+    "size": [
+      2172,
+      724
+    ],
+    "alpha": false,
+    "bytes": 42224
+  },
+  {
+    "source": "Imagem do ChatGPT 8 de dez. de 2026, 11_22_32-1.png",
+    "sourceSha256": "450b47194b8200c46d272b8d36b1c5b24f8a9066d2882f701523945294125871",
+    "originalSize": [
+      1254,
+      1254
+    ],
+    "optimized": "src/assets/home/official/boxes.webp",
+    "size": [
+      640,
+      640
+    ],
+    "alpha": true,
+    "bytes": 43176
+  },
+  {
+    "source": "Imagem do ChatGPT 8 de dez. de 2026, 11_22_38-2.png",
+    "sourceSha256": "9b3ec1edb0af13c0eb4304d07297c5ed4cc880e6667e6d18e03de90dc98c480c",
+    "originalSize": [
+      1254,
+      1254
+    ],
+    "optimized": "src/assets/home/official/checklist.webp",
+    "size": [
+      640,
+      640
+    ],
+    "alpha": true,
+    "bytes": 61412
+  },
+  {
+    "source": "Imagem do ChatGPT 8 de dez. de 2026, 11_22_39-3.png",
+    "sourceSha256": "40f8070f742c8e15d492736ff7ac796189afd0ffde7790a0324f48b79552d485",
+    "originalSize": [
+      1254,
+      1254
+    ],
+    "optimized": "src/assets/home/official/cart.webp",
+    "size": [
+      640,
+      640
+    ],
+    "alpha": true,
+    "bytes": 75964
+  },
+  {
+    "source": "Imagem do ChatGPT 8 de dez. de 2026, 11_22_40-4.png",
+    "sourceSha256": "77cf4f7302dd922b181da156f9258737706d79550a0dff3737d8a4aecc5f78ff",
+    "originalSize": [
+      1254,
+      1254
+    ],
+    "optimized": "src/assets/home/official/growth.webp",
+    "size": [
+      640,
+      640
+    ],
+    "alpha": true,
+    "bytes": 60282
+  },
+  {
+    "source": "Imagem do ChatGPT 8 de dez. de 2026, 11_22_41-5.png",
+    "sourceSha256": "862a594cf774547b19fd0f6aa81c00228fe0e86cc69fc84cabcdb3be5d298d5a",
+    "originalSize": [
+      1254,
+      1254
+    ],
+    "optimized": "src/assets/home/official/soph-shortcut.webp",
+    "size": [
+      640,
+      640
+    ],
+    "alpha": true,
+    "bytes": 75236
+  },
+  {
+    "source": "Imagem do ChatGPT 8 de dez. de 2026, 12_12_18-1.png",
+    "sourceSha256": "e5957fd3d733b8d5c6f78f880bdce1be00122aa4f5890c421702fcd0832388f4",
+    "originalSize": [
+      1254,
+      1254
+    ],
+    "optimized": "src/assets/home/official/cnpj.webp",
+    "size": [
+      640,
+      640
+    ],
+    "alpha": true,
+    "bytes": 66488
+  },
+  {
+    "source": "Imagem do ChatGPT 8 de dez. de 2026, 12_12_18-2.png",
+    "sourceSha256": "5e26156476d59a3c0b039eb608375d9543daf8050e14ee34d997e7d62ed52bf2",
+    "originalSize": [
+      1254,
+      1254
+    ],
+    "optimized": "src/assets/home/official/identity.webp",
+    "size": [
+      640,
+      640
+    ],
+    "alpha": true,
+    "bytes": 67280
+  },
+  {
+    "source": "Imagem do ChatGPT 8 de dez. de 2026, 12_12_19-3.png",
+    "sourceSha256": "9f1c593f67da9326727ebec2c715176e8ebb9b35ba08c1ebf8271ef8ea2781d5",
+    "originalSize": [
+      1254,
+      1254
+    ],
+    "optimized": "src/assets/home/official/brand.webp",
+    "size": [
+      640,
+      640
+    ],
+    "alpha": true,
+    "bytes": 52160
+  },
+  {
+    "source": "Imagem do ChatGPT 8 de dez. de 2026, 12_12_20-4.png",
+    "sourceSha256": "fc8f25fe3063c0b4d7e29d2c513c08affc34e61d5faea67ba23c5dc9b50dae51",
+    "originalSize": [
+      1254,
+      1254
+    ],
+    "optimized": "src/assets/home/official/site.webp",
+    "size": [
+      640,
+      640
+    ],
+    "alpha": true,
+    "bytes": 56992
+  },
+  {
+    "source": "Imagem do ChatGPT 8 de dez. de 2026, 12_12_21-5.png",
+    "sourceSha256": "44aa70a246618dc5c725a60326a7b66125ef81faeaf353baf2c8854cf7d14c9b",
+    "originalSize": [
+      1254,
+      1254
+    ],
+    "optimized": "src/assets/home/official/marketplaces.webp",
+    "size": [
+      640,
+      640
+    ],
+    "alpha": true,
+    "bytes": 58996
+  },
+  {
+    "source": "Imagem do ChatGPT 8 de dez. de 2026, 12_12_22-6.png",
+    "sourceSha256": "02a539135bdb3cbfc3bb121103f1453758079888a94f65d48137f43714445945",
+    "originalSize": [
+      1254,
+      1254
+    ],
+    "optimized": "src/assets/home/official/erp.webp",
+    "size": [
+      640,
+      640
+    ],
+    "alpha": true,
+    "bytes": 61998
+  },
+  {
+    "source": "Imagem do ChatGPT 8 de dez. de 2026, 12_12_23-7.png",
+    "sourceSha256": "b991367975202d6e3e6fd2f1091e41b71333f36fe8cff2af0de7724a99d6813c",
+    "originalSize": [
+      1254,
+      1254
+    ],
+    "optimized": "src/assets/home/official/pricing.webp",
+    "size": [
+      640,
+      640
+    ],
+    "alpha": true,
+    "bytes": 70424
+  },
+  {
+    "source": "Logo 3D EmpreendaJá com SOPH-1.png",
+    "sourceSha256": "932f179705c502e940a827ac536b0dde49d59f0bb1ec61ecff3880050ec90be4",
+    "originalSize": [
+      2172,
+      724
+    ],
+    "optimized": "src/assets/home/official/logo.webp",
+    "size": [
+      800,
+      267
+    ],
+    "alpha": true,
+    "bytes": 70438
+  },
+  {
+    "source": "Logotipo S Luxuoso em Fita Metálica-2.png",
+    "sourceSha256": "bed19589393410d9d6fc063bba93845677520ed2c54bd4534be0d1aa6633aa87",
+    "originalSize": [
+      1278,
+      1230
+    ],
+    "optimized": "src/assets/home/official/symbol.webp",
+    "size": [
+      640,
+      616
+    ],
+    "alpha": true,
+    "bytes": 56508
+  },
+  {
+    "source": "Mascote robô sorridente com fones rosas-10.png",
+    "sourceSha256": "9cd8910e63fae5b86ed10e32c55f2c76abfa9cd3cf0229aa77ff207650d049ff",
+    "originalSize": [
+      1254,
+      1254
+    ],
+    "optimized": "src/assets/home/official/soph.webp",
+    "size": [
+      640,
+      640
+    ],
+    "alpha": true,
+    "bytes": 87504
+  }
+]

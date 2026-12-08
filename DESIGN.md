@@ -48,7 +48,7 @@ components:
 
 **Direção: premium comercial, acetinado e acolhedor.** A identidade foi definida pela usuária; não há escolha de nova paleta ou fonte nesta documentação. Categorias é a referência principal de equilíbrio cromático; Home é a referência de composição complementar. A estrutura funcional e os ajustes mobile seguem o PR 38.
 
-**Estado de implementação:** os tokens são normativos para a identidade aprovada, não uma alegação de que a interface atual já os utiliza. Nesta branch somente DM Sans é aplicada às páginas de validação. Cores, medidas, imagens e efeitos antigos continuam no aplicativo. A aplicação global depende de nova aprovação.
+**Estado de implementação:** os tokens são normativos para a identidade aprovada, não uma alegação de que a interface atual já os utiliza. Nesta branch a Home recebeu a identidade oficial na etapa 1, com artes fornecidas e estilos restritos à rota inicial. A logomarca horizontal permanece pendente de uma versão legível para fundo escuro ou da escolha de base champagne. Categorias e listagens continuam apenas com a validação DM Sans; as demais páginas não receberam a nova paleta. A aplicação global depende de nova aprovação.
 
 Os valores exatos aprovados estão no frontmatter. Valores adicionais de neutros, escala, sombras e iluminação são especificações técnicas derivadas para reprodução dos protótipos, sujeitas à validação visual na futura aplicação. A fonte oficial é uma única família; outras combinações sugeridas por ferramentas não têm autoridade sobre este arquivo.
 

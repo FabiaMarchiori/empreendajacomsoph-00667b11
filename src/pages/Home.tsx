@@ -10,6 +10,7 @@ import { useErpAccess } from "@/hooks/useErpAccess";
 import { homeApprovedAssets as homeAssets } from "@/components/home/approved-assets";
 import "@/components/home/home-premium.css";
 import "@/components/home/home-approved.css";
+import "@/components/home/home-official.css";
 
 const categories = [
   { title: "Fornecedores", to: "/fornecedores" },
@@ -24,7 +25,7 @@ const homeCards = [
     title: "Central de Fornecedores",
     description: "Encontre fornecedores e oportunidades para o seu negócio.",
     to: "/fornecedores",
-    color: "#00B8B2",
+    color: "#26384E",
     section: "home-fornecedores",
     access: "hub",
   },
@@ -32,7 +33,7 @@ const homeCards = [
     title: "Abrir CNPJ / MEI",
     description: "Dê o primeiro passo para formalizar seu negócio.",
     to: "/estrutura/abrir-mei",
-    color: "#0057F5",
+    color: "#ED527F",
     section: "home-estrutura",
     access: "ecosystem",
   },
@@ -40,21 +41,21 @@ const homeCards = [
     title: "Criar Logotipo e Identidade Visual",
     description: "Construa uma marca com a sua personalidade.",
     to: "/estrutura/logo-marca",
-    color: "#8800E8",
+    color: "#D4A57E",
     access: "ecosystem",
   },
   {
     title: "Registrar sua Marca",
     description: "Conheça os passos para proteger sua marca.",
     to: "/estrutura/registrar-marca",
-    color: "#E600A9",
+    color: "#ED527F",
     access: "ecosystem",
   },
   {
     title: "Criar Domínio e Site",
     description: "Prepare o endereço digital do seu negócio.",
     to: "/vendas/dominio-site",
-    color: "#087BFF",
+    color: "#26384E",
     section: "home-vendas",
     access: "ecosystem",
   },
@@ -62,14 +63,14 @@ const homeCards = [
     title: "Como Vender em Marketplaces",
     description: "Explore os canais para levar seus produtos mais longe.",
     to: "/vendas/marketplaces",
-    color: "#FF3854",
+    color: "#ED527F",
     access: "ecosystem",
   },
   {
     title: "Soph Gestão 2.0",
     description: "Organize sua operação, estoque e financeiro.",
     to: "/gestao/soph-gestao",
-    color: "#00C83C",
+    color: "#26384E",
     section: "home-gestao",
     access: "erp",
   },
@@ -77,14 +78,14 @@ const homeCards = [
     title: "Sistema de Precificação",
     description: "Calcule preços para proteger a sua margem.",
     to: "/gestao/precificacao",
-    color: "#00BFC5",
+    color: "#D4A57E",
     access: "ecosystem",
   },
   {
     title: "Conversar com a Soph IA",
     description: "Conte com a sua sócia digital para dar o próximo passo.",
     to: "/soph",
-    color: "#00C9CC",
+    color: "#26384E",
     section: "home-soph",
     access: "ecosystem",
   },
@@ -97,7 +98,7 @@ export default function HomePage() {
   const firstName = getFirstName(profile?.first_name);
 
   return (
-    <div className="home-premium home-premium--approved">
+    <div className="home-premium home-premium--approved home-official">
       <section className="premium-hero" aria-labelledby="home-title">
         <picture>
           <source
