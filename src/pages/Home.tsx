@@ -140,6 +140,9 @@ export default function HomePage() {
           <p className="premium-hero-mobile">
             Encontre fornecedores, ferramentas e oportunidades para transformar suas ideias em negócios reais.
           </p>
+          <p className="premium-hero-mobile-compact">
+            Encontre fornecedores e ferramentas para crescer.
+          </p>
         </div>
       </section>
 
