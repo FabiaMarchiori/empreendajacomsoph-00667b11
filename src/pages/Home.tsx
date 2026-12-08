@@ -126,12 +126,10 @@ export default function HomePage() {
                 </>
               ) : (
                 "Olá!"
-              )}{" "}
-              <span className="premium-hero-wave">👋</span>
+              )}
             </span>
             <span className="premium-hero-mobile">
-              {firstName ? <>Olá, <strong>{firstName}!</strong></> : "Olá!"}{" "}
-              <span className="premium-hero-wave">👋</span>
+              {firstName ? <>Olá, <strong>{firstName}!</strong></> : "Olá!"}
             </span>
           </h1>
           <p className="premium-hero-desktop">
