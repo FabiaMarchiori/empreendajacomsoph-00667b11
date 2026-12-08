@@ -1,3 +1,4 @@
+import { isOfficialSupplierRoute } from "@/components/suppliers/official-identity";
 import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import {
@@ -10,6 +11,10 @@ import {
 import { QuickActions } from "@/components/home/QuickActions";
 import { homeAssets } from "@/components/home/assets";
 import "@/components/home/home-premium.css";
+import { Home, Package, TrendingUp, BarChart3, Ellipsis } from "lucide-react";
+
+// Same line icons as the existing sidebar; Home-only identity variant.
+const homeNavigationIcons = [Home, Package, TrendingUp, BarChart3];
 
 const items = [
   { title: "Início", to: "/", icon: homeAssets.navigation[0] },
@@ -30,6 +35,7 @@ const moreItems = [
 export function MobileNavigation() {
   const [open, setOpen] = useState(false);
   const { pathname } = useLocation();
+  const supplierIdentity = isOfficialSupplierRoute(pathname);
   const active = (to: string) =>
     to === "/"
       ? pathname === "/"
@@ -44,22 +50,24 @@ export function MobileNavigation() {
         className="premium-mobile-nav"
         aria-label="Navegação principal mobile"
       >
-        {items.map((item) => (
+        {items.map((item, index) => {
+          const HomeIcon = homeNavigationIcons[index];
+          return (
           <Link
             key={item.to}
             to={item.to}
             aria-current={!open && active(item.to) ? "page" : undefined}
           >
-            <img
+            {(pathname === "/" || supplierIdentity) ? <HomeIcon size={26} aria-hidden="true" /> : <img
               loading="lazy"
               src={item.icon}
               alt=""
               width="1254"
               height="1254"
-            />
+            />}
             <span>{item.title}</span>
           </Link>
-        ))}
+        ); })}
         <button
           type="button"
           onClick={() => setOpen(true)}
@@ -67,19 +75,19 @@ export function MobileNavigation() {
           aria-haspopup="dialog"
           data-active={moreActive}
         >
-          <img
+          {(pathname === "/" || supplierIdentity) ? <Ellipsis size={26} aria-hidden="true" /> : <img
             loading="lazy"
             src={homeAssets.navigation[3]}
             alt=""
             width="1254"
             height="1254"
-          />
+          />}
           <span>Mais</span>
         </button>
       </nav>
       <SheetContent
         side="bottom"
-        className="rounded-t-3xl max-h-[85dvh] overflow-y-auto pb-[calc(24px+env(safe-area-inset-bottom))]"
+        className={`rounded-t-3xl max-h-[85dvh] overflow-y-auto pb-[calc(24px+env(safe-area-inset-bottom))]${pathname === "/" ? " home-official-more" : supplierIdentity ? " supplier-official-more" : ""}`}
       >
         <SheetHeader>
           <SheetTitle>Mais do seu EmpreendaJá</SheetTitle>

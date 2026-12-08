@@ -1,7 +1,6 @@
 import { SupplierNewsBanner as SupplierNews } from "@/components/importadoras/SupplierNewsBanner";
 import { ArrowRight, Lock } from "lucide-react";
 import { Link } from "react-router-dom";
-import type { CSSProperties } from "react";
 import { useProfile } from "@/hooks/useProfile";
 import { QuickActions } from "@/components/home/QuickActions";
 import { getFirstName } from "@/components/home/firstName";
@@ -10,6 +9,7 @@ import { useErpAccess } from "@/hooks/useErpAccess";
 import { homeApprovedAssets as homeAssets } from "@/components/home/approved-assets";
 import "@/components/home/home-premium.css";
 import "@/components/home/home-approved.css";
+import "@/components/home/home-official.css";
 
 const categories = [
   { title: "Fornecedores", to: "/fornecedores" },
@@ -24,7 +24,8 @@ const homeCards = [
     title: "Central de Fornecedores",
     description: "Encontre fornecedores e oportunidades para o seu negócio.",
     to: "/fornecedores",
-    color: "#00B8B2",
+    toolId: "suppliers",
+    tone: "navy",
     section: "home-fornecedores",
     access: "hub",
   },
@@ -32,7 +33,8 @@ const homeCards = [
     title: "Abrir CNPJ / MEI",
     description: "Dê o primeiro passo para formalizar seu negócio.",
     to: "/estrutura/abrir-mei",
-    color: "#0057F5",
+    toolId: "cnpj-mei",
+    tone: "raspberry",
     section: "home-estrutura",
     access: "ecosystem",
   },
@@ -40,21 +42,26 @@ const homeCards = [
     title: "Criar Logotipo e Identidade Visual",
     description: "Construa uma marca com a sua personalidade.",
     to: "/estrutura/logo-marca",
-    color: "#8800E8",
+    toolId: "visual-identity",
+    tone: "champagne",
     access: "ecosystem",
   },
   {
     title: "Registrar sua Marca",
     description: "Conheça os passos para proteger sua marca.",
     to: "/estrutura/registrar-marca",
-    color: "#E600A9",
+    toolId: "brand-registration",
+    mobileTone: "navy",
+    tone: "blackberry",
     access: "ecosystem",
   },
   {
     title: "Criar Domínio e Site",
     description: "Prepare o endereço digital do seu negócio.",
     to: "/vendas/dominio-site",
-    color: "#087BFF",
+    toolId: "domain-site",
+    mobileTone: "raspberry",
+    tone: "navy",
     section: "home-vendas",
     access: "ecosystem",
   },
@@ -62,14 +69,17 @@ const homeCards = [
     title: "Como Vender em Marketplaces",
     description: "Explore os canais para levar seus produtos mais longe.",
     to: "/vendas/marketplaces",
-    color: "#FF3854",
+    toolId: "marketplaces",
+    mobileTone: "champagne",
+    tone: "raspberry",
     access: "ecosystem",
   },
   {
     title: "Soph Gestão 2.0",
     description: "Organize sua operação, estoque e financeiro.",
     to: "/gestao/soph-gestao",
-    color: "#00C83C",
+    toolId: "soph-gestao",
+    tone: "navy",
     section: "home-gestao",
     access: "erp",
   },
@@ -77,14 +87,17 @@ const homeCards = [
     title: "Sistema de Precificação",
     description: "Calcule preços para proteger a sua margem.",
     to: "/gestao/precificacao",
-    color: "#00BFC5",
+    toolId: "pricing",
+    mobileTone: "blackberry",
+    tone: "champagne",
     access: "ecosystem",
   },
   {
     title: "Conversar com a Soph IA",
     description: "Conte com a sua sócia digital para dar o próximo passo.",
     to: "/soph",
-    color: "#00C9CC",
+    toolId: "soph-ia",
+    tone: "navy",
     section: "home-soph",
     access: "ecosystem",
   },
@@ -97,7 +110,16 @@ export default function HomePage() {
   const firstName = getFirstName(profile?.first_name);
 
   return (
-    <div className="home-premium home-premium--approved">
+    <div className="home-premium home-premium--approved home-official">
+      <svg width="0" height="0" aria-hidden="true" focusable="false" className="home-accent-definitions">
+        <defs>
+          <linearGradient id="home-satin-icon-gradient" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="24" y2="24">
+            <stop offset="0%" stopColor="#ED527F" />
+            <stop offset="52%" stopColor="#D4A57E" />
+            <stop offset="100%" stopColor="#FAF7F3" />
+          </linearGradient>
+        </defs>
+      </svg>
       <section className="premium-hero" aria-labelledby="home-title">
         <picture>
           <source
@@ -126,12 +148,10 @@ export default function HomePage() {
                 </>
               ) : (
                 "Olá!"
-              )}{" "}
-              <span className="premium-hero-wave">👋</span>
+              )}
             </span>
             <span className="premium-hero-mobile">
-              {firstName ? <>Olá, <strong>{firstName}!</strong></> : "Olá!"}{" "}
-              <span className="premium-hero-wave">👋</span>
+              {firstName ? <>Olá, <strong>{firstName}!</strong></> : "Olá!"}
             </span>
           </h1>
           <p className="premium-hero-desktop">
@@ -139,6 +159,9 @@ export default function HomePage() {
           </p>
           <p className="premium-hero-mobile">
             Encontre fornecedores, ferramentas e oportunidades para transformar suas ideias em negócios reais.
+          </p>
+          <p className="premium-hero-mobile-compact">
+            Encontre fornecedores e ferramentas para crescer.
           </p>
         </div>
       </section>
@@ -183,18 +206,20 @@ export default function HomePage() {
           return (
             <Link
               to={card.to}
-              key={card.title}
+              key={card.toolId}
               id={card.section}
               className="premium-tool-card"
-              style={{ "--card-color": card.color } as CSSProperties}
+              data-tool={card.toolId}
+              data-tool-tone={card.tone}
+              data-mobile-tool-tone={card.mobileTone ?? card.tone}
               aria-describedby={status ? `home-access-${index}` : undefined}
             >
-              <img
+              <span className="premium-tool-art" aria-hidden="true"><img
                 className="premium-tool-icon"
                 src={homeAssets.cards[index]}
                 alt=""
                 loading="lazy"
-              />
+              /></span>
               <div className="premium-tool-copy">
                 <h2>{card.title}</h2>
                 <p>{card.description}</p>

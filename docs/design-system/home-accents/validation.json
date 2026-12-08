@@ -1,0 +1,249 @@
+[
+  {
+    "device": "desktop",
+    "width": 1366,
+    "height": 768,
+    "highlights": [
+      {
+        "color": "rgba(0, 0, 0, 0)",
+        "background": "linear-gradient(110deg, rgb(237, 82, 127) 0%, rgb(212, 165, 126) 52%, rgb(250, 247, 243) 100%)",
+        "stroke": "none",
+        "borderColor": "rgb(28, 46, 64)"
+      },
+      {
+        "color": "rgba(0, 0, 0, 0)",
+        "background": "linear-gradient(110deg, rgb(237, 82, 127) 0%, rgb(212, 165, 126) 52%, rgb(250, 247, 243) 100%)",
+        "stroke": "none",
+        "borderColor": "rgb(28, 46, 64)"
+      },
+      {
+        "color": "rgba(0, 0, 0, 0)",
+        "background": "linear-gradient(110deg, rgb(237, 82, 127) 0%, rgb(212, 165, 126) 52%, rgb(250, 247, 243) 100%)",
+        "stroke": "none",
+        "borderColor": "rgb(28, 46, 64)"
+      }
+    ],
+    "active": [
+      {
+        "color": "rgb(8, 20, 33)",
+        "background": "linear-gradient(110deg, rgb(237, 82, 127) 0%, rgb(212, 165, 126) 52%, rgb(250, 247, 243) 100%)",
+        "stroke": "none",
+        "borderColor": "rgb(232, 137, 155)"
+      },
+      {
+        "color": "rgb(8, 20, 33)",
+        "background": "linear-gradient(110deg, rgb(237, 82, 127) 0%, rgb(212, 165, 126) 52%, rgb(250, 247, 243) 100%)",
+        "stroke": "none",
+        "borderColor": "rgb(232, 137, 155)"
+      }
+    ],
+    "inactiveIcons": [
+      {
+        "color": "rgb(250, 247, 243)",
+        "background": "none",
+        "stroke": "rgb(250, 247, 243)",
+        "borderColor": "rgb(28, 46, 64)"
+      },
+      {
+        "color": "rgb(250, 247, 243)",
+        "background": "none",
+        "stroke": "rgb(250, 247, 243)",
+        "borderColor": "rgb(28, 46, 64)"
+      },
+      {
+        "color": "rgb(250, 247, 243)",
+        "background": "none",
+        "stroke": "rgb(250, 247, 243)",
+        "borderColor": "rgb(28, 46, 64)"
+      }
+    ],
+    "quick": [
+      {
+        "style": {
+          "color": "rgb(250, 247, 243)",
+          "background": "linear-gradient(rgb(38, 56, 78), rgb(8, 20, 33) 85%), linear-gradient(110deg, rgb(237, 82, 127) 0%, rgb(212, 165, 126) 52%, rgb(250, 247, 243) 100%)",
+          "stroke": "none",
+          "borderColor": "rgba(0, 0, 0, 0)"
+        },
+        "icon": {
+          "color": "rgb(212, 165, 126)",
+          "background": "none",
+          "stroke": "url(\"#home-satin-icon-gradient\")",
+          "borderColor": "rgb(28, 46, 64)"
+        },
+        "label": "Último acesso"
+      },
+      {
+        "style": {
+          "color": "rgb(250, 247, 243)",
+          "background": "linear-gradient(rgb(38, 56, 78), rgb(8, 20, 33) 85%), linear-gradient(110deg, rgb(237, 82, 127) 0%, rgb(212, 165, 126) 52%, rgb(250, 247, 243) 100%)",
+          "stroke": "none",
+          "borderColor": "rgba(0, 0, 0, 0)"
+        },
+        "icon": {
+          "color": "rgb(212, 165, 126)",
+          "background": "none",
+          "stroke": "url(\"#home-satin-icon-gradient\")",
+          "borderColor": "rgb(28, 46, 64)"
+        },
+        "label": "Favoritos"
+      },
+      {
+        "style": {
+          "color": "rgb(250, 247, 243)",
+          "background": "linear-gradient(rgb(38, 56, 78), rgb(8, 20, 33) 85%), linear-gradient(110deg, rgb(237, 82, 127) 0%, rgb(212, 165, 126) 52%, rgb(250, 247, 243) 100%)",
+          "stroke": "none",
+          "borderColor": "rgba(0, 0, 0, 0)"
+        },
+        "icon": {
+          "color": "rgb(212, 165, 126)",
+          "background": "none",
+          "stroke": "url(\"#home-satin-icon-gradient\")",
+          "borderColor": "rgb(28, 46, 64)"
+        },
+        "label": "Histórico"
+      },
+      {
+        "style": {
+          "color": "rgb(250, 247, 243)",
+          "background": "linear-gradient(rgb(38, 56, 78), rgb(8, 20, 33) 85%), linear-gradient(110deg, rgb(237, 82, 127) 0%, rgb(212, 165, 126) 52%, rgb(250, 247, 243) 100%)",
+          "stroke": "none",
+          "borderColor": "rgba(0, 0, 0, 0)"
+        },
+        "icon": {
+          "color": "rgb(212, 165, 126)",
+          "background": "none",
+          "stroke": "url(\"#home-satin-icon-gradient\")",
+          "borderColor": "rgb(28, 46, 64)"
+        },
+        "label": "Suporte"
+      }
+    ],
+    "logos": [
+      "http://localhost:4173/src/assets/icone-oficial.png",
+      "http://localhost:4173/src/assets/logo-oficial-cropped.png",
+      "http://localhost:4173/src/assets/logo-oficial-cropped.png"
+    ],
+    "gradient": true
+  },
+  {
+    "device": "mobile",
+    "width": 402,
+    "height": 874,
+    "highlights": [
+      {
+        "color": "rgba(0, 0, 0, 0)",
+        "background": "linear-gradient(110deg, rgb(237, 82, 127) 0%, rgb(212, 165, 126) 52%, rgb(250, 247, 243) 100%)",
+        "stroke": "none",
+        "borderColor": "rgb(28, 46, 64)"
+      },
+      {
+        "color": "rgba(0, 0, 0, 0)",
+        "background": "linear-gradient(110deg, rgb(237, 82, 127) 0%, rgb(212, 165, 126) 52%, rgb(250, 247, 243) 100%)",
+        "stroke": "none",
+        "borderColor": "rgb(28, 46, 64)"
+      },
+      {
+        "color": "rgba(0, 0, 0, 0)",
+        "background": "linear-gradient(110deg, rgb(237, 82, 127) 0%, rgb(212, 165, 126) 52%, rgb(250, 247, 243) 100%)",
+        "stroke": "none",
+        "borderColor": "rgb(28, 46, 64)"
+      }
+    ],
+    "active": [
+      {
+        "color": "rgb(8, 20, 33)",
+        "background": "linear-gradient(110deg, rgb(237, 82, 127) 0%, rgb(212, 165, 126) 52%, rgb(250, 247, 243) 100%)",
+        "stroke": "none",
+        "borderColor": "rgb(232, 137, 155)"
+      }
+    ],
+    "inactiveIcons": [
+      {
+        "color": "rgb(250, 247, 243)",
+        "background": "none",
+        "stroke": "rgb(250, 247, 243)",
+        "borderColor": "rgb(28, 46, 64)"
+      },
+      {
+        "color": "rgb(250, 247, 243)",
+        "background": "none",
+        "stroke": "rgb(250, 247, 243)",
+        "borderColor": "rgb(28, 46, 64)"
+      },
+      {
+        "color": "rgb(250, 247, 243)",
+        "background": "none",
+        "stroke": "rgb(250, 247, 243)",
+        "borderColor": "rgb(28, 46, 64)"
+      }
+    ],
+    "quick": [
+      {
+        "style": {
+          "color": "rgb(250, 247, 243)",
+          "background": "linear-gradient(rgb(38, 56, 78), rgb(8, 20, 33) 85%), linear-gradient(110deg, rgb(237, 82, 127) 0%, rgb(212, 165, 126) 52%, rgb(250, 247, 243) 100%)",
+          "stroke": "none",
+          "borderColor": "rgba(0, 0, 0, 0)"
+        },
+        "icon": {
+          "color": "rgb(212, 165, 126)",
+          "background": "none",
+          "stroke": "url(\"#home-satin-icon-gradient\")",
+          "borderColor": "rgb(28, 46, 64)"
+        },
+        "label": "Último acesso"
+      },
+      {
+        "style": {
+          "color": "rgb(250, 247, 243)",
+          "background": "linear-gradient(rgb(38, 56, 78), rgb(8, 20, 33) 85%), linear-gradient(110deg, rgb(237, 82, 127) 0%, rgb(212, 165, 126) 52%, rgb(250, 247, 243) 100%)",
+          "stroke": "none",
+          "borderColor": "rgba(0, 0, 0, 0)"
+        },
+        "icon": {
+          "color": "rgb(212, 165, 126)",
+          "background": "none",
+          "stroke": "url(\"#home-satin-icon-gradient\")",
+          "borderColor": "rgb(28, 46, 64)"
+        },
+        "label": "Favoritos"
+      },
+      {
+        "style": {
+          "color": "rgb(250, 247, 243)",
+          "background": "linear-gradient(rgb(38, 56, 78), rgb(8, 20, 33) 85%), linear-gradient(110deg, rgb(237, 82, 127) 0%, rgb(212, 165, 126) 52%, rgb(250, 247, 243) 100%)",
+          "stroke": "none",
+          "borderColor": "rgba(0, 0, 0, 0)"
+        },
+        "icon": {
+          "color": "rgb(212, 165, 126)",
+          "background": "none",
+          "stroke": "url(\"#home-satin-icon-gradient\")",
+          "borderColor": "rgb(28, 46, 64)"
+        },
+        "label": "Histórico"
+      },
+      {
+        "style": {
+          "color": "rgb(250, 247, 243)",
+          "background": "linear-gradient(rgb(38, 56, 78), rgb(8, 20, 33) 85%), linear-gradient(110deg, rgb(237, 82, 127) 0%, rgb(212, 165, 126) 52%, rgb(250, 247, 243) 100%)",
+          "stroke": "none",
+          "borderColor": "rgba(0, 0, 0, 0)"
+        },
+        "icon": {
+          "color": "rgb(212, 165, 126)",
+          "background": "none",
+          "stroke": "url(\"#home-satin-icon-gradient\")",
+          "borderColor": "rgb(28, 46, 64)"
+        },
+        "label": "Suporte"
+      }
+    ],
+    "logos": [
+      "http://localhost:4173/src/assets/logo-oficial-cropped.png",
+      "http://localhost:4173/src/assets/logo-oficial-cropped.png"
+    ],
+    "gradient": true
+  }
+]

@@ -111,7 +111,8 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
 }
-.premium-tool-card {
+.home-premium:not(.home-official) .premium-tool-card {
+  /* Legacy paint is inactive on the official Home. */
   position: relative;
   display: grid;
   grid-template-columns: 84px minmax(0, 1fr);
@@ -138,9 +139,29 @@
     transform 0.18s,
     filter 0.18s;
 }
-.premium-tool-card:hover {
+.premium-tool-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: 84px minmax(0, 1fr);
+  column-gap: 8px;
+  align-items: center;
+  min-width: 0;
+  min-height: 146px;
+  padding: 7px 10px 40px;
+  isolation: isolate;
+  scroll-margin-top: 82px;
+  border-radius: 22px;
+  transition:
+    transform 0.18s,
+    filter 0.18s;
+}
+.home-premium:not(.home-official) .premium-tool-card:hover {
+  /* Legacy paint is inactive on the official Home. */
   transform: translateY(-3px);
   filter: brightness(1.06);
+}
+.premium-tool-card:hover {
+  transform: translateY(-3px);
 }
 .premium-tool-icon {
   width: 100%;
@@ -152,7 +173,8 @@
   position: relative;
   z-index: 1;
 }
-.premium-tool-copy h2 {
+.home-premium:not(.home-official) .premium-tool-copy h2 {
+  /* Legacy paint is inactive on the official Home. */
   font-size: clamp(14px, 1.7cqw, 19px);
   font-weight: 800;
   line-height: 1.18;
@@ -160,10 +182,18 @@
   text-wrap: balance;
   text-shadow: 0 1px 3px #00132580;
 }
+.premium-tool-copy h2 {
+  font-size: clamp(14px, 1.7cqw, 19px);
+  font-weight: 800;
+  line-height: 1.18;
+  letter-spacing: -0.4px;
+  text-wrap: balance;
+}
 .premium-tool-copy p {
   display: none;
 }
-.premium-card-arrow {
+.home-premium:not(.home-official) .premium-card-arrow {
+  /* Legacy paint is inactive on the official Home. */
   position: absolute;
   right: 12px;
   bottom: 12px;
@@ -176,6 +206,16 @@
   box-shadow:
     inset 0 1px 2px #fff7,
     0 3px 5px #001b4040;
+}
+.premium-card-arrow {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
 }
 .premium-access {
   position: absolute;
@@ -308,13 +348,20 @@
     font-size: clamp(14px, 1.7cqw, 19px);
     text-wrap: initial;
   }
-  .premium-tool-copy p {
+  .home-premium:not(.home-official) .premium-tool-copy p {
+    /* Legacy paint is inactive on the official Home. */
     display: block;
     margin-top: 3px;
     font-size: clamp(11px, 1.2cqw, 12px);
     line-height: 1.4;
     color: #fff;
     text-shadow: 0 1px 3px #00132590;
+  }
+  .premium-tool-copy p {
+    display: block;
+    margin-top: 3px;
+    font-size: clamp(11px, 1.2cqw, 12px);
+    line-height: 1.4;
   }
   .premium-categories {
     margin: 26px 0 32px;

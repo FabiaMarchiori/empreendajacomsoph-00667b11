@@ -1,0 +1,774 @@
+[
+  {
+    "device": "desktop-closed",
+    "state": "collapsed",
+    "width": 1366,
+    "documentWidth": 1366,
+    "columns": "410.656px 410.672px 410.656px",
+    "hero": {
+      "x": 56,
+      "y": 56,
+      "width": 1310,
+      "height": 390,
+      "top": 56,
+      "right": 1366,
+      "bottom": 446,
+      "left": 56
+    },
+    "cards": [
+      {
+        "name": "Central de Fornecedores",
+        "card": {
+          "x": 80,
+          "y": 939.921875,
+          "width": 410.65625,
+          "height": 156,
+          "top": 939.921875,
+          "right": 490.65625,
+          "bottom": 1095.921875,
+          "left": 80
+        },
+        "img": {
+          "x": 78,
+          "y": 935.921875,
+          "width": 185.96875,
+          "height": 164,
+          "top": 935.921875,
+          "right": 263.96875,
+          "bottom": 1099.921875,
+          "left": 78
+        },
+        "src": "http://localhost:4173/src/assets/home/official/framed/suppliers.webp",
+        "naturalWidth": 720,
+        "naturalHeight": 597
+      },
+      {
+        "name": "Abrir CNPJ / MEI",
+        "card": {
+          "x": 505.65625,
+          "y": 939.921875,
+          "width": 410.671875,
+          "height": 156,
+          "top": 939.921875,
+          "right": 916.328125,
+          "bottom": 1095.921875,
+          "left": 505.65625
+        },
+        "img": {
+          "x": 503.6484375,
+          "y": 935.921875,
+          "width": 185.984375,
+          "height": 164,
+          "top": 935.921875,
+          "right": 689.6328125,
+          "bottom": 1099.921875,
+          "left": 503.6484375
+        },
+        "src": "http://localhost:4173/src/assets/home/official/framed/cnpj.webp",
+        "naturalWidth": 703,
+        "naturalHeight": 720
+      },
+      {
+        "name": "Criar Logotipo e Identidade Visual",
+        "card": {
+          "x": 931.328125,
+          "y": 939.921875,
+          "width": 410.65625,
+          "height": 156,
+          "top": 939.921875,
+          "right": 1341.984375,
+          "bottom": 1095.921875,
+          "left": 931.328125
+        },
+        "img": {
+          "x": 929.328125,
+          "y": 935.921875,
+          "width": 185.96875,
+          "height": 164,
+          "top": 935.921875,
+          "right": 1115.296875,
+          "bottom": 1099.921875,
+          "left": 929.328125
+        },
+        "src": "http://localhost:4173/src/assets/home/official/framed/identity.webp",
+        "naturalWidth": 720,
+        "naturalHeight": 593
+      },
+      {
+        "name": "Registrar sua Marca",
+        "card": {
+          "x": 80,
+          "y": 1110.921875,
+          "width": 410.65625,
+          "height": 156,
+          "top": 1110.921875,
+          "right": 490.65625,
+          "bottom": 1266.921875,
+          "left": 80
+        },
+        "img": {
+          "x": 78,
+          "y": 1106.921875,
+          "width": 185.96875,
+          "height": 164,
+          "top": 1106.921875,
+          "right": 263.96875,
+          "bottom": 1270.921875,
+          "left": 78
+        },
+        "src": "http://localhost:4173/src/assets/home/official/framed/brand.webp",
+        "naturalWidth": 626,
+        "naturalHeight": 720
+      },
+      {
+        "name": "Criar Domínio e Site",
+        "card": {
+          "x": 505.65625,
+          "y": 1110.921875,
+          "width": 410.671875,
+          "height": 156,
+          "top": 1110.921875,
+          "right": 916.328125,
+          "bottom": 1266.921875,
+          "left": 505.65625
+        },
+        "img": {
+          "x": 503.6484375,
+          "y": 1106.921875,
+          "width": 185.984375,
+          "height": 164,
+          "top": 1106.921875,
+          "right": 689.6328125,
+          "bottom": 1270.921875,
+          "left": 503.6484375
+        },
+        "src": "http://localhost:4173/src/assets/home/official/framed/site.webp",
+        "naturalWidth": 720,
+        "naturalHeight": 568
+      },
+      {
+        "name": "Como Vender em Marketplaces",
+        "card": {
+          "x": 931.328125,
+          "y": 1110.921875,
+          "width": 410.65625,
+          "height": 156,
+          "top": 1110.921875,
+          "right": 1341.984375,
+          "bottom": 1266.921875,
+          "left": 931.328125
+        },
+        "img": {
+          "x": 929.328125,
+          "y": 1106.921875,
+          "width": 185.96875,
+          "height": 164,
+          "top": 1106.921875,
+          "right": 1115.296875,
+          "bottom": 1270.921875,
+          "left": 929.328125
+        },
+        "src": "http://localhost:4173/src/assets/home/official/framed/marketplaces.webp",
+        "naturalWidth": 720,
+        "naturalHeight": 641
+      },
+      {
+        "name": "Soph Gestão 2.0",
+        "card": {
+          "x": 80,
+          "y": 1281.921875,
+          "width": 410.65625,
+          "height": 156,
+          "top": 1281.921875,
+          "right": 490.65625,
+          "bottom": 1437.921875,
+          "left": 80
+        },
+        "img": {
+          "x": 78,
+          "y": 1277.921875,
+          "width": 185.96875,
+          "height": 164,
+          "top": 1277.921875,
+          "right": 263.96875,
+          "bottom": 1441.921875,
+          "left": 78
+        },
+        "src": "http://localhost:4173/src/assets/home/official/framed/erp.webp",
+        "naturalWidth": 720,
+        "naturalHeight": 588
+      },
+      {
+        "name": "Sistema de Precificação",
+        "card": {
+          "x": 505.65625,
+          "y": 1281.921875,
+          "width": 410.671875,
+          "height": 156,
+          "top": 1281.921875,
+          "right": 916.328125,
+          "bottom": 1437.921875,
+          "left": 505.65625
+        },
+        "img": {
+          "x": 503.6484375,
+          "y": 1277.921875,
+          "width": 185.984375,
+          "height": 164,
+          "top": 1277.921875,
+          "right": 689.6328125,
+          "bottom": 1441.921875,
+          "left": 503.6484375
+        },
+        "src": "http://localhost:4173/src/assets/home/official/framed/pricing.webp",
+        "naturalWidth": 720,
+        "naturalHeight": 616
+      },
+      {
+        "name": "Conversar com a Soph IA",
+        "card": {
+          "x": 931.328125,
+          "y": 1281.921875,
+          "width": 410.65625,
+          "height": 156,
+          "top": 1281.921875,
+          "right": 1341.984375,
+          "bottom": 1437.921875,
+          "left": 931.328125
+        },
+        "img": {
+          "x": 929.328125,
+          "y": 1281.921875,
+          "width": 185.96875,
+          "height": 156,
+          "top": 1281.921875,
+          "right": 1115.296875,
+          "bottom": 1437.921875,
+          "left": 929.328125
+        },
+        "src": "http://localhost:4173/src/assets/home/official/framed/soph.webp",
+        "naturalWidth": 600,
+        "naturalHeight": 720
+      }
+    ],
+    "logos": [
+      "http://localhost:4173/src/assets/home/official/logo.webp",
+      "http://localhost:4173/src/assets/home/official/logo.webp"
+    ]
+  },
+  {
+    "device": "desktop-open",
+    "state": "expanded",
+    "width": 1366,
+    "documentWidth": 1366,
+    "columns": "344px 344px 344px",
+    "hero": {
+      "x": 256,
+      "y": 56,
+      "width": 1110,
+      "height": 329.21875,
+      "top": 56,
+      "right": 1366,
+      "bottom": 385.21875,
+      "left": 256
+    },
+    "cards": [
+      {
+        "name": "Central de Fornecedores",
+        "card": {
+          "x": 280,
+          "y": 845.171875,
+          "width": 344,
+          "height": 156,
+          "top": 845.171875,
+          "right": 624,
+          "bottom": 1001.171875,
+          "left": 280
+        },
+        "img": {
+          "x": 278,
+          "y": 841.171875,
+          "width": 157.3125,
+          "height": 164,
+          "top": 841.171875,
+          "right": 435.3125,
+          "bottom": 1005.171875,
+          "left": 278
+        },
+        "src": "http://localhost:4173/src/assets/home/official/framed/suppliers.webp",
+        "naturalWidth": 720,
+        "naturalHeight": 597
+      },
+      {
+        "name": "Abrir CNPJ / MEI",
+        "card": {
+          "x": 639,
+          "y": 845.171875,
+          "width": 344,
+          "height": 156,
+          "top": 845.171875,
+          "right": 983,
+          "bottom": 1001.171875,
+          "left": 639
+        },
+        "img": {
+          "x": 637,
+          "y": 841.171875,
+          "width": 157.3125,
+          "height": 164,
+          "top": 841.171875,
+          "right": 794.3125,
+          "bottom": 1005.171875,
+          "left": 637
+        },
+        "src": "http://localhost:4173/src/assets/home/official/framed/cnpj.webp",
+        "naturalWidth": 703,
+        "naturalHeight": 720
+      },
+      {
+        "name": "Criar Logotipo e Identidade Visual",
+        "card": {
+          "x": 998,
+          "y": 845.171875,
+          "width": 344,
+          "height": 156,
+          "top": 845.171875,
+          "right": 1342,
+          "bottom": 1001.171875,
+          "left": 998
+        },
+        "img": {
+          "x": 996,
+          "y": 841.171875,
+          "width": 157.3125,
+          "height": 164,
+          "top": 841.171875,
+          "right": 1153.3125,
+          "bottom": 1005.171875,
+          "left": 996
+        },
+        "src": "http://localhost:4173/src/assets/home/official/framed/identity.webp",
+        "naturalWidth": 720,
+        "naturalHeight": 593
+      },
+      {
+        "name": "Registrar sua Marca",
+        "card": {
+          "x": 280,
+          "y": 1016.171875,
+          "width": 344,
+          "height": 156,
+          "top": 1016.171875,
+          "right": 624,
+          "bottom": 1172.171875,
+          "left": 280
+        },
+        "img": {
+          "x": 278,
+          "y": 1012.171875,
+          "width": 157.3125,
+          "height": 164,
+          "top": 1012.171875,
+          "right": 435.3125,
+          "bottom": 1176.171875,
+          "left": 278
+        },
+        "src": "http://localhost:4173/src/assets/home/official/framed/brand.webp",
+        "naturalWidth": 626,
+        "naturalHeight": 720
+      },
+      {
+        "name": "Criar Domínio e Site",
+        "card": {
+          "x": 639,
+          "y": 1016.171875,
+          "width": 344,
+          "height": 156,
+          "top": 1016.171875,
+          "right": 983,
+          "bottom": 1172.171875,
+          "left": 639
+        },
+        "img": {
+          "x": 637,
+          "y": 1012.171875,
+          "width": 157.3125,
+          "height": 164,
+          "top": 1012.171875,
+          "right": 794.3125,
+          "bottom": 1176.171875,
+          "left": 637
+        },
+        "src": "http://localhost:4173/src/assets/home/official/framed/site.webp",
+        "naturalWidth": 720,
+        "naturalHeight": 568
+      },
+      {
+        "name": "Como Vender em Marketplaces",
+        "card": {
+          "x": 998,
+          "y": 1016.171875,
+          "width": 344,
+          "height": 156,
+          "top": 1016.171875,
+          "right": 1342,
+          "bottom": 1172.171875,
+          "left": 998
+        },
+        "img": {
+          "x": 996,
+          "y": 1012.171875,
+          "width": 157.3125,
+          "height": 164,
+          "top": 1012.171875,
+          "right": 1153.3125,
+          "bottom": 1176.171875,
+          "left": 996
+        },
+        "src": "http://localhost:4173/src/assets/home/official/framed/marketplaces.webp",
+        "naturalWidth": 720,
+        "naturalHeight": 641
+      },
+      {
+        "name": "Soph Gestão 2.0",
+        "card": {
+          "x": 280,
+          "y": 1187.171875,
+          "width": 344,
+          "height": 156,
+          "top": 1187.171875,
+          "right": 624,
+          "bottom": 1343.171875,
+          "left": 280
+        },
+        "img": {
+          "x": 278,
+          "y": 1183.171875,
+          "width": 157.3125,
+          "height": 164,
+          "top": 1183.171875,
+          "right": 435.3125,
+          "bottom": 1347.171875,
+          "left": 278
+        },
+        "src": "http://localhost:4173/src/assets/home/official/framed/erp.webp",
+        "naturalWidth": 720,
+        "naturalHeight": 588
+      },
+      {
+        "name": "Sistema de Precificação",
+        "card": {
+          "x": 639,
+          "y": 1187.171875,
+          "width": 344,
+          "height": 156,
+          "top": 1187.171875,
+          "right": 983,
+          "bottom": 1343.171875,
+          "left": 639
+        },
+        "img": {
+          "x": 637,
+          "y": 1183.171875,
+          "width": 157.3125,
+          "height": 164,
+          "top": 1183.171875,
+          "right": 794.3125,
+          "bottom": 1347.171875,
+          "left": 637
+        },
+        "src": "http://localhost:4173/src/assets/home/official/framed/pricing.webp",
+        "naturalWidth": 720,
+        "naturalHeight": 616
+      },
+      {
+        "name": "Conversar com a Soph IA",
+        "card": {
+          "x": 998,
+          "y": 1187.171875,
+          "width": 344,
+          "height": 156,
+          "top": 1187.171875,
+          "right": 1342,
+          "bottom": 1343.171875,
+          "left": 998
+        },
+        "img": {
+          "x": 996,
+          "y": 1187.171875,
+          "width": 157.3125,
+          "height": 156,
+          "top": 1187.171875,
+          "right": 1153.3125,
+          "bottom": 1343.171875,
+          "left": 996
+        },
+        "src": "http://localhost:4173/src/assets/home/official/framed/soph.webp",
+        "naturalWidth": 600,
+        "naturalHeight": 720
+      }
+    ],
+    "logos": [
+      "http://localhost:4173/src/assets/home/official/logo.webp",
+      "http://localhost:4173/src/assets/home/official/logo.webp",
+      "http://localhost:4173/src/assets/home/official/logo.webp"
+    ]
+  },
+  {
+    "device": "mobile-402",
+    "state": "collapsed",
+    "width": 402,
+    "documentWidth": 402,
+    "columns": "184px 184px",
+    "hero": {
+      "x": 0,
+      "y": 56,
+      "width": 402,
+      "height": 168.828125,
+      "top": 56,
+      "right": 402,
+      "bottom": 224.828125,
+      "left": 0
+    },
+    "cards": [
+      {
+        "name": "Central de Fornecedores",
+        "card": {
+          "x": 12,
+          "y": 652.03125,
+          "width": 184,
+          "height": 156.28125,
+          "top": 652.03125,
+          "right": 196,
+          "bottom": 808.3125,
+          "left": 12
+        },
+        "img": {
+          "x": 21,
+          "y": 653.03125,
+          "width": 166,
+          "height": 112,
+          "top": 653.03125,
+          "right": 187,
+          "bottom": 765.03125,
+          "left": 21
+        },
+        "src": "http://localhost:4173/src/assets/home/official/framed/suppliers.webp",
+        "naturalWidth": 720,
+        "naturalHeight": 597
+      },
+      {
+        "name": "Abrir CNPJ / MEI",
+        "card": {
+          "x": 206,
+          "y": 652.03125,
+          "width": 184,
+          "height": 156.28125,
+          "top": 652.03125,
+          "right": 390,
+          "bottom": 808.3125,
+          "left": 206
+        },
+        "img": {
+          "x": 215,
+          "y": 653.03125,
+          "width": 166,
+          "height": 112,
+          "top": 653.03125,
+          "right": 381,
+          "bottom": 765.03125,
+          "left": 215
+        },
+        "src": "http://localhost:4173/src/assets/home/official/framed/cnpj.webp",
+        "naturalWidth": 703,
+        "naturalHeight": 720
+      },
+      {
+        "name": "Criar Logotipo e Identidade Visual",
+        "card": {
+          "x": 12,
+          "y": 818.3125,
+          "width": 184,
+          "height": 156.28125,
+          "top": 818.3125,
+          "right": 196,
+          "bottom": 974.59375,
+          "left": 12
+        },
+        "img": {
+          "x": 21,
+          "y": 819.3125,
+          "width": 166,
+          "height": 112,
+          "top": 819.3125,
+          "right": 187,
+          "bottom": 931.3125,
+          "left": 21
+        },
+        "src": "http://localhost:4173/src/assets/home/official/framed/identity.webp",
+        "naturalWidth": 720,
+        "naturalHeight": 593
+      },
+      {
+        "name": "Registrar sua Marca",
+        "card": {
+          "x": 206,
+          "y": 818.3125,
+          "width": 184,
+          "height": 156.28125,
+          "top": 818.3125,
+          "right": 390,
+          "bottom": 974.59375,
+          "left": 206
+        },
+        "img": {
+          "x": 215,
+          "y": 819.3125,
+          "width": 166,
+          "height": 112,
+          "top": 819.3125,
+          "right": 381,
+          "bottom": 931.3125,
+          "left": 215
+        },
+        "src": "http://localhost:4173/src/assets/home/official/framed/brand.webp",
+        "naturalWidth": 626,
+        "naturalHeight": 720
+      },
+      {
+        "name": "Criar Domínio e Site",
+        "card": {
+          "x": 12,
+          "y": 984.59375,
+          "width": 184,
+          "height": 156.28125,
+          "top": 984.59375,
+          "right": 196,
+          "bottom": 1140.875,
+          "left": 12
+        },
+        "img": {
+          "x": 21,
+          "y": 985.59375,
+          "width": 166,
+          "height": 112,
+          "top": 985.59375,
+          "right": 187,
+          "bottom": 1097.59375,
+          "left": 21
+        },
+        "src": "http://localhost:4173/src/assets/home/official/framed/site.webp",
+        "naturalWidth": 720,
+        "naturalHeight": 568
+      },
+      {
+        "name": "Como Vender em Marketplaces",
+        "card": {
+          "x": 206,
+          "y": 984.59375,
+          "width": 184,
+          "height": 156.28125,
+          "top": 984.59375,
+          "right": 390,
+          "bottom": 1140.875,
+          "left": 206
+        },
+        "img": {
+          "x": 215,
+          "y": 985.59375,
+          "width": 166,
+          "height": 112,
+          "top": 985.59375,
+          "right": 381,
+          "bottom": 1097.59375,
+          "left": 215
+        },
+        "src": "http://localhost:4173/src/assets/home/official/framed/marketplaces.webp",
+        "naturalWidth": 720,
+        "naturalHeight": 641
+      },
+      {
+        "name": "Soph Gestão 2.0",
+        "card": {
+          "x": 12,
+          "y": 1150.875,
+          "width": 184,
+          "height": 158.140625,
+          "top": 1150.875,
+          "right": 196,
+          "bottom": 1309.015625,
+          "left": 12
+        },
+        "img": {
+          "x": 21,
+          "y": 1151.875,
+          "width": 166,
+          "height": 112,
+          "top": 1151.875,
+          "right": 187,
+          "bottom": 1263.875,
+          "left": 21
+        },
+        "src": "http://localhost:4173/src/assets/home/official/framed/erp.webp",
+        "naturalWidth": 720,
+        "naturalHeight": 588
+      },
+      {
+        "name": "Sistema de Precificação",
+        "card": {
+          "x": 206,
+          "y": 1150.875,
+          "width": 184,
+          "height": 158.140625,
+          "top": 1150.875,
+          "right": 390,
+          "bottom": 1309.015625,
+          "left": 206
+        },
+        "img": {
+          "x": 215,
+          "y": 1151.875,
+          "width": 166,
+          "height": 112,
+          "top": 1151.875,
+          "right": 381,
+          "bottom": 1263.875,
+          "left": 215
+        },
+        "src": "http://localhost:4173/src/assets/home/official/framed/pricing.webp",
+        "naturalWidth": 720,
+        "naturalHeight": 616
+      },
+      {
+        "name": "Conversar com a Soph IA",
+        "card": {
+          "x": 12,
+          "y": 1319.015625,
+          "width": 378,
+          "height": 96,
+          "top": 1319.015625,
+          "right": 390,
+          "bottom": 1415.015625,
+          "left": 12
+        },
+        "img": {
+          "x": 25,
+          "y": 1320.015625,
+          "width": 86,
+          "height": 94,
+          "top": 1320.015625,
+          "right": 111,
+          "bottom": 1414.015625,
+          "left": 25
+        },
+        "src": "http://localhost:4173/src/assets/home/official/framed/soph.webp",
+        "naturalWidth": 600,
+        "naturalHeight": 720
+      }
+    ],
+    "logos": [
+      "http://localhost:4173/src/assets/home/official/logo.webp",
+      "http://localhost:4173/src/assets/home/official/logo.webp"
+    ]
+  }
+]

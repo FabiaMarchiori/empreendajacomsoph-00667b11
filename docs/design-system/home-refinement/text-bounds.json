@@ -1,0 +1,626 @@
+[
+  {
+    "width": 768,
+    "state": "collapsed",
+    "data": [
+      {
+        "name": "Central de Fornecedores",
+        "cardHeight": 184,
+        "cardWidth": 324.5,
+        "copyTop": 30.765625,
+        "copyBottom": 58.78125,
+        "titleOverflow": 0
+      },
+      {
+        "name": "Abrir CNPJ / MEI",
+        "cardHeight": 184,
+        "cardWidth": 324.5,
+        "copyTop": 47.90625,
+        "copyBottom": 75.921875,
+        "titleOverflow": 0
+      },
+      {
+        "name": "Criar Logotipo e Identidade Visual",
+        "cardHeight": 184,
+        "cardWidth": 324.5,
+        "copyTop": 39.21875,
+        "copyBottom": 67.21875,
+        "titleOverflow": 0
+      },
+      {
+        "name": "Registrar sua Marca",
+        "cardHeight": 184,
+        "cardWidth": 324.5,
+        "copyTop": 47.90625,
+        "copyBottom": 75.921875,
+        "titleOverflow": 0
+      },
+      {
+        "name": "Criar Domínio e Site",
+        "cardHeight": 184,
+        "cardWidth": 324.5,
+        "copyTop": 47.90625,
+        "copyBottom": 75.921875,
+        "titleOverflow": 0
+      },
+      {
+        "name": "Como Vender em Marketplaces",
+        "cardHeight": 184,
+        "cardWidth": 324.5,
+        "copyTop": 39.21875,
+        "copyBottom": 67.21875,
+        "titleOverflow": 0
+      },
+      {
+        "name": "Soph Gestão 2.0",
+        "cardHeight": 184,
+        "cardWidth": 324.5,
+        "copyTop": 47.90625,
+        "copyBottom": 75.921875,
+        "titleOverflow": 0
+      },
+      {
+        "name": "Sistema de Precificação",
+        "cardHeight": 184,
+        "cardWidth": 324.5,
+        "copyTop": 39.21875,
+        "copyBottom": 67.21875,
+        "titleOverflow": 0
+      },
+      {
+        "name": "Conversar com a Soph IA",
+        "cardHeight": 184,
+        "cardWidth": 324.5,
+        "copyTop": 30.765625,
+        "copyBottom": 58.78125,
+        "titleOverflow": 0
+      }
+    ]
+  },
+  {
+    "width": 768,
+    "state": "expanded",
+    "data": [
+      {
+        "name": "Central de Fornecedores",
+        "cardHeight": 184,
+        "cardWidth": 227,
+        "copyTop": 13.921875,
+        "copyBottom": 41.921875,
+        "titleOverflow": 0
+      },
+      {
+        "name": "Abrir CNPJ / MEI",
+        "cardHeight": 184,
+        "cardWidth": 227,
+        "copyTop": 22.5,
+        "copyBottom": 50.5,
+        "titleOverflow": 0
+      },
+      {
+        "name": "Criar Logotipo e Identidade Visual",
+        "cardHeight": 184,
+        "cardWidth": 227,
+        "copyTop": 22.234375,
+        "copyBottom": 50.234375,
+        "titleOverflow": 0
+      },
+      {
+        "name": "Registrar sua Marca",
+        "cardHeight": 184,
+        "cardWidth": 227,
+        "copyTop": 22.5,
+        "copyBottom": 50.5,
+        "titleOverflow": 0
+      },
+      {
+        "name": "Criar Domínio e Site",
+        "cardHeight": 184,
+        "cardWidth": 227,
+        "copyTop": 31.078125,
+        "copyBottom": 59.078125,
+        "titleOverflow": 0
+      },
+      {
+        "name": "Como Vender em Marketplaces",
+        "cardHeight": 184,
+        "cardWidth": 227,
+        "copyTop": 13.65625,
+        "copyBottom": 41.65625,
+        "titleOverflow": 0
+      },
+      {
+        "name": "Soph Gestão 2.0",
+        "cardHeight": 184,
+        "cardWidth": 227,
+        "copyTop": 22.5,
+        "copyBottom": 50.5,
+        "titleOverflow": 0
+      },
+      {
+        "name": "Sistema de Precificação",
+        "cardHeight": 184,
+        "cardWidth": 227,
+        "copyTop": 31.078125,
+        "copyBottom": 59.078125,
+        "titleOverflow": 0
+      },
+      {
+        "name": "Conversar com a Soph IA",
+        "cardHeight": 184,
+        "cardWidth": 227,
+        "copyTop": 22.5,
+        "copyBottom": 50.5,
+        "titleOverflow": 0
+      }
+    ]
+  },
+  {
+    "width": 1024,
+    "state": "collapsed",
+    "data": [
+      {
+        "name": "Central de Fornecedores",
+        "cardHeight": 156,
+        "cardWidth": 296.65625,
+        "copyTop": 18.921875,
+        "copyBottom": 18.921875,
+        "titleOverflow": 0
+      },
+      {
+        "name": "Abrir CNPJ / MEI",
+        "cardHeight": 156,
+        "cardWidth": 296.671875,
+        "copyTop": 37.765625,
+        "copyBottom": 37.765625,
+        "titleOverflow": 0
+      },
+      {
+        "name": "Criar Logotipo e Identidade Visual",
+        "cardHeight": 156,
+        "cardWidth": 296.65625,
+        "copyTop": 27.359375,
+        "copyBottom": 27.375,
+        "titleOverflow": 0
+      },
+      {
+        "name": "Registrar sua Marca",
+        "cardHeight": 156,
+        "cardWidth": 296.65625,
+        "copyTop": 27.359375,
+        "copyBottom": 27.375,
+        "titleOverflow": 0
+      },
+      {
+        "name": "Criar Domínio e Site",
+        "cardHeight": 156,
+        "cardWidth": 296.671875,
+        "copyTop": 27.359375,
+        "copyBottom": 27.375,
+        "titleOverflow": 0
+      },
+      {
+        "name": "Como Vender em Marketplaces",
+        "cardHeight": 156,
+        "cardWidth": 296.65625,
+        "copyTop": 18.921875,
+        "copyBottom": 18.921875,
+        "titleOverflow": 0
+      },
+      {
+        "name": "Soph Gestão 2.0",
+        "cardHeight": 156,
+        "cardWidth": 296.65625,
+        "copyTop": 37.765625,
+        "copyBottom": 37.765625,
+        "titleOverflow": 0
+      },
+      {
+        "name": "Sistema de Precificação",
+        "cardHeight": 156,
+        "cardWidth": 296.671875,
+        "copyTop": 27.359375,
+        "copyBottom": 27.375,
+        "titleOverflow": 0
+      },
+      {
+        "name": "Conversar com a Soph IA",
+        "cardHeight": 156,
+        "cardWidth": 296.65625,
+        "copyTop": 18.921875,
+        "copyBottom": 18.921875,
+        "titleOverflow": 0
+      }
+    ]
+  },
+  {
+    "width": 1024,
+    "state": "expanded",
+    "data": [
+      {
+        "name": "Central de Fornecedores",
+        "cardHeight": 184,
+        "cardWidth": 230,
+        "copyTop": 13.875,
+        "copyBottom": 41.890625,
+        "titleOverflow": 0
+      },
+      {
+        "name": "Abrir CNPJ / MEI",
+        "cardHeight": 184,
+        "cardWidth": 230,
+        "copyTop": 31.015625,
+        "copyBottom": 59.03125,
+        "titleOverflow": 0
+      },
+      {
+        "name": "Criar Logotipo e Identidade Visual",
+        "cardHeight": 184,
+        "cardWidth": 230,
+        "copyTop": 22.078125,
+        "copyBottom": 50.078125,
+        "titleOverflow": 0
+      },
+      {
+        "name": "Registrar sua Marca",
+        "cardHeight": 184,
+        "cardWidth": 230,
+        "copyTop": 22.328125,
+        "copyBottom": 50.328125,
+        "titleOverflow": 0
+      },
+      {
+        "name": "Criar Domínio e Site",
+        "cardHeight": 184,
+        "cardWidth": 230,
+        "copyTop": 30.765625,
+        "copyBottom": 58.78125,
+        "titleOverflow": 0
+      },
+      {
+        "name": "Como Vender em Marketplaces",
+        "cardHeight": 184,
+        "cardWidth": 230,
+        "copyTop": 13.625,
+        "copyBottom": 41.640625,
+        "titleOverflow": 0
+      },
+      {
+        "name": "Soph Gestão 2.0",
+        "cardHeight": 184,
+        "cardWidth": 230,
+        "copyTop": 30.765625,
+        "copyBottom": 58.78125,
+        "titleOverflow": 0
+      },
+      {
+        "name": "Sistema de Precificação",
+        "cardHeight": 184,
+        "cardWidth": 230,
+        "copyTop": 30.765625,
+        "copyBottom": 58.78125,
+        "titleOverflow": 0
+      },
+      {
+        "name": "Conversar com a Soph IA",
+        "cardHeight": 184,
+        "cardWidth": 230,
+        "copyTop": 22.328125,
+        "copyBottom": 50.328125,
+        "titleOverflow": 0
+      }
+    ]
+  },
+  {
+    "width": 1366,
+    "state": "collapsed",
+    "data": [
+      {
+        "name": "Central de Fornecedores",
+        "cardHeight": 156,
+        "cardWidth": 410.65625,
+        "copyTop": 15.625,
+        "copyBottom": 15.640625,
+        "titleOverflow": 0
+      },
+      {
+        "name": "Abrir CNPJ / MEI",
+        "cardHeight": 156,
+        "cardWidth": 410.671875,
+        "copyTop": 39.359375,
+        "copyBottom": 39.375,
+        "titleOverflow": 0
+      },
+      {
+        "name": "Criar Logotipo e Identidade Visual",
+        "cardHeight": 156,
+        "cardWidth": 410.65625,
+        "copyTop": 15.625,
+        "copyBottom": 15.640625,
+        "titleOverflow": 0
+      },
+      {
+        "name": "Registrar sua Marca",
+        "cardHeight": 156,
+        "cardWidth": 410.65625,
+        "copyTop": 26.03125,
+        "copyBottom": 26.03125,
+        "titleOverflow": 0
+      },
+      {
+        "name": "Criar Domínio e Site",
+        "cardHeight": 156,
+        "cardWidth": 410.671875,
+        "copyTop": 26.03125,
+        "copyBottom": 26.03125,
+        "titleOverflow": 0
+      },
+      {
+        "name": "Como Vender em Marketplaces",
+        "cardHeight": 156,
+        "cardWidth": 410.65625,
+        "copyTop": 15.625,
+        "copyBottom": 15.640625,
+        "titleOverflow": 0
+      },
+      {
+        "name": "Soph Gestão 2.0",
+        "cardHeight": 156,
+        "cardWidth": 410.65625,
+        "copyTop": 39.359375,
+        "copyBottom": 39.375,
+        "titleOverflow": 0
+      },
+      {
+        "name": "Sistema de Precificação",
+        "cardHeight": 156,
+        "cardWidth": 410.671875,
+        "copyTop": 26.03125,
+        "copyBottom": 26.03125,
+        "titleOverflow": 0
+      },
+      {
+        "name": "Conversar com a Soph IA",
+        "cardHeight": 156,
+        "cardWidth": 410.65625,
+        "copyTop": 15.625,
+        "copyBottom": 15.640625,
+        "titleOverflow": 0
+      }
+    ]
+  },
+  {
+    "width": 1366,
+    "state": "expanded",
+    "data": [
+      {
+        "name": "Central de Fornecedores",
+        "cardHeight": 156,
+        "cardWidth": 344,
+        "copyTop": 12.203125,
+        "copyBottom": 12.203125,
+        "titleOverflow": 0
+      },
+      {
+        "name": "Abrir CNPJ / MEI",
+        "cardHeight": 156,
+        "cardWidth": 344,
+        "copyTop": 33.53125,
+        "copyBottom": 33.53125,
+        "titleOverflow": 0
+      },
+      {
+        "name": "Criar Logotipo e Identidade Visual",
+        "cardHeight": 156,
+        "cardWidth": 344,
+        "copyTop": 21.515625,
+        "copyBottom": 21.53125,
+        "titleOverflow": 0
+      },
+      {
+        "name": "Registrar sua Marca",
+        "cardHeight": 156,
+        "cardWidth": 344,
+        "copyTop": 21.515625,
+        "copyBottom": 21.53125,
+        "titleOverflow": 0
+      },
+      {
+        "name": "Criar Domínio e Site",
+        "cardHeight": 156,
+        "cardWidth": 344,
+        "copyTop": 30.84375,
+        "copyBottom": 30.84375,
+        "titleOverflow": 0
+      },
+      {
+        "name": "Como Vender em Marketplaces",
+        "cardHeight": 156,
+        "cardWidth": 344,
+        "copyTop": 21.515625,
+        "copyBottom": 21.53125,
+        "titleOverflow": 0
+      },
+      {
+        "name": "Soph Gestão 2.0",
+        "cardHeight": 156,
+        "cardWidth": 344,
+        "copyTop": 33.53125,
+        "copyBottom": 33.53125,
+        "titleOverflow": 0
+      },
+      {
+        "name": "Sistema de Precificação",
+        "cardHeight": 156,
+        "cardWidth": 344,
+        "copyTop": 21.515625,
+        "copyBottom": 21.53125,
+        "titleOverflow": 0
+      },
+      {
+        "name": "Conversar com a Soph IA",
+        "cardHeight": 156,
+        "cardWidth": 344,
+        "copyTop": 21.515625,
+        "copyBottom": 21.53125,
+        "titleOverflow": 0
+      }
+    ]
+  },
+  {
+    "width": 1440,
+    "state": "collapsed",
+    "data": [
+      {
+        "name": "Central de Fornecedores",
+        "cardHeight": 156,
+        "cardWidth": 435.328125,
+        "copyTop": 15.625,
+        "copyBottom": 15.640625,
+        "titleOverflow": 0
+      },
+      {
+        "name": "Abrir CNPJ / MEI",
+        "cardHeight": 156,
+        "cardWidth": 435.328125,
+        "copyTop": 39.359375,
+        "copyBottom": 39.375,
+        "titleOverflow": 0
+      },
+      {
+        "name": "Criar Logotipo e Identidade Visual",
+        "cardHeight": 156,
+        "cardWidth": 435.34375,
+        "copyTop": 26.03125,
+        "copyBottom": 26.03125,
+        "titleOverflow": 0
+      },
+      {
+        "name": "Registrar sua Marca",
+        "cardHeight": 156,
+        "cardWidth": 435.328125,
+        "copyTop": 39.359375,
+        "copyBottom": 39.375,
+        "titleOverflow": 0
+      },
+      {
+        "name": "Criar Domínio e Site",
+        "cardHeight": 156,
+        "cardWidth": 435.328125,
+        "copyTop": 39.359375,
+        "copyBottom": 39.375,
+        "titleOverflow": 0
+      },
+      {
+        "name": "Como Vender em Marketplaces",
+        "cardHeight": 156,
+        "cardWidth": 435.34375,
+        "copyTop": 15.625,
+        "copyBottom": 15.640625,
+        "titleOverflow": 0
+      },
+      {
+        "name": "Soph Gestão 2.0",
+        "cardHeight": 156,
+        "cardWidth": 435.328125,
+        "copyTop": 39.359375,
+        "copyBottom": 39.375,
+        "titleOverflow": 0
+      },
+      {
+        "name": "Sistema de Precificação",
+        "cardHeight": 156,
+        "cardWidth": 435.328125,
+        "copyTop": 26.03125,
+        "copyBottom": 26.03125,
+        "titleOverflow": 0
+      },
+      {
+        "name": "Conversar com a Soph IA",
+        "cardHeight": 156,
+        "cardWidth": 435.34375,
+        "copyTop": 15.625,
+        "copyBottom": 15.640625,
+        "titleOverflow": 0
+      }
+    ]
+  },
+  {
+    "width": 1440,
+    "state": "expanded",
+    "data": [
+      {
+        "name": "Central de Fornecedores",
+        "cardHeight": 158.125,
+        "cardWidth": 368.65625,
+        "copyTop": 9,
+        "copyBottom": 9,
+        "titleOverflow": 0
+      },
+      {
+        "name": "Abrir CNPJ / MEI",
+        "cardHeight": 158.125,
+        "cardWidth": 368.671875,
+        "copyTop": 31.8125,
+        "copyBottom": 31.8125,
+        "titleOverflow": 0
+      },
+      {
+        "name": "Criar Logotipo e Identidade Visual",
+        "cardHeight": 158.125,
+        "cardWidth": 368.65625,
+        "copyTop": 18.96875,
+        "copyBottom": 18.96875,
+        "titleOverflow": 0
+      },
+      {
+        "name": "Registrar sua Marca",
+        "cardHeight": 156,
+        "cardWidth": 368.65625,
+        "copyTop": 17.90625,
+        "copyBottom": 17.90625,
+        "titleOverflow": 0
+      },
+      {
+        "name": "Criar Domínio e Site",
+        "cardHeight": 156,
+        "cardWidth": 368.671875,
+        "copyTop": 27.875,
+        "copyBottom": 27.875,
+        "titleOverflow": 0
+      },
+      {
+        "name": "Como Vender em Marketplaces",
+        "cardHeight": 156,
+        "cardWidth": 368.65625,
+        "copyTop": 17.90625,
+        "copyBottom": 17.90625,
+        "titleOverflow": 0
+      },
+      {
+        "name": "Soph Gestão 2.0",
+        "cardHeight": 156,
+        "cardWidth": 368.65625,
+        "copyTop": 30.75,
+        "copyBottom": 30.75,
+        "titleOverflow": 0
+      },
+      {
+        "name": "Sistema de Precificação",
+        "cardHeight": 156,
+        "cardWidth": 368.671875,
+        "copyTop": 17.90625,
+        "copyBottom": 17.90625,
+        "titleOverflow": 0
+      },
+      {
+        "name": "Conversar com a Soph IA",
+        "cardHeight": 156,
+        "cardWidth": 368.65625,
+        "copyTop": 17.90625,
+        "copyBottom": 17.90625,
+        "titleOverflow": 0
+      }
+    ]
+  }
+]

@@ -1,0 +1,644 @@
+[
+  {
+    "text": "Olá, ",
+    "color": "rgb(250, 247, 243)",
+    "size": 56.79,
+    "weight": 800,
+    "rects": [
+      {
+        "x": 86,
+        "y": 153.421875,
+        "width": 106.578125,
+        "height": 74
+      }
+    ],
+    "minSampledContrast": 4.8,
+    "threshold": 3,
+    "pass": true
+  },
+  {
+    "text": "Fábia",
+    "color": "rgb(237, 82, 127)",
+    "size": 56.79,
+    "weight": 800,
+    "rects": [
+      {
+        "x": 192.578125,
+        "y": 153.421875,
+        "width": 132.96875,
+        "height": 74
+      }
+    ],
+    "minSampledContrast": 5.55,
+    "threshold": 3,
+    "pass": true
+  },
+  {
+    "text": "!",
+    "color": "rgb(237, 82, 127)",
+    "size": 56.79,
+    "weight": 800,
+    "rects": [
+      {
+        "x": 325.546875,
+        "y": 153.421875,
+        "width": 12.640625,
+        "height": 74
+      }
+    ],
+    "minSampledContrast": 5.54,
+    "threshold": 3,
+    "pass": true
+  },
+  {
+    "text": "Encontre fornecedores, ferramentas e oportunidades para transformar suas ideias em negócios reais.",
+    "color": "rgb(250, 247, 243)",
+    "size": 23,
+    "weight": 400,
+    "rects": [
+      {
+        "x": 86,
+        "y": 232.890625,
+        "width": 402.875,
+        "height": 30
+      },
+      {
+        "x": 86,
+        "y": 262.78125,
+        "width": 396.4375,
+        "height": 30
+      },
+      {
+        "x": 86,
+        "y": 292.671875,
+        "width": 265.21875,
+        "height": 30
+      }
+    ],
+    "minSampledContrast": 17.05,
+    "threshold": 4.5,
+    "pass": true
+  },
+  {
+    "text": "Explorar novidades",
+    "color": "rgb(250, 247, 243)",
+    "size": 18,
+    "weight": 800,
+    "rects": [
+      {
+        "x": 952.78125,
+        "y": 565,
+        "width": 169.828125,
+        "height": 24
+      }
+    ],
+    "minSampledContrast": 5.86,
+    "threshold": 4.5,
+    "pass": true
+  },
+  {
+    "text": "Ferramentas para ",
+    "color": "rgb(250, 247, 243)",
+    "size": 34,
+    "weight": 700,
+    "rects": [
+      {
+        "x": 99,
+        "y": 878.03125,
+        "width": 278.078125,
+        "height": 45
+      }
+    ],
+    "minSampledContrast": 17.37,
+    "threshold": 3,
+    "pass": true
+  },
+  {
+    "text": "impulsionar o seu negócio",
+    "color": "rgb(237, 82, 127)",
+    "size": 34,
+    "weight": 700,
+    "rects": [
+      {
+        "x": 377.078125,
+        "y": 878.03125,
+        "width": 396.734375,
+        "height": 45
+      }
+    ],
+    "minSampledContrast": 5.4,
+    "threshold": 3,
+    "pass": true
+  },
+  {
+    "text": "Central de Fornecedores",
+    "color": "rgb(250, 247, 243)",
+    "size": 23,
+    "weight": 800,
+    "rects": [
+      {
+        "x": 262.96875,
+        "y": 953.546875,
+        "width": 115.046875,
+        "height": 30
+      },
+      {
+        "x": 262.96875,
+        "y": 980.21875,
+        "width": 151.9375,
+        "height": 30
+      }
+    ],
+    "minSampledContrast": 12.18,
+    "threshold": 3,
+    "pass": true
+  },
+  {
+    "text": "Encontre fornecedores e oportunidades para o seu negócio.",
+    "color": "rgb(250, 247, 243)",
+    "size": 16,
+    "weight": 400,
+    "rects": [
+      {
+        "x": 262.96875,
+        "y": 1016.890625,
+        "width": 183.71875,
+        "height": 21
+      },
+      {
+        "x": 262.96875,
+        "y": 1037.6875,
+        "width": 160.53125,
+        "height": 21
+      },
+      {
+        "x": 262.96875,
+        "y": 1058.484375,
+        "width": 92.453125,
+        "height": 21
+      }
+    ],
+    "minSampledContrast": 14.73,
+    "threshold": 4.5,
+    "pass": true
+  },
+  {
+    "text": "Abrir CNPJ / MEI",
+    "color": "rgb(250, 247, 243)",
+    "size": 23,
+    "weight": 800,
+    "rects": [
+      {
+        "x": 688.640625,
+        "y": 977.28125,
+        "width": 175.859375,
+        "height": 30
+      }
+    ],
+    "minSampledContrast": 6.22,
+    "threshold": 3,
+    "pass": true
+  },
+  {
+    "text": "Dê o primeiro passo para formalizar seu negócio.",
+    "color": "rgb(250, 247, 243)",
+    "size": 16,
+    "weight": 400,
+    "rects": [
+      {
+        "x": 688.640625,
+        "y": 1013.953125,
+        "width": 186.265625,
+        "height": 21
+      },
+      {
+        "x": 688.640625,
+        "y": 1034.75,
+        "width": 169.46875,
+        "height": 21
+      }
+    ],
+    "minSampledContrast": 7.33,
+    "threshold": 4.5,
+    "pass": true
+  },
+  {
+    "text": "Criar Logotipo e Identidade Visual",
+    "color": "rgb(8, 20, 33)",
+    "size": 23,
+    "weight": 800,
+    "rects": [
+      {
+        "x": 1114.296875,
+        "y": 953.546875,
+        "width": 172.453125,
+        "height": 30
+      },
+      {
+        "x": 1114.296875,
+        "y": 980.21875,
+        "width": 191.625,
+        "height": 30
+      }
+    ],
+    "minSampledContrast": 6.2,
+    "threshold": 3,
+    "pass": true
+  },
+  {
+    "text": "Construa uma marca com a sua personalidade.",
+    "color": "rgb(8, 20, 33)",
+    "size": 16,
+    "weight": 400,
+    "rects": [
+      {
+        "x": 1114.296875,
+        "y": 1016.890625,
+        "width": 154.90625,
+        "height": 21
+      },
+      {
+        "x": 1114.296875,
+        "y": 1037.6875,
+        "width": 76.03125,
+        "height": 21
+      },
+      {
+        "x": 1114.296875,
+        "y": 1058.484375,
+        "width": 108.828125,
+        "height": 21
+      }
+    ],
+    "minSampledContrast": 6.29,
+    "threshold": 4.5,
+    "pass": true
+  },
+  {
+    "text": "Registrar sua Marca",
+    "color": "rgb(250, 247, 243)",
+    "size": 23,
+    "weight": 800,
+    "rects": [
+      {
+        "x": 262.96875,
+        "y": 1134.953125,
+        "width": 142.28125,
+        "height": 30
+      },
+      {
+        "x": 262.96875,
+        "y": 1161.625,
+        "width": 68.96875,
+        "height": 30
+      }
+    ],
+    "minSampledContrast": 6.38,
+    "threshold": 3,
+    "pass": true
+  },
+  {
+    "text": "Conheça os passos para proteger sua marca.",
+    "color": "rgb(250, 247, 243)",
+    "size": 16,
+    "weight": 400,
+    "rects": [
+      {
+        "x": 262.96875,
+        "y": 1198.296875,
+        "width": 182.203125,
+        "height": 21
+      },
+      {
+        "x": 262.96875,
+        "y": 1219.09375,
+        "width": 147.421875,
+        "height": 21
+      }
+    ],
+    "minSampledContrast": 7.81,
+    "threshold": 4.5,
+    "pass": true
+  },
+  {
+    "text": "Criar Domínio e Site",
+    "color": "rgb(250, 247, 243)",
+    "size": 23,
+    "weight": 800,
+    "rects": [
+      {
+        "x": 688.640625,
+        "y": 1134.953125,
+        "width": 167.921875,
+        "height": 30
+      },
+      {
+        "x": 688.640625,
+        "y": 1161.625,
+        "width": 42.359375,
+        "height": 30
+      }
+    ],
+    "minSampledContrast": 12.71,
+    "threshold": 3,
+    "pass": true
+  },
+  {
+    "text": "Prepare o endereço digital do seu negócio.",
+    "color": "rgb(250, 247, 243)",
+    "size": 16,
+    "weight": 400,
+    "rects": [
+      {
+        "x": 688.640625,
+        "y": 1198.296875,
+        "width": 146.046875,
+        "height": 21
+      },
+      {
+        "x": 688.640625,
+        "y": 1219.09375,
+        "width": 165.609375,
+        "height": 21
+      }
+    ],
+    "minSampledContrast": 14.89,
+    "threshold": 4.5,
+    "pass": true
+  },
+  {
+    "text": "Como Vender em Marketplaces",
+    "color": "rgb(250, 247, 243)",
+    "size": 23,
+    "weight": 800,
+    "rects": [
+      {
+        "x": 1114.296875,
+        "y": 1124.546875,
+        "width": 189.890625,
+        "height": 30
+      },
+      {
+        "x": 1114.296875,
+        "y": 1151.21875,
+        "width": 150.359375,
+        "height": 30
+      }
+    ],
+    "minSampledContrast": 5.77,
+    "threshold": 3,
+    "pass": true
+  },
+  {
+    "text": "Explore os canais para levar seus produtos mais longe.",
+    "color": "rgb(250, 247, 243)",
+    "size": 16,
+    "weight": 400,
+    "rects": [
+      {
+        "x": 1114.296875,
+        "y": 1187.890625,
+        "width": 165.9375,
+        "height": 21
+      },
+      {
+        "x": 1114.296875,
+        "y": 1208.6875,
+        "width": 184.734375,
+        "height": 21
+      },
+      {
+        "x": 1114.296875,
+        "y": 1229.484375,
+        "width": 43.078125,
+        "height": 21
+      }
+    ],
+    "minSampledContrast": 7.43,
+    "threshold": 4.5,
+    "pass": true
+  },
+  {
+    "text": "Soph Gestão 2.0",
+    "color": "rgb(250, 247, 243)",
+    "size": 23,
+    "weight": 800,
+    "rects": [
+      {
+        "x": 262.96875,
+        "y": 1319.28125,
+        "width": 178.21875,
+        "height": 30
+      }
+    ],
+    "minSampledContrast": 13.06,
+    "threshold": 3,
+    "pass": true
+  },
+  {
+    "text": "Organize sua operação, estoque e financeiro.",
+    "color": "rgb(250, 247, 243)",
+    "size": 16,
+    "weight": 400,
+    "rects": [
+      {
+        "x": 262.96875,
+        "y": 1355.953125,
+        "width": 172.96875,
+        "height": 21
+      },
+      {
+        "x": 262.96875,
+        "y": 1376.75,
+        "width": 154.515625,
+        "height": 21
+      }
+    ],
+    "minSampledContrast": 14.53,
+    "threshold": 4.5,
+    "pass": true
+  },
+  {
+    "text": "Sistema de Precificação",
+    "color": "rgb(8, 20, 33)",
+    "size": 23,
+    "weight": 800,
+    "rects": [
+      {
+        "x": 688.640625,
+        "y": 1305.953125,
+        "width": 121.859375,
+        "height": 30
+      },
+      {
+        "x": 688.640625,
+        "y": 1332.625,
+        "width": 137.140625,
+        "height": 30
+      }
+    ],
+    "minSampledContrast": 6.58,
+    "threshold": 3,
+    "pass": true
+  },
+  {
+    "text": "Calcule preços para proteger a sua margem.",
+    "color": "rgb(8, 20, 33)",
+    "size": 16,
+    "weight": 400,
+    "rects": [
+      {
+        "x": 688.640625,
+        "y": 1369.296875,
+        "width": 147.921875,
+        "height": 21
+      },
+      {
+        "x": 688.640625,
+        "y": 1390.09375,
+        "width": 174.59375,
+        "height": 21
+      }
+    ],
+    "minSampledContrast": 5.85,
+    "threshold": 4.5,
+    "pass": true
+  },
+  {
+    "text": "Conversar com a Soph IA",
+    "color": "rgb(250, 247, 243)",
+    "size": 23,
+    "weight": 800,
+    "rects": [
+      {
+        "x": 1114.296875,
+        "y": 1295.546875,
+        "width": 184.703125,
+        "height": 30
+      },
+      {
+        "x": 1114.296875,
+        "y": 1322.21875,
+        "width": 82.765625,
+        "height": 30
+      }
+    ],
+    "minSampledContrast": 12.66,
+    "threshold": 3,
+    "pass": true
+  },
+  {
+    "text": "Conte com a sua sócia digital para dar o próximo passo.",
+    "color": "rgb(250, 247, 243)",
+    "size": 16,
+    "weight": 400,
+    "rects": [
+      {
+        "x": 1114.296875,
+        "y": 1358.890625,
+        "width": 168.984375,
+        "height": 21
+      },
+      {
+        "x": 1114.296875,
+        "y": 1379.6875,
+        "width": 125.34375,
+        "height": 21
+      },
+      {
+        "x": 1114.296875,
+        "y": 1400.484375,
+        "width": 112.03125,
+        "height": 21
+      }
+    ],
+    "minSampledContrast": 14.37,
+    "threshold": 4.5,
+    "pass": true
+  },
+  {
+    "text": "Termos de Uso",
+    "color": "rgb(255, 255, 255)",
+    "size": 12,
+    "weight": 400,
+    "rects": [
+      {
+        "x": 343,
+        "y": 1616.421875,
+        "width": 82.609375,
+        "height": 16
+      }
+    ],
+    "minSampledContrast": 18.93,
+    "threshold": 4.5,
+    "pass": true
+  },
+  {
+    "text": "Privacidade e LGPD",
+    "color": "rgb(255, 255, 255)",
+    "size": 12,
+    "weight": 400,
+    "rects": [
+      {
+        "x": 441.609375,
+        "y": 1616.421875,
+        "width": 108.21875,
+        "height": 16
+      }
+    ],
+    "minSampledContrast": 19.01,
+    "threshold": 4.5,
+    "pass": true
+  },
+  {
+    "text": "Cookies",
+    "color": "rgb(255, 255, 255)",
+    "size": 12,
+    "weight": 400,
+    "rects": [
+      {
+        "x": 565.828125,
+        "y": 1616.421875,
+        "width": 44.65625,
+        "height": 16
+      }
+    ],
+    "minSampledContrast": 19.01,
+    "threshold": 4.5,
+    "pass": true
+  },
+  {
+    "text": "Cancelamento e Reembolso",
+    "color": "rgb(255, 255, 255)",
+    "size": 12,
+    "weight": 400,
+    "rects": [
+      {
+        "x": 626.484375,
+        "y": 1616.421875,
+        "width": 155.828125,
+        "height": 16
+      }
+    ],
+    "minSampledContrast": 19.01,
+    "threshold": 4.5,
+    "pass": true
+  },
+  {
+    "text": "Aviso Soph IA",
+    "color": "rgb(255, 255, 255)",
+    "size": 12,
+    "weight": 400,
+    "rects": [
+      {
+        "x": 798.3125,
+        "y": 1616.421875,
+        "width": 75.625,
+        "height": 16
+      }
+    ],
+    "minSampledContrast": 19.01,
+    "threshold": 4.5,
+    "pass": true
+  }
+]

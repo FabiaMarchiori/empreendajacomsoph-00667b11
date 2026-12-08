@@ -12,7 +12,7 @@ import sul from "@/assets/suppliers/central-premium/sul.webp";
 import semijoias from "@/assets/suppliers/central-premium/semijoias.webp";
 import fabricantes from "@/assets/suppliers/central-premium/fabricantes.webp";
 import cart from "@/assets/suppliers/central-premium/cart.webp";
-import hero from "@/assets/suppliers/central-premium/hero.webp";
+import hero from "@/assets/suppliers/official/central-hero.webp";
 
 export const centralPremiumAssets = { importadoras, bolsas, feminina, masculina, infantil, intima, fitness, jau, serrana, birigui, sul, semijoias, fabricantes, cart, hero };
 

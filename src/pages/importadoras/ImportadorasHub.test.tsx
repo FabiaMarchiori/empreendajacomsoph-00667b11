@@ -131,7 +131,7 @@ describe("Importadoras 25 de Março", () => {
     ]);
     expect(document.querySelectorAll(".importadoras-hub-stat-art svg")).toHaveLength(0);
     expect(document.querySelectorAll(".importadoras-hub-card-art img")).toHaveLength(4);
-    expect(document.querySelector(".importadoras-hub-hero img")).toHaveAttribute("src", expect.stringContaining("hub-premium/hero.webp"));
+    expect(document.querySelector(".importadoras-hub-hero img")).toHaveAttribute("src", expect.stringContaining("suppliers/official/hub-hero.webp"));
   });
 
 });

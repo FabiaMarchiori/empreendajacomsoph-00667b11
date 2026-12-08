@@ -200,14 +200,17 @@ describe("Saudação mobile com perfil existente", () => {
     profile.first_name = "Maria Clara";
     renderHome();
     expect(document.querySelector("h1 .premium-hero-mobile")!.textContent).toBe(
-      "Olá, Maria! 👋",
+      "Olá, Maria!",
     );
     expect(
       document.querySelector("h1 .premium-hero-desktop")!.textContent,
-    ).toBe("Olá, Maria! 👋");
+    ).toBe("Olá, Maria!");
     expect(
       screen.getAllByText("Encontre fornecedores, ferramentas e oportunidades para transformar suas ideias em negócios reais."),
     ).toHaveLength(2);
+    expect(document.querySelector(".premium-hero-mobile-compact")?.textContent?.trim()).toBe(
+      "Encontre fornecedores e ferramentas para crescer.",
+    );
     expect(
       screen.queryByText("Explorar novas soluções"),
     ).not.toBeInTheDocument();
@@ -216,7 +219,7 @@ describe("Saudação mobile com perfil existente", () => {
     profile.first_name = "cliente@example.test";
     renderHome();
     expect(document.querySelector(".premium-hero-mobile")!.textContent).toBe(
-      "Olá! 👋",
+      "Olá!",
     );
     expect(screen.queryByText("cliente@example.test")).not.toBeInTheDocument();
   });
@@ -274,5 +277,29 @@ describe("Atalhos reais no menu Mais", () => {
     );
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
     localStorage.removeItem("empreendaja_last_page");
+  });
+});
+
+describe("Identidade da navegação por escopo aprovado", () => {
+  it("preserva os destinos e restaura ícones legados fora da Home e fornecedores aprovados", () => {
+    render(
+      <MemoryRouter>
+        <MobileNavigation />
+        <Routes><Route path="*" element={<Location />} /></Routes>
+      </MemoryRouter>,
+    );
+    const nav = screen.getByRole("navigation", { name: "Navegação principal mobile" });
+    expect(nav.querySelectorAll("img")).toHaveLength(0);
+    expect(nav.querySelectorAll("svg")).toHaveLength(5);
+    fireEvent.click(within(nav).getByRole("link", { name: "Fornecedores" }));
+    expect(screen.getByTestId("location")).toHaveTextContent("/fornecedores");
+    expect(nav.querySelectorAll("svg")).toHaveLength(5);
+    expect(within(nav).getByRole("link", { name: "Fornecedores" })).toHaveAttribute("aria-current", "page");
+    fireEvent.click(within(nav).getByRole("link", { name: "Vendas" }));
+    expect(screen.getByTestId("location")).toHaveTextContent("/vendas");
+    expect(nav.querySelectorAll("img")).toHaveLength(5);
+    fireEvent.click(within(nav).getByRole("link", { name: "Início" }));
+    expect(nav.querySelectorAll("img")).toHaveLength(0);
+    expect(within(nav).getByRole("button", { name: "Mais" })).toHaveAttribute("aria-haspopup", "dialog");
   });
 });

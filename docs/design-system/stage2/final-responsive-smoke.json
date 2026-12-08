@@ -1,0 +1,208 @@
+{
+  "cases": [
+    {
+      "path": "/fornecedores",
+      "width": 320,
+      "height": 874,
+      "state": "collapsed",
+      "documentWidth": 320,
+      "scope": "official",
+      "columns": null,
+      "font": "\"DM Sans\", Arial, sans-serif",
+      "cardCount": 13,
+      "first": null
+    },
+    {
+      "path": "/fornecedores",
+      "width": 402,
+      "height": 874,
+      "state": "collapsed",
+      "documentWidth": 402,
+      "scope": "official",
+      "columns": null,
+      "font": "\"DM Sans\", Arial, sans-serif",
+      "cardCount": 13,
+      "first": null
+    },
+    {
+      "path": "/fornecedores",
+      "width": 900,
+      "height": 874,
+      "state": "collapsed",
+      "documentWidth": 900,
+      "scope": "official",
+      "columns": null,
+      "font": "\"DM Sans\", Arial, sans-serif",
+      "cardCount": 13,
+      "first": null
+    },
+    {
+      "path": "/fornecedores/importadoras-25",
+      "width": 320,
+      "height": 874,
+      "state": "collapsed",
+      "documentWidth": 320,
+      "scope": "official",
+      "columns": null,
+      "font": "\"DM Sans\", Arial, sans-serif",
+      "cardCount": 7,
+      "first": null
+    },
+    {
+      "path": "/fornecedores/importadoras-25",
+      "width": 402,
+      "height": 874,
+      "state": "collapsed",
+      "documentWidth": 402,
+      "scope": "official",
+      "columns": null,
+      "font": "\"DM Sans\", Arial, sans-serif",
+      "cardCount": 7,
+      "first": null
+    },
+    {
+      "path": "/fornecedores/importadoras-25",
+      "width": 900,
+      "height": 874,
+      "state": "collapsed",
+      "documentWidth": 900,
+      "scope": "official",
+      "columns": null,
+      "font": "\"DM Sans\", Arial, sans-serif",
+      "cardCount": 7,
+      "first": null
+    },
+    {
+      "path": "/fornecedores/importadoras-25/categorias",
+      "width": 320,
+      "height": 874,
+      "state": "collapsed",
+      "documentWidth": 320,
+      "scope": "official",
+      "columns": "296px",
+      "font": "\"DM Sans\", Arial, sans-serif",
+      "cardCount": 15,
+      "first": null
+    },
+    {
+      "path": "/fornecedores/importadoras-25/categorias",
+      "width": 402,
+      "height": 874,
+      "state": "collapsed",
+      "documentWidth": 402,
+      "scope": "official",
+      "columns": "183px 183px",
+      "font": "\"DM Sans\", Arial, sans-serif",
+      "cardCount": 15,
+      "first": null
+    },
+    {
+      "path": "/fornecedores/importadoras-25/categorias",
+      "width": 900,
+      "height": 874,
+      "state": "collapsed",
+      "documentWidth": 900,
+      "scope": "official",
+      "columns": "389px 389px",
+      "font": "\"DM Sans\", Arial, sans-serif",
+      "cardCount": 15,
+      "first": null
+    },
+    {
+      "path": "/fornecedores/importadoras-25/categoria/bolsas-mochilas-e-malas",
+      "width": 320,
+      "height": 874,
+      "state": "collapsed",
+      "documentWidth": 320,
+      "scope": "official",
+      "columns": "288px",
+      "font": "\"DM Sans\", Arial, sans-serif",
+      "hero": "url(\"/src/assets/suppliers/official/bolsas-hero.webp\")",
+      "cardCount": 72,
+      "first": {
+        "id": "394",
+        "card": {
+          "width": 288,
+          "height": 168
+        },
+        "logo": {
+          "width": 79.20000457763672,
+          "height": 79.20001220703125
+        },
+        "product": {
+          "width": 124.46875,
+          "height": 121
+        },
+        "whatsapp": "none",
+        "instagram": "none"
+      }
+    },
+    {
+      "path": "/fornecedores/importadoras-25/categoria/bolsas-mochilas-e-malas",
+      "width": 402,
+      "height": 874,
+      "state": "collapsed",
+      "documentWidth": 402,
+      "scope": "official",
+      "columns": "180px 180px",
+      "font": "\"DM Sans\", Arial, sans-serif",
+      "hero": "url(\"/src/assets/suppliers/official/bolsas-hero.webp\")",
+      "cardCount": 72,
+      "first": {
+        "id": "394",
+        "card": {
+          "width": 180,
+          "height": 280
+        },
+        "logo": {
+          "width": 50.400001525878906,
+          "height": 50.399993896484375
+        },
+        "product": {
+          "width": 162,
+          "height": 109
+        },
+        "whatsapp": "none",
+        "instagram": "none"
+      }
+    },
+    {
+      "path": "/fornecedores/importadoras-25/categoria/bolsas-mochilas-e-malas",
+      "width": 900,
+      "height": 874,
+      "state": "collapsed",
+      "documentWidth": 900,
+      "scope": "official",
+      "columns": "396px 396px",
+      "font": "\"DM Sans\", Arial, sans-serif",
+      "hero": "url(\"/src/assets/suppliers/official/bolsas-hero.webp\")",
+      "cardCount": 72,
+      "first": {
+        "id": "394",
+        "card": {
+          "width": 396,
+          "height": 168
+        },
+        "logo": {
+          "width": 66,
+          "height": 66
+        },
+        "product": {
+          "width": 175,
+          "height": 129
+        },
+        "whatsapp": "none",
+        "instagram": "none"
+      }
+    }
+  ],
+  "errors": [],
+  "interactions": {
+    "search": true,
+    "favorite": true,
+    "newFilter": true,
+    "sort": true,
+    "mobileDrawer": true,
+    "outOfScopePages": true
+  }
+}

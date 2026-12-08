@@ -1,0 +1,128 @@
+[
+  {
+    "foreground": "off-white",
+    "background": "navy-deep",
+    "ratio": 17.37,
+    "normalAA": true,
+    "largeAA": true
+  },
+  {
+    "foreground": "navy-deep",
+    "background": "navy-deep",
+    "ratio": 1.0,
+    "normalAA": false,
+    "largeAA": false
+  },
+  {
+    "foreground": "off-white",
+    "background": "navy-satin",
+    "ratio": 11.18,
+    "normalAA": true,
+    "largeAA": true
+  },
+  {
+    "foreground": "navy-deep",
+    "background": "navy-satin",
+    "ratio": 1.55,
+    "normalAA": false,
+    "largeAA": false
+  },
+  {
+    "foreground": "off-white",
+    "background": "raspberry",
+    "ratio": 3.22,
+    "normalAA": false,
+    "largeAA": true
+  },
+  {
+    "foreground": "navy-deep",
+    "background": "raspberry",
+    "ratio": 5.4,
+    "normalAA": true,
+    "largeAA": true
+  },
+  {
+    "foreground": "off-white",
+    "background": "blackberry",
+    "ratio": 7.35,
+    "normalAA": true,
+    "largeAA": true
+  },
+  {
+    "foreground": "navy-deep",
+    "background": "blackberry",
+    "ratio": 2.36,
+    "normalAA": false,
+    "largeAA": false
+  },
+  {
+    "foreground": "off-white",
+    "background": "rose-satin",
+    "ratio": 2.32,
+    "normalAA": false,
+    "largeAA": false
+  },
+  {
+    "foreground": "navy-deep",
+    "background": "rose-satin",
+    "ratio": 7.49,
+    "normalAA": true,
+    "largeAA": true
+  },
+  {
+    "foreground": "off-white",
+    "background": "copper-champagne",
+    "ratio": 2.07,
+    "normalAA": false,
+    "largeAA": false
+  },
+  {
+    "foreground": "navy-deep",
+    "background": "copper-champagne",
+    "ratio": 8.37,
+    "normalAA": true,
+    "largeAA": true
+  },
+  {
+    "foreground": "off-white",
+    "background": "champagne-light",
+    "ratio": 1.27,
+    "normalAA": false,
+    "largeAA": false
+  },
+  {
+    "foreground": "navy-deep",
+    "background": "champagne-light",
+    "ratio": 13.69,
+    "normalAA": true,
+    "largeAA": true
+  },
+  {
+    "foreground": "off-white",
+    "background": "rose-pearl",
+    "ratio": 1.14,
+    "normalAA": false,
+    "largeAA": false
+  },
+  {
+    "foreground": "navy-deep",
+    "background": "rose-pearl",
+    "ratio": 15.23,
+    "normalAA": true,
+    "largeAA": true
+  },
+  {
+    "foreground": "off-white",
+    "background": "off-white",
+    "ratio": 1.0,
+    "normalAA": false,
+    "largeAA": false
+  },
+  {
+    "foreground": "navy-deep",
+    "background": "off-white",
+    "ratio": 17.37,
+    "normalAA": true,
+    "largeAA": true
+  }
+]

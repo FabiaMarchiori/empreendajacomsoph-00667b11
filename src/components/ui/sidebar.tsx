@@ -135,8 +135,9 @@ const Sidebar = React.forwardRef<
     variant?: "sidebar" | "floating" | "inset";
     collapsible?: "offcanvas" | "icon" | "none";
     mobileIconStrip?: boolean;
+    mobileClassName?: string;
   }
->(({ side = "left", variant = "sidebar", collapsible = "offcanvas", mobileIconStrip = true, className, children, ...props }, ref) => {
+>(({ side = "left", variant = "sidebar", collapsible = "offcanvas", mobileIconStrip = true, mobileClassName, className, children, ...props }, ref) => {
   const { isMobile, state, openMobile, setOpenMobile } = useSidebar();
 
   if (collapsible === "none") {
@@ -179,7 +180,7 @@ const Sidebar = React.forwardRef<
           <SheetContent
             data-sidebar="sidebar"
             data-mobile="true"
-            className="w-[--sidebar-width] bg-sidebar p-0 text-sidebar-foreground [&>button]:hidden"
+            className={cn("w-[--sidebar-width] bg-sidebar p-0 text-sidebar-foreground [&>button]:hidden", mobileClassName)}
             style={
               {
                 "--sidebar-width": SIDEBAR_WIDTH_MOBILE,

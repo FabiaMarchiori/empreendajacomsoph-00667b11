@@ -1,3 +1,4 @@
+import { isOfficialSupplierRoute } from "@/components/suppliers/official-identity";
 import {
   Home,
   Package,
@@ -83,6 +84,7 @@ export function AppSidebar() {
     <Sidebar
       collapsible="icon"
       mobileIconStrip={false}
+      mobileClassName={location.pathname === "/" ? "home-official-mobile-sidebar" : isOfficialSupplierRoute(location.pathname) ? "supplier-official-mobile-sidebar" : undefined}
       className="border-r border-border/40"
       style={{
         background: 'linear-gradient(180deg, #041329 0%, #030E1F 100%)',
@@ -99,7 +101,7 @@ export function AppSidebar() {
           <img
             src={logoOficialCropped}
             alt="EmpreendaJá com Soph"
-            className="h-16 w-auto max-w-full object-contain flex-shrink-0"
+            className={`h-16 w-auto max-w-full object-contain flex-shrink-0${location.pathname === "/" ? " home-official-logo" : ""}`}
           />
         )}
       </SidebarHeader>

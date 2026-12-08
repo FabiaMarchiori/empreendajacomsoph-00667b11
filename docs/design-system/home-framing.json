@@ -1,0 +1,191 @@
+[
+  {
+    "name": "suppliers",
+    "source": "Caixa Aberta com Presente Dourado-12.png",
+    "originalSize": [
+      1536,
+      1024
+    ],
+    "cropBox": [
+      152,
+      30,
+      1351,
+      1024
+    ],
+    "size": [
+      720,
+      597
+    ],
+    "paddingPx": 54,
+    "alphaThreshold": 8,
+    "retainedVisiblePixels": true
+  },
+  {
+    "name": "cnpj",
+    "source": "Imagem do ChatGPT 8 de dez. de 2026, 12_12_18-1.png",
+    "originalSize": [
+      1254,
+      1254
+    ],
+    "cropBox": [
+      97,
+      98,
+      1150,
+      1177
+    ],
+    "size": [
+      703,
+      720
+    ],
+    "paddingPx": 44,
+    "alphaThreshold": 8,
+    "retainedVisiblePixels": true
+  },
+  {
+    "name": "identity",
+    "source": "Imagem do ChatGPT 8 de dez. de 2026, 12_12_18-2.png",
+    "originalSize": [
+      1254,
+      1254
+    ],
+    "cropBox": [
+      92,
+      159,
+      1211,
+      1081
+    ],
+    "size": [
+      720,
+      593
+    ],
+    "paddingPx": 44,
+    "alphaThreshold": 8,
+    "retainedVisiblePixels": true
+  },
+  {
+    "name": "brand",
+    "source": "Imagem do ChatGPT 8 de dez. de 2026, 12_12_19-3.png",
+    "originalSize": [
+      1254,
+      1254
+    ],
+    "cropBox": [
+      128,
+      64,
+      1119,
+      1203
+    ],
+    "size": [
+      626,
+      720
+    ],
+    "paddingPx": 44,
+    "alphaThreshold": 8,
+    "retainedVisiblePixels": true
+  },
+  {
+    "name": "site",
+    "source": "Imagem do ChatGPT 8 de dez. de 2026, 12_12_20-4.png",
+    "originalSize": [
+      1254,
+      1254
+    ],
+    "cropBox": [
+      59,
+      182,
+      1210,
+      1090
+    ],
+    "size": [
+      720,
+      568
+    ],
+    "paddingPx": 44,
+    "alphaThreshold": 8,
+    "retainedVisiblePixels": true
+  },
+  {
+    "name": "marketplaces",
+    "source": "Imagem do ChatGPT 8 de dez. de 2026, 12_12_21-5.png",
+    "originalSize": [
+      1254,
+      1254
+    ],
+    "cropBox": [
+      84,
+      158,
+      1184,
+      1137
+    ],
+    "size": [
+      720,
+      641
+    ],
+    "paddingPx": 44,
+    "alphaThreshold": 8,
+    "retainedVisiblePixels": true
+  },
+  {
+    "name": "erp",
+    "source": "Imagem do ChatGPT 8 de dez. de 2026, 12_12_22-6.png",
+    "originalSize": [
+      1254,
+      1254
+    ],
+    "cropBox": [
+      107,
+      178,
+      1198,
+      1069
+    ],
+    "size": [
+      720,
+      588
+    ],
+    "paddingPx": 44,
+    "alphaThreshold": 8,
+    "retainedVisiblePixels": true
+  },
+  {
+    "name": "pricing",
+    "source": "Imagem do ChatGPT 8 de dez. de 2026, 12_12_23-7.png",
+    "originalSize": [
+      1254,
+      1254
+    ],
+    "cropBox": [
+      70,
+      141,
+      1236,
+      1139
+    ],
+    "size": [
+      720,
+      616
+    ],
+    "paddingPx": 44,
+    "alphaThreshold": 8,
+    "retainedVisiblePixels": true
+  },
+  {
+    "name": "soph",
+    "source": "Mascote robô sorridente com fones rosas-10.png",
+    "originalSize": [
+      1254,
+      1254
+    ],
+    "cropBox": [
+      148,
+      0,
+      1144,
+      1196
+    ],
+    "size": [
+      600,
+      720
+    ],
+    "paddingPx": 44,
+    "alphaThreshold": 8,
+    "retainedVisiblePixels": true
+  }
+]

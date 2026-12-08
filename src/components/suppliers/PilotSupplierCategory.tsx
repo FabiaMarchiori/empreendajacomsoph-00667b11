@@ -1,3 +1,4 @@
+import { officialSupplierHeroes } from "./official-heroes";
 import { useMemo, useState, type CSSProperties } from "react";
 import { ArrowLeft, Grid2X2, Heart, Loader2, Search, SlidersHorizontal, Sparkles } from "lucide-react";
 import { useNavigate } from "react-router-dom";
@@ -50,7 +51,7 @@ export function PilotSupplierCategory({ slug, title, suppliers, isLoading, error
   const highlight = words.pop();
 
   return (
-    <div className="importadoras-nicho supplier-pilot supplier-pilot-mobile-pair-test" style={heroStyle} data-category={slug}>
+    <div className="importadoras-nicho supplier-pilot supplier-pilot-mobile-pair-test suppliers-official" style={heroStyle} data-category={slug}>
       <header className="importadoras-nicho-header">
         <button type="button" onClick={() => navigate("/fornecedores/importadoras-25/categorias")} className="importadoras-nicho-back" aria-label="Voltar para Categorias"><ArrowLeft size={23} /></button>
         <div className="importadoras-nicho-heading">
@@ -58,7 +59,7 @@ export function PilotSupplierCategory({ slug, title, suppliers, isLoading, error
           <h1>{words.length > 0 && `${words.join(" ")} `}<span>{highlight}</span></h1>
           <p className="importadoras-nicho-count" aria-live="polite">{filtered.length} importadoras encontradas</p>
         </div>
-        <SupplierCategoryHero image={categoryPresentation.hero} preload={categoryPresentation.preloadHero} />
+        <SupplierCategoryHero image={officialSupplierHeroes[slug] ?? categoryPresentation.hero} preload={categoryPresentation.preloadHero} />
       </header>
       <div className="importadoras-nicho-search">
         <Search size={22} aria-hidden="true" />
@@ -80,9 +81,9 @@ export function PilotSupplierCategory({ slug, title, suppliers, isLoading, error
       {!isLoading && error && <p className="importadoras-nicho-state" role="alert">Erro ao carregar importadoras. Tente novamente.</p>}
       {!isLoading && !error && filtered.length === 0 && <div className="importadoras-nicho-state" role="status"><p>Nenhum fornecedor encontrado com os filtros selecionados. <button type="button" className="supplier-pilot-empty-action" onClick={() => { setFilter("all"); setSearch(""); }}>Limpar filtros</button></p></div>}
       {!isLoading && !error && filtered.length > 0 && <div className="supplier-pilot-results"><div className="supplier-pilot-grid">
-        {filtered.map(s => {
+        {filtered.map((s, index) => {
           const presentation = presentations.get(s.id);
-          return presentation?.illustration ? <CategorySupplierCard key={s.id} supplier={s} category={displayTitle} tone={tones.get(s.id) ?? presentation.tone} illustration={presentation.illustration} isFavorite={isFavorite(s.id)} isNew={s.isNew} onToggleFavorite={onToggleFavorite} /> : null;
+          return presentation?.illustration ? <CategorySupplierCard officialIndex={index} key={s.id} supplier={s} category={displayTitle} tone={tones.get(s.id) ?? presentation.tone} illustration={presentation.illustration} isFavorite={isFavorite(s.id)} isNew={s.isNew} onToggleFavorite={onToggleFavorite} /> : null;
         })}
       </div></div>}
     </div>

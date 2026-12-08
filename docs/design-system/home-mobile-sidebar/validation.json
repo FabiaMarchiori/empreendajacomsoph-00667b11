@@ -1,0 +1,282 @@
+{
+  "result": [
+    {
+      "width": 288,
+      "background": "rgb(8, 20, 33)",
+      "active": {
+        "color": "rgb(8, 20, 33)",
+        "background": "linear-gradient(110deg, rgb(237, 82, 127) 0%, rgb(212, 165, 126) 52%, rgb(250, 247, 243) 100%)",
+        "shadow": "rgba(237, 82, 127, 0.267) 0px 2px 10px 0px"
+      },
+      "activeIcon": {
+        "color": "rgb(8, 20, 33)",
+        "background": "none",
+        "shadow": "none"
+      },
+      "inactive": [
+        {
+          "color": "rgb(250, 247, 243)",
+          "background": "none",
+          "shadow": "none"
+        },
+        {
+          "color": "rgb(250, 247, 243)",
+          "background": "none",
+          "shadow": "none"
+        },
+        {
+          "color": "rgb(250, 247, 243)",
+          "background": "none",
+          "shadow": "none"
+        },
+        {
+          "color": "rgb(250, 247, 243)",
+          "background": "none",
+          "shadow": "none"
+        },
+        {
+          "color": "rgb(250, 247, 243)",
+          "background": "none",
+          "shadow": "none"
+        },
+        {
+          "color": "rgb(250, 247, 243)",
+          "background": "none",
+          "shadow": "none"
+        },
+        {
+          "color": "rgb(250, 247, 243)",
+          "background": "none",
+          "shadow": "none"
+        },
+        {
+          "color": "rgb(250, 247, 243)",
+          "background": "none",
+          "shadow": "none"
+        },
+        {
+          "color": "rgb(250, 247, 243)",
+          "background": "none",
+          "shadow": "none"
+        },
+        {
+          "color": "rgb(250, 247, 243)",
+          "background": "none",
+          "shadow": "none"
+        },
+        {
+          "color": "rgb(250, 247, 243)",
+          "background": "none",
+          "shadow": "none"
+        },
+        {
+          "color": "rgb(250, 247, 243)",
+          "background": "none",
+          "shadow": "none"
+        },
+        {
+          "color": "rgb(250, 247, 243)",
+          "background": "none",
+          "shadow": "none"
+        },
+        {
+          "color": "rgb(250, 247, 243)",
+          "background": "none",
+          "shadow": "none"
+        }
+      ],
+      "avatar": {
+        "color": "rgb(8, 20, 33)",
+        "background": "linear-gradient(110deg, rgb(237, 82, 127) 0%, rgb(212, 165, 126) 52%, rgb(250, 247, 243) 100%)",
+        "shadow": "none"
+      },
+      "logo": "http://localhost:4173/src/assets/logo-oficial-cropped.png"
+    },
+    {
+      "width": 288,
+      "background": "rgb(8, 20, 33)",
+      "active": {
+        "color": "rgb(8, 20, 33)",
+        "background": "linear-gradient(110deg, rgb(237, 82, 127) 0%, rgb(212, 165, 126) 52%, rgb(250, 247, 243) 100%)",
+        "shadow": "rgba(237, 82, 127, 0.267) 0px 2px 10px 0px"
+      },
+      "activeIcon": {
+        "color": "rgb(8, 20, 33)",
+        "background": "none",
+        "shadow": "none"
+      },
+      "inactive": [
+        {
+          "color": "rgb(250, 247, 243)",
+          "background": "none",
+          "shadow": "none"
+        },
+        {
+          "color": "rgb(250, 247, 243)",
+          "background": "none",
+          "shadow": "none"
+        },
+        {
+          "color": "rgb(250, 247, 243)",
+          "background": "none",
+          "shadow": "none"
+        },
+        {
+          "color": "rgb(250, 247, 243)",
+          "background": "none",
+          "shadow": "none"
+        },
+        {
+          "color": "rgb(250, 247, 243)",
+          "background": "none",
+          "shadow": "none"
+        },
+        {
+          "color": "rgb(250, 247, 243)",
+          "background": "none",
+          "shadow": "none"
+        },
+        {
+          "color": "rgb(250, 247, 243)",
+          "background": "none",
+          "shadow": "none"
+        },
+        {
+          "color": "rgb(250, 247, 243)",
+          "background": "none",
+          "shadow": "none"
+        },
+        {
+          "color": "rgb(250, 247, 243)",
+          "background": "none",
+          "shadow": "none"
+        },
+        {
+          "color": "rgb(250, 247, 243)",
+          "background": "none",
+          "shadow": "none"
+        },
+        {
+          "color": "rgb(250, 247, 243)",
+          "background": "none",
+          "shadow": "none"
+        },
+        {
+          "color": "rgb(250, 247, 243)",
+          "background": "none",
+          "shadow": "none"
+        },
+        {
+          "color": "rgb(250, 247, 243)",
+          "background": "none",
+          "shadow": "none"
+        },
+        {
+          "color": "rgb(250, 247, 243)",
+          "background": "none",
+          "shadow": "none"
+        }
+      ],
+      "avatar": {
+        "color": "rgb(8, 20, 33)",
+        "background": "linear-gradient(110deg, rgb(237, 82, 127) 0%, rgb(212, 165, 126) 52%, rgb(250, 247, 243) 100%)",
+        "shadow": "none"
+      },
+      "logo": "http://localhost:4173/src/assets/logo-oficial-cropped.png"
+    },
+    {
+      "width": 288,
+      "background": "rgb(8, 20, 33)",
+      "active": {
+        "color": "rgb(8, 20, 33)",
+        "background": "linear-gradient(110deg, rgb(237, 82, 127) 0%, rgb(212, 165, 126) 52%, rgb(250, 247, 243) 100%)",
+        "shadow": "rgba(237, 82, 127, 0.267) 0px 2px 10px 0px"
+      },
+      "activeIcon": {
+        "color": "rgb(8, 20, 33)",
+        "background": "none",
+        "shadow": "none"
+      },
+      "inactive": [
+        {
+          "color": "rgb(250, 247, 243)",
+          "background": "none",
+          "shadow": "none"
+        },
+        {
+          "color": "rgb(250, 247, 243)",
+          "background": "none",
+          "shadow": "none"
+        },
+        {
+          "color": "rgb(250, 247, 243)",
+          "background": "none",
+          "shadow": "none"
+        },
+        {
+          "color": "rgb(250, 247, 243)",
+          "background": "none",
+          "shadow": "none"
+        },
+        {
+          "color": "rgb(250, 247, 243)",
+          "background": "none",
+          "shadow": "none"
+        },
+        {
+          "color": "rgb(250, 247, 243)",
+          "background": "none",
+          "shadow": "none"
+        },
+        {
+          "color": "rgb(250, 247, 243)",
+          "background": "none",
+          "shadow": "none"
+        },
+        {
+          "color": "rgb(250, 247, 243)",
+          "background": "none",
+          "shadow": "none"
+        },
+        {
+          "color": "rgb(250, 247, 243)",
+          "background": "none",
+          "shadow": "none"
+        },
+        {
+          "color": "rgb(250, 247, 243)",
+          "background": "none",
+          "shadow": "none"
+        },
+        {
+          "color": "rgb(250, 247, 243)",
+          "background": "none",
+          "shadow": "none"
+        },
+        {
+          "color": "rgb(250, 247, 243)",
+          "background": "none",
+          "shadow": "none"
+        },
+        {
+          "color": "rgb(250, 247, 243)",
+          "background": "none",
+          "shadow": "none"
+        },
+        {
+          "color": "rgb(250, 247, 243)",
+          "background": "none",
+          "shadow": "none"
+        }
+      ],
+      "avatar": {
+        "color": "rgb(8, 20, 33)",
+        "background": "linear-gradient(110deg, rgb(237, 82, 127) 0%, rgb(212, 165, 126) 52%, rgb(250, 247, 243) 100%)",
+        "shadow": "none"
+      },
+      "logo": "http://localhost:4173/src/assets/logo-oficial-cropped.png"
+    }
+  ],
+  "otherPageUnchanged": true,
+  "errors": []
+}

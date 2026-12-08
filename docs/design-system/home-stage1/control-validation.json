@@ -1,0 +1,2734 @@
+{
+  "base": "http://localhost:4173",
+  "at": "2026-12-08T15:41:12.787Z",
+  "errors": [],
+  "evidence": [
+    {
+      "route": "/fornecedores/importadoras-25/categorias",
+      "name": "categorias",
+      "height": 874,
+      "width": 320,
+      "documentWidth": 320,
+      "rootWidth": 320,
+      "gridColumns": "296px",
+      "fonts": [
+        {
+          "tag": "H1",
+          "text": "Categorias",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "28px",
+          "weight": "800",
+          "lineHeight": "31.36px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Acessórios e Laços",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "20px",
+          "weight": "800",
+          "lineHeight": "24px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Aviamentos, Armarinhos e Artesanato",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "20px",
+          "weight": "800",
+          "lineHeight": "24px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Bijouterias e Semijoias",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "20px",
+          "weight": "800",
+          "lineHeight": "24px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Bolsas, Mochilas e Malas",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "20px",
+          "weight": "800",
+          "lineHeight": "24px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Cosméticos e Perfumes",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "20px",
+          "weight": "800",
+          "lineHeight": "24px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Embalagens Personalizadas",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "20px",
+          "weight": "800",
+          "lineHeight": "24px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Games e Eletrônicos",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "20px",
+          "weight": "800",
+          "lineHeight": "24px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Garrafas e Marmitas",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "20px",
+          "weight": "800",
+          "lineHeight": "24px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Maquiagem",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "20px",
+          "weight": "800",
+          "lineHeight": "24px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Papelaria Fofa",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "20px",
+          "weight": "800",
+          "lineHeight": "24px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Películas e Capinhas",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "20px",
+          "weight": "800",
+          "lineHeight": "24px",
+          "color": "rgb(255, 255, 255)"
+        }
+      ],
+      "fontsLoaded": true,
+      "imageCount": 16,
+      "missingAlt": 0,
+      "smallTargets": 1,
+      "sub24Targets": 0,
+      "h1Count": 1,
+      "nameOverflow": [],
+      "cardHeights": [],
+      "home": {
+        "shortcuts": 0,
+        "sophFullWidth": false
+      },
+      "brandMarker": null,
+      "cardBackgrounds": [],
+      "navTargetSizes": [
+        [
+          59.1875,
+          70
+        ],
+        [
+          59.203125,
+          70
+        ],
+        [
+          59.203125,
+          70
+        ],
+        [
+          59.203125,
+          70
+        ],
+        [
+          59.203125,
+          70
+        ]
+      ]
+    },
+    {
+      "route": "/fornecedores/importadoras-25/categorias",
+      "name": "categorias",
+      "height": 874,
+      "width": 360,
+      "documentWidth": 360,
+      "rootWidth": 360,
+      "gridColumns": "162px 162px",
+      "fonts": [
+        {
+          "tag": "H1",
+          "text": "Categorias",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "28px",
+          "weight": "800",
+          "lineHeight": "31.36px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Acessórios e Laços",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "800",
+          "lineHeight": "16.8px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Aviamentos, Armarinhos e Artesanato",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "800",
+          "lineHeight": "16.8px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Bijouterias e Semijoias",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "800",
+          "lineHeight": "16.8px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Bolsas, Mochilas e Malas",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "800",
+          "lineHeight": "16.8px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Cosméticos e Perfumes",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "800",
+          "lineHeight": "16.8px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Embalagens Personalizadas",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "800",
+          "lineHeight": "16.8px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Games e Eletrônicos",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "800",
+          "lineHeight": "16.8px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Garrafas e Marmitas",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "800",
+          "lineHeight": "16.8px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Maquiagem",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "800",
+          "lineHeight": "16.8px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Papelaria Fofa",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "800",
+          "lineHeight": "16.8px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Películas e Capinhas",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "800",
+          "lineHeight": "16.8px",
+          "color": "rgb(255, 255, 255)"
+        }
+      ],
+      "fontsLoaded": true,
+      "imageCount": 16,
+      "missingAlt": 0,
+      "smallTargets": 1,
+      "sub24Targets": 0,
+      "h1Count": 1,
+      "nameOverflow": [],
+      "cardHeights": [],
+      "home": {
+        "shortcuts": 0,
+        "sophFullWidth": false
+      },
+      "brandMarker": null,
+      "cardBackgrounds": [],
+      "navTargetSizes": [
+        [
+          67.1875,
+          70
+        ],
+        [
+          67.203125,
+          70
+        ],
+        [
+          67.203125,
+          70
+        ],
+        [
+          67.203125,
+          70
+        ],
+        [
+          67.1875,
+          70
+        ]
+      ]
+    },
+    {
+      "route": "/fornecedores/importadoras-25/categorias",
+      "name": "categorias",
+      "height": 874,
+      "width": 375,
+      "documentWidth": 375,
+      "rootWidth": 375,
+      "gridColumns": "169.5px 169.5px",
+      "fonts": [
+        {
+          "tag": "H1",
+          "text": "Categorias",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "28px",
+          "weight": "800",
+          "lineHeight": "31.36px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Acessórios e Laços",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "800",
+          "lineHeight": "16.8px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Aviamentos, Armarinhos e Artesanato",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "800",
+          "lineHeight": "16.8px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Bijouterias e Semijoias",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "800",
+          "lineHeight": "16.8px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Bolsas, Mochilas e Malas",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "800",
+          "lineHeight": "16.8px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Cosméticos e Perfumes",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "800",
+          "lineHeight": "16.8px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Embalagens Personalizadas",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "800",
+          "lineHeight": "16.8px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Games e Eletrônicos",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "800",
+          "lineHeight": "16.8px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Garrafas e Marmitas",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "800",
+          "lineHeight": "16.8px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Maquiagem",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "800",
+          "lineHeight": "16.8px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Papelaria Fofa",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "800",
+          "lineHeight": "16.8px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Películas e Capinhas",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "800",
+          "lineHeight": "16.8px",
+          "color": "rgb(255, 255, 255)"
+        }
+      ],
+      "fontsLoaded": true,
+      "imageCount": 16,
+      "missingAlt": 0,
+      "smallTargets": 1,
+      "sub24Targets": 0,
+      "h1Count": 1,
+      "nameOverflow": [],
+      "cardHeights": [],
+      "home": {
+        "shortcuts": 0,
+        "sophFullWidth": false
+      },
+      "brandMarker": null,
+      "cardBackgrounds": [],
+      "navTargetSizes": [
+        [
+          70.1875,
+          70
+        ],
+        [
+          70.203125,
+          70
+        ],
+        [
+          70.203125,
+          70
+        ],
+        [
+          70.203125,
+          70
+        ],
+        [
+          70.1875,
+          70
+        ]
+      ]
+    },
+    {
+      "route": "/fornecedores/importadoras-25/categorias",
+      "name": "categorias",
+      "height": 874,
+      "width": 390,
+      "documentWidth": 390,
+      "rootWidth": 390,
+      "gridColumns": "177px 177px",
+      "fonts": [
+        {
+          "tag": "H1",
+          "text": "Categorias",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "28px",
+          "weight": "800",
+          "lineHeight": "31.36px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Acessórios e Laços",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "800",
+          "lineHeight": "16.8px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Aviamentos, Armarinhos e Artesanato",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "800",
+          "lineHeight": "16.8px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Bijouterias e Semijoias",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "800",
+          "lineHeight": "16.8px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Bolsas, Mochilas e Malas",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "800",
+          "lineHeight": "16.8px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Cosméticos e Perfumes",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "800",
+          "lineHeight": "16.8px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Embalagens Personalizadas",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "800",
+          "lineHeight": "16.8px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Games e Eletrônicos",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "800",
+          "lineHeight": "16.8px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Garrafas e Marmitas",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "800",
+          "lineHeight": "16.8px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Maquiagem",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "800",
+          "lineHeight": "16.8px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Papelaria Fofa",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "800",
+          "lineHeight": "16.8px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Películas e Capinhas",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "800",
+          "lineHeight": "16.8px",
+          "color": "rgb(255, 255, 255)"
+        }
+      ],
+      "fontsLoaded": true,
+      "imageCount": 16,
+      "missingAlt": 0,
+      "smallTargets": 1,
+      "sub24Targets": 0,
+      "h1Count": 1,
+      "nameOverflow": [],
+      "cardHeights": [],
+      "home": {
+        "shortcuts": 0,
+        "sophFullWidth": false
+      },
+      "brandMarker": null,
+      "cardBackgrounds": [],
+      "navTargetSizes": [
+        [
+          73.1875,
+          70
+        ],
+        [
+          73.203125,
+          70
+        ],
+        [
+          73.203125,
+          70
+        ],
+        [
+          73.203125,
+          70
+        ],
+        [
+          73.1875,
+          70
+        ]
+      ]
+    },
+    {
+      "route": "/fornecedores/importadoras-25/categorias",
+      "name": "categorias",
+      "height": 874,
+      "width": 402,
+      "documentWidth": 402,
+      "rootWidth": 402,
+      "gridColumns": "183px 183px",
+      "fonts": [
+        {
+          "tag": "H1",
+          "text": "Categorias",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "28px",
+          "weight": "800",
+          "lineHeight": "31.36px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Acessórios e Laços",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "800",
+          "lineHeight": "16.8px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Aviamentos, Armarinhos e Artesanato",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "800",
+          "lineHeight": "16.8px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Bijouterias e Semijoias",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "800",
+          "lineHeight": "16.8px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Bolsas, Mochilas e Malas",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "800",
+          "lineHeight": "16.8px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Cosméticos e Perfumes",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "800",
+          "lineHeight": "16.8px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Embalagens Personalizadas",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "800",
+          "lineHeight": "16.8px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Games e Eletrônicos",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "800",
+          "lineHeight": "16.8px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Garrafas e Marmitas",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "800",
+          "lineHeight": "16.8px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Maquiagem",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "800",
+          "lineHeight": "16.8px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Papelaria Fofa",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "800",
+          "lineHeight": "16.8px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Películas e Capinhas",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "800",
+          "lineHeight": "16.8px",
+          "color": "rgb(255, 255, 255)"
+        }
+      ],
+      "fontsLoaded": true,
+      "imageCount": 16,
+      "missingAlt": 0,
+      "smallTargets": 1,
+      "sub24Targets": 0,
+      "h1Count": 1,
+      "nameOverflow": [],
+      "cardHeights": [],
+      "home": {
+        "shortcuts": 0,
+        "sophFullWidth": false
+      },
+      "brandMarker": null,
+      "cardBackgrounds": [],
+      "navTargetSizes": [
+        [
+          75.59375,
+          70
+        ],
+        [
+          75.59375,
+          70
+        ],
+        [
+          75.609375,
+          70
+        ],
+        [
+          75.59375,
+          70
+        ],
+        [
+          75.59375,
+          70
+        ]
+      ]
+    },
+    {
+      "route": "/fornecedores/importadoras-25/categorias",
+      "name": "categorias",
+      "height": 874,
+      "width": 430,
+      "documentWidth": 430,
+      "rootWidth": 430,
+      "gridColumns": "197px 197px",
+      "fonts": [
+        {
+          "tag": "H1",
+          "text": "Categorias",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "28px",
+          "weight": "800",
+          "lineHeight": "31.36px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Acessórios e Laços",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "800",
+          "lineHeight": "16.8px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Aviamentos, Armarinhos e Artesanato",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "800",
+          "lineHeight": "16.8px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Bijouterias e Semijoias",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "800",
+          "lineHeight": "16.8px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Bolsas, Mochilas e Malas",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "800",
+          "lineHeight": "16.8px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Cosméticos e Perfumes",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "800",
+          "lineHeight": "16.8px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Embalagens Personalizadas",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "800",
+          "lineHeight": "16.8px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Games e Eletrônicos",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "800",
+          "lineHeight": "16.8px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Garrafas e Marmitas",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "800",
+          "lineHeight": "16.8px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Maquiagem",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "800",
+          "lineHeight": "16.8px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Papelaria Fofa",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "800",
+          "lineHeight": "16.8px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Películas e Capinhas",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "800",
+          "lineHeight": "16.8px",
+          "color": "rgb(255, 255, 255)"
+        }
+      ],
+      "fontsLoaded": true,
+      "imageCount": 16,
+      "missingAlt": 0,
+      "smallTargets": 1,
+      "sub24Targets": 0,
+      "h1Count": 1,
+      "nameOverflow": [],
+      "cardHeights": [],
+      "home": {
+        "shortcuts": 0,
+        "sophFullWidth": false
+      },
+      "brandMarker": null,
+      "cardBackgrounds": [],
+      "navTargetSizes": [
+        [
+          81.1875,
+          70
+        ],
+        [
+          81.203125,
+          70
+        ],
+        [
+          81.203125,
+          70
+        ],
+        [
+          81.203125,
+          70
+        ],
+        [
+          81.1875,
+          70
+        ]
+      ]
+    },
+    {
+      "route": "/fornecedores/importadoras-25/categorias",
+      "name": "categorias",
+      "height": 1024,
+      "width": 768,
+      "documentWidth": 768,
+      "rootWidth": 712,
+      "gridColumns": "323px 323px",
+      "fonts": [
+        {
+          "tag": "H1",
+          "text": "Categorias",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "32px",
+          "weight": "800",
+          "lineHeight": "35.84px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Acessórios e Laços",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "18px",
+          "weight": "800",
+          "lineHeight": "21.6px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Aviamentos, Armarinhos e Artesanato",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "18px",
+          "weight": "800",
+          "lineHeight": "21.6px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Bijouterias e Semijoias",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "18px",
+          "weight": "800",
+          "lineHeight": "21.6px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Bolsas, Mochilas e Malas",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "18px",
+          "weight": "800",
+          "lineHeight": "21.6px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Cosméticos e Perfumes",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "18px",
+          "weight": "800",
+          "lineHeight": "21.6px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Embalagens Personalizadas",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "18px",
+          "weight": "800",
+          "lineHeight": "21.6px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Games e Eletrônicos",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "18px",
+          "weight": "800",
+          "lineHeight": "21.6px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Garrafas e Marmitas",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "18px",
+          "weight": "800",
+          "lineHeight": "21.6px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Maquiagem",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "18px",
+          "weight": "800",
+          "lineHeight": "21.6px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Papelaria Fofa",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "18px",
+          "weight": "800",
+          "lineHeight": "21.6px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Películas e Capinhas",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "18px",
+          "weight": "800",
+          "lineHeight": "21.6px",
+          "color": "rgb(255, 255, 255)"
+        }
+      ],
+      "fontsLoaded": true,
+      "imageCount": 16,
+      "missingAlt": 0,
+      "smallTargets": 0,
+      "sub24Targets": 0,
+      "h1Count": 1,
+      "nameOverflow": [],
+      "cardHeights": [],
+      "home": {
+        "shortcuts": 0,
+        "sophFullWidth": false
+      },
+      "brandMarker": null,
+      "cardBackgrounds": [],
+      "navTargetSizes": []
+    },
+    {
+      "route": "/fornecedores/importadoras-25/categorias",
+      "name": "categorias",
+      "height": 768,
+      "width": 1366,
+      "documentWidth": 1366,
+      "rootWidth": 1280,
+      "gridColumns": "398.656px 398.672px 398.656px",
+      "fonts": [
+        {
+          "tag": "H1",
+          "text": "Categorias",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "44px",
+          "weight": "800",
+          "lineHeight": "49.28px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Acessórios e Laços",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "20px",
+          "weight": "800",
+          "lineHeight": "24px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Aviamentos, Armarinhos e Artesanato",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "20px",
+          "weight": "800",
+          "lineHeight": "24px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Bijouterias e Semijoias",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "20px",
+          "weight": "800",
+          "lineHeight": "24px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Bolsas, Mochilas e Malas",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "20px",
+          "weight": "800",
+          "lineHeight": "24px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Cosméticos e Perfumes",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "20px",
+          "weight": "800",
+          "lineHeight": "24px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Embalagens Personalizadas",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "20px",
+          "weight": "800",
+          "lineHeight": "24px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Games e Eletrônicos",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "20px",
+          "weight": "800",
+          "lineHeight": "24px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Garrafas e Marmitas",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "20px",
+          "weight": "800",
+          "lineHeight": "24px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Maquiagem",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "20px",
+          "weight": "800",
+          "lineHeight": "24px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Papelaria Fofa",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "20px",
+          "weight": "800",
+          "lineHeight": "24px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Películas e Capinhas",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "20px",
+          "weight": "800",
+          "lineHeight": "24px",
+          "color": "rgb(255, 255, 255)"
+        }
+      ],
+      "fontsLoaded": true,
+      "imageCount": 16,
+      "missingAlt": 0,
+      "smallTargets": 0,
+      "sub24Targets": 0,
+      "h1Count": 1,
+      "nameOverflow": [],
+      "cardHeights": [],
+      "home": {
+        "shortcuts": 0,
+        "sophFullWidth": false
+      },
+      "brandMarker": null,
+      "cardBackgrounds": [],
+      "navTargetSizes": []
+    },
+    {
+      "route": "/fornecedores/importadoras-25/categorias",
+      "name": "categorias",
+      "height": 900,
+      "width": 1440,
+      "documentWidth": 1440,
+      "rootWidth": 1280,
+      "gridColumns": "398.656px 398.672px 398.656px",
+      "fonts": [
+        {
+          "tag": "H1",
+          "text": "Categorias",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "44px",
+          "weight": "800",
+          "lineHeight": "49.28px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Acessórios e Laços",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "20px",
+          "weight": "800",
+          "lineHeight": "24px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Aviamentos, Armarinhos e Artesanato",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "20px",
+          "weight": "800",
+          "lineHeight": "24px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Bijouterias e Semijoias",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "20px",
+          "weight": "800",
+          "lineHeight": "24px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Bolsas, Mochilas e Malas",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "20px",
+          "weight": "800",
+          "lineHeight": "24px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Cosméticos e Perfumes",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "20px",
+          "weight": "800",
+          "lineHeight": "24px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Embalagens Personalizadas",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "20px",
+          "weight": "800",
+          "lineHeight": "24px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Games e Eletrônicos",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "20px",
+          "weight": "800",
+          "lineHeight": "24px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Garrafas e Marmitas",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "20px",
+          "weight": "800",
+          "lineHeight": "24px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Maquiagem",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "20px",
+          "weight": "800",
+          "lineHeight": "24px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Papelaria Fofa",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "20px",
+          "weight": "800",
+          "lineHeight": "24px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Películas e Capinhas",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "20px",
+          "weight": "800",
+          "lineHeight": "24px",
+          "color": "rgb(255, 255, 255)"
+        }
+      ],
+      "fontsLoaded": true,
+      "imageCount": 16,
+      "missingAlt": 0,
+      "smallTargets": 0,
+      "sub24Targets": 0,
+      "h1Count": 1,
+      "nameOverflow": [],
+      "cardHeights": [],
+      "home": {
+        "shortcuts": 0,
+        "sophFullWidth": false
+      },
+      "brandMarker": null,
+      "cardBackgrounds": [],
+      "navTargetSizes": []
+    },
+    {
+      "route": "/fornecedores/importadoras-25/categoria/bolsas-mochilas-e-malas",
+      "name": "fornecedores",
+      "height": 874,
+      "width": 320,
+      "documentWidth": 320,
+      "rootWidth": 320,
+      "gridColumns": "288px",
+      "fonts": [
+        {
+          "tag": "H1",
+          "text": "Bolsas, Mochilas e Malas",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "23px",
+          "weight": "750",
+          "lineHeight": "26.22px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "INPUT",
+          "text": "",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "400",
+          "lineHeight": "19.6px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "H2",
+          "text": "ALEX MALAS",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "700",
+          "lineHeight": "17.22px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "P",
+          "text": "Cód. F244",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "11px",
+          "weight": "500",
+          "lineHeight": "13.75px",
+          "color": "rgba(255, 255, 255, 0.85)"
+        },
+        {
+          "tag": "H2",
+          "text": "ALVARO ATACADÃO",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "700",
+          "lineHeight": "17.22px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "P",
+          "text": "Cód. F067",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "11px",
+          "weight": "500",
+          "lineHeight": "13.75px",
+          "color": "rgba(255, 255, 255, 0.85)"
+        },
+        {
+          "tag": "H2",
+          "text": "AMANDA MALAS",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "700",
+          "lineHeight": "17.22px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "P",
+          "text": "Cód. F056",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "11px",
+          "weight": "500",
+          "lineHeight": "13.75px",
+          "color": "rgba(255, 255, 255, 0.85)"
+        },
+        {
+          "tag": "H2",
+          "text": "ANNA BOLSAS",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "700",
+          "lineHeight": "17.22px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "P",
+          "text": "Cód. F234",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "11px",
+          "weight": "500",
+          "lineHeight": "13.75px",
+          "color": "rgba(255, 255, 255, 0.85)"
+        },
+        {
+          "tag": "H2",
+          "text": "ARARA DOURADA",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "700",
+          "lineHeight": "17.22px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "P",
+          "text": "Cód. F221",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "11px",
+          "weight": "500",
+          "lineHeight": "13.75px",
+          "color": "rgba(255, 255, 255, 0.85)"
+        }
+      ],
+      "fontsLoaded": true,
+      "imageCount": 138,
+      "missingAlt": 0,
+      "smallTargets": 292,
+      "sub24Targets": 0,
+      "h1Count": 1,
+      "nameOverflow": [],
+      "cardHeights": [
+        168,
+        168,
+        168,
+        168,
+        168,
+        168
+      ],
+      "home": {
+        "shortcuts": 0,
+        "sophFullWidth": false
+      },
+      "brandMarker": null,
+      "cardBackgrounds": [],
+      "navTargetSizes": [
+        [
+          59.1875,
+          70
+        ],
+        [
+          59.203125,
+          70
+        ],
+        [
+          59.203125,
+          70
+        ],
+        [
+          59.203125,
+          70
+        ],
+        [
+          59.203125,
+          70
+        ]
+      ]
+    },
+    {
+      "route": "/fornecedores/importadoras-25/categoria/bolsas-mochilas-e-malas",
+      "name": "fornecedores",
+      "height": 874,
+      "width": 360,
+      "documentWidth": 360,
+      "rootWidth": 360,
+      "gridColumns": "328px",
+      "fonts": [
+        {
+          "tag": "H1",
+          "text": "Bolsas, Mochilas e Malas",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "23px",
+          "weight": "750",
+          "lineHeight": "26.22px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "INPUT",
+          "text": "",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "400",
+          "lineHeight": "19.6px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "H2",
+          "text": "ALEX MALAS",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "700",
+          "lineHeight": "17.22px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "P",
+          "text": "Cód. F244",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "11px",
+          "weight": "500",
+          "lineHeight": "13.75px",
+          "color": "rgba(255, 255, 255, 0.85)"
+        },
+        {
+          "tag": "H2",
+          "text": "ALVARO ATACADÃO",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "700",
+          "lineHeight": "17.22px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "P",
+          "text": "Cód. F067",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "11px",
+          "weight": "500",
+          "lineHeight": "13.75px",
+          "color": "rgba(255, 255, 255, 0.85)"
+        },
+        {
+          "tag": "H2",
+          "text": "AMANDA MALAS",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "700",
+          "lineHeight": "17.22px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "P",
+          "text": "Cód. F056",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "11px",
+          "weight": "500",
+          "lineHeight": "13.75px",
+          "color": "rgba(255, 255, 255, 0.85)"
+        },
+        {
+          "tag": "H2",
+          "text": "ANNA BOLSAS",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "700",
+          "lineHeight": "17.22px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "P",
+          "text": "Cód. F234",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "11px",
+          "weight": "500",
+          "lineHeight": "13.75px",
+          "color": "rgba(255, 255, 255, 0.85)"
+        },
+        {
+          "tag": "H2",
+          "text": "ARARA DOURADA",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "700",
+          "lineHeight": "17.22px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "P",
+          "text": "Cód. F221",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "11px",
+          "weight": "500",
+          "lineHeight": "13.75px",
+          "color": "rgba(255, 255, 255, 0.85)"
+        }
+      ],
+      "fontsLoaded": true,
+      "imageCount": 138,
+      "missingAlt": 0,
+      "smallTargets": 292,
+      "sub24Targets": 0,
+      "h1Count": 1,
+      "nameOverflow": [],
+      "cardHeights": [
+        168,
+        168,
+        168,
+        168,
+        168,
+        168
+      ],
+      "home": {
+        "shortcuts": 0,
+        "sophFullWidth": false
+      },
+      "brandMarker": null,
+      "cardBackgrounds": [],
+      "navTargetSizes": [
+        [
+          67.1875,
+          70
+        ],
+        [
+          67.203125,
+          70
+        ],
+        [
+          67.203125,
+          70
+        ],
+        [
+          67.203125,
+          70
+        ],
+        [
+          67.1875,
+          70
+        ]
+      ]
+    },
+    {
+      "route": "/fornecedores/importadoras-25/categoria/bolsas-mochilas-e-malas",
+      "name": "fornecedores",
+      "height": 874,
+      "width": 375,
+      "documentWidth": 375,
+      "rootWidth": 375,
+      "gridColumns": "166.5px 166.5px",
+      "fonts": [
+        {
+          "tag": "H1",
+          "text": "Bolsas, Mochilas e Malas",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "23px",
+          "weight": "750",
+          "lineHeight": "26.22px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "INPUT",
+          "text": "",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "400",
+          "lineHeight": "19.6px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "H2",
+          "text": "ALEX MALAS",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "12px",
+          "weight": "700",
+          "lineHeight": "14.76px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "P",
+          "text": "Cód. F244",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "10.5px",
+          "weight": "500",
+          "lineHeight": "13.125px",
+          "color": "rgba(255, 255, 255, 0.85)"
+        },
+        {
+          "tag": "H2",
+          "text": "ALVARO ATACADÃO",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "12px",
+          "weight": "700",
+          "lineHeight": "14.76px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "P",
+          "text": "Cód. F067",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "10.5px",
+          "weight": "500",
+          "lineHeight": "13.125px",
+          "color": "rgba(255, 255, 255, 0.85)"
+        },
+        {
+          "tag": "H2",
+          "text": "AMANDA MALAS",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "11.3px",
+          "weight": "700",
+          "lineHeight": "13.899px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "P",
+          "text": "Cód. F056",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "10.5px",
+          "weight": "500",
+          "lineHeight": "13.125px",
+          "color": "rgba(255, 255, 255, 0.85)"
+        },
+        {
+          "tag": "H2",
+          "text": "ANNA BOLSAS",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "12px",
+          "weight": "700",
+          "lineHeight": "14.76px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "P",
+          "text": "Cód. F234",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "10.5px",
+          "weight": "500",
+          "lineHeight": "13.125px",
+          "color": "rgba(255, 255, 255, 0.85)"
+        },
+        {
+          "tag": "H2",
+          "text": "ARARA DOURADA",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "12px",
+          "weight": "700",
+          "lineHeight": "14.76px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "P",
+          "text": "Cód. F221",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "10.5px",
+          "weight": "500",
+          "lineHeight": "13.125px",
+          "color": "rgba(255, 255, 255, 0.85)"
+        }
+      ],
+      "fontsLoaded": true,
+      "imageCount": 138,
+      "missingAlt": 0,
+      "smallTargets": 292,
+      "sub24Targets": 0,
+      "h1Count": 1,
+      "nameOverflow": [],
+      "cardHeights": [
+        280,
+        280,
+        280,
+        280,
+        280,
+        280
+      ],
+      "home": {
+        "shortcuts": 0,
+        "sophFullWidth": false
+      },
+      "brandMarker": null,
+      "cardBackgrounds": [],
+      "navTargetSizes": [
+        [
+          70.1875,
+          70
+        ],
+        [
+          70.203125,
+          70
+        ],
+        [
+          70.203125,
+          70
+        ],
+        [
+          70.203125,
+          70
+        ],
+        [
+          70.1875,
+          70
+        ]
+      ]
+    },
+    {
+      "route": "/fornecedores/importadoras-25/categoria/bolsas-mochilas-e-malas",
+      "name": "fornecedores",
+      "height": 874,
+      "width": 390,
+      "documentWidth": 390,
+      "rootWidth": 390,
+      "gridColumns": "174px 174px",
+      "fonts": [
+        {
+          "tag": "H1",
+          "text": "Bolsas, Mochilas e Malas",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "23px",
+          "weight": "750",
+          "lineHeight": "26.22px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "INPUT",
+          "text": "",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "400",
+          "lineHeight": "19.6px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "H2",
+          "text": "ALEX MALAS",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "12px",
+          "weight": "700",
+          "lineHeight": "14.76px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "P",
+          "text": "Cód. F244",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "10.5px",
+          "weight": "500",
+          "lineHeight": "13.125px",
+          "color": "rgba(255, 255, 255, 0.85)"
+        },
+        {
+          "tag": "H2",
+          "text": "ALVARO ATACADÃO",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "12px",
+          "weight": "700",
+          "lineHeight": "14.76px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "P",
+          "text": "Cód. F067",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "10.5px",
+          "weight": "500",
+          "lineHeight": "13.125px",
+          "color": "rgba(255, 255, 255, 0.85)"
+        },
+        {
+          "tag": "H2",
+          "text": "AMANDA MALAS",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "12px",
+          "weight": "700",
+          "lineHeight": "14.76px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "P",
+          "text": "Cód. F056",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "10.5px",
+          "weight": "500",
+          "lineHeight": "13.125px",
+          "color": "rgba(255, 255, 255, 0.85)"
+        },
+        {
+          "tag": "H2",
+          "text": "ANNA BOLSAS",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "12px",
+          "weight": "700",
+          "lineHeight": "14.76px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "P",
+          "text": "Cód. F234",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "10.5px",
+          "weight": "500",
+          "lineHeight": "13.125px",
+          "color": "rgba(255, 255, 255, 0.85)"
+        },
+        {
+          "tag": "H2",
+          "text": "ARARA DOURADA",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "11.7px",
+          "weight": "700",
+          "lineHeight": "14.391px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "P",
+          "text": "Cód. F221",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "10.5px",
+          "weight": "500",
+          "lineHeight": "13.125px",
+          "color": "rgba(255, 255, 255, 0.85)"
+        }
+      ],
+      "fontsLoaded": true,
+      "imageCount": 138,
+      "missingAlt": 0,
+      "smallTargets": 292,
+      "sub24Targets": 0,
+      "h1Count": 1,
+      "nameOverflow": [],
+      "cardHeights": [
+        280,
+        280,
+        280,
+        280,
+        280,
+        280
+      ],
+      "home": {
+        "shortcuts": 0,
+        "sophFullWidth": false
+      },
+      "brandMarker": null,
+      "cardBackgrounds": [],
+      "navTargetSizes": [
+        [
+          73.1875,
+          70
+        ],
+        [
+          73.203125,
+          70
+        ],
+        [
+          73.203125,
+          70
+        ],
+        [
+          73.203125,
+          70
+        ],
+        [
+          73.1875,
+          70
+        ]
+      ]
+    },
+    {
+      "route": "/fornecedores/importadoras-25/categoria/bolsas-mochilas-e-malas",
+      "name": "fornecedores",
+      "height": 874,
+      "width": 402,
+      "documentWidth": 402,
+      "rootWidth": 402,
+      "gridColumns": "180px 180px",
+      "fonts": [
+        {
+          "tag": "H1",
+          "text": "Bolsas, Mochilas e Malas",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "23px",
+          "weight": "750",
+          "lineHeight": "26.22px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "INPUT",
+          "text": "",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "400",
+          "lineHeight": "19.6px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "H2",
+          "text": "ALEX MALAS",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "12px",
+          "weight": "700",
+          "lineHeight": "14.76px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "P",
+          "text": "Cód. F244",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "10.5px",
+          "weight": "500",
+          "lineHeight": "13.125px",
+          "color": "rgba(255, 255, 255, 0.85)"
+        },
+        {
+          "tag": "H2",
+          "text": "ALVARO ATACADÃO",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "11.1px",
+          "weight": "700",
+          "lineHeight": "13.653px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "P",
+          "text": "Cód. F067",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "10.5px",
+          "weight": "500",
+          "lineHeight": "13.125px",
+          "color": "rgba(255, 255, 255, 0.85)"
+        },
+        {
+          "tag": "H2",
+          "text": "AMANDA MALAS",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "12px",
+          "weight": "700",
+          "lineHeight": "14.76px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "P",
+          "text": "Cód. F056",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "10.5px",
+          "weight": "500",
+          "lineHeight": "13.125px",
+          "color": "rgba(255, 255, 255, 0.85)"
+        },
+        {
+          "tag": "H2",
+          "text": "ANNA BOLSAS",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "12px",
+          "weight": "700",
+          "lineHeight": "14.76px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "P",
+          "text": "Cód. F234",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "10.5px",
+          "weight": "500",
+          "lineHeight": "13.125px",
+          "color": "rgba(255, 255, 255, 0.85)"
+        },
+        {
+          "tag": "H2",
+          "text": "ARARA DOURADA",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "12px",
+          "weight": "700",
+          "lineHeight": "14.76px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "P",
+          "text": "Cód. F221",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "10.5px",
+          "weight": "500",
+          "lineHeight": "13.125px",
+          "color": "rgba(255, 255, 255, 0.85)"
+        }
+      ],
+      "fontsLoaded": true,
+      "imageCount": 138,
+      "missingAlt": 0,
+      "smallTargets": 292,
+      "sub24Targets": 0,
+      "h1Count": 1,
+      "nameOverflow": [],
+      "cardHeights": [
+        280,
+        280,
+        280,
+        280,
+        280,
+        280
+      ],
+      "home": {
+        "shortcuts": 0,
+        "sophFullWidth": false
+      },
+      "brandMarker": null,
+      "cardBackgrounds": [],
+      "navTargetSizes": [
+        [
+          75.59375,
+          70
+        ],
+        [
+          75.59375,
+          70
+        ],
+        [
+          75.609375,
+          70
+        ],
+        [
+          75.59375,
+          70
+        ],
+        [
+          75.59375,
+          70
+        ]
+      ]
+    },
+    {
+      "route": "/fornecedores/importadoras-25/categoria/bolsas-mochilas-e-malas",
+      "name": "fornecedores",
+      "height": 874,
+      "width": 430,
+      "documentWidth": 430,
+      "rootWidth": 430,
+      "gridColumns": "194px 194px",
+      "fonts": [
+        {
+          "tag": "H1",
+          "text": "Bolsas, Mochilas e Malas",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "23px",
+          "weight": "750",
+          "lineHeight": "26.22px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "INPUT",
+          "text": "",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "400",
+          "lineHeight": "19.6px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "H2",
+          "text": "ALEX MALAS",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "12px",
+          "weight": "700",
+          "lineHeight": "14.76px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "P",
+          "text": "Cód. F244",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "10.5px",
+          "weight": "500",
+          "lineHeight": "13.125px",
+          "color": "rgba(255, 255, 255, 0.85)"
+        },
+        {
+          "tag": "H2",
+          "text": "ALVARO ATACADÃO",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "12px",
+          "weight": "700",
+          "lineHeight": "14.76px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "P",
+          "text": "Cód. F067",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "10.5px",
+          "weight": "500",
+          "lineHeight": "13.125px",
+          "color": "rgba(255, 255, 255, 0.85)"
+        },
+        {
+          "tag": "H2",
+          "text": "AMANDA MALAS",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "12px",
+          "weight": "700",
+          "lineHeight": "14.76px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "P",
+          "text": "Cód. F056",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "10.5px",
+          "weight": "500",
+          "lineHeight": "13.125px",
+          "color": "rgba(255, 255, 255, 0.85)"
+        },
+        {
+          "tag": "H2",
+          "text": "ANNA BOLSAS",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "12px",
+          "weight": "700",
+          "lineHeight": "14.76px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "P",
+          "text": "Cód. F234",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "10.5px",
+          "weight": "500",
+          "lineHeight": "13.125px",
+          "color": "rgba(255, 255, 255, 0.85)"
+        },
+        {
+          "tag": "H2",
+          "text": "ARARA DOURADA",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "12px",
+          "weight": "700",
+          "lineHeight": "14.76px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "P",
+          "text": "Cód. F221",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "10.5px",
+          "weight": "500",
+          "lineHeight": "13.125px",
+          "color": "rgba(255, 255, 255, 0.85)"
+        }
+      ],
+      "fontsLoaded": true,
+      "imageCount": 138,
+      "missingAlt": 0,
+      "smallTargets": 4,
+      "sub24Targets": 0,
+      "h1Count": 1,
+      "nameOverflow": [],
+      "cardHeights": [
+        280,
+        280,
+        280,
+        280,
+        280,
+        280
+      ],
+      "home": {
+        "shortcuts": 0,
+        "sophFullWidth": false
+      },
+      "brandMarker": null,
+      "cardBackgrounds": [],
+      "navTargetSizes": [
+        [
+          81.1875,
+          70
+        ],
+        [
+          81.203125,
+          70
+        ],
+        [
+          81.203125,
+          70
+        ],
+        [
+          81.203125,
+          70
+        ],
+        [
+          81.1875,
+          70
+        ]
+      ]
+    },
+    {
+      "route": "/fornecedores/importadoras-25/categoria/bolsas-mochilas-e-malas",
+      "name": "fornecedores",
+      "height": 1024,
+      "width": 768,
+      "documentWidth": 768,
+      "rootWidth": 712,
+      "gridColumns": "330px 330px",
+      "fonts": [
+        {
+          "tag": "H1",
+          "text": "Bolsas, Mochilas e Malas",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "23px",
+          "weight": "750",
+          "lineHeight": "26.22px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "INPUT",
+          "text": "",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "16px",
+          "weight": "400",
+          "lineHeight": "22.4px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "H2",
+          "text": "ALEX MALAS",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "700",
+          "lineHeight": "17.22px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "P",
+          "text": "Cód. F244",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "11px",
+          "weight": "500",
+          "lineHeight": "13.75px",
+          "color": "rgba(255, 255, 255, 0.85)"
+        },
+        {
+          "tag": "H2",
+          "text": "ALVARO ATACADÃO",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "700",
+          "lineHeight": "17.22px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "P",
+          "text": "Cód. F067",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "11px",
+          "weight": "500",
+          "lineHeight": "13.75px",
+          "color": "rgba(255, 255, 255, 0.85)"
+        },
+        {
+          "tag": "H2",
+          "text": "AMANDA MALAS",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "700",
+          "lineHeight": "17.22px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "P",
+          "text": "Cód. F056",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "11px",
+          "weight": "500",
+          "lineHeight": "13.75px",
+          "color": "rgba(255, 255, 255, 0.85)"
+        },
+        {
+          "tag": "H2",
+          "text": "ANNA BOLSAS",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "700",
+          "lineHeight": "17.22px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "P",
+          "text": "Cód. F234",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "11px",
+          "weight": "500",
+          "lineHeight": "13.75px",
+          "color": "rgba(255, 255, 255, 0.85)"
+        },
+        {
+          "tag": "H2",
+          "text": "ARARA DOURADA",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "700",
+          "lineHeight": "17.22px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "P",
+          "text": "Cód. F221",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "11px",
+          "weight": "500",
+          "lineHeight": "13.75px",
+          "color": "rgba(255, 255, 255, 0.85)"
+        }
+      ],
+      "fontsLoaded": true,
+      "imageCount": 138,
+      "missingAlt": 0,
+      "smallTargets": 365,
+      "sub24Targets": 0,
+      "h1Count": 1,
+      "nameOverflow": [],
+      "cardHeights": [
+        168,
+        168,
+        168,
+        168,
+        168,
+        168
+      ],
+      "home": {
+        "shortcuts": 0,
+        "sophFullWidth": false
+      },
+      "brandMarker": null,
+      "cardBackgrounds": [],
+      "navTargetSizes": []
+    },
+    {
+      "route": "/fornecedores/importadoras-25/categoria/bolsas-mochilas-e-malas",
+      "name": "fornecedores",
+      "height": 768,
+      "width": 1366,
+      "documentWidth": 1366,
+      "rootWidth": 1000,
+      "gridColumns": "309.328px 309.328px 309.344px",
+      "fonts": [
+        {
+          "tag": "H1",
+          "text": "Bolsas, Mochilas e Malas",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "32px",
+          "weight": "750",
+          "lineHeight": "36.48px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "INPUT",
+          "text": "",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "16px",
+          "weight": "400",
+          "lineHeight": "22.4px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "H2",
+          "text": "ALEX MALAS",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "700",
+          "lineHeight": "17.22px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "P",
+          "text": "Cód. F244",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "11px",
+          "weight": "500",
+          "lineHeight": "13.75px",
+          "color": "rgba(255, 255, 255, 0.85)"
+        },
+        {
+          "tag": "H2",
+          "text": "ALVARO ATACADÃO",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "700",
+          "lineHeight": "17.22px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "P",
+          "text": "Cód. F067",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "11px",
+          "weight": "500",
+          "lineHeight": "13.75px",
+          "color": "rgba(255, 255, 255, 0.85)"
+        },
+        {
+          "tag": "H2",
+          "text": "AMANDA MALAS",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "700",
+          "lineHeight": "17.22px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "P",
+          "text": "Cód. F056",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "11px",
+          "weight": "500",
+          "lineHeight": "13.75px",
+          "color": "rgba(255, 255, 255, 0.85)"
+        },
+        {
+          "tag": "H2",
+          "text": "ANNA BOLSAS",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "700",
+          "lineHeight": "17.22px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "P",
+          "text": "Cód. F234",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "11px",
+          "weight": "500",
+          "lineHeight": "13.75px",
+          "color": "rgba(255, 255, 255, 0.85)"
+        },
+        {
+          "tag": "H2",
+          "text": "ARARA DOURADA",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "700",
+          "lineHeight": "17.22px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "P",
+          "text": "Cód. F221",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "11px",
+          "weight": "500",
+          "lineHeight": "13.75px",
+          "color": "rgba(255, 255, 255, 0.85)"
+        }
+      ],
+      "fontsLoaded": true,
+      "imageCount": 138,
+      "missingAlt": 0,
+      "smallTargets": 365,
+      "sub24Targets": 0,
+      "h1Count": 1,
+      "nameOverflow": [],
+      "cardHeights": [
+        168,
+        168,
+        168,
+        168,
+        168,
+        168
+      ],
+      "home": {
+        "shortcuts": 0,
+        "sophFullWidth": false
+      },
+      "brandMarker": null,
+      "cardBackgrounds": [],
+      "navTargetSizes": []
+    },
+    {
+      "route": "/fornecedores/importadoras-25/categoria/bolsas-mochilas-e-malas",
+      "name": "fornecedores",
+      "height": 900,
+      "width": 1440,
+      "documentWidth": 1440,
+      "rootWidth": 1000,
+      "gridColumns": "309.328px 309.328px 309.344px",
+      "fonts": [
+        {
+          "tag": "H1",
+          "text": "Bolsas, Mochilas e Malas",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "32px",
+          "weight": "750",
+          "lineHeight": "36.48px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "INPUT",
+          "text": "",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "16px",
+          "weight": "400",
+          "lineHeight": "22.4px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "H2",
+          "text": "ALEX MALAS",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "700",
+          "lineHeight": "17.22px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "P",
+          "text": "Cód. F244",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "11px",
+          "weight": "500",
+          "lineHeight": "13.75px",
+          "color": "rgba(255, 255, 255, 0.85)"
+        },
+        {
+          "tag": "H2",
+          "text": "ALVARO ATACADÃO",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "700",
+          "lineHeight": "17.22px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "P",
+          "text": "Cód. F067",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "11px",
+          "weight": "500",
+          "lineHeight": "13.75px",
+          "color": "rgba(255, 255, 255, 0.85)"
+        },
+        {
+          "tag": "H2",
+          "text": "AMANDA MALAS",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "700",
+          "lineHeight": "17.22px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "P",
+          "text": "Cód. F056",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "11px",
+          "weight": "500",
+          "lineHeight": "13.75px",
+          "color": "rgba(255, 255, 255, 0.85)"
+        },
+        {
+          "tag": "H2",
+          "text": "ANNA BOLSAS",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "700",
+          "lineHeight": "17.22px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "P",
+          "text": "Cód. F234",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "11px",
+          "weight": "500",
+          "lineHeight": "13.75px",
+          "color": "rgba(255, 255, 255, 0.85)"
+        },
+        {
+          "tag": "H2",
+          "text": "ARARA DOURADA",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "700",
+          "lineHeight": "17.22px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "P",
+          "text": "Cód. F221",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "11px",
+          "weight": "500",
+          "lineHeight": "13.75px",
+          "color": "rgba(255, 255, 255, 0.85)"
+        }
+      ],
+      "fontsLoaded": true,
+      "imageCount": 138,
+      "missingAlt": 0,
+      "smallTargets": 365,
+      "sub24Targets": 0,
+      "h1Count": 1,
+      "nameOverflow": [],
+      "cardHeights": [
+        168,
+        168,
+        168,
+        168,
+        168,
+        168
+      ],
+      "home": {
+        "shortcuts": 0,
+        "sophFullWidth": false
+      },
+      "brandMarker": null,
+      "cardBackgrounds": [],
+      "navTargetSizes": []
+    }
+  ]
+}

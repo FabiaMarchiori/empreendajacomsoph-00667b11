@@ -1,0 +1,65 @@
+{
+  "mobile": [
+    {
+      "width": 320,
+      "computedMetricsIdentical": true,
+      "pixelsIdentical": true,
+      "beforeSHA256": "733611bcfb9368c7ef66cfb5734963fbad6c3976f5b4355fdeeb18b8911a885a",
+      "afterSHA256": "733611bcfb9368c7ef66cfb5734963fbad6c3976f5b4355fdeeb18b8911a885a"
+    },
+    {
+      "width": 402,
+      "computedMetricsIdentical": true,
+      "pixelsIdentical": true,
+      "beforeSHA256": "1b58f0f55c90e627a437e7fe39f323beee446ab46447e133d5b3732b1d96fdf0",
+      "afterSHA256": "1b58f0f55c90e627a437e7fe39f323beee446ab46447e133d5b3732b1d96fdf0"
+    },
+    {
+      "width": 430,
+      "computedMetricsIdentical": true,
+      "pixelsIdentical": true,
+      "beforeSHA256": "e59ed804b82711ea830554edf98cecb8f4310808b6b19eac1402d42e495b0a65",
+      "afterSHA256": "e59ed804b82711ea830554edf98cecb8f4310808b6b19eac1402d42e495b0a65"
+    }
+  ],
+  "desktop": [
+    {
+      "viewport": 1366,
+      "sidebar": "collapsed",
+      "columns": 3,
+      "hero": [
+        56,
+        76,
+        1310,
+        409.375
+      ],
+      "cardHeight": 200
+    },
+    {
+      "viewport": 1366,
+      "sidebar": "expanded",
+      "columns": 3,
+      "hero": [
+        256,
+        76,
+        1110,
+        346.875
+      ],
+      "cardHeight": 200
+    },
+    {
+      "viewport": 1440,
+      "sidebar": "collapsed",
+      "columns": 3,
+      "hero": [
+        56,
+        76,
+        1384,
+        432.5
+      ],
+      "cardHeight": 200
+    }
+  ],
+  "materialsAndShadowsUnchanged": true,
+  "sourceImagesUnchanged": true
+}

@@ -1,0 +1,1717 @@
+{
+  "cases": [
+    {
+      "path": "/fornecedores/importadoras-25/categoria/acessorios-e-lacos",
+      "width": 1366,
+      "height": 768,
+      "state": "collapsed",
+      "slug": "acessorios-e-lacos",
+      "documentWidth": 1366,
+      "scope": "official",
+      "columns": "309.328px 309.328px 309.344px",
+      "font": "\"DM Sans\", Arial, sans-serif",
+      "hero": "url(\"/src/assets/suppliers/official/lacos-hero.webp\")",
+      "cardCount": 18,
+      "first": {
+        "id": "405",
+        "card": {
+          "width": 309.328125,
+          "height": 168
+        },
+        "logo": {
+          "width": 66,
+          "height": 66
+        },
+        "product": {
+          "width": 134.46875,
+          "height": 123
+        },
+        "whatsapp": "none",
+        "instagram": "none"
+      }
+    },
+    {
+      "path": "/fornecedores/importadoras-25/categoria/acessorios-e-lacos",
+      "width": 1366,
+      "height": 768,
+      "state": "expanded",
+      "slug": "acessorios-e-lacos",
+      "documentWidth": 1366,
+      "scope": "official",
+      "columns": "309.328px 309.328px 309.344px",
+      "font": "\"DM Sans\", Arial, sans-serif",
+      "hero": "url(\"/src/assets/suppliers/official/lacos-hero.webp\")",
+      "cardCount": 18,
+      "first": {
+        "id": "405",
+        "card": {
+          "width": 309.328125,
+          "height": 168
+        },
+        "logo": {
+          "width": 66,
+          "height": 66
+        },
+        "product": {
+          "width": 134.46875,
+          "height": 123
+        },
+        "whatsapp": "none",
+        "instagram": "none"
+      }
+    },
+    {
+      "path": "/fornecedores/importadoras-25/categoria/acessorios-e-lacos",
+      "width": 402,
+      "height": 874,
+      "state": "collapsed",
+      "slug": "acessorios-e-lacos",
+      "documentWidth": 402,
+      "scope": "official",
+      "columns": "180px 180px",
+      "font": "\"DM Sans\", Arial, sans-serif",
+      "hero": "url(\"/src/assets/suppliers/official/lacos-hero.webp\")",
+      "cardCount": 18,
+      "first": {
+        "id": "405",
+        "card": {
+          "width": 180,
+          "height": 280
+        },
+        "logo": {
+          "width": 50.400001525878906,
+          "height": 50.399993896484375
+        },
+        "product": {
+          "width": 162,
+          "height": 104.375
+        },
+        "whatsapp": "none",
+        "instagram": "none"
+      }
+    },
+    {
+      "path": "/fornecedores/importadoras-25/categoria/aviamentos-armarinhos-e-artesanato",
+      "width": 1366,
+      "height": 768,
+      "state": "collapsed",
+      "slug": "aviamentos-armarinhos-e-artesanato",
+      "documentWidth": 1366,
+      "scope": "official",
+      "columns": "309.328px 309.328px 309.344px",
+      "font": "\"DM Sans\", Arial, sans-serif",
+      "hero": "url(\"/src/assets/suppliers/official/aviamentos-hero.webp\")",
+      "cardCount": 6,
+      "first": {
+        "id": "406",
+        "card": {
+          "width": 309.328125,
+          "height": 168
+        },
+        "logo": {
+          "width": 66,
+          "height": 66
+        },
+        "product": {
+          "width": 134.46875,
+          "height": 123
+        },
+        "whatsapp": "none",
+        "instagram": "none"
+      }
+    },
+    {
+      "path": "/fornecedores/importadoras-25/categoria/aviamentos-armarinhos-e-artesanato",
+      "width": 1366,
+      "height": 768,
+      "state": "expanded",
+      "slug": "aviamentos-armarinhos-e-artesanato",
+      "documentWidth": 1366,
+      "scope": "official",
+      "columns": "309.328px 309.328px 309.344px",
+      "font": "\"DM Sans\", Arial, sans-serif",
+      "hero": "url(\"/src/assets/suppliers/official/aviamentos-hero.webp\")",
+      "cardCount": 6,
+      "first": {
+        "id": "406",
+        "card": {
+          "width": 309.328125,
+          "height": 168
+        },
+        "logo": {
+          "width": 66,
+          "height": 66
+        },
+        "product": {
+          "width": 134.46875,
+          "height": 123
+        },
+        "whatsapp": "none",
+        "instagram": "none"
+      }
+    },
+    {
+      "path": "/fornecedores/importadoras-25/categoria/aviamentos-armarinhos-e-artesanato",
+      "width": 402,
+      "height": 874,
+      "state": "collapsed",
+      "slug": "aviamentos-armarinhos-e-artesanato",
+      "documentWidth": 402,
+      "scope": "official",
+      "columns": "180px 180px",
+      "font": "\"DM Sans\", Arial, sans-serif",
+      "hero": "url(\"/src/assets/suppliers/official/aviamentos-hero.webp\")",
+      "cardCount": 6,
+      "first": {
+        "id": "406",
+        "card": {
+          "width": 180,
+          "height": 280
+        },
+        "logo": {
+          "width": 50.400001525878906,
+          "height": 50.399993896484375
+        },
+        "product": {
+          "width": 162,
+          "height": 104.375
+        },
+        "whatsapp": "none",
+        "instagram": "none"
+      }
+    },
+    {
+      "path": "/fornecedores/importadoras-25/categoria/bijouterias-e-semijoias",
+      "width": 1366,
+      "height": 768,
+      "state": "collapsed",
+      "slug": "bijouterias-e-semijoias",
+      "documentWidth": 1366,
+      "scope": "official",
+      "columns": "309.328px 309.328px 309.344px",
+      "font": "\"DM Sans\", Arial, sans-serif",
+      "hero": "url(\"/src/assets/suppliers/official/joias-hero.webp\")",
+      "cardCount": 64,
+      "first": {
+        "id": "221",
+        "card": {
+          "width": 309.328125,
+          "height": 168
+        },
+        "logo": {
+          "width": 66,
+          "height": 66
+        },
+        "product": {
+          "width": 134.46875,
+          "height": 123
+        },
+        "whatsapp": "none",
+        "instagram": "none"
+      }
+    },
+    {
+      "path": "/fornecedores/importadoras-25/categoria/bijouterias-e-semijoias",
+      "width": 1366,
+      "height": 768,
+      "state": "expanded",
+      "slug": "bijouterias-e-semijoias",
+      "documentWidth": 1366,
+      "scope": "official",
+      "columns": "309.328px 309.328px 309.344px",
+      "font": "\"DM Sans\", Arial, sans-serif",
+      "hero": "url(\"/src/assets/suppliers/official/joias-hero.webp\")",
+      "cardCount": 64,
+      "first": {
+        "id": "221",
+        "card": {
+          "width": 309.328125,
+          "height": 168
+        },
+        "logo": {
+          "width": 66,
+          "height": 66
+        },
+        "product": {
+          "width": 134.46875,
+          "height": 123
+        },
+        "whatsapp": "none",
+        "instagram": "none"
+      }
+    },
+    {
+      "path": "/fornecedores/importadoras-25/categoria/bijouterias-e-semijoias",
+      "width": 402,
+      "height": 874,
+      "state": "collapsed",
+      "slug": "bijouterias-e-semijoias",
+      "documentWidth": 402,
+      "scope": "official",
+      "columns": "180px 180px",
+      "font": "\"DM Sans\", Arial, sans-serif",
+      "hero": "url(\"/src/assets/suppliers/official/joias-hero.webp\")",
+      "cardCount": 64,
+      "first": {
+        "id": "221",
+        "card": {
+          "width": 180,
+          "height": 280
+        },
+        "logo": {
+          "width": 50.400001525878906,
+          "height": 50.399993896484375
+        },
+        "product": {
+          "width": 162,
+          "height": 109
+        },
+        "whatsapp": "none",
+        "instagram": "none"
+      }
+    },
+    {
+      "path": "/fornecedores/importadoras-25/categoria/bolsas-mochilas-e-malas",
+      "width": 1366,
+      "height": 768,
+      "state": "collapsed",
+      "slug": "bolsas-mochilas-e-malas",
+      "documentWidth": 1366,
+      "scope": "official",
+      "columns": "309.328px 309.328px 309.344px",
+      "font": "\"DM Sans\", Arial, sans-serif",
+      "hero": "url(\"/src/assets/suppliers/official/bolsas-hero.webp\")",
+      "cardCount": 72,
+      "first": {
+        "id": "394",
+        "card": {
+          "width": 309.328125,
+          "height": 168
+        },
+        "logo": {
+          "width": 66,
+          "height": 66
+        },
+        "product": {
+          "width": 134.46875,
+          "height": 129
+        },
+        "whatsapp": "none",
+        "instagram": "none"
+      }
+    },
+    {
+      "path": "/fornecedores/importadoras-25/categoria/bolsas-mochilas-e-malas",
+      "width": 1366,
+      "height": 768,
+      "state": "expanded",
+      "slug": "bolsas-mochilas-e-malas",
+      "documentWidth": 1366,
+      "scope": "official",
+      "columns": "309.328px 309.328px 309.344px",
+      "font": "\"DM Sans\", Arial, sans-serif",
+      "hero": "url(\"/src/assets/suppliers/official/bolsas-hero.webp\")",
+      "cardCount": 72,
+      "first": {
+        "id": "394",
+        "card": {
+          "width": 309.328125,
+          "height": 168
+        },
+        "logo": {
+          "width": 66,
+          "height": 66
+        },
+        "product": {
+          "width": 134.46875,
+          "height": 129
+        },
+        "whatsapp": "none",
+        "instagram": "none"
+      }
+    },
+    {
+      "path": "/fornecedores/importadoras-25/categoria/bolsas-mochilas-e-malas",
+      "width": 402,
+      "height": 874,
+      "state": "collapsed",
+      "slug": "bolsas-mochilas-e-malas",
+      "documentWidth": 402,
+      "scope": "official",
+      "columns": "180px 180px",
+      "font": "\"DM Sans\", Arial, sans-serif",
+      "hero": "url(\"/src/assets/suppliers/official/bolsas-hero.webp\")",
+      "cardCount": 72,
+      "first": {
+        "id": "394",
+        "card": {
+          "width": 180,
+          "height": 280
+        },
+        "logo": {
+          "width": 50.400001525878906,
+          "height": 50.399993896484375
+        },
+        "product": {
+          "width": 162,
+          "height": 109
+        },
+        "whatsapp": "none",
+        "instagram": "none"
+      }
+    },
+    {
+      "path": "/fornecedores/importadoras-25/categoria/cosmeticos-e-perfumes",
+      "width": 1366,
+      "height": 768,
+      "state": "collapsed",
+      "slug": "cosmeticos-e-perfumes",
+      "documentWidth": 1366,
+      "scope": "official",
+      "columns": "309.328px 309.328px 309.344px",
+      "font": "\"DM Sans\", Arial, sans-serif",
+      "hero": "url(\"/src/assets/suppliers/official/cosmeticos-hero.webp\")",
+      "cardCount": 29,
+      "first": {
+        "id": "240",
+        "card": {
+          "width": 309.328125,
+          "height": 168
+        },
+        "logo": {
+          "width": 66,
+          "height": 66
+        },
+        "product": {
+          "width": 134.46875,
+          "height": 123
+        },
+        "whatsapp": "none",
+        "instagram": "none"
+      }
+    },
+    {
+      "path": "/fornecedores/importadoras-25/categoria/cosmeticos-e-perfumes",
+      "width": 1366,
+      "height": 768,
+      "state": "expanded",
+      "slug": "cosmeticos-e-perfumes",
+      "documentWidth": 1366,
+      "scope": "official",
+      "columns": "309.328px 309.328px 309.344px",
+      "font": "\"DM Sans\", Arial, sans-serif",
+      "hero": "url(\"/src/assets/suppliers/official/cosmeticos-hero.webp\")",
+      "cardCount": 29,
+      "first": {
+        "id": "240",
+        "card": {
+          "width": 309.328125,
+          "height": 168
+        },
+        "logo": {
+          "width": 66,
+          "height": 66
+        },
+        "product": {
+          "width": 134.46875,
+          "height": 123
+        },
+        "whatsapp": "none",
+        "instagram": "none"
+      }
+    },
+    {
+      "path": "/fornecedores/importadoras-25/categoria/cosmeticos-e-perfumes",
+      "width": 402,
+      "height": 874,
+      "state": "collapsed",
+      "slug": "cosmeticos-e-perfumes",
+      "documentWidth": 402,
+      "scope": "official",
+      "columns": "180px 180px",
+      "font": "\"DM Sans\", Arial, sans-serif",
+      "hero": "url(\"/src/assets/suppliers/official/cosmeticos-hero.webp\")",
+      "cardCount": 29,
+      "first": {
+        "id": "240",
+        "card": {
+          "width": 180,
+          "height": 280
+        },
+        "logo": {
+          "width": 50.400001525878906,
+          "height": 50.399993896484375
+        },
+        "product": {
+          "width": 162,
+          "height": 109
+        },
+        "whatsapp": "none",
+        "instagram": "none"
+      }
+    },
+    {
+      "path": "/fornecedores/importadoras-25/categoria/embalagens-personalizadas",
+      "width": 1366,
+      "height": 768,
+      "state": "collapsed",
+      "slug": "embalagens-personalizadas",
+      "documentWidth": 1366,
+      "scope": "official",
+      "columns": "309.328px 309.328px 309.344px",
+      "font": "\"DM Sans\", Arial, sans-serif",
+      "hero": "url(\"/src/assets/suppliers/official/embalagens-hero.webp\")",
+      "cardCount": 10,
+      "first": {
+        "id": "346",
+        "card": {
+          "width": 309.328125,
+          "height": 168
+        },
+        "logo": {
+          "width": 66,
+          "height": 66
+        },
+        "product": {
+          "width": 134.46875,
+          "height": 123
+        },
+        "whatsapp": "none",
+        "instagram": "none"
+      }
+    },
+    {
+      "path": "/fornecedores/importadoras-25/categoria/embalagens-personalizadas",
+      "width": 1366,
+      "height": 768,
+      "state": "expanded",
+      "slug": "embalagens-personalizadas",
+      "documentWidth": 1366,
+      "scope": "official",
+      "columns": "309.328px 309.328px 309.344px",
+      "font": "\"DM Sans\", Arial, sans-serif",
+      "hero": "url(\"/src/assets/suppliers/official/embalagens-hero.webp\")",
+      "cardCount": 10,
+      "first": {
+        "id": "346",
+        "card": {
+          "width": 309.328125,
+          "height": 168
+        },
+        "logo": {
+          "width": 66,
+          "height": 66
+        },
+        "product": {
+          "width": 134.46875,
+          "height": 123
+        },
+        "whatsapp": "none",
+        "instagram": "none"
+      }
+    },
+    {
+      "path": "/fornecedores/importadoras-25/categoria/embalagens-personalizadas",
+      "width": 402,
+      "height": 874,
+      "state": "collapsed",
+      "slug": "embalagens-personalizadas",
+      "documentWidth": 402,
+      "scope": "official",
+      "columns": "180px 180px",
+      "font": "\"DM Sans\", Arial, sans-serif",
+      "hero": "url(\"/src/assets/suppliers/official/embalagens-hero.webp\")",
+      "cardCount": 10,
+      "first": {
+        "id": "346",
+        "card": {
+          "width": 180,
+          "height": 280
+        },
+        "logo": {
+          "width": 50.400001525878906,
+          "height": 50.399993896484375
+        },
+        "product": {
+          "width": 162,
+          "height": 104.375
+        },
+        "whatsapp": "none",
+        "instagram": "none"
+      }
+    },
+    {
+      "path": "/fornecedores/importadoras-25/categoria/games-e-eletronicos",
+      "width": 1366,
+      "height": 768,
+      "state": "collapsed",
+      "slug": "games-e-eletronicos",
+      "documentWidth": 1366,
+      "scope": "official",
+      "columns": "309.328px 309.328px 309.344px",
+      "font": "\"DM Sans\", Arial, sans-serif",
+      "hero": "url(\"/src/assets/suppliers/official/games-hero.webp\")",
+      "cardCount": 39,
+      "first": {
+        "id": "230",
+        "card": {
+          "width": 309.328125,
+          "height": 168
+        },
+        "logo": {
+          "width": 66,
+          "height": 66
+        },
+        "product": {
+          "width": 134.46875,
+          "height": 123
+        },
+        "whatsapp": "none",
+        "instagram": "none"
+      }
+    },
+    {
+      "path": "/fornecedores/importadoras-25/categoria/games-e-eletronicos",
+      "width": 1366,
+      "height": 768,
+      "state": "expanded",
+      "slug": "games-e-eletronicos",
+      "documentWidth": 1366,
+      "scope": "official",
+      "columns": "309.328px 309.328px 309.344px",
+      "font": "\"DM Sans\", Arial, sans-serif",
+      "hero": "url(\"/src/assets/suppliers/official/games-hero.webp\")",
+      "cardCount": 39,
+      "first": {
+        "id": "230",
+        "card": {
+          "width": 309.328125,
+          "height": 168
+        },
+        "logo": {
+          "width": 66,
+          "height": 66
+        },
+        "product": {
+          "width": 134.46875,
+          "height": 123
+        },
+        "whatsapp": "none",
+        "instagram": "none"
+      }
+    },
+    {
+      "path": "/fornecedores/importadoras-25/categoria/games-e-eletronicos",
+      "width": 402,
+      "height": 874,
+      "state": "collapsed",
+      "slug": "games-e-eletronicos",
+      "documentWidth": 402,
+      "scope": "official",
+      "columns": "180px 180px",
+      "font": "\"DM Sans\", Arial, sans-serif",
+      "hero": "url(\"/src/assets/suppliers/official/games-hero.webp\")",
+      "cardCount": 39,
+      "first": {
+        "id": "230",
+        "card": {
+          "width": 180,
+          "height": 280
+        },
+        "logo": {
+          "width": 50.400001525878906,
+          "height": 50.399993896484375
+        },
+        "product": {
+          "width": 162,
+          "height": 104.375
+        },
+        "whatsapp": "none",
+        "instagram": "none"
+      }
+    },
+    {
+      "path": "/fornecedores/importadoras-25/categoria/garrafas-e-marmitas",
+      "width": 1366,
+      "height": 768,
+      "state": "collapsed",
+      "slug": "garrafas-e-marmitas",
+      "documentWidth": 1366,
+      "scope": "official",
+      "columns": "309.328px 309.328px 309.344px",
+      "font": "\"DM Sans\", Arial, sans-serif",
+      "hero": "url(\"/src/assets/suppliers/official/garrafas-hero.webp\")",
+      "cardCount": 19,
+      "first": {
+        "id": "29",
+        "card": {
+          "width": 309.328125,
+          "height": 168
+        },
+        "logo": {
+          "width": 66,
+          "height": 66
+        },
+        "product": {
+          "width": 134.46875,
+          "height": 123
+        },
+        "whatsapp": "none",
+        "instagram": "none"
+      }
+    },
+    {
+      "path": "/fornecedores/importadoras-25/categoria/garrafas-e-marmitas",
+      "width": 1366,
+      "height": 768,
+      "state": "expanded",
+      "slug": "garrafas-e-marmitas",
+      "documentWidth": 1366,
+      "scope": "official",
+      "columns": "309.328px 309.328px 309.344px",
+      "font": "\"DM Sans\", Arial, sans-serif",
+      "hero": "url(\"/src/assets/suppliers/official/garrafas-hero.webp\")",
+      "cardCount": 19,
+      "first": {
+        "id": "29",
+        "card": {
+          "width": 309.328125,
+          "height": 168
+        },
+        "logo": {
+          "width": 66,
+          "height": 66
+        },
+        "product": {
+          "width": 134.46875,
+          "height": 123
+        },
+        "whatsapp": "none",
+        "instagram": "none"
+      }
+    },
+    {
+      "path": "/fornecedores/importadoras-25/categoria/garrafas-e-marmitas",
+      "width": 402,
+      "height": 874,
+      "state": "collapsed",
+      "slug": "garrafas-e-marmitas",
+      "documentWidth": 402,
+      "scope": "official",
+      "columns": "180px 180px",
+      "font": "\"DM Sans\", Arial, sans-serif",
+      "hero": "url(\"/src/assets/suppliers/official/garrafas-hero.webp\")",
+      "cardCount": 19,
+      "first": {
+        "id": "29",
+        "card": {
+          "width": 180,
+          "height": 280
+        },
+        "logo": {
+          "width": 50.400001525878906,
+          "height": 50.399993896484375
+        },
+        "product": {
+          "width": 162,
+          "height": 109
+        },
+        "whatsapp": "none",
+        "instagram": "none"
+      }
+    },
+    {
+      "path": "/fornecedores/importadoras-25/categoria/maquiagem",
+      "width": 1366,
+      "height": 768,
+      "state": "collapsed",
+      "slug": "maquiagem",
+      "documentWidth": 1366,
+      "scope": "official",
+      "columns": "309.328px 309.328px 309.344px",
+      "font": "\"DM Sans\", Arial, sans-serif",
+      "hero": "url(\"/src/assets/suppliers/official/maquiagem-hero.webp\")",
+      "cardCount": 36,
+      "first": {
+        "id": "158",
+        "card": {
+          "width": 309.328125,
+          "height": 168
+        },
+        "logo": {
+          "width": 66,
+          "height": 66
+        },
+        "product": {
+          "width": 134.46875,
+          "height": 123
+        },
+        "whatsapp": "none",
+        "instagram": "none"
+      }
+    },
+    {
+      "path": "/fornecedores/importadoras-25/categoria/maquiagem",
+      "width": 1366,
+      "height": 768,
+      "state": "expanded",
+      "slug": "maquiagem",
+      "documentWidth": 1366,
+      "scope": "official",
+      "columns": "309.328px 309.328px 309.344px",
+      "font": "\"DM Sans\", Arial, sans-serif",
+      "hero": "url(\"/src/assets/suppliers/official/maquiagem-hero.webp\")",
+      "cardCount": 36,
+      "first": {
+        "id": "158",
+        "card": {
+          "width": 309.328125,
+          "height": 168
+        },
+        "logo": {
+          "width": 66,
+          "height": 66
+        },
+        "product": {
+          "width": 134.46875,
+          "height": 123
+        },
+        "whatsapp": "none",
+        "instagram": "none"
+      }
+    },
+    {
+      "path": "/fornecedores/importadoras-25/categoria/maquiagem",
+      "width": 402,
+      "height": 874,
+      "state": "collapsed",
+      "slug": "maquiagem",
+      "documentWidth": 402,
+      "scope": "official",
+      "columns": "180px 180px",
+      "font": "\"DM Sans\", Arial, sans-serif",
+      "hero": "url(\"/src/assets/suppliers/official/maquiagem-hero.webp\")",
+      "cardCount": 36,
+      "first": {
+        "id": "158",
+        "card": {
+          "width": 180,
+          "height": 280
+        },
+        "logo": {
+          "width": 50.400001525878906,
+          "height": 50.399993896484375
+        },
+        "product": {
+          "width": 162,
+          "height": 109
+        },
+        "whatsapp": "none",
+        "instagram": "none"
+      }
+    },
+    {
+      "path": "/fornecedores/importadoras-25/categoria/papelaria-fofa",
+      "width": 1366,
+      "height": 768,
+      "state": "collapsed",
+      "slug": "papelaria-fofa",
+      "documentWidth": 1366,
+      "scope": "official",
+      "columns": "309.328px 309.328px 309.344px",
+      "font": "\"DM Sans\", Arial, sans-serif",
+      "hero": "url(\"/src/assets/suppliers/official/papelaria-hero.webp\")",
+      "cardCount": 29,
+      "first": {
+        "id": "309",
+        "card": {
+          "width": 309.328125,
+          "height": 168
+        },
+        "logo": {
+          "width": 66,
+          "height": 66
+        },
+        "product": {
+          "width": 134.46875,
+          "height": 123
+        },
+        "whatsapp": "none",
+        "instagram": "none"
+      }
+    },
+    {
+      "path": "/fornecedores/importadoras-25/categoria/papelaria-fofa",
+      "width": 1366,
+      "height": 768,
+      "state": "expanded",
+      "slug": "papelaria-fofa",
+      "documentWidth": 1366,
+      "scope": "official",
+      "columns": "309.328px 309.328px 309.344px",
+      "font": "\"DM Sans\", Arial, sans-serif",
+      "hero": "url(\"/src/assets/suppliers/official/papelaria-hero.webp\")",
+      "cardCount": 29,
+      "first": {
+        "id": "309",
+        "card": {
+          "width": 309.328125,
+          "height": 168
+        },
+        "logo": {
+          "width": 66,
+          "height": 66
+        },
+        "product": {
+          "width": 134.46875,
+          "height": 123
+        },
+        "whatsapp": "none",
+        "instagram": "none"
+      }
+    },
+    {
+      "path": "/fornecedores/importadoras-25/categoria/papelaria-fofa",
+      "width": 402,
+      "height": 874,
+      "state": "collapsed",
+      "slug": "papelaria-fofa",
+      "documentWidth": 402,
+      "scope": "official",
+      "columns": "180px 180px",
+      "font": "\"DM Sans\", Arial, sans-serif",
+      "hero": "url(\"/src/assets/suppliers/official/papelaria-hero.webp\")",
+      "cardCount": 29,
+      "first": {
+        "id": "309",
+        "card": {
+          "width": 180,
+          "height": 280
+        },
+        "logo": {
+          "width": 50.400001525878906,
+          "height": 50.399993896484375
+        },
+        "product": {
+          "width": 162,
+          "height": 109
+        },
+        "whatsapp": "none",
+        "instagram": "none"
+      }
+    },
+    {
+      "path": "/fornecedores/importadoras-25/categoria/peliculas-e-capinhas",
+      "width": 1366,
+      "height": 768,
+      "state": "collapsed",
+      "slug": "peliculas-e-capinhas",
+      "documentWidth": 1366,
+      "scope": "official",
+      "columns": "309.328px 309.328px 309.344px",
+      "font": "\"DM Sans\", Arial, sans-serif",
+      "hero": "url(\"/src/assets/suppliers/official/capinhas-hero.webp\")",
+      "cardCount": 6,
+      "first": {
+        "id": "329",
+        "card": {
+          "width": 309.328125,
+          "height": 168
+        },
+        "logo": {
+          "width": 66,
+          "height": 66
+        },
+        "product": {
+          "width": 134.46875,
+          "height": 123
+        },
+        "whatsapp": "none",
+        "instagram": "none"
+      }
+    },
+    {
+      "path": "/fornecedores/importadoras-25/categoria/peliculas-e-capinhas",
+      "width": 1366,
+      "height": 768,
+      "state": "expanded",
+      "slug": "peliculas-e-capinhas",
+      "documentWidth": 1366,
+      "scope": "official",
+      "columns": "309.328px 309.328px 309.344px",
+      "font": "\"DM Sans\", Arial, sans-serif",
+      "hero": "url(\"/src/assets/suppliers/official/capinhas-hero.webp\")",
+      "cardCount": 6,
+      "first": {
+        "id": "329",
+        "card": {
+          "width": 309.328125,
+          "height": 168
+        },
+        "logo": {
+          "width": 66,
+          "height": 66
+        },
+        "product": {
+          "width": 134.46875,
+          "height": 123
+        },
+        "whatsapp": "none",
+        "instagram": "none"
+      }
+    },
+    {
+      "path": "/fornecedores/importadoras-25/categoria/peliculas-e-capinhas",
+      "width": 402,
+      "height": 874,
+      "state": "collapsed",
+      "slug": "peliculas-e-capinhas",
+      "documentWidth": 402,
+      "scope": "official",
+      "columns": "180px 180px",
+      "font": "\"DM Sans\", Arial, sans-serif",
+      "hero": "url(\"/src/assets/suppliers/official/capinhas-hero.webp\")",
+      "cardCount": 6,
+      "first": {
+        "id": "329",
+        "card": {
+          "width": 180,
+          "height": 280
+        },
+        "logo": {
+          "width": 50.400001525878906,
+          "height": 50.399993896484375
+        },
+        "product": {
+          "width": 162,
+          "height": 109
+        },
+        "whatsapp": "none",
+        "instagram": "none"
+      }
+    },
+    {
+      "path": "/fornecedores/importadoras-25/categoria/perucas-e-cabelos",
+      "width": 1366,
+      "height": 768,
+      "state": "collapsed",
+      "slug": "perucas-e-cabelos",
+      "documentWidth": 1366,
+      "scope": "official",
+      "columns": "309.328px 309.328px 309.344px",
+      "font": "\"DM Sans\", Arial, sans-serif",
+      "hero": "url(\"/src/assets/suppliers/official/cabelos-hero.webp\")",
+      "cardCount": 8,
+      "first": {
+        "id": "208",
+        "card": {
+          "width": 309.328125,
+          "height": 168
+        },
+        "logo": {
+          "width": 66,
+          "height": 66
+        },
+        "product": {
+          "width": 134.46875,
+          "height": 123
+        },
+        "whatsapp": "none",
+        "instagram": "none"
+      }
+    },
+    {
+      "path": "/fornecedores/importadoras-25/categoria/perucas-e-cabelos",
+      "width": 1366,
+      "height": 768,
+      "state": "expanded",
+      "slug": "perucas-e-cabelos",
+      "documentWidth": 1366,
+      "scope": "official",
+      "columns": "309.328px 309.328px 309.344px",
+      "font": "\"DM Sans\", Arial, sans-serif",
+      "hero": "url(\"/src/assets/suppliers/official/cabelos-hero.webp\")",
+      "cardCount": 8,
+      "first": {
+        "id": "208",
+        "card": {
+          "width": 309.328125,
+          "height": 168
+        },
+        "logo": {
+          "width": 66,
+          "height": 66
+        },
+        "product": {
+          "width": 134.46875,
+          "height": 123
+        },
+        "whatsapp": "none",
+        "instagram": "none"
+      }
+    },
+    {
+      "path": "/fornecedores/importadoras-25/categoria/perucas-e-cabelos",
+      "width": 402,
+      "height": 874,
+      "state": "collapsed",
+      "slug": "perucas-e-cabelos",
+      "documentWidth": 402,
+      "scope": "official",
+      "columns": "180px 180px",
+      "font": "\"DM Sans\", Arial, sans-serif",
+      "hero": "url(\"/src/assets/suppliers/official/cabelos-hero.webp\")",
+      "cardCount": 8,
+      "first": {
+        "id": "208",
+        "card": {
+          "width": 180,
+          "height": 280
+        },
+        "logo": {
+          "width": 50.400001525878906,
+          "height": 50.399993896484375
+        },
+        "product": {
+          "width": 162,
+          "height": 109
+        },
+        "whatsapp": "none",
+        "instagram": "none"
+      }
+    },
+    {
+      "path": "/fornecedores/importadoras-25/categoria/presentes-e-pelucias",
+      "width": 1366,
+      "height": 768,
+      "state": "collapsed",
+      "slug": "presentes-e-pelucias",
+      "documentWidth": 1366,
+      "scope": "official",
+      "columns": "309.328px 309.328px 309.344px",
+      "font": "\"DM Sans\", Arial, sans-serif",
+      "hero": "url(\"/src/assets/suppliers/official/presentes-hero.webp\")",
+      "cardCount": 42,
+      "first": {
+        "id": "481",
+        "card": {
+          "width": 309.328125,
+          "height": 168
+        },
+        "logo": {
+          "width": 66,
+          "height": 66
+        },
+        "product": {
+          "width": 134.46875,
+          "height": 123
+        },
+        "whatsapp": "none",
+        "instagram": "none"
+      }
+    },
+    {
+      "path": "/fornecedores/importadoras-25/categoria/presentes-e-pelucias",
+      "width": 1366,
+      "height": 768,
+      "state": "expanded",
+      "slug": "presentes-e-pelucias",
+      "documentWidth": 1366,
+      "scope": "official",
+      "columns": "309.328px 309.328px 309.344px",
+      "font": "\"DM Sans\", Arial, sans-serif",
+      "hero": "url(\"/src/assets/suppliers/official/presentes-hero.webp\")",
+      "cardCount": 42,
+      "first": {
+        "id": "481",
+        "card": {
+          "width": 309.328125,
+          "height": 168
+        },
+        "logo": {
+          "width": 66,
+          "height": 66
+        },
+        "product": {
+          "width": 134.46875,
+          "height": 123
+        },
+        "whatsapp": "none",
+        "instagram": "none"
+      }
+    },
+    {
+      "path": "/fornecedores/importadoras-25/categoria/presentes-e-pelucias",
+      "width": 402,
+      "height": 874,
+      "state": "collapsed",
+      "slug": "presentes-e-pelucias",
+      "documentWidth": 402,
+      "scope": "official",
+      "columns": "180px 180px",
+      "font": "\"DM Sans\", Arial, sans-serif",
+      "hero": "url(\"/src/assets/suppliers/official/presentes-hero.webp\")",
+      "cardCount": 42,
+      "first": {
+        "id": "481",
+        "card": {
+          "width": 180,
+          "height": 280
+        },
+        "logo": {
+          "width": 50.400001525878906,
+          "height": 50.399993896484375
+        },
+        "product": {
+          "width": 162,
+          "height": 109
+        },
+        "whatsapp": "none",
+        "instagram": "none"
+      }
+    },
+    {
+      "path": "/fornecedores/importadoras-25/categoria/unhas-e-cilios",
+      "width": 1366,
+      "height": 768,
+      "state": "collapsed",
+      "slug": "unhas-e-cilios",
+      "documentWidth": 1366,
+      "scope": "official",
+      "columns": "309.328px 309.328px 309.344px",
+      "font": "\"DM Sans\", Arial, sans-serif",
+      "hero": "url(\"/src/assets/suppliers/official/unhas-hero.webp\")",
+      "cardCount": 11,
+      "first": {
+        "id": "307",
+        "card": {
+          "width": 309.328125,
+          "height": 168
+        },
+        "logo": {
+          "width": 66,
+          "height": 66
+        },
+        "product": {
+          "width": 134.46875,
+          "height": 123
+        },
+        "whatsapp": "none",
+        "instagram": "none"
+      }
+    },
+    {
+      "path": "/fornecedores/importadoras-25/categoria/unhas-e-cilios",
+      "width": 1366,
+      "height": 768,
+      "state": "expanded",
+      "slug": "unhas-e-cilios",
+      "documentWidth": 1366,
+      "scope": "official",
+      "columns": "309.328px 309.328px 309.344px",
+      "font": "\"DM Sans\", Arial, sans-serif",
+      "hero": "url(\"/src/assets/suppliers/official/unhas-hero.webp\")",
+      "cardCount": 11,
+      "first": {
+        "id": "307",
+        "card": {
+          "width": 309.328125,
+          "height": 168
+        },
+        "logo": {
+          "width": 66,
+          "height": 66
+        },
+        "product": {
+          "width": 134.46875,
+          "height": 123
+        },
+        "whatsapp": "none",
+        "instagram": "none"
+      }
+    },
+    {
+      "path": "/fornecedores/importadoras-25/categoria/unhas-e-cilios",
+      "width": 402,
+      "height": 874,
+      "state": "collapsed",
+      "slug": "unhas-e-cilios",
+      "documentWidth": 402,
+      "scope": "official",
+      "columns": "180px 180px",
+      "font": "\"DM Sans\", Arial, sans-serif",
+      "hero": "url(\"/src/assets/suppliers/official/unhas-hero.webp\")",
+      "cardCount": 11,
+      "first": {
+        "id": "307",
+        "card": {
+          "width": 180,
+          "height": 280
+        },
+        "logo": {
+          "width": 50.400001525878906,
+          "height": 50.399993896484375
+        },
+        "product": {
+          "width": 162,
+          "height": 109
+        },
+        "whatsapp": "none",
+        "instagram": "none"
+      }
+    },
+    {
+      "path": "/fornecedores/importadoras-25/categoria/utilidades-domesticas",
+      "width": 1366,
+      "height": 768,
+      "state": "collapsed",
+      "slug": "utilidades-domesticas",
+      "documentWidth": 1366,
+      "scope": "official",
+      "columns": "309.328px 309.328px 309.344px",
+      "font": "\"DM Sans\", Arial, sans-serif",
+      "hero": "url(\"/src/assets/suppliers/official/utilidades-hero.webp\")",
+      "cardCount": 26,
+      "first": {
+        "id": "493",
+        "card": {
+          "width": 309.328125,
+          "height": 168
+        },
+        "logo": {
+          "width": 66,
+          "height": 66
+        },
+        "product": {
+          "width": 134.46875,
+          "height": 123
+        },
+        "whatsapp": "none",
+        "instagram": "none"
+      }
+    },
+    {
+      "path": "/fornecedores/importadoras-25/categoria/utilidades-domesticas",
+      "width": 1366,
+      "height": 768,
+      "state": "expanded",
+      "slug": "utilidades-domesticas",
+      "documentWidth": 1366,
+      "scope": "official",
+      "columns": "309.328px 309.328px 309.344px",
+      "font": "\"DM Sans\", Arial, sans-serif",
+      "hero": "url(\"/src/assets/suppliers/official/utilidades-hero.webp\")",
+      "cardCount": 26,
+      "first": {
+        "id": "493",
+        "card": {
+          "width": 309.328125,
+          "height": 168
+        },
+        "logo": {
+          "width": 66,
+          "height": 66
+        },
+        "product": {
+          "width": 134.46875,
+          "height": 123
+        },
+        "whatsapp": "none",
+        "instagram": "none"
+      }
+    },
+    {
+      "path": "/fornecedores/importadoras-25/categoria/utilidades-domesticas",
+      "width": 402,
+      "height": 874,
+      "state": "collapsed",
+      "slug": "utilidades-domesticas",
+      "documentWidth": 402,
+      "scope": "official",
+      "columns": "180px 180px",
+      "font": "\"DM Sans\", Arial, sans-serif",
+      "hero": "url(\"/src/assets/suppliers/official/utilidades-hero.webp\")",
+      "cardCount": 26,
+      "first": {
+        "id": "493",
+        "card": {
+          "width": 180,
+          "height": 280
+        },
+        "logo": {
+          "width": 50.400001525878906,
+          "height": 50.399993896484375
+        },
+        "product": {
+          "width": 162,
+          "height": 109
+        },
+        "whatsapp": "none",
+        "instagram": "none"
+      }
+    },
+    {
+      "path": "/fornecedores",
+      "width": 1366,
+      "height": 768,
+      "state": "collapsed",
+      "documentWidth": 1366,
+      "scope": "official",
+      "columns": null,
+      "font": "\"DM Sans\", Arial, sans-serif",
+      "cardCount": 13,
+      "first": null
+    },
+    {
+      "path": "/fornecedores",
+      "width": 1366,
+      "height": 768,
+      "state": "expanded",
+      "documentWidth": 1366,
+      "scope": "official",
+      "columns": null,
+      "font": "\"DM Sans\", Arial, sans-serif",
+      "cardCount": 13,
+      "first": null
+    },
+    {
+      "path": "/fornecedores",
+      "width": 402,
+      "height": 874,
+      "state": "collapsed",
+      "documentWidth": 402,
+      "scope": "official",
+      "columns": null,
+      "font": "\"DM Sans\", Arial, sans-serif",
+      "cardCount": 13,
+      "first": null
+    },
+    {
+      "path": "/fornecedores/importadoras-25",
+      "width": 1366,
+      "height": 768,
+      "state": "collapsed",
+      "documentWidth": 1366,
+      "scope": "official",
+      "columns": null,
+      "font": "\"DM Sans\", Arial, sans-serif",
+      "cardCount": 7,
+      "first": null
+    },
+    {
+      "path": "/fornecedores/importadoras-25",
+      "width": 1366,
+      "height": 768,
+      "state": "expanded",
+      "documentWidth": 1366,
+      "scope": "official",
+      "columns": null,
+      "font": "\"DM Sans\", Arial, sans-serif",
+      "cardCount": 7,
+      "first": null
+    },
+    {
+      "path": "/fornecedores/importadoras-25",
+      "width": 402,
+      "height": 874,
+      "state": "collapsed",
+      "documentWidth": 402,
+      "scope": "official",
+      "columns": null,
+      "font": "\"DM Sans\", Arial, sans-serif",
+      "cardCount": 7,
+      "first": null
+    },
+    {
+      "path": "/fornecedores/importadoras-25/categorias",
+      "width": 1366,
+      "height": 768,
+      "state": "collapsed",
+      "documentWidth": 1366,
+      "scope": "official",
+      "columns": "398.656px 398.672px 398.656px",
+      "font": "\"DM Sans\", Arial, sans-serif",
+      "cardCount": 15,
+      "first": null
+    },
+    {
+      "path": "/fornecedores/importadoras-25/categorias",
+      "width": 1366,
+      "height": 768,
+      "state": "expanded",
+      "documentWidth": 1366,
+      "scope": "official",
+      "columns": "342px 342px 342px",
+      "font": "\"DM Sans\", Arial, sans-serif",
+      "cardCount": 15,
+      "first": null
+    },
+    {
+      "path": "/fornecedores/importadoras-25/categorias",
+      "width": 402,
+      "height": 874,
+      "state": "collapsed",
+      "documentWidth": 402,
+      "scope": "official",
+      "columns": "183px 183px",
+      "font": "\"DM Sans\", Arial, sans-serif",
+      "cardCount": 15,
+      "first": null
+    },
+    {
+      "path": "/fornecedores/importadoras-25/categorias",
+      "width": 320,
+      "height": 900,
+      "state": "collapsed",
+      "documentWidth": 320,
+      "scope": "official",
+      "columns": "296px",
+      "font": "\"DM Sans\", Arial, sans-serif",
+      "cardCount": 15,
+      "first": null
+    },
+    {
+      "path": "/fornecedores/importadoras-25/categorias",
+      "width": 360,
+      "height": 900,
+      "state": "collapsed",
+      "documentWidth": 360,
+      "scope": "official",
+      "columns": "162px 162px",
+      "font": "\"DM Sans\", Arial, sans-serif",
+      "cardCount": 15,
+      "first": null
+    },
+    {
+      "path": "/fornecedores/importadoras-25/categorias",
+      "width": 375,
+      "height": 900,
+      "state": "collapsed",
+      "documentWidth": 375,
+      "scope": "official",
+      "columns": "169.5px 169.5px",
+      "font": "\"DM Sans\", Arial, sans-serif",
+      "cardCount": 15,
+      "first": null
+    },
+    {
+      "path": "/fornecedores/importadoras-25/categorias",
+      "width": 430,
+      "height": 900,
+      "state": "collapsed",
+      "documentWidth": 430,
+      "scope": "official",
+      "columns": "197px 197px",
+      "font": "\"DM Sans\", Arial, sans-serif",
+      "cardCount": 15,
+      "first": null
+    },
+    {
+      "path": "/fornecedores/importadoras-25/categorias",
+      "width": 768,
+      "height": 900,
+      "state": "collapsed",
+      "documentWidth": 768,
+      "scope": "official",
+      "columns": "323px 323px",
+      "font": "\"DM Sans\", Arial, sans-serif",
+      "cardCount": 15,
+      "first": null
+    },
+    {
+      "path": "/fornecedores/importadoras-25/categorias",
+      "width": 1440,
+      "height": 900,
+      "state": "collapsed",
+      "documentWidth": 1440,
+      "scope": "official",
+      "columns": "398.656px 398.672px 398.656px",
+      "font": "\"DM Sans\", Arial, sans-serif",
+      "cardCount": 15,
+      "first": null
+    },
+    {
+      "path": "/fornecedores/importadoras-25/categoria/bolsas-mochilas-e-malas",
+      "width": 320,
+      "height": 900,
+      "state": "collapsed",
+      "documentWidth": 320,
+      "scope": "official",
+      "columns": "288px",
+      "font": "\"DM Sans\", Arial, sans-serif",
+      "hero": "url(\"/src/assets/suppliers/official/bolsas-hero.webp\")",
+      "cardCount": 72,
+      "first": {
+        "id": "394",
+        "card": {
+          "width": 288,
+          "height": 168
+        },
+        "logo": {
+          "width": 79.20000457763672,
+          "height": 79.20001220703125
+        },
+        "product": {
+          "width": 124.46875,
+          "height": 121
+        },
+        "whatsapp": "none",
+        "instagram": "none"
+      }
+    },
+    {
+      "path": "/fornecedores/importadoras-25/categoria/bolsas-mochilas-e-malas",
+      "width": 360,
+      "height": 900,
+      "state": "collapsed",
+      "documentWidth": 360,
+      "scope": "official",
+      "columns": "328px",
+      "font": "\"DM Sans\", Arial, sans-serif",
+      "hero": "url(\"/src/assets/suppliers/official/bolsas-hero.webp\")",
+      "cardCount": 72,
+      "first": {
+        "id": "394",
+        "card": {
+          "width": 328,
+          "height": 168
+        },
+        "logo": {
+          "width": 79.20000457763672,
+          "height": 79.20001220703125
+        },
+        "product": {
+          "width": 143.203125,
+          "height": 121
+        },
+        "whatsapp": "none",
+        "instagram": "none"
+      }
+    },
+    {
+      "path": "/fornecedores/importadoras-25/categoria/bolsas-mochilas-e-malas",
+      "width": 375,
+      "height": 900,
+      "state": "collapsed",
+      "documentWidth": 375,
+      "scope": "official",
+      "columns": "166.5px 166.5px",
+      "font": "\"DM Sans\", Arial, sans-serif",
+      "hero": "url(\"/src/assets/suppliers/official/bolsas-hero.webp\")",
+      "cardCount": 72,
+      "first": {
+        "id": "394",
+        "card": {
+          "width": 166.5,
+          "height": 280
+        },
+        "logo": {
+          "width": 50.400001525878906,
+          "height": 50.399993896484375
+        },
+        "product": {
+          "width": 148.5,
+          "height": 109
+        },
+        "whatsapp": "none",
+        "instagram": "none"
+      }
+    },
+    {
+      "path": "/fornecedores/importadoras-25/categoria/bolsas-mochilas-e-malas",
+      "width": 430,
+      "height": 900,
+      "state": "collapsed",
+      "documentWidth": 430,
+      "scope": "official",
+      "columns": "194px 194px",
+      "font": "\"DM Sans\", Arial, sans-serif",
+      "hero": "url(\"/src/assets/suppliers/official/bolsas-hero.webp\")",
+      "cardCount": 72,
+      "first": {
+        "id": "394",
+        "card": {
+          "width": 194,
+          "height": 280
+        },
+        "logo": {
+          "width": 50.400001525878906,
+          "height": 50.399993896484375
+        },
+        "product": {
+          "width": 176,
+          "height": 109
+        },
+        "whatsapp": "none",
+        "instagram": "none"
+      }
+    },
+    {
+      "path": "/fornecedores/importadoras-25/categoria/bolsas-mochilas-e-malas",
+      "width": 768,
+      "height": 900,
+      "state": "collapsed",
+      "documentWidth": 768,
+      "scope": "official",
+      "columns": "330px 330px",
+      "font": "\"DM Sans\", Arial, sans-serif",
+      "hero": "url(\"/src/assets/suppliers/official/bolsas-hero.webp\")",
+      "cardCount": 72,
+      "first": {
+        "id": "394",
+        "card": {
+          "width": 330,
+          "height": 168
+        },
+        "logo": {
+          "width": 66,
+          "height": 66
+        },
+        "product": {
+          "width": 144.125,
+          "height": 129
+        },
+        "whatsapp": "none",
+        "instagram": "none"
+      }
+    },
+    {
+      "path": "/fornecedores/importadoras-25/categoria/bolsas-mochilas-e-malas",
+      "width": 1440,
+      "height": 900,
+      "state": "collapsed",
+      "documentWidth": 1440,
+      "scope": "official",
+      "columns": "309.328px 309.328px 309.344px",
+      "font": "\"DM Sans\", Arial, sans-serif",
+      "hero": "url(\"/src/assets/suppliers/official/bolsas-hero.webp\")",
+      "cardCount": 72,
+      "first": {
+        "id": "394",
+        "card": {
+          "width": 309.328125,
+          "height": 168
+        },
+        "logo": {
+          "width": 66,
+          "height": 66
+        },
+        "product": {
+          "width": 134.46875,
+          "height": 129
+        },
+        "whatsapp": "none",
+        "instagram": "none"
+      }
+    }
+  ],
+  "errors": [],
+  "interactions": {
+    "search": true,
+    "favorite": true,
+    "newFilter": true,
+    "sort": true,
+    "mobileDrawer": true,
+    "outOfScopePages": true
+  }
+}

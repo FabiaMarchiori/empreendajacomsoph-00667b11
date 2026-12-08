@@ -1,0 +1,401 @@
+[
+  {
+    "text": "Olá, ",
+    "color": "rgb(255, 255, 255)",
+    "size": 22.512,
+    "weight": 800,
+    "rects": [
+      {
+        "x": 12,
+        "y": 87.625,
+        "width": 45.84375,
+        "height": 29
+      }
+    ],
+    "minSampledContrast": 18.09,
+    "threshold": 3,
+    "pass": true
+  },
+  {
+    "text": "Fábia",
+    "color": "rgb(237, 82, 127)",
+    "size": 22.512,
+    "weight": 800,
+    "rects": [
+      {
+        "x": 57.84375,
+        "y": 87.625,
+        "width": 56.921875,
+        "height": 29
+      }
+    ],
+    "minSampledContrast": 5.39,
+    "threshold": 3,
+    "pass": true
+  },
+  {
+    "text": "!",
+    "color": "rgb(237, 82, 127)",
+    "size": 22.512,
+    "weight": 800,
+    "rects": [
+      {
+        "x": 114.765625,
+        "y": 87.625,
+        "width": 6.5625,
+        "height": 29
+      }
+    ],
+    "minSampledContrast": 5.41,
+    "threshold": 3,
+    "pass": true
+  },
+  {
+    "text": "Encontre fornecedores e ferramentas para crescer.",
+    "color": "rgb(250, 247, 243)",
+    "size": 14,
+    "weight": 400,
+    "rects": [
+      {
+        "x": 12,
+        "y": 122.515625,
+        "width": 160.9375,
+        "height": 18
+      },
+      {
+        "x": 12,
+        "y": 141.40625,
+        "width": 111.90625,
+        "height": 18
+      },
+      {
+        "x": 12,
+        "y": 160.296875,
+        "width": 51.265625,
+        "height": 18
+      }
+    ],
+    "minSampledContrast": 17.33,
+    "threshold": 4.5,
+    "pass": true
+  },
+  {
+    "text": "Explorar novidades",
+    "color": "rgb(250, 247, 243)",
+    "size": 14,
+    "weight": 800,
+    "rects": [
+      {
+        "x": 120.828125,
+        "y": 369.046875,
+        "width": 132.328125,
+        "height": 18
+      }
+    ],
+    "minSampledContrast": 7.35,
+    "threshold": 4.5,
+    "pass": true
+  },
+  {
+    "text": "Ferramentas para ",
+    "color": "rgb(250, 247, 243)",
+    "size": 21.708,
+    "weight": 700,
+    "rects": [
+      {
+        "x": 26,
+        "y": 581.4375,
+        "width": 187.703125,
+        "height": 29
+      }
+    ],
+    "minSampledContrast": 17.37,
+    "threshold": 3,
+    "pass": true
+  },
+  {
+    "text": "impulsionar o seu negócio",
+    "color": "rgb(237, 82, 127)",
+    "size": 21.708,
+    "weight": 700,
+    "rects": [
+      {
+        "x": 213.703125,
+        "y": 581.4375,
+        "width": 138.953125,
+        "height": 29
+      },
+      {
+        "x": 26,
+        "y": 610.734375,
+        "width": 123.359375,
+        "height": 29
+      }
+    ],
+    "minSampledContrast": 5.4,
+    "threshold": 3,
+    "pass": true
+  },
+  {
+    "text": "Central de Fornecedores",
+    "color": "rgb(250, 247, 243)",
+    "size": 15.276,
+    "weight": 800,
+    "rects": [
+      {
+        "x": 66.296875,
+        "y": 759.03125,
+        "width": 75.40625,
+        "height": 20
+      },
+      {
+        "x": 54.125,
+        "y": 777.671875,
+        "width": 99.75,
+        "height": 20
+      }
+    ],
+    "minSampledContrast": 14.3,
+    "threshold": 4.5,
+    "pass": true
+  },
+  {
+    "text": "Abrir CNPJ / MEI",
+    "color": "rgb(250, 247, 243)",
+    "size": 15.276,
+    "weight": 800,
+    "rects": [
+      {
+        "x": 240.34375,
+        "y": 759.03125,
+        "width": 115.296875,
+        "height": 20
+      }
+    ],
+    "minSampledContrast": 8.77,
+    "threshold": 4.5,
+    "pass": true
+  },
+  {
+    "text": "Criar Logotipo e Identidade Visual",
+    "color": "rgb(8, 20, 33)",
+    "size": 15.276,
+    "weight": 800,
+    "rects": [
+      {
+        "x": 47.46875,
+        "y": 925.3125,
+        "width": 113.046875,
+        "height": 20
+      },
+      {
+        "x": 41.21875,
+        "y": 943.953125,
+        "width": 125.546875,
+        "height": 20
+      }
+    ],
+    "minSampledContrast": 5.8,
+    "threshold": 4.5,
+    "pass": true
+  },
+  {
+    "text": "Registrar sua Marca",
+    "color": "rgb(250, 247, 243)",
+    "size": 15.276,
+    "weight": 800,
+    "rects": [
+      {
+        "x": 227,
+        "y": 925.3125,
+        "width": 141.984375,
+        "height": 20
+      }
+    ],
+    "minSampledContrast": 13.97,
+    "threshold": 4.5,
+    "pass": true
+  },
+  {
+    "text": "Criar Domínio e Site",
+    "color": "rgb(250, 247, 243)",
+    "size": 15.276,
+    "weight": 800,
+    "rects": [
+      {
+        "x": 33.515625,
+        "y": 1091.59375,
+        "width": 140.953125,
+        "height": 20
+      }
+    ],
+    "minSampledContrast": 7.9,
+    "threshold": 4.5,
+    "pass": true
+  },
+  {
+    "text": "Como Vender em Marketplaces",
+    "color": "rgb(8, 20, 33)",
+    "size": 15.276,
+    "weight": 800,
+    "rects": [
+      {
+        "x": 248.84375,
+        "y": 1091.59375,
+        "width": 98.296875,
+        "height": 20
+      },
+      {
+        "x": 235.578125,
+        "y": 1110.234375,
+        "width": 124.84375,
+        "height": 20
+      }
+    ],
+    "minSampledContrast": 5.78,
+    "threshold": 4.5,
+    "pass": true
+  },
+  {
+    "text": "Soph Gestão 2.0",
+    "color": "rgb(250, 247, 243)",
+    "size": 15.276,
+    "weight": 800,
+    "rects": [
+      {
+        "x": 45.53125,
+        "y": 1257.875,
+        "width": 116.9375,
+        "height": 20
+      }
+    ],
+    "minSampledContrast": 11.44,
+    "threshold": 4.5,
+    "pass": true
+  },
+  {
+    "text": "Sistema de Precificação",
+    "color": "rgb(250, 247, 243)",
+    "size": 15.276,
+    "weight": 800,
+    "rects": [
+      {
+        "x": 258.0625,
+        "y": 1257.875,
+        "width": 79.875,
+        "height": 20
+      },
+      {
+        "x": 252.953125,
+        "y": 1276.515625,
+        "width": 90.09375,
+        "height": 20
+      }
+    ],
+    "minSampledContrast": 7.96,
+    "threshold": 4.5,
+    "pass": true
+  },
+  {
+    "text": "Conversar com a Soph IA",
+    "color": "rgb(250, 247, 243)",
+    "size": 15.276,
+    "weight": 800,
+    "rects": [
+      {
+        "x": 121,
+        "y": 1327.015625,
+        "width": 178.78125,
+        "height": 20
+      }
+    ],
+    "minSampledContrast": 8.1,
+    "threshold": 4.5,
+    "pass": true
+  },
+  {
+    "text": "Termos de Uso",
+    "color": "rgb(255, 255, 255)",
+    "size": 12,
+    "weight": 400,
+    "rects": [
+      {
+        "x": 24,
+        "y": 1810.609375,
+        "width": 82.609375,
+        "height": 16
+      }
+    ],
+    "minSampledContrast": 18.97,
+    "threshold": 4.5,
+    "pass": true
+  },
+  {
+    "text": "Privacidade e LGPD",
+    "color": "rgb(255, 255, 255)",
+    "size": 12,
+    "weight": 400,
+    "rects": [
+      {
+        "x": 118.609375,
+        "y": 1810.609375,
+        "width": 108.21875,
+        "height": 16
+      }
+    ],
+    "minSampledContrast": 19.07,
+    "threshold": 4.5,
+    "pass": true
+  },
+  {
+    "text": "Cookies",
+    "color": "rgb(255, 255, 255)",
+    "size": 12,
+    "weight": 400,
+    "rects": [
+      {
+        "x": 238.828125,
+        "y": 1810.609375,
+        "width": 44.65625,
+        "height": 16
+      }
+    ],
+    "minSampledContrast": 18.95,
+    "threshold": 4.5,
+    "pass": true
+  },
+  {
+    "text": "Cancelamento e Reembolso",
+    "color": "rgb(255, 255, 255)",
+    "size": 12,
+    "weight": 400,
+    "rects": [
+      {
+        "x": 24,
+        "y": 1851,
+        "width": 155.828125,
+        "height": 16
+      }
+    ],
+    "minSampledContrast": 4.11,
+    "threshold": 4.5,
+    "pass": false
+  },
+  {
+    "text": "Aviso Soph IA",
+    "color": "rgb(255, 255, 255)",
+    "size": 12,
+    "weight": 400,
+    "rects": [
+      {
+        "x": 191.828125,
+        "y": 1851,
+        "width": 75.625,
+        "height": 16
+      }
+    ],
+    "minSampledContrast": 18.88,
+    "threshold": 4.5,
+    "pass": true
+  }
+]

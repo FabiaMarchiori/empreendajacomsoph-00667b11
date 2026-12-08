@@ -1,3 +1,4 @@
+import { officialMaterialAttributes } from "./suppliers/official-identity";
 import { StatusBadge } from "./StatusBadge";
 import { ArrowRight, Lock, Bell } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -6,6 +7,8 @@ import { useState } from "react";
 import { InterestModal } from "./InterestModal";
 
 interface ProductCardProps {
+  officialIndex?: number;
+  officialDesktopColumns?: number;
   title: string;
   description: string;
   status: "liberado" | "bonus" | "disponivel" | "em_breve" | "upgrade";
@@ -17,6 +20,8 @@ interface ProductCardProps {
 }
 
 export function ProductCard({
+  officialIndex,
+  officialDesktopColumns = 3,
   title,
   description,
   status,
@@ -58,6 +63,7 @@ export function ProductCard({
               }
             : undefined
         }
+        {...(officialIndex === undefined ? {} : officialMaterialAttributes(officialIndex, officialDesktopColumns))}
         data-status={status}
         className={cn(
           "group relative rounded-2xl border p-6 transition-all duration-200 flex flex-col h-full min-h-[220px]",
