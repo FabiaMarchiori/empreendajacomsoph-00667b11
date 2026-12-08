@@ -1,0 +1,1153 @@
+{
+  "desktopMobilePaintIdentical": true,
+  "geometryImagesHeroMenuUnchanged": true,
+  "reorderStable": true,
+  "computedStyles": [
+    {
+      "device": "desktop",
+      "width": 1366,
+      "height": 768,
+      "reorderStable": true,
+      "hero": [
+        56,
+        56,
+        1310,
+        390
+      ],
+      "cards": [
+        {
+          "title": "Central de Fornecedores",
+          "tool": "suppliers",
+          "tone": "navy",
+          "rect": [
+            80,
+            939.921875,
+            410.65625,
+            156
+          ],
+          "imageRect": [
+            78,
+            935.921875,
+            185.96875,
+            164
+          ],
+          "source": "http://localhost:4173/src/assets/home/official/framed/suppliers.webp",
+          "paint": {
+            "backgroundImage": "radial-gradient(at 10% 0%, rgba(247, 228, 234, 0.15), rgba(0, 0, 0, 0) 62%), linear-gradient(128deg, rgb(38, 56, 78), color(srgb 0.0666667 0.120784 0.182353) 52%, rgb(8, 20, 33))",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderTopColor": "rgba(212, 165, 126, 0.5)",
+            "borderTopWidth": "1px",
+            "borderTopStyle": "solid",
+            "color": "rgb(250, 247, 243)",
+            "boxShadow": "rgba(247, 228, 234, 0.4) 0px 1px 2px 0px inset, rgba(212, 165, 126, 0.133) 0px -1px 3px 0px inset, rgba(0, 0, 0, 0.267) 0px 7px 18px 0px",
+            "opacity": "1",
+            "filter": "none"
+          },
+          "before": {
+            "backgroundImage": "radial-gradient(at 50% 65%, rgba(242, 217, 196, 0.8), rgba(212, 165, 126, 0.4) 36%, rgba(0, 0, 0, 0) 72%)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderTopColor": "rgb(229, 231, 235)",
+            "borderTopWidth": "0px",
+            "borderTopStyle": "solid",
+            "color": "rgb(250, 247, 243)",
+            "boxShadow": "none",
+            "opacity": "0.85",
+            "filter": "blur(4px)"
+          },
+          "after": {
+            "backgroundImage": "linear-gradient(90deg, rgba(0, 0, 0, 0), rgb(212, 165, 126) 15%, rgb(242, 217, 196) 50%, rgb(212, 165, 126) 85%, rgba(0, 0, 0, 0))",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderTopColor": "rgb(229, 231, 235)",
+            "borderTopWidth": "0px",
+            "borderTopStyle": "solid",
+            "color": "rgb(250, 247, 243)",
+            "boxShadow": "rgba(212, 165, 126, 0.533) 0px 1px 8px 0px",
+            "opacity": "1",
+            "filter": "none"
+          },
+          "arrow": {
+            "backgroundImage": "linear-gradient(145deg, rgb(38, 56, 78), rgb(8, 20, 33))",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderTopColor": "rgba(212, 165, 126, 0.5)",
+            "borderTopWidth": "1px",
+            "borderTopStyle": "solid",
+            "color": "rgb(242, 217, 196)",
+            "boxShadow": "rgba(247, 228, 234, 0.2) 0px 1px 2px 0px inset, rgba(0, 0, 0, 0.267) 0px 2px 6px 0px",
+            "opacity": "1",
+            "filter": "none"
+          }
+        },
+        {
+          "title": "Abrir CNPJ / MEI",
+          "tool": "cnpj-mei",
+          "tone": "raspberry",
+          "rect": [
+            505.65625,
+            939.921875,
+            410.671875,
+            156
+          ],
+          "imageRect": [
+            503.6484375,
+            935.921875,
+            185.984375,
+            164
+          ],
+          "source": "http://localhost:4173/src/assets/home/official/framed/cnpj.webp",
+          "paint": {
+            "backgroundImage": "radial-gradient(at 10% 0%, rgba(247, 228, 234, 0.15), rgba(0, 0, 0, 0) 62%), linear-gradient(128deg, rgb(237, 82, 127), rgb(140, 48, 87) 52%, rgb(8, 20, 33))",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderTopColor": "rgba(232, 137, 155, 0.667)",
+            "borderTopWidth": "1px",
+            "borderTopStyle": "solid",
+            "color": "rgb(250, 247, 243)",
+            "boxShadow": "rgba(247, 228, 234, 0.4) 0px 1px 2px 0px inset, rgba(212, 165, 126, 0.133) 0px -1px 3px 0px inset, rgba(0, 0, 0, 0.267) 0px 7px 18px 0px",
+            "opacity": "1",
+            "filter": "none"
+          },
+          "before": {
+            "backgroundImage": "radial-gradient(at 50% 65%, rgba(242, 217, 196, 0.8), rgba(212, 165, 126, 0.4) 36%, rgba(0, 0, 0, 0) 72%)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderTopColor": "rgb(229, 231, 235)",
+            "borderTopWidth": "0px",
+            "borderTopStyle": "solid",
+            "color": "rgb(250, 247, 243)",
+            "boxShadow": "none",
+            "opacity": "0.85",
+            "filter": "blur(4px)"
+          },
+          "after": {
+            "backgroundImage": "linear-gradient(90deg, rgba(0, 0, 0, 0), rgb(212, 165, 126) 15%, rgb(242, 217, 196) 50%, rgb(212, 165, 126) 85%, rgba(0, 0, 0, 0))",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderTopColor": "rgb(229, 231, 235)",
+            "borderTopWidth": "0px",
+            "borderTopStyle": "solid",
+            "color": "rgb(250, 247, 243)",
+            "boxShadow": "rgba(212, 165, 126, 0.533) 0px 1px 8px 0px",
+            "opacity": "1",
+            "filter": "none"
+          },
+          "arrow": {
+            "backgroundImage": "linear-gradient(145deg, rgb(237, 82, 127), rgb(140, 48, 87) 58%)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderTopColor": "rgba(232, 137, 155, 0.667)",
+            "borderTopWidth": "1px",
+            "borderTopStyle": "solid",
+            "color": "rgb(250, 247, 243)",
+            "boxShadow": "rgba(247, 228, 234, 0.2) 0px 1px 2px 0px inset, rgba(0, 0, 0, 0.267) 0px 2px 6px 0px",
+            "opacity": "1",
+            "filter": "none"
+          }
+        },
+        {
+          "title": "Criar Logotipo e Identidade Visual",
+          "tool": "visual-identity",
+          "tone": "champagne",
+          "rect": [
+            931.328125,
+            939.921875,
+            410.65625,
+            156
+          ],
+          "imageRect": [
+            929.328125,
+            935.921875,
+            185.96875,
+            164
+          ],
+          "source": "http://localhost:4173/src/assets/home/official/framed/identity.webp",
+          "paint": {
+            "backgroundImage": "radial-gradient(at 10% 0%, rgba(247, 228, 234, 0.15), rgba(0, 0, 0, 0) 62%), linear-gradient(128deg, rgb(242, 217, 196), rgb(212, 165, 126) 52%, color(srgb 0.607373 0.487843 0.392))",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderTopColor": "rgb(212, 165, 126)",
+            "borderTopWidth": "1px",
+            "borderTopStyle": "solid",
+            "color": "rgb(8, 20, 33)",
+            "boxShadow": "rgba(247, 228, 234, 0.4) 0px 1px 2px 0px inset, rgba(212, 165, 126, 0.133) 0px -1px 3px 0px inset, rgba(0, 0, 0, 0.267) 0px 7px 18px 0px",
+            "opacity": "1",
+            "filter": "none"
+          },
+          "before": {
+            "backgroundImage": "radial-gradient(at 50% 65%, rgba(242, 217, 196, 0.8), rgba(212, 165, 126, 0.4) 36%, rgba(0, 0, 0, 0) 72%)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderTopColor": "rgb(229, 231, 235)",
+            "borderTopWidth": "0px",
+            "borderTopStyle": "solid",
+            "color": "rgb(8, 20, 33)",
+            "boxShadow": "none",
+            "opacity": "0.85",
+            "filter": "blur(4px)"
+          },
+          "after": {
+            "backgroundImage": "linear-gradient(90deg, rgba(0, 0, 0, 0), rgb(212, 165, 126) 15%, rgb(242, 217, 196) 50%, rgb(212, 165, 126) 85%, rgba(0, 0, 0, 0))",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderTopColor": "rgb(229, 231, 235)",
+            "borderTopWidth": "0px",
+            "borderTopStyle": "solid",
+            "color": "rgb(8, 20, 33)",
+            "boxShadow": "rgba(212, 165, 126, 0.533) 0px 1px 8px 0px",
+            "opacity": "1",
+            "filter": "none"
+          },
+          "arrow": {
+            "backgroundImage": "linear-gradient(145deg, rgb(242, 217, 196), color(srgb 0.607373 0.487843 0.392))",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderTopColor": "rgb(212, 165, 126)",
+            "borderTopWidth": "1px",
+            "borderTopStyle": "solid",
+            "color": "rgb(8, 20, 33)",
+            "boxShadow": "rgba(247, 228, 234, 0.2) 0px 1px 2px 0px inset, rgba(0, 0, 0, 0.267) 0px 2px 6px 0px",
+            "opacity": "1",
+            "filter": "none"
+          }
+        },
+        {
+          "title": "Registrar sua Marca",
+          "tool": "brand-registration",
+          "tone": "blackberry",
+          "rect": [
+            80,
+            1110.921875,
+            410.65625,
+            156
+          ],
+          "imageRect": [
+            78,
+            1106.921875,
+            185.96875,
+            164
+          ],
+          "source": "http://localhost:4173/src/assets/home/official/framed/brand.webp",
+          "paint": {
+            "backgroundImage": "radial-gradient(at 10% 0%, rgba(247, 228, 234, 0.15), rgba(0, 0, 0, 0) 62%), linear-gradient(128deg, rgb(140, 48, 87), rgb(140, 48, 87) 52%, rgb(8, 20, 33))",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderTopColor": "rgba(232, 137, 155, 0.667)",
+            "borderTopWidth": "1px",
+            "borderTopStyle": "solid",
+            "color": "rgb(250, 247, 243)",
+            "boxShadow": "rgba(247, 228, 234, 0.4) 0px 1px 2px 0px inset, rgba(212, 165, 126, 0.133) 0px -1px 3px 0px inset, rgba(0, 0, 0, 0.267) 0px 7px 18px 0px",
+            "opacity": "1",
+            "filter": "none"
+          },
+          "before": {
+            "backgroundImage": "radial-gradient(at 50% 65%, rgba(242, 217, 196, 0.8), rgba(212, 165, 126, 0.4) 36%, rgba(0, 0, 0, 0) 72%)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderTopColor": "rgb(229, 231, 235)",
+            "borderTopWidth": "0px",
+            "borderTopStyle": "solid",
+            "color": "rgb(250, 247, 243)",
+            "boxShadow": "none",
+            "opacity": "0.85",
+            "filter": "blur(4px)"
+          },
+          "after": {
+            "backgroundImage": "linear-gradient(90deg, rgba(0, 0, 0, 0), rgb(212, 165, 126) 15%, rgb(242, 217, 196) 50%, rgb(212, 165, 126) 85%, rgba(0, 0, 0, 0))",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderTopColor": "rgb(229, 231, 235)",
+            "borderTopWidth": "0px",
+            "borderTopStyle": "solid",
+            "color": "rgb(250, 247, 243)",
+            "boxShadow": "rgba(212, 165, 126, 0.533) 0px 1px 8px 0px",
+            "opacity": "1",
+            "filter": "none"
+          },
+          "arrow": {
+            "backgroundImage": "linear-gradient(145deg, rgb(140, 48, 87), rgb(8, 20, 33))",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderTopColor": "rgba(232, 137, 155, 0.667)",
+            "borderTopWidth": "1px",
+            "borderTopStyle": "solid",
+            "color": "rgb(247, 228, 234)",
+            "boxShadow": "rgba(247, 228, 234, 0.2) 0px 1px 2px 0px inset, rgba(0, 0, 0, 0.267) 0px 2px 6px 0px",
+            "opacity": "1",
+            "filter": "none"
+          }
+        },
+        {
+          "title": "Criar Domínio e Site",
+          "tool": "domain-site",
+          "tone": "navy",
+          "rect": [
+            505.65625,
+            1110.921875,
+            410.671875,
+            156
+          ],
+          "imageRect": [
+            503.6484375,
+            1106.921875,
+            185.984375,
+            164
+          ],
+          "source": "http://localhost:4173/src/assets/home/official/framed/site.webp",
+          "paint": {
+            "backgroundImage": "radial-gradient(at 10% 0%, rgba(247, 228, 234, 0.15), rgba(0, 0, 0, 0) 62%), linear-gradient(128deg, rgb(38, 56, 78), color(srgb 0.0666667 0.120784 0.182353) 52%, rgb(8, 20, 33))",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderTopColor": "rgba(212, 165, 126, 0.5)",
+            "borderTopWidth": "1px",
+            "borderTopStyle": "solid",
+            "color": "rgb(250, 247, 243)",
+            "boxShadow": "rgba(247, 228, 234, 0.4) 0px 1px 2px 0px inset, rgba(212, 165, 126, 0.133) 0px -1px 3px 0px inset, rgba(0, 0, 0, 0.267) 0px 7px 18px 0px",
+            "opacity": "1",
+            "filter": "none"
+          },
+          "before": {
+            "backgroundImage": "radial-gradient(at 50% 65%, rgba(242, 217, 196, 0.8), rgba(212, 165, 126, 0.4) 36%, rgba(0, 0, 0, 0) 72%)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderTopColor": "rgb(229, 231, 235)",
+            "borderTopWidth": "0px",
+            "borderTopStyle": "solid",
+            "color": "rgb(250, 247, 243)",
+            "boxShadow": "none",
+            "opacity": "0.85",
+            "filter": "blur(4px)"
+          },
+          "after": {
+            "backgroundImage": "linear-gradient(90deg, rgba(0, 0, 0, 0), rgb(212, 165, 126) 15%, rgb(242, 217, 196) 50%, rgb(212, 165, 126) 85%, rgba(0, 0, 0, 0))",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderTopColor": "rgb(229, 231, 235)",
+            "borderTopWidth": "0px",
+            "borderTopStyle": "solid",
+            "color": "rgb(250, 247, 243)",
+            "boxShadow": "rgba(212, 165, 126, 0.533) 0px 1px 8px 0px",
+            "opacity": "1",
+            "filter": "none"
+          },
+          "arrow": {
+            "backgroundImage": "linear-gradient(145deg, rgb(38, 56, 78), rgb(8, 20, 33))",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderTopColor": "rgba(212, 165, 126, 0.5)",
+            "borderTopWidth": "1px",
+            "borderTopStyle": "solid",
+            "color": "rgb(242, 217, 196)",
+            "boxShadow": "rgba(247, 228, 234, 0.2) 0px 1px 2px 0px inset, rgba(0, 0, 0, 0.267) 0px 2px 6px 0px",
+            "opacity": "1",
+            "filter": "none"
+          }
+        },
+        {
+          "title": "Como Vender em Marketplaces",
+          "tool": "marketplaces",
+          "tone": "raspberry",
+          "rect": [
+            931.328125,
+            1110.921875,
+            410.65625,
+            156
+          ],
+          "imageRect": [
+            929.328125,
+            1106.921875,
+            185.96875,
+            164
+          ],
+          "source": "http://localhost:4173/src/assets/home/official/framed/marketplaces.webp",
+          "paint": {
+            "backgroundImage": "radial-gradient(at 10% 0%, rgba(247, 228, 234, 0.15), rgba(0, 0, 0, 0) 62%), linear-gradient(128deg, rgb(237, 82, 127), rgb(140, 48, 87) 52%, rgb(8, 20, 33))",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderTopColor": "rgba(232, 137, 155, 0.667)",
+            "borderTopWidth": "1px",
+            "borderTopStyle": "solid",
+            "color": "rgb(250, 247, 243)",
+            "boxShadow": "rgba(247, 228, 234, 0.4) 0px 1px 2px 0px inset, rgba(212, 165, 126, 0.133) 0px -1px 3px 0px inset, rgba(0, 0, 0, 0.267) 0px 7px 18px 0px",
+            "opacity": "1",
+            "filter": "none"
+          },
+          "before": {
+            "backgroundImage": "radial-gradient(at 50% 65%, rgba(242, 217, 196, 0.8), rgba(212, 165, 126, 0.4) 36%, rgba(0, 0, 0, 0) 72%)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderTopColor": "rgb(229, 231, 235)",
+            "borderTopWidth": "0px",
+            "borderTopStyle": "solid",
+            "color": "rgb(250, 247, 243)",
+            "boxShadow": "none",
+            "opacity": "0.85",
+            "filter": "blur(4px)"
+          },
+          "after": {
+            "backgroundImage": "linear-gradient(90deg, rgba(0, 0, 0, 0), rgb(212, 165, 126) 15%, rgb(242, 217, 196) 50%, rgb(212, 165, 126) 85%, rgba(0, 0, 0, 0))",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderTopColor": "rgb(229, 231, 235)",
+            "borderTopWidth": "0px",
+            "borderTopStyle": "solid",
+            "color": "rgb(250, 247, 243)",
+            "boxShadow": "rgba(212, 165, 126, 0.533) 0px 1px 8px 0px",
+            "opacity": "1",
+            "filter": "none"
+          },
+          "arrow": {
+            "backgroundImage": "linear-gradient(145deg, rgb(237, 82, 127), rgb(140, 48, 87) 58%)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderTopColor": "rgba(232, 137, 155, 0.667)",
+            "borderTopWidth": "1px",
+            "borderTopStyle": "solid",
+            "color": "rgb(250, 247, 243)",
+            "boxShadow": "rgba(247, 228, 234, 0.2) 0px 1px 2px 0px inset, rgba(0, 0, 0, 0.267) 0px 2px 6px 0px",
+            "opacity": "1",
+            "filter": "none"
+          }
+        },
+        {
+          "title": "Soph Gestão 2.0",
+          "tool": "soph-gestao",
+          "tone": "navy",
+          "rect": [
+            80,
+            1281.921875,
+            410.65625,
+            156
+          ],
+          "imageRect": [
+            78,
+            1277.921875,
+            185.96875,
+            164
+          ],
+          "source": "http://localhost:4173/src/assets/home/official/framed/erp.webp",
+          "paint": {
+            "backgroundImage": "radial-gradient(at 10% 0%, rgba(247, 228, 234, 0.15), rgba(0, 0, 0, 0) 62%), linear-gradient(128deg, rgb(38, 56, 78), color(srgb 0.0666667 0.120784 0.182353) 52%, rgb(8, 20, 33))",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderTopColor": "rgba(212, 165, 126, 0.5)",
+            "borderTopWidth": "1px",
+            "borderTopStyle": "solid",
+            "color": "rgb(250, 247, 243)",
+            "boxShadow": "rgba(247, 228, 234, 0.4) 0px 1px 2px 0px inset, rgba(212, 165, 126, 0.133) 0px -1px 3px 0px inset, rgba(0, 0, 0, 0.267) 0px 7px 18px 0px",
+            "opacity": "1",
+            "filter": "none"
+          },
+          "before": {
+            "backgroundImage": "radial-gradient(at 50% 65%, rgba(242, 217, 196, 0.8), rgba(212, 165, 126, 0.4) 36%, rgba(0, 0, 0, 0) 72%)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderTopColor": "rgb(229, 231, 235)",
+            "borderTopWidth": "0px",
+            "borderTopStyle": "solid",
+            "color": "rgb(250, 247, 243)",
+            "boxShadow": "none",
+            "opacity": "0.85",
+            "filter": "blur(4px)"
+          },
+          "after": {
+            "backgroundImage": "linear-gradient(90deg, rgba(0, 0, 0, 0), rgb(212, 165, 126) 15%, rgb(242, 217, 196) 50%, rgb(212, 165, 126) 85%, rgba(0, 0, 0, 0))",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderTopColor": "rgb(229, 231, 235)",
+            "borderTopWidth": "0px",
+            "borderTopStyle": "solid",
+            "color": "rgb(250, 247, 243)",
+            "boxShadow": "rgba(212, 165, 126, 0.533) 0px 1px 8px 0px",
+            "opacity": "1",
+            "filter": "none"
+          },
+          "arrow": {
+            "backgroundImage": "linear-gradient(145deg, rgb(38, 56, 78), rgb(8, 20, 33))",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderTopColor": "rgba(212, 165, 126, 0.5)",
+            "borderTopWidth": "1px",
+            "borderTopStyle": "solid",
+            "color": "rgb(242, 217, 196)",
+            "boxShadow": "rgba(247, 228, 234, 0.2) 0px 1px 2px 0px inset, rgba(0, 0, 0, 0.267) 0px 2px 6px 0px",
+            "opacity": "1",
+            "filter": "none"
+          }
+        },
+        {
+          "title": "Sistema de Precificação",
+          "tool": "pricing",
+          "tone": "champagne",
+          "rect": [
+            505.65625,
+            1281.921875,
+            410.671875,
+            156
+          ],
+          "imageRect": [
+            503.6484375,
+            1277.921875,
+            185.984375,
+            164
+          ],
+          "source": "http://localhost:4173/src/assets/home/official/framed/pricing.webp",
+          "paint": {
+            "backgroundImage": "radial-gradient(at 10% 0%, rgba(247, 228, 234, 0.15), rgba(0, 0, 0, 0) 62%), linear-gradient(128deg, rgb(242, 217, 196), rgb(212, 165, 126) 52%, color(srgb 0.607373 0.487843 0.392))",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderTopColor": "rgb(212, 165, 126)",
+            "borderTopWidth": "1px",
+            "borderTopStyle": "solid",
+            "color": "rgb(8, 20, 33)",
+            "boxShadow": "rgba(247, 228, 234, 0.4) 0px 1px 2px 0px inset, rgba(212, 165, 126, 0.133) 0px -1px 3px 0px inset, rgba(0, 0, 0, 0.267) 0px 7px 18px 0px",
+            "opacity": "1",
+            "filter": "none"
+          },
+          "before": {
+            "backgroundImage": "radial-gradient(at 50% 65%, rgba(242, 217, 196, 0.8), rgba(212, 165, 126, 0.4) 36%, rgba(0, 0, 0, 0) 72%)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderTopColor": "rgb(229, 231, 235)",
+            "borderTopWidth": "0px",
+            "borderTopStyle": "solid",
+            "color": "rgb(8, 20, 33)",
+            "boxShadow": "none",
+            "opacity": "0.85",
+            "filter": "blur(4px)"
+          },
+          "after": {
+            "backgroundImage": "linear-gradient(90deg, rgba(0, 0, 0, 0), rgb(212, 165, 126) 15%, rgb(242, 217, 196) 50%, rgb(212, 165, 126) 85%, rgba(0, 0, 0, 0))",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderTopColor": "rgb(229, 231, 235)",
+            "borderTopWidth": "0px",
+            "borderTopStyle": "solid",
+            "color": "rgb(8, 20, 33)",
+            "boxShadow": "rgba(212, 165, 126, 0.533) 0px 1px 8px 0px",
+            "opacity": "1",
+            "filter": "none"
+          },
+          "arrow": {
+            "backgroundImage": "linear-gradient(145deg, rgb(242, 217, 196), color(srgb 0.607373 0.487843 0.392))",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderTopColor": "rgb(212, 165, 126)",
+            "borderTopWidth": "1px",
+            "borderTopStyle": "solid",
+            "color": "rgb(8, 20, 33)",
+            "boxShadow": "rgba(247, 228, 234, 0.2) 0px 1px 2px 0px inset, rgba(0, 0, 0, 0.267) 0px 2px 6px 0px",
+            "opacity": "1",
+            "filter": "none"
+          }
+        },
+        {
+          "title": "Conversar com a Soph IA",
+          "tool": "soph-ia",
+          "tone": "navy",
+          "rect": [
+            931.328125,
+            1281.921875,
+            410.65625,
+            156
+          ],
+          "imageRect": [
+            929.328125,
+            1281.921875,
+            185.96875,
+            156
+          ],
+          "source": "http://localhost:4173/src/assets/home/official/framed/soph.webp",
+          "paint": {
+            "backgroundImage": "radial-gradient(at 10% 0%, rgba(247, 228, 234, 0.15), rgba(0, 0, 0, 0) 62%), linear-gradient(128deg, rgb(38, 56, 78), color(srgb 0.0666667 0.120784 0.182353) 52%, rgb(8, 20, 33))",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderTopColor": "rgba(212, 165, 126, 0.5)",
+            "borderTopWidth": "1px",
+            "borderTopStyle": "solid",
+            "color": "rgb(250, 247, 243)",
+            "boxShadow": "rgba(247, 228, 234, 0.4) 0px 1px 2px 0px inset, rgba(212, 165, 126, 0.133) 0px -1px 3px 0px inset, rgba(0, 0, 0, 0.267) 0px 7px 18px 0px",
+            "opacity": "1",
+            "filter": "none"
+          },
+          "before": {
+            "backgroundImage": "radial-gradient(at 50% 65%, rgba(242, 217, 196, 0.8), rgba(212, 165, 126, 0.4) 36%, rgba(0, 0, 0, 0) 72%)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderTopColor": "rgb(229, 231, 235)",
+            "borderTopWidth": "0px",
+            "borderTopStyle": "solid",
+            "color": "rgb(250, 247, 243)",
+            "boxShadow": "none",
+            "opacity": "0.85",
+            "filter": "blur(4px)"
+          },
+          "after": {
+            "backgroundImage": "linear-gradient(90deg, rgba(0, 0, 0, 0), rgb(212, 165, 126) 15%, rgb(242, 217, 196) 50%, rgb(212, 165, 126) 85%, rgba(0, 0, 0, 0))",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderTopColor": "rgb(229, 231, 235)",
+            "borderTopWidth": "0px",
+            "borderTopStyle": "solid",
+            "color": "rgb(250, 247, 243)",
+            "boxShadow": "rgba(212, 165, 126, 0.533) 0px 1px 8px 0px",
+            "opacity": "1",
+            "filter": "none"
+          },
+          "arrow": {
+            "backgroundImage": "linear-gradient(145deg, rgb(38, 56, 78), rgb(8, 20, 33))",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderTopColor": "rgba(212, 165, 126, 0.5)",
+            "borderTopWidth": "1px",
+            "borderTopStyle": "solid",
+            "color": "rgb(242, 217, 196)",
+            "boxShadow": "rgba(247, 228, 234, 0.2) 0px 1px 2px 0px inset, rgba(0, 0, 0, 0.267) 0px 2px 6px 0px",
+            "opacity": "1",
+            "filter": "none"
+          }
+        }
+      ],
+      "nav": "<a aria-current=\"page\" href=\"/\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"26\" height=\"26\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-house\" aria-hidden=\"true\"><path d=\"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8\"></path><path d=\"M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\"></path></svg><span>Início</span></a><a href=\"/fornecedores\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"26\" height=\"26\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-package\" aria-hidden=\"true\"><path d=\"M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z\"></path><path d=\"M12 22V12\"></path><path d=\"m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7\"></path><path d=\"m7.5 4.27 9 5.15\"></path></svg><span>Fornecedores</span></a><a href=\"/vendas\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"26\" height=\"26\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-trending-up\" aria-hidden=\"true\"><polyline points=\"22 7 13.5 15.5 8.5 10.5 2 17\"></polyline><polyline points=\"16 7 22 7 22 13\"></polyline></svg><span>Vendas</span></a><a href=\"/gestao\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"26\" height=\"26\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-chart-column\" aria-hidden=\"true\"><path d=\"M3 3v16a2 2 0 0 0 2 2h16\"></path><path d=\"M18 17V9\"></path><path d=\"M13 17V5\"></path><path d=\"M8 17v-3\"></path></svg><span>Gestão</span></a><button type=\"button\" aria-expanded=\"false\" aria-haspopup=\"dialog\" data-active=\"false\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"26\" height=\"26\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-ellipsis\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"1\"></circle><circle cx=\"19\" cy=\"12\" r=\"1\"></circle><circle cx=\"5\" cy=\"12\" r=\"1\"></circle></svg><span>Mais</span></button>"
+    },
+    {
+      "device": "mobile",
+      "width": 402,
+      "height": 874,
+      "reorderStable": true,
+      "hero": [
+        0,
+        56,
+        402,
+        168.828125
+      ],
+      "cards": [
+        {
+          "title": "Central de Fornecedores",
+          "tool": "suppliers",
+          "tone": "navy",
+          "rect": [
+            12,
+            652.03125,
+            184,
+            156.28125
+          ],
+          "imageRect": [
+            21,
+            653.03125,
+            166,
+            112
+          ],
+          "source": "http://localhost:4173/src/assets/home/official/framed/suppliers.webp",
+          "paint": {
+            "backgroundImage": "radial-gradient(at 10% 0%, rgba(247, 228, 234, 0.15), rgba(0, 0, 0, 0) 62%), linear-gradient(128deg, rgb(38, 56, 78), color(srgb 0.0666667 0.120784 0.182353) 52%, rgb(8, 20, 33))",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderTopColor": "rgba(212, 165, 126, 0.5)",
+            "borderTopWidth": "1px",
+            "borderTopStyle": "solid",
+            "color": "rgb(250, 247, 243)",
+            "boxShadow": "rgba(247, 228, 234, 0.4) 0px 1px 2px 0px inset, rgba(212, 165, 126, 0.133) 0px -1px 3px 0px inset, rgba(0, 0, 0, 0.267) 0px 7px 18px 0px",
+            "opacity": "1",
+            "filter": "none"
+          },
+          "before": {
+            "backgroundImage": "radial-gradient(at 50% 65%, rgba(242, 217, 196, 0.8), rgba(212, 165, 126, 0.4) 36%, rgba(0, 0, 0, 0) 72%)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderTopColor": "rgb(229, 231, 235)",
+            "borderTopWidth": "0px",
+            "borderTopStyle": "solid",
+            "color": "rgb(250, 247, 243)",
+            "boxShadow": "none",
+            "opacity": "0.85",
+            "filter": "blur(4px)"
+          },
+          "after": {
+            "backgroundImage": "linear-gradient(90deg, rgba(0, 0, 0, 0), rgb(212, 165, 126) 15%, rgb(242, 217, 196) 50%, rgb(212, 165, 126) 85%, rgba(0, 0, 0, 0))",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderTopColor": "rgb(229, 231, 235)",
+            "borderTopWidth": "0px",
+            "borderTopStyle": "solid",
+            "color": "rgb(250, 247, 243)",
+            "boxShadow": "rgba(212, 165, 126, 0.533) 0px 1px 8px 0px",
+            "opacity": "1",
+            "filter": "none"
+          },
+          "arrow": {
+            "backgroundImage": "linear-gradient(145deg, rgb(38, 56, 78), rgb(8, 20, 33))",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderTopColor": "rgba(212, 165, 126, 0.5)",
+            "borderTopWidth": "1px",
+            "borderTopStyle": "solid",
+            "color": "rgb(242, 217, 196)",
+            "boxShadow": "rgba(247, 228, 234, 0.2) 0px 1px 2px 0px inset, rgba(0, 0, 0, 0.267) 0px 2px 6px 0px",
+            "opacity": "1",
+            "filter": "none"
+          }
+        },
+        {
+          "title": "Abrir CNPJ / MEI",
+          "tool": "cnpj-mei",
+          "tone": "raspberry",
+          "rect": [
+            206,
+            652.03125,
+            184,
+            156.28125
+          ],
+          "imageRect": [
+            215,
+            653.03125,
+            166,
+            112
+          ],
+          "source": "http://localhost:4173/src/assets/home/official/framed/cnpj.webp",
+          "paint": {
+            "backgroundImage": "radial-gradient(at 10% 0%, rgba(247, 228, 234, 0.15), rgba(0, 0, 0, 0) 62%), linear-gradient(128deg, rgb(237, 82, 127), rgb(140, 48, 87) 52%, rgb(8, 20, 33))",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderTopColor": "rgba(232, 137, 155, 0.667)",
+            "borderTopWidth": "1px",
+            "borderTopStyle": "solid",
+            "color": "rgb(250, 247, 243)",
+            "boxShadow": "rgba(247, 228, 234, 0.4) 0px 1px 2px 0px inset, rgba(212, 165, 126, 0.133) 0px -1px 3px 0px inset, rgba(0, 0, 0, 0.267) 0px 7px 18px 0px",
+            "opacity": "1",
+            "filter": "none"
+          },
+          "before": {
+            "backgroundImage": "radial-gradient(at 50% 65%, rgba(242, 217, 196, 0.8), rgba(212, 165, 126, 0.4) 36%, rgba(0, 0, 0, 0) 72%)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderTopColor": "rgb(229, 231, 235)",
+            "borderTopWidth": "0px",
+            "borderTopStyle": "solid",
+            "color": "rgb(250, 247, 243)",
+            "boxShadow": "none",
+            "opacity": "0.85",
+            "filter": "blur(4px)"
+          },
+          "after": {
+            "backgroundImage": "linear-gradient(90deg, rgba(0, 0, 0, 0), rgb(212, 165, 126) 15%, rgb(242, 217, 196) 50%, rgb(212, 165, 126) 85%, rgba(0, 0, 0, 0))",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderTopColor": "rgb(229, 231, 235)",
+            "borderTopWidth": "0px",
+            "borderTopStyle": "solid",
+            "color": "rgb(250, 247, 243)",
+            "boxShadow": "rgba(212, 165, 126, 0.533) 0px 1px 8px 0px",
+            "opacity": "1",
+            "filter": "none"
+          },
+          "arrow": {
+            "backgroundImage": "linear-gradient(145deg, rgb(237, 82, 127), rgb(140, 48, 87) 58%)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderTopColor": "rgba(232, 137, 155, 0.667)",
+            "borderTopWidth": "1px",
+            "borderTopStyle": "solid",
+            "color": "rgb(250, 247, 243)",
+            "boxShadow": "rgba(247, 228, 234, 0.2) 0px 1px 2px 0px inset, rgba(0, 0, 0, 0.267) 0px 2px 6px 0px",
+            "opacity": "1",
+            "filter": "none"
+          }
+        },
+        {
+          "title": "Criar Logotipo e Identidade Visual",
+          "tool": "visual-identity",
+          "tone": "champagne",
+          "rect": [
+            12,
+            818.3125,
+            184,
+            156.28125
+          ],
+          "imageRect": [
+            21,
+            819.3125,
+            166,
+            112
+          ],
+          "source": "http://localhost:4173/src/assets/home/official/framed/identity.webp",
+          "paint": {
+            "backgroundImage": "radial-gradient(at 10% 0%, rgba(247, 228, 234, 0.15), rgba(0, 0, 0, 0) 62%), linear-gradient(128deg, rgb(242, 217, 196), rgb(212, 165, 126) 52%, color(srgb 0.607373 0.487843 0.392))",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderTopColor": "rgb(212, 165, 126)",
+            "borderTopWidth": "1px",
+            "borderTopStyle": "solid",
+            "color": "rgb(8, 20, 33)",
+            "boxShadow": "rgba(247, 228, 234, 0.4) 0px 1px 2px 0px inset, rgba(212, 165, 126, 0.133) 0px -1px 3px 0px inset, rgba(0, 0, 0, 0.267) 0px 7px 18px 0px",
+            "opacity": "1",
+            "filter": "none"
+          },
+          "before": {
+            "backgroundImage": "radial-gradient(at 50% 65%, rgba(242, 217, 196, 0.8), rgba(212, 165, 126, 0.4) 36%, rgba(0, 0, 0, 0) 72%)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderTopColor": "rgb(229, 231, 235)",
+            "borderTopWidth": "0px",
+            "borderTopStyle": "solid",
+            "color": "rgb(8, 20, 33)",
+            "boxShadow": "none",
+            "opacity": "0.85",
+            "filter": "blur(4px)"
+          },
+          "after": {
+            "backgroundImage": "linear-gradient(90deg, rgba(0, 0, 0, 0), rgb(212, 165, 126) 15%, rgb(242, 217, 196) 50%, rgb(212, 165, 126) 85%, rgba(0, 0, 0, 0))",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderTopColor": "rgb(229, 231, 235)",
+            "borderTopWidth": "0px",
+            "borderTopStyle": "solid",
+            "color": "rgb(8, 20, 33)",
+            "boxShadow": "rgba(212, 165, 126, 0.533) 0px 1px 8px 0px",
+            "opacity": "1",
+            "filter": "none"
+          },
+          "arrow": {
+            "backgroundImage": "linear-gradient(145deg, rgb(242, 217, 196), color(srgb 0.607373 0.487843 0.392))",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderTopColor": "rgb(212, 165, 126)",
+            "borderTopWidth": "1px",
+            "borderTopStyle": "solid",
+            "color": "rgb(8, 20, 33)",
+            "boxShadow": "rgba(247, 228, 234, 0.2) 0px 1px 2px 0px inset, rgba(0, 0, 0, 0.267) 0px 2px 6px 0px",
+            "opacity": "1",
+            "filter": "none"
+          }
+        },
+        {
+          "title": "Registrar sua Marca",
+          "tool": "brand-registration",
+          "tone": "blackberry",
+          "rect": [
+            206,
+            818.3125,
+            184,
+            156.28125
+          ],
+          "imageRect": [
+            215,
+            819.3125,
+            166,
+            112
+          ],
+          "source": "http://localhost:4173/src/assets/home/official/framed/brand.webp",
+          "paint": {
+            "backgroundImage": "radial-gradient(at 10% 0%, rgba(247, 228, 234, 0.15), rgba(0, 0, 0, 0) 62%), linear-gradient(128deg, rgb(140, 48, 87), rgb(140, 48, 87) 52%, rgb(8, 20, 33))",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderTopColor": "rgba(232, 137, 155, 0.667)",
+            "borderTopWidth": "1px",
+            "borderTopStyle": "solid",
+            "color": "rgb(250, 247, 243)",
+            "boxShadow": "rgba(247, 228, 234, 0.4) 0px 1px 2px 0px inset, rgba(212, 165, 126, 0.133) 0px -1px 3px 0px inset, rgba(0, 0, 0, 0.267) 0px 7px 18px 0px",
+            "opacity": "1",
+            "filter": "none"
+          },
+          "before": {
+            "backgroundImage": "radial-gradient(at 50% 65%, rgba(242, 217, 196, 0.8), rgba(212, 165, 126, 0.4) 36%, rgba(0, 0, 0, 0) 72%)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderTopColor": "rgb(229, 231, 235)",
+            "borderTopWidth": "0px",
+            "borderTopStyle": "solid",
+            "color": "rgb(250, 247, 243)",
+            "boxShadow": "none",
+            "opacity": "0.85",
+            "filter": "blur(4px)"
+          },
+          "after": {
+            "backgroundImage": "linear-gradient(90deg, rgba(0, 0, 0, 0), rgb(212, 165, 126) 15%, rgb(242, 217, 196) 50%, rgb(212, 165, 126) 85%, rgba(0, 0, 0, 0))",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderTopColor": "rgb(229, 231, 235)",
+            "borderTopWidth": "0px",
+            "borderTopStyle": "solid",
+            "color": "rgb(250, 247, 243)",
+            "boxShadow": "rgba(212, 165, 126, 0.533) 0px 1px 8px 0px",
+            "opacity": "1",
+            "filter": "none"
+          },
+          "arrow": {
+            "backgroundImage": "linear-gradient(145deg, rgb(140, 48, 87), rgb(8, 20, 33))",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderTopColor": "rgba(232, 137, 155, 0.667)",
+            "borderTopWidth": "1px",
+            "borderTopStyle": "solid",
+            "color": "rgb(247, 228, 234)",
+            "boxShadow": "rgba(247, 228, 234, 0.2) 0px 1px 2px 0px inset, rgba(0, 0, 0, 0.267) 0px 2px 6px 0px",
+            "opacity": "1",
+            "filter": "none"
+          }
+        },
+        {
+          "title": "Criar Domínio e Site",
+          "tool": "domain-site",
+          "tone": "navy",
+          "rect": [
+            12,
+            984.59375,
+            184,
+            156.28125
+          ],
+          "imageRect": [
+            21,
+            985.59375,
+            166,
+            112
+          ],
+          "source": "http://localhost:4173/src/assets/home/official/framed/site.webp",
+          "paint": {
+            "backgroundImage": "radial-gradient(at 10% 0%, rgba(247, 228, 234, 0.15), rgba(0, 0, 0, 0) 62%), linear-gradient(128deg, rgb(38, 56, 78), color(srgb 0.0666667 0.120784 0.182353) 52%, rgb(8, 20, 33))",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderTopColor": "rgba(212, 165, 126, 0.5)",
+            "borderTopWidth": "1px",
+            "borderTopStyle": "solid",
+            "color": "rgb(250, 247, 243)",
+            "boxShadow": "rgba(247, 228, 234, 0.4) 0px 1px 2px 0px inset, rgba(212, 165, 126, 0.133) 0px -1px 3px 0px inset, rgba(0, 0, 0, 0.267) 0px 7px 18px 0px",
+            "opacity": "1",
+            "filter": "none"
+          },
+          "before": {
+            "backgroundImage": "radial-gradient(at 50% 65%, rgba(242, 217, 196, 0.8), rgba(212, 165, 126, 0.4) 36%, rgba(0, 0, 0, 0) 72%)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderTopColor": "rgb(229, 231, 235)",
+            "borderTopWidth": "0px",
+            "borderTopStyle": "solid",
+            "color": "rgb(250, 247, 243)",
+            "boxShadow": "none",
+            "opacity": "0.85",
+            "filter": "blur(4px)"
+          },
+          "after": {
+            "backgroundImage": "linear-gradient(90deg, rgba(0, 0, 0, 0), rgb(212, 165, 126) 15%, rgb(242, 217, 196) 50%, rgb(212, 165, 126) 85%, rgba(0, 0, 0, 0))",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderTopColor": "rgb(229, 231, 235)",
+            "borderTopWidth": "0px",
+            "borderTopStyle": "solid",
+            "color": "rgb(250, 247, 243)",
+            "boxShadow": "rgba(212, 165, 126, 0.533) 0px 1px 8px 0px",
+            "opacity": "1",
+            "filter": "none"
+          },
+          "arrow": {
+            "backgroundImage": "linear-gradient(145deg, rgb(38, 56, 78), rgb(8, 20, 33))",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderTopColor": "rgba(212, 165, 126, 0.5)",
+            "borderTopWidth": "1px",
+            "borderTopStyle": "solid",
+            "color": "rgb(242, 217, 196)",
+            "boxShadow": "rgba(247, 228, 234, 0.2) 0px 1px 2px 0px inset, rgba(0, 0, 0, 0.267) 0px 2px 6px 0px",
+            "opacity": "1",
+            "filter": "none"
+          }
+        },
+        {
+          "title": "Como Vender em Marketplaces",
+          "tool": "marketplaces",
+          "tone": "raspberry",
+          "rect": [
+            206,
+            984.59375,
+            184,
+            156.28125
+          ],
+          "imageRect": [
+            215,
+            985.59375,
+            166,
+            112
+          ],
+          "source": "http://localhost:4173/src/assets/home/official/framed/marketplaces.webp",
+          "paint": {
+            "backgroundImage": "radial-gradient(at 10% 0%, rgba(247, 228, 234, 0.15), rgba(0, 0, 0, 0) 62%), linear-gradient(128deg, rgb(237, 82, 127), rgb(140, 48, 87) 52%, rgb(8, 20, 33))",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderTopColor": "rgba(232, 137, 155, 0.667)",
+            "borderTopWidth": "1px",
+            "borderTopStyle": "solid",
+            "color": "rgb(250, 247, 243)",
+            "boxShadow": "rgba(247, 228, 234, 0.4) 0px 1px 2px 0px inset, rgba(212, 165, 126, 0.133) 0px -1px 3px 0px inset, rgba(0, 0, 0, 0.267) 0px 7px 18px 0px",
+            "opacity": "1",
+            "filter": "none"
+          },
+          "before": {
+            "backgroundImage": "radial-gradient(at 50% 65%, rgba(242, 217, 196, 0.8), rgba(212, 165, 126, 0.4) 36%, rgba(0, 0, 0, 0) 72%)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderTopColor": "rgb(229, 231, 235)",
+            "borderTopWidth": "0px",
+            "borderTopStyle": "solid",
+            "color": "rgb(250, 247, 243)",
+            "boxShadow": "none",
+            "opacity": "0.85",
+            "filter": "blur(4px)"
+          },
+          "after": {
+            "backgroundImage": "linear-gradient(90deg, rgba(0, 0, 0, 0), rgb(212, 165, 126) 15%, rgb(242, 217, 196) 50%, rgb(212, 165, 126) 85%, rgba(0, 0, 0, 0))",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderTopColor": "rgb(229, 231, 235)",
+            "borderTopWidth": "0px",
+            "borderTopStyle": "solid",
+            "color": "rgb(250, 247, 243)",
+            "boxShadow": "rgba(212, 165, 126, 0.533) 0px 1px 8px 0px",
+            "opacity": "1",
+            "filter": "none"
+          },
+          "arrow": {
+            "backgroundImage": "linear-gradient(145deg, rgb(237, 82, 127), rgb(140, 48, 87) 58%)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderTopColor": "rgba(232, 137, 155, 0.667)",
+            "borderTopWidth": "1px",
+            "borderTopStyle": "solid",
+            "color": "rgb(250, 247, 243)",
+            "boxShadow": "rgba(247, 228, 234, 0.2) 0px 1px 2px 0px inset, rgba(0, 0, 0, 0.267) 0px 2px 6px 0px",
+            "opacity": "1",
+            "filter": "none"
+          }
+        },
+        {
+          "title": "Soph Gestão 2.0",
+          "tool": "soph-gestao",
+          "tone": "navy",
+          "rect": [
+            12,
+            1150.875,
+            184,
+            158.140625
+          ],
+          "imageRect": [
+            21,
+            1151.875,
+            166,
+            112
+          ],
+          "source": "http://localhost:4173/src/assets/home/official/framed/erp.webp",
+          "paint": {
+            "backgroundImage": "radial-gradient(at 10% 0%, rgba(247, 228, 234, 0.15), rgba(0, 0, 0, 0) 62%), linear-gradient(128deg, rgb(38, 56, 78), color(srgb 0.0666667 0.120784 0.182353) 52%, rgb(8, 20, 33))",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderTopColor": "rgba(212, 165, 126, 0.5)",
+            "borderTopWidth": "1px",
+            "borderTopStyle": "solid",
+            "color": "rgb(250, 247, 243)",
+            "boxShadow": "rgba(247, 228, 234, 0.4) 0px 1px 2px 0px inset, rgba(212, 165, 126, 0.133) 0px -1px 3px 0px inset, rgba(0, 0, 0, 0.267) 0px 7px 18px 0px",
+            "opacity": "1",
+            "filter": "none"
+          },
+          "before": {
+            "backgroundImage": "radial-gradient(at 50% 65%, rgba(242, 217, 196, 0.8), rgba(212, 165, 126, 0.4) 36%, rgba(0, 0, 0, 0) 72%)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderTopColor": "rgb(229, 231, 235)",
+            "borderTopWidth": "0px",
+            "borderTopStyle": "solid",
+            "color": "rgb(250, 247, 243)",
+            "boxShadow": "none",
+            "opacity": "0.85",
+            "filter": "blur(4px)"
+          },
+          "after": {
+            "backgroundImage": "linear-gradient(90deg, rgba(0, 0, 0, 0), rgb(212, 165, 126) 15%, rgb(242, 217, 196) 50%, rgb(212, 165, 126) 85%, rgba(0, 0, 0, 0))",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderTopColor": "rgb(229, 231, 235)",
+            "borderTopWidth": "0px",
+            "borderTopStyle": "solid",
+            "color": "rgb(250, 247, 243)",
+            "boxShadow": "rgba(212, 165, 126, 0.533) 0px 1px 8px 0px",
+            "opacity": "1",
+            "filter": "none"
+          },
+          "arrow": {
+            "backgroundImage": "linear-gradient(145deg, rgb(38, 56, 78), rgb(8, 20, 33))",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderTopColor": "rgba(212, 165, 126, 0.5)",
+            "borderTopWidth": "1px",
+            "borderTopStyle": "solid",
+            "color": "rgb(242, 217, 196)",
+            "boxShadow": "rgba(247, 228, 234, 0.2) 0px 1px 2px 0px inset, rgba(0, 0, 0, 0.267) 0px 2px 6px 0px",
+            "opacity": "1",
+            "filter": "none"
+          }
+        },
+        {
+          "title": "Sistema de Precificação",
+          "tool": "pricing",
+          "tone": "champagne",
+          "rect": [
+            206,
+            1150.875,
+            184,
+            158.140625
+          ],
+          "imageRect": [
+            215,
+            1151.875,
+            166,
+            112
+          ],
+          "source": "http://localhost:4173/src/assets/home/official/framed/pricing.webp",
+          "paint": {
+            "backgroundImage": "radial-gradient(at 10% 0%, rgba(247, 228, 234, 0.15), rgba(0, 0, 0, 0) 62%), linear-gradient(128deg, rgb(242, 217, 196), rgb(212, 165, 126) 52%, color(srgb 0.607373 0.487843 0.392))",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderTopColor": "rgb(212, 165, 126)",
+            "borderTopWidth": "1px",
+            "borderTopStyle": "solid",
+            "color": "rgb(8, 20, 33)",
+            "boxShadow": "rgba(247, 228, 234, 0.4) 0px 1px 2px 0px inset, rgba(212, 165, 126, 0.133) 0px -1px 3px 0px inset, rgba(0, 0, 0, 0.267) 0px 7px 18px 0px",
+            "opacity": "1",
+            "filter": "none"
+          },
+          "before": {
+            "backgroundImage": "radial-gradient(at 50% 65%, rgba(242, 217, 196, 0.8), rgba(212, 165, 126, 0.4) 36%, rgba(0, 0, 0, 0) 72%)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderTopColor": "rgb(229, 231, 235)",
+            "borderTopWidth": "0px",
+            "borderTopStyle": "solid",
+            "color": "rgb(8, 20, 33)",
+            "boxShadow": "none",
+            "opacity": "0.85",
+            "filter": "blur(4px)"
+          },
+          "after": {
+            "backgroundImage": "linear-gradient(90deg, rgba(0, 0, 0, 0), rgb(212, 165, 126) 15%, rgb(242, 217, 196) 50%, rgb(212, 165, 126) 85%, rgba(0, 0, 0, 0))",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderTopColor": "rgb(229, 231, 235)",
+            "borderTopWidth": "0px",
+            "borderTopStyle": "solid",
+            "color": "rgb(8, 20, 33)",
+            "boxShadow": "rgba(212, 165, 126, 0.533) 0px 1px 8px 0px",
+            "opacity": "1",
+            "filter": "none"
+          },
+          "arrow": {
+            "backgroundImage": "linear-gradient(145deg, rgb(242, 217, 196), color(srgb 0.607373 0.487843 0.392))",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderTopColor": "rgb(212, 165, 126)",
+            "borderTopWidth": "1px",
+            "borderTopStyle": "solid",
+            "color": "rgb(8, 20, 33)",
+            "boxShadow": "rgba(247, 228, 234, 0.2) 0px 1px 2px 0px inset, rgba(0, 0, 0, 0.267) 0px 2px 6px 0px",
+            "opacity": "1",
+            "filter": "none"
+          }
+        },
+        {
+          "title": "Conversar com a Soph IA",
+          "tool": "soph-ia",
+          "tone": "navy",
+          "rect": [
+            12,
+            1319.015625,
+            378,
+            96
+          ],
+          "imageRect": [
+            25,
+            1320.015625,
+            86,
+            94
+          ],
+          "source": "http://localhost:4173/src/assets/home/official/framed/soph.webp",
+          "paint": {
+            "backgroundImage": "radial-gradient(at 10% 0%, rgba(247, 228, 234, 0.15), rgba(0, 0, 0, 0) 62%), linear-gradient(128deg, rgb(38, 56, 78), color(srgb 0.0666667 0.120784 0.182353) 52%, rgb(8, 20, 33))",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderTopColor": "rgba(212, 165, 126, 0.5)",
+            "borderTopWidth": "1px",
+            "borderTopStyle": "solid",
+            "color": "rgb(250, 247, 243)",
+            "boxShadow": "rgba(247, 228, 234, 0.4) 0px 1px 2px 0px inset, rgba(212, 165, 126, 0.133) 0px -1px 3px 0px inset, rgba(0, 0, 0, 0.267) 0px 7px 18px 0px",
+            "opacity": "1",
+            "filter": "none"
+          },
+          "before": {
+            "backgroundImage": "radial-gradient(at 50% 65%, rgba(242, 217, 196, 0.8), rgba(212, 165, 126, 0.4) 36%, rgba(0, 0, 0, 0) 72%)",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderTopColor": "rgb(229, 231, 235)",
+            "borderTopWidth": "0px",
+            "borderTopStyle": "solid",
+            "color": "rgb(250, 247, 243)",
+            "boxShadow": "none",
+            "opacity": "0.85",
+            "filter": "blur(4px)"
+          },
+          "after": {
+            "backgroundImage": "linear-gradient(90deg, rgba(0, 0, 0, 0), rgb(212, 165, 126) 15%, rgb(242, 217, 196) 50%, rgb(212, 165, 126) 85%, rgba(0, 0, 0, 0))",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderTopColor": "rgb(229, 231, 235)",
+            "borderTopWidth": "0px",
+            "borderTopStyle": "solid",
+            "color": "rgb(250, 247, 243)",
+            "boxShadow": "rgba(212, 165, 126, 0.533) 0px 1px 8px 0px",
+            "opacity": "1",
+            "filter": "none"
+          },
+          "arrow": {
+            "backgroundImage": "linear-gradient(145deg, rgb(38, 56, 78), rgb(8, 20, 33))",
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderTopColor": "rgba(212, 165, 126, 0.5)",
+            "borderTopWidth": "1px",
+            "borderTopStyle": "solid",
+            "color": "rgb(242, 217, 196)",
+            "boxShadow": "rgba(247, 228, 234, 0.2) 0px 1px 2px 0px inset, rgba(0, 0, 0, 0.267) 0px 2px 6px 0px",
+            "opacity": "1",
+            "filter": "none"
+          }
+        }
+      ],
+      "nav": "<a aria-current=\"page\" href=\"/\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"26\" height=\"26\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-house\" aria-hidden=\"true\"><path d=\"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8\"></path><path d=\"M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\"></path></svg><span>Início</span></a><a href=\"/fornecedores\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"26\" height=\"26\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-package\" aria-hidden=\"true\"><path d=\"M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z\"></path><path d=\"M12 22V12\"></path><path d=\"m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7\"></path><path d=\"m7.5 4.27 9 5.15\"></path></svg><span>Fornecedores</span></a><a href=\"/vendas\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"26\" height=\"26\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-trending-up\" aria-hidden=\"true\"><polyline points=\"22 7 13.5 15.5 8.5 10.5 2 17\"></polyline><polyline points=\"16 7 22 7 22 13\"></polyline></svg><span>Vendas</span></a><a href=\"/gestao\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"26\" height=\"26\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-chart-column\" aria-hidden=\"true\"><path d=\"M3 3v16a2 2 0 0 0 2 2h16\"></path><path d=\"M18 17V9\"></path><path d=\"M13 17V5\"></path><path d=\"M8 17v-3\"></path></svg><span>Gestão</span></a><button type=\"button\" aria-expanded=\"false\" aria-haspopup=\"dialog\" data-active=\"false\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"26\" height=\"26\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-ellipsis\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"1\"></circle><circle cx=\"19\" cy=\"12\" r=\"1\"></circle><circle cx=\"5\" cy=\"12\" r=\"1\"></circle></svg><span>Mais</span></button>"
+    }
+  ]
+}

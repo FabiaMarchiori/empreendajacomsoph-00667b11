@@ -1,7 +1,6 @@
 import { SupplierNewsBanner as SupplierNews } from "@/components/importadoras/SupplierNewsBanner";
 import { ArrowRight, Lock } from "lucide-react";
 import { Link } from "react-router-dom";
-import type { CSSProperties } from "react";
 import { useProfile } from "@/hooks/useProfile";
 import { QuickActions } from "@/components/home/QuickActions";
 import { getFirstName } from "@/components/home/firstName";
@@ -25,7 +24,8 @@ const homeCards = [
     title: "Central de Fornecedores",
     description: "Encontre fornecedores e oportunidades para o seu negócio.",
     to: "/fornecedores",
-    color: "#26384E",
+    toolId: "suppliers",
+    tone: "navy",
     section: "home-fornecedores",
     access: "hub",
   },
@@ -33,7 +33,8 @@ const homeCards = [
     title: "Abrir CNPJ / MEI",
     description: "Dê o primeiro passo para formalizar seu negócio.",
     to: "/estrutura/abrir-mei",
-    color: "#ED527F",
+    toolId: "cnpj-mei",
+    tone: "raspberry",
     section: "home-estrutura",
     access: "ecosystem",
   },
@@ -41,21 +42,24 @@ const homeCards = [
     title: "Criar Logotipo e Identidade Visual",
     description: "Construa uma marca com a sua personalidade.",
     to: "/estrutura/logo-marca",
-    color: "#D4A57E",
+    toolId: "visual-identity",
+    tone: "champagne",
     access: "ecosystem",
   },
   {
     title: "Registrar sua Marca",
     description: "Conheça os passos para proteger sua marca.",
     to: "/estrutura/registrar-marca",
-    color: "#8C3057",
+    toolId: "brand-registration",
+    tone: "blackberry",
     access: "ecosystem",
   },
   {
     title: "Criar Domínio e Site",
     description: "Prepare o endereço digital do seu negócio.",
     to: "/vendas/dominio-site",
-    color: "#26384E",
+    toolId: "domain-site",
+    tone: "navy",
     section: "home-vendas",
     access: "ecosystem",
   },
@@ -63,14 +67,16 @@ const homeCards = [
     title: "Como Vender em Marketplaces",
     description: "Explore os canais para levar seus produtos mais longe.",
     to: "/vendas/marketplaces",
-    color: "#ED527F",
+    toolId: "marketplaces",
+    tone: "raspberry",
     access: "ecosystem",
   },
   {
     title: "Soph Gestão 2.0",
     description: "Organize sua operação, estoque e financeiro.",
     to: "/gestao/soph-gestao",
-    color: "#26384E",
+    toolId: "soph-gestao",
+    tone: "navy",
     section: "home-gestao",
     access: "erp",
   },
@@ -78,14 +84,16 @@ const homeCards = [
     title: "Sistema de Precificação",
     description: "Calcule preços para proteger a sua margem.",
     to: "/gestao/precificacao",
-    color: "#D4A57E",
+    toolId: "pricing",
+    tone: "champagne",
     access: "ecosystem",
   },
   {
     title: "Conversar com a Soph IA",
     description: "Conte com a sua sócia digital para dar o próximo passo.",
     to: "/soph",
-    color: "#26384E",
+    toolId: "soph-ia",
+    tone: "navy",
     section: "home-soph",
     access: "ecosystem",
   },
@@ -185,10 +193,11 @@ export default function HomePage() {
           return (
             <Link
               to={card.to}
-              key={card.title}
+              key={card.toolId}
               id={card.section}
               className="premium-tool-card"
-              style={{ "--card-color": card.color } as CSSProperties}
+              data-tool={card.toolId}
+              data-tool-tone={card.tone}
               aria-describedby={status ? `home-access-${index}` : undefined}
             >
               <span className="premium-tool-art" aria-hidden="true"><img

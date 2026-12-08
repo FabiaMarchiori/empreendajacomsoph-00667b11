@@ -102,3 +102,7 @@ Usar Categorias como referência de equilíbrio, uma família oficial e tokens p
 Não aplicar a paleta global, inventar paletas/fontes/funcionalidades, modificar Supabase ou regras de acesso, misturar o PR 37, sobrescrever PR 38 ou publicar esta etapa em produção. Reversão da tipografia: remover a importação de `official-type-preview.css` em `src/main.tsx`; nenhum dado depende dela.
 
 Documentos complementares: [auditoria](docs/design-system/AUDITORIA.md), [inventário de imagens](docs/design-system/IMAGENS.md), [validação](docs/design-system/VALIDACAO.md), [tokens](docs/design-system/tokens.json).
+
+### Home — consolidação final do PR 39
+
+Os materiais por identidade e a verificação desktop/mobile estão em [HOME_FINAL.md](docs/design-system/HOME_FINAL.md). A logomarca transparente é exibida diretamente sobre marinho, sem placa. A versão com letras claras foi solicitada para resolver o contraste da arte fornecida; não aplicar filtros ou um novo fundo como compensação.
