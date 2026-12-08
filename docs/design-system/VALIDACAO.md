@@ -4,9 +4,9 @@ Branch: `codex/design-system-oficial-dm-sans`. Base imutável: PR 38 / `5de7e9f1
 
 ## Alteração de execução
 
-Uma importação em `src/main.tsx`; uma folha `official-type-preview.css`; dois WOFF2 de DM Sans e licença. Seletores limitados a Home aprovada, Categorias de Importadoras e listagens (`importadoras-nicho` e `bolsas-listing`). Nenhum componente React, hook de dados, regra de autorização, menu, rota, grid ou arquivo de imagem existente é alterado. O override troca somente font-family, preservando tamanhos, pesos e demais regras.
+Uma importação em `src/main.tsx`; uma folha `official-type-preview.css`; dois WOFF2 de DM Sans e licença. Seletores limitados a Home aprovada, Categorias de Importadoras e listagem por categoria (`importadoras-nicho`). Nenhum componente React, hook de dados, regra de autorização, menu, rota, grid ou arquivo de imagem existente é alterado. O override troca somente font-family, preservando tamanhos, pesos e demais regras.
 
-O shell continua com a fonte anterior porque a migração global não foi autorizada. As cores antigas são esperadas neste preview. Esta etapa não reproduz ainda a nova paleta e artes dos protótipos.
+Busca, Favoritos, o catálogo independente de Bolsas e páginas de detalhe não recebem a fonte. O shell continua com a fonte anterior porque a migração global não foi autorizada. As cores antigas são esperadas neste preview. Esta etapa não reproduz ainda a nova paleta e artes dos protótipos.
 
 ## Verificações executadas
 
