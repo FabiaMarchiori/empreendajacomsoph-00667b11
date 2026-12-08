@@ -332,3 +332,25 @@
   .home-premium.home-premium--approved.home-official .premium-quick-actions > :is(a,button) { border-color:ButtonText; }
   .home-premium.home-premium--approved.home-official .premium-quick-actions > :is(a,button) svg { stroke:ButtonText; }
 }
+
+/* Radix renders the mobile drawer in a portal outside the Home route marker. */
+.home-official-mobile-sidebar {
+  --home-drawer-accent:linear-gradient(110deg,#ED527F 0%,#D4A57E 52%,#FAF7F3 100%);
+  --primary:342.5806 81.1518% 62.549%; --ring:27.2093 50% 66.2745%;
+  --sidebar-accent:213 34.4828% 22.7451%; --sidebar-accent-foreground:34.2857 41.1765% 96.6667%;
+  background:#081421 !important; color:#FAF7F3;
+  font-family:"DM Sans",Arial,sans-serif;
+  border-color:#26384E;
+}
+.home-official-mobile-sidebar [data-sidebar="menu-button"][data-active="true"] {
+  background:var(--home-drawer-accent) !important;
+  border-color:#E8899B !important; color:#081421 !important;
+  box-shadow:0 2px 10px #ED527F44 !important;
+}
+.home-official-mobile-sidebar [data-sidebar="menu-button"][data-active="true"] :is(svg,span) { color:#081421 !important; }
+.home-official-mobile-sidebar [data-sidebar="menu-button"]:not([data-active="true"]) :is(svg,span),
+.home-official-mobile-sidebar [data-sidebar="footer"] :is(p,button,svg) { color:#FAF7F3; }
+.home-official-mobile-sidebar [data-sidebar="footer"] .bg-gradient-primary-btn {
+  background:var(--home-drawer-accent); color:#081421; box-shadow:none;
+}
+.home-official-mobile-sidebar :is(a,button):focus-visible { outline:2px solid #D4A57E; outline-offset:3px; }
