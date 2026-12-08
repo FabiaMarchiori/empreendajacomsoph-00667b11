@@ -110,3 +110,7 @@ Os materiais por identidade e a verificação desktop/mobile estão em [HOME_FIN
 ### Alternância mobile da Home — revisão aprovada para teste
 
 A pedido da usuária, os materiais mobile agora alternam entre colunas de forma independente do desktop, por identidade da ferramenta. A sequência e a iluminação ampliada estão em [HOME_MOBILE_LIGHT.md](docs/design-system/HOME_MOBILE_LIGHT.md). Esta revisão substitui a exigência anterior de fundos idênticos entre os dois dispositivos; mantém a paleta e a estrutura.
+
+### Destaques e restauração da marca — Home
+
+O degradê framboesa/champagne/marfim limita-se aos destaques de texto, item ativo e bordas/ícones das ações inferiores. Os cards e suas sequências cromáticas permanecem intactos. A marca e o S originais anteriores ao redesign foram restaurados, substituindo a pendência de nova arte. Ver [HOME_ACCENTS.md](docs/design-system/HOME_ACCENTS.md).

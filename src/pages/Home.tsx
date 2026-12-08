@@ -111,6 +111,15 @@ export default function HomePage() {
 
   return (
     <div className="home-premium home-premium--approved home-official">
+      <svg width="0" height="0" aria-hidden="true" focusable="false" className="home-accent-definitions">
+        <defs>
+          <linearGradient id="home-satin-icon-gradient" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="24" y2="24">
+            <stop offset="0%" stopColor="#ED527F" />
+            <stop offset="52%" stopColor="#D4A57E" />
+            <stop offset="100%" stopColor="#FAF7F3" />
+          </linearGradient>
+        </defs>
+      </svg>
       <section className="premium-hero" aria-labelledby="home-title">
         <picture>
           <source

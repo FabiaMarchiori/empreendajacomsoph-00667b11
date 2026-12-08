@@ -262,7 +262,7 @@
   box-shadow:inset 0 1px 3px #F7E4EA88,inset 0 -3px 10px #D4A57E77,0 4px 14px #0004;
 }
 [data-home-identity="official"] .home-official-logo {
-  background:transparent; border:0; padding:0; box-shadow:none;
+  background:transparent; border:0; padding:0; box-shadow:none; object-fit:contain;
 }
 
 /* Mobile-only colour alternation; card order and desktop variants are unchanged. */
@@ -299,4 +299,36 @@
   --tool-arrow-bg:linear-gradient(145deg,var(--soph-light),var(--tool-copper-deep));
   --tool-arrow-ink:var(--soph-navy);
   }
+}
+
+/* Home accents only. Tool cards and their responsive material recipes stay intact. */
+[data-app-layout][data-home-identity="official"] { --home-satin-accent:linear-gradient(110deg,#ED527F 0%,#D4A57E 52%,#FAF7F3 100%); }
+.home-accent-definitions { position:absolute; pointer-events:none; }
+.home-premium.home-premium--approved.home-official :is(.premium-hero h1 strong,.approved-tools-heading span) {
+  color:var(--soph-pink);
+}
+@supports (background-clip:text) {
+  .home-premium.home-premium--approved.home-official :is(.premium-hero h1 strong,.approved-tools-heading span) {
+    background:var(--home-satin-accent); background-clip:text; -webkit-background-clip:text;
+    color:transparent; -webkit-text-fill-color:transparent;
+  }
+}
+[data-home-identity="official"] [data-sidebar="menu-button"][data-active="true"] {
+  background:var(--home-satin-accent) !important;
+}
+[data-home-identity="official"] [data-sidebar="menu-button"]:not([data-active="true"]) :is(svg,span),
+[data-home-identity="official"] .premium-mobile-nav :is(a,button) > svg { color:var(--soph-white); }
+[data-home-identity="official"] .premium-mobile-nav [aria-current="page"],
+[data-home-identity="official"] .premium-mobile-nav [data-active="true"] { background:var(--home-satin-accent); color:var(--soph-navy); }
+[data-home-identity="official"] .premium-mobile-nav :is([aria-current="page"],[data-active="true"]) > svg { color:var(--soph-navy); }
+.home-premium.home-premium--approved.home-official .premium-quick-actions > :is(a,button) {
+  border-color:transparent;
+  background:linear-gradient(180deg,var(--soph-satin),var(--soph-navy) 85%) padding-box,var(--home-satin-accent) border-box;
+  color:var(--soph-white);
+}
+.home-premium.home-premium--approved.home-official .premium-quick-actions > :is(a,button) svg { stroke:url(#home-satin-icon-gradient); }
+@media(forced-colors:active) {
+  .home-premium.home-premium--approved.home-official :is(.premium-hero h1 strong,.approved-tools-heading span) { background:none; color:CanvasText; -webkit-text-fill-color:CanvasText; }
+  .home-premium.home-premium--approved.home-official .premium-quick-actions > :is(a,button) { border-color:ButtonText; }
+  .home-premium.home-premium--approved.home-official .premium-quick-actions > :is(a,button) svg { stroke:ButtonText; }
 }
