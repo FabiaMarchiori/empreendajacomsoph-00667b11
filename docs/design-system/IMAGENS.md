@@ -37,3 +37,11 @@ A marca horizontal enviada tem letras escuras em fundo transparente. Não foi re
 Os ícones 3D do menu inferior não têm novos arquivos correspondentes no RAR. Foram preservados, sem filtros, e apenas suas superfícies de navegação receberam a paleta. Há detalhes coloridos incorporados nesses PNGs legados; substituí-los fielmente exige novos arquivos oficiais, não SVG improvisado.
 
 Metadados e hashes dos PNGs de origem: `home-assets.json`. Os arquivos de outras páginas e as marcas/dados dos fornecedores não foram modificados.
+
+## Atualização — refinamento da Home
+
+Conforme a instrução posterior de substituir a marca antiga pelos arquivos fornecidos, a marca horizontal foi aplicada na Home com base champagne legível, sem filtros ou redesenho. A pendência anterior está resolvida. O símbolo S continua sendo o arquivo oficial fornecido. As páginas internas mantêm suas marcas anteriores.
+
+Os nove ícones de ferramentas receberam reenquadramento a partir dos mesmos PNGs, com margem segura para a sombra; nenhum produto foi gerado ou recolorido. Medidas em `home-framing.json`. A Hero não foi recortada, reexportada ou alterada.
+
+O menu inferior da Home reutiliza os ícones lineares já existentes na sidebar, em champagne/marinho e rosa no estado ativo. Isso atende à solicitação explícita posterior de eliminar as cores incompatíveis do menu, sem criar destinos ou funções. Os ícones 3D das ferramentas e atalhos são preservados; as páginas internas mantêm os PNGs de navegação anteriores.

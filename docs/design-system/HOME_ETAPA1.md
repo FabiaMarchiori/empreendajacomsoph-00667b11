@@ -1,5 +1,7 @@
 # Home — identidade oficial, etapa 1 / Preview 39
 
+> Registro da primeira entrega. O refinamento e a aplicação das logomarcas estão concluídos em [HOME_REFINAMENTO.md](HOME_REFINAMENTO.md), que atualiza as pendências abaixo.
+
 Implementação restrita à Home na branch `codex/design-system-oficial-dm-sans`, PR #39. Protótipo recebido no RAR: [referência](home-reference.webp). Não há novo layout, menu, rota ou funcionalidade. Esta entrega ainda tem a pendência de logomarca horizontal descrita abaixo.
 
 ## O que foi implementado

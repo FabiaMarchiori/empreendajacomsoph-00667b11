@@ -1,0 +1,272 @@
+[
+  {
+    "device": "desktop-closed",
+    "name": "Central de Fornecedores",
+    "visibleMarginsPx": [
+      6.27,
+      9.17,
+      234.95,
+      6.07
+    ]
+  },
+  {
+    "device": "desktop-closed",
+    "name": "Abrir CNPJ / MEI",
+    "visibleMarginsPx": [
+      17.53,
+      2.61,
+      246.23,
+      2.83
+    ]
+  },
+  {
+    "device": "desktop-closed",
+    "name": "Criar Logotipo e Identidade Visual",
+    "visibleMarginsPx": [
+      5.23,
+      8.91,
+      234.18,
+      8.65
+    ]
+  },
+  {
+    "device": "desktop-closed",
+    "name": "Registrar sua Marca",
+    "visibleMarginsPx": [
+      26.07,
+      2.15,
+      254.53,
+      2.38
+    ]
+  },
+  {
+    "device": "desktop-closed",
+    "name": "Criar Domínio e Site",
+    "visibleMarginsPx": [
+      5.22,
+      11.61,
+      233.67,
+      11.61
+    ]
+  },
+  {
+    "device": "desktop-closed",
+    "name": "Como Vender em Marketplaces",
+    "visibleMarginsPx": [
+      6.3,
+      3.42,
+      234.99,
+      3.42
+    ]
+  },
+  {
+    "device": "desktop-closed",
+    "name": "Soph Gestão 2.0",
+    "visibleMarginsPx": [
+      5.49,
+      9.55,
+      234.18,
+      9.55
+    ]
+  },
+  {
+    "device": "desktop-closed",
+    "name": "Sistema de Precificação",
+    "visibleMarginsPx": [
+      4.97,
+      5.41,
+      233.93,
+      5.41
+    ]
+  },
+  {
+    "device": "desktop-closed",
+    "name": "Conversar com a Soph IA",
+    "visibleMarginsPx": [
+      31.62,
+      3.68,
+      260.52,
+      5.85
+    ]
+  },
+  {
+    "device": "desktop-open",
+    "name": "Central de Fornecedores",
+    "visibleMarginsPx": [
+      4.99,
+      19.77,
+      195.68,
+      17.15
+    ]
+  },
+  {
+    "device": "desktop-open",
+    "name": "Abrir CNPJ / MEI",
+    "visibleMarginsPx": [
+      4.49,
+      3.93,
+      195.18,
+      4.15
+    ]
+  },
+  {
+    "device": "desktop-open",
+    "name": "Criar Logotipo e Identidade Visual",
+    "visibleMarginsPx": [
+      4.12,
+      19.55,
+      195.02,
+      19.34
+    ]
+  },
+  {
+    "device": "desktop-open",
+    "name": "Registrar sua Marca",
+    "visibleMarginsPx": [
+      11.74,
+      2.15,
+      202.2,
+      2.38
+    ]
+  },
+  {
+    "device": "desktop-open",
+    "name": "Criar Domínio e Site",
+    "visibleMarginsPx": [
+      4.12,
+      21.85,
+      194.59,
+      21.85
+    ]
+  },
+  {
+    "device": "desktop-open",
+    "name": "Como Vender em Marketplaces",
+    "visibleMarginsPx": [
+      4.34,
+      14.31,
+      195.02,
+      14.31
+    ]
+  },
+  {
+    "device": "desktop-open",
+    "name": "Soph Gestão 2.0",
+    "visibleMarginsPx": [
+      4.34,
+      20.1,
+      195.02,
+      20.1
+    ]
+  },
+  {
+    "device": "desktop-open",
+    "name": "Sistema de Precificação",
+    "visibleMarginsPx": [
+      3.9,
+      16.6,
+      194.81,
+      16.6
+    ]
+  },
+  {
+    "device": "desktop-open",
+    "name": "Conversar com a Soph IA",
+    "visibleMarginsPx": [
+      17.29,
+      3.68,
+      208.19,
+      5.85
+    ]
+  },
+  {
+    "device": "mobile-402",
+    "name": "Central de Fornecedores",
+    "visibleMarginsPx": [
+      30.47,
+      7.0,
+      30.47,
+      47.03
+    ]
+  },
+  {
+    "device": "mobile-402",
+    "name": "Abrir CNPJ / MEI",
+    "visibleMarginsPx": [
+      41.83,
+      5.51,
+      41.83,
+      47.95
+    ]
+  },
+  {
+    "device": "mobile-402",
+    "name": "Criar Logotipo e Identidade Visual",
+    "visibleMarginsPx": [
+      29.3,
+      6.48,
+      29.48,
+      48.57
+    ]
+  },
+  {
+    "device": "mobile-402",
+    "name": "Registrar sua Marca",
+    "visibleMarginsPx": [
+      47.67,
+      5.2,
+      47.51,
+      47.64
+    ]
+  },
+  {
+    "device": "mobile-402",
+    "name": "Criar Domínio e Site",
+    "visibleMarginsPx": [
+      26.54,
+      6.32,
+      26.34,
+      48.61
+    ]
+  },
+  {
+    "device": "mobile-402",
+    "name": "Como Vender em Marketplaces",
+    "visibleMarginsPx": [
+      34.17,
+      6.07,
+      34.17,
+      48.35
+    ]
+  },
+  {
+    "device": "mobile-402",
+    "name": "Soph Gestão 2.0",
+    "visibleMarginsPx": [
+      28.95,
+      6.52,
+      28.95,
+      50.66
+    ]
+  },
+  {
+    "device": "mobile-402",
+    "name": "Sistema de Precificação",
+    "visibleMarginsPx": [
+      31.45,
+      5.91,
+      31.64,
+      50.05
+    ]
+  },
+  {
+    "device": "mobile-402",
+    "name": "Conversar com a Soph IA",
+    "visibleMarginsPx": [
+      20.23,
+      3.22,
+      286.36,
+      4.53
+    ]
+  }
+]

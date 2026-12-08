@@ -279,3 +279,24 @@ describe("Atalhos reais no menu Mais", () => {
     localStorage.removeItem("empreendaja_last_page");
   });
 });
+
+describe("Identidade da navegação restrita à Home", () => {
+  it("restaura os ícones internos ao sair da Home sem alterar os destinos", () => {
+    render(
+      <MemoryRouter>
+        <MobileNavigation />
+        <Routes><Route path="*" element={<Location />} /></Routes>
+      </MemoryRouter>,
+    );
+    const nav = screen.getByRole("navigation", { name: "Navegação principal mobile" });
+    expect(nav.querySelectorAll("img")).toHaveLength(0);
+    expect(nav.querySelectorAll("svg")).toHaveLength(5);
+    fireEvent.click(within(nav).getByRole("link", { name: "Fornecedores" }));
+    expect(screen.getByTestId("location")).toHaveTextContent("/fornecedores");
+    expect(nav.querySelectorAll("img")).toHaveLength(5);
+    expect(within(nav).getByRole("link", { name: "Fornecedores" })).toHaveAttribute("aria-current", "page");
+    fireEvent.click(within(nav).getByRole("link", { name: "Início" }));
+    expect(nav.querySelectorAll("img")).toHaveLength(0);
+    expect(within(nav).getByRole("button", { name: "Mais" })).toHaveAttribute("aria-haspopup", "dialog");
+  });
+});

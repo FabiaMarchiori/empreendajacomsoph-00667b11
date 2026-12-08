@@ -48,7 +48,7 @@ const homeCards = [
     title: "Registrar sua Marca",
     description: "Conheça os passos para proteger sua marca.",
     to: "/estrutura/registrar-marca",
-    color: "#ED527F",
+    color: "#8C3057",
     access: "ecosystem",
   },
   {
@@ -191,12 +191,12 @@ export default function HomePage() {
               style={{ "--card-color": card.color } as CSSProperties}
               aria-describedby={status ? `home-access-${index}` : undefined}
             >
-              <img
+              <span className="premium-tool-art" aria-hidden="true"><img
                 className="premium-tool-icon"
                 src={homeAssets.cards[index]}
                 alt=""
                 loading="lazy"
-              />
+              /></span>
               <div className="premium-tool-copy">
                 <h2>{card.title}</h2>
                 <p>{card.description}</p>

@@ -10,6 +10,10 @@ import {
 import { QuickActions } from "@/components/home/QuickActions";
 import { homeAssets } from "@/components/home/assets";
 import "@/components/home/home-premium.css";
+import { Home, Package, TrendingUp, BarChart3, Ellipsis } from "lucide-react";
+
+// Same line icons as the existing sidebar; Home-only identity variant.
+const homeNavigationIcons = [Home, Package, TrendingUp, BarChart3];
 
 const items = [
   { title: "Início", to: "/", icon: homeAssets.navigation[0] },
@@ -44,22 +48,24 @@ export function MobileNavigation() {
         className="premium-mobile-nav"
         aria-label="Navegação principal mobile"
       >
-        {items.map((item) => (
+        {items.map((item, index) => {
+          const HomeIcon = homeNavigationIcons[index];
+          return (
           <Link
             key={item.to}
             to={item.to}
             aria-current={!open && active(item.to) ? "page" : undefined}
           >
-            <img
+            {pathname === "/" ? <HomeIcon size={26} aria-hidden="true" /> : <img
               loading="lazy"
               src={item.icon}
               alt=""
               width="1254"
               height="1254"
-            />
+            />}
             <span>{item.title}</span>
           </Link>
-        ))}
+        ); })}
         <button
           type="button"
           onClick={() => setOpen(true)}
@@ -67,13 +73,13 @@ export function MobileNavigation() {
           aria-haspopup="dialog"
           data-active={moreActive}
         >
-          <img
+          {pathname === "/" ? <Ellipsis size={26} aria-hidden="true" /> : <img
             loading="lazy"
             src={homeAssets.navigation[3]}
             alt=""
             width="1254"
             height="1254"
-          />
+          />}
           <span>Mais</span>
         </button>
       </nav>

@@ -26,6 +26,7 @@ import { SidebarAccountBlock } from "@/components/SidebarAccountBlock";
 import logoOficialCropped from "@/assets/logo-oficial-cropped.png";
 import iconeOficial from "@/assets/icone-oficial.png";
 import homeSymbol from "@/assets/home/official/symbol.webp";
+import homeLogo from "@/assets/home/official/logo.webp";
 
 const mainItems = [
   { title: "Home", url: "/", icon: Home },
@@ -98,9 +99,9 @@ export function AppSidebar() {
           />
         ) : (
           <img
-            src={logoOficialCropped}
+            src={location.pathname === "/" ? homeLogo : logoOficialCropped}
             alt="EmpreendaJá com Soph"
-            className="h-16 w-auto max-w-full object-contain flex-shrink-0"
+            className={`h-16 w-auto max-w-full object-contain flex-shrink-0${location.pathname === "/" ? " home-official-logo" : ""}`}
           />
         )}
       </SidebarHeader>

@@ -3,7 +3,7 @@
   "generatedAt": "2026-12-08T13:41:39.236629+00:00",
   "title": "Design System oficial: EmpreendaJá com Soph",
   "extensions": {
-    "implementationStatus": "Home identity stage 1 preview only; horizontal logo pending compatible file/approved backing. Categories/listings retain DM Sans preview; no global palette application.",
+    "implementationStatus": "Home identity and visual refinement preview only; supplied logos applied on champagne backing. Other pages unchanged; global identity migration pending approval.",
     "shadows": [
       {
         "name": "card",
