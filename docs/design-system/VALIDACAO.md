@@ -1,6 +1,6 @@
 # Validação inicial — DM Sans
 
-Branch: `codex/design-system-oficial-dm-sans`. Base imutável: PR 38 / `5de7e9f1e9fbb6c3f92f6ca6d898c27042306c46`. PR novo em rascunho, sem merge. Preview funcional será vinculado no PR.
+Branch: `codex/design-system-oficial-dm-sans`. Base imutável: PR 38 / `5de7e9f1e9fbb6c3f92f6ca6d898c27042306c46`. PR #39 em rascunho, sem merge. A base de comparação do PR é main para permitir deploy separado; a branch conserva os seis commits do PR 38 e não modifica seus arquivos de componente. Preview será vinculado no PR após confirmação do Netlify.
 
 ## Alteração de execução
 
