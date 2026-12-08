@@ -1,3 +1,4 @@
+import { isOfficialSupplierRoute } from "@/components/suppliers/official-identity";
 import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
 import { AppSidebar } from "@/components/AppSidebar";
 import { Footer } from "@/components/Footer";
@@ -28,7 +29,7 @@ export function AppLayout() {
   return (
     <ProtectedRoute>
       <SidebarProvider>
-        <div className="min-h-screen flex w-full" data-app-layout="" data-home-identity={pathname === "/" ? "official" : undefined}>
+        <div className="min-h-screen flex w-full" data-app-layout="" data-supplier-identity={isOfficialSupplierRoute(pathname) ? "official" : undefined} data-home-identity={pathname === "/" ? "official" : undefined}>
           <AppSidebar />
           <div className="flex-1 flex flex-col min-w-0 pb-[calc(100px+env(safe-area-inset-bottom))] md:pb-0">
             <LayoutHeader homeIdentity={pathname === "/"} />

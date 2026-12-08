@@ -1,3 +1,5 @@
+import { officialMaterialAttributes } from "@/components/suppliers/official-identity";
+import { officialCategoriesHero } from "@/components/suppliers/official-heroes";
 import { motion } from "framer-motion";
 import { ArrowLeft, ArrowRight, Loader2, Store } from "lucide-react";
 import { useNavigate } from "react-router-dom";
@@ -5,7 +7,7 @@ import { useSupabaseCategories } from "@/hooks/useSupabaseCategories";
 import "./importadoras-categorias.css";
 
 import { NewBadge } from "@/components/importadoras/NewBadge";
-import { categoryShowcaseHero, getCategoryShowcaseVisual } from "@/components/importadoras/category-showcase-assets";
+import { getCategoryShowcaseVisual } from "@/components/importadoras/category-showcase-assets";
 
 const displayTitle = (cat: { slug: string; categoria: string }) =>
   ["games-e-acessorios", "eletronicos"].includes(cat.slug)
@@ -20,7 +22,7 @@ export default function ImportadorasCategorias() {
   );
 
   return (
-    <div className="importadoras-categories importadoras-categories--showcase">
+    <div className="importadoras-categories importadoras-categories--showcase suppliers-official">
       <motion.header
         initial={{ opacity: 0, y: 8 }}
         animate={{ opacity: 1, y: 0 }}
@@ -39,7 +41,7 @@ export default function ImportadorasCategorias() {
           <p>Escolha um nicho para explorar as importadoras.</p>
         </div>
         <div className="importadoras-categories-hero" aria-hidden="true">
-          <img src={categoryShowcaseHero} width={2172} height={724} alt="" decoding="async" draggable={false} />
+          <img src={officialCategoriesHero} width={1916} height={821} alt="" decoding="async" draggable={false} />
         </div>
       </motion.header>
 
@@ -65,7 +67,7 @@ export default function ImportadorasCategorias() {
           className="importadoras-categories-grid"
           aria-label="Categorias de importadoras"
         >
-          {orderedCategories.map((cat) => {
+          {orderedCategories.map((cat, index) => {
             const visual = getCategoryShowcaseVisual(cat.slug);
             const title = displayTitle(cat);
             const imgSrc = visual?.image;
@@ -79,6 +81,7 @@ export default function ImportadorasCategorias() {
                   )
                 }
                 className="importadoras-category-card"
+                {...officialMaterialAttributes(index)}
                 data-tone={visual?.tone ?? "turquoise"}
                 data-category-slug={cat.slug}
                 aria-label={`${title}, ${cat.count} ${cat.count === 1 ? "Importadora" : "Importadoras"}${cat.isNew ? ", Nova categoria" : ""}`}

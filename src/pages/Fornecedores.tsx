@@ -167,6 +167,8 @@ export default function FornecedoresPage() {
     return (
       <ProductCard
         compact
+        officialIndex={supplier.route ? available.indexOf(supplier) : upcoming.indexOf(supplier)}
+        officialDesktopColumns={supplier.route ? 2 : 3}
         key={supplier.title}
         title={supplier.title}
         description={
@@ -186,7 +188,7 @@ export default function FornecedoresPage() {
   };
 
   return (
-    <div className="suppliers-central suppliers-central--premium" style={{
+    <div className="suppliers-central suppliers-central--premium suppliers-official" style={{
       "--central-available-background": `url("${backgrounds.available}")`,
       "--central-upcoming-background": `url("${backgrounds.upcoming}")`,
       "--central-news-background": `url("${backgrounds.news}")`,

@@ -280,8 +280,8 @@ describe("Atalhos reais no menu Mais", () => {
   });
 });
 
-describe("Identidade da navegação restrita à Home", () => {
-  it("restaura os ícones internos ao sair da Home sem alterar os destinos", () => {
+describe("Identidade da navegação por escopo aprovado", () => {
+  it("preserva os destinos e restaura ícones legados fora da Home e fornecedores aprovados", () => {
     render(
       <MemoryRouter>
         <MobileNavigation />
@@ -293,8 +293,11 @@ describe("Identidade da navegação restrita à Home", () => {
     expect(nav.querySelectorAll("svg")).toHaveLength(5);
     fireEvent.click(within(nav).getByRole("link", { name: "Fornecedores" }));
     expect(screen.getByTestId("location")).toHaveTextContent("/fornecedores");
-    expect(nav.querySelectorAll("img")).toHaveLength(5);
+    expect(nav.querySelectorAll("svg")).toHaveLength(5);
     expect(within(nav).getByRole("link", { name: "Fornecedores" })).toHaveAttribute("aria-current", "page");
+    fireEvent.click(within(nav).getByRole("link", { name: "Vendas" }));
+    expect(screen.getByTestId("location")).toHaveTextContent("/vendas");
+    expect(nav.querySelectorAll("img")).toHaveLength(5);
     fireEvent.click(within(nav).getByRole("link", { name: "Início" }));
     expect(nav.querySelectorAll("img")).toHaveLength(0);
     expect(within(nav).getByRole("button", { name: "Mais" })).toHaveAttribute("aria-haspopup", "dialog");

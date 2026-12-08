@@ -1,3 +1,4 @@
+import { isOfficialSupplierRoute } from "@/components/suppliers/official-identity";
 import {
   Home,
   Package,
@@ -83,7 +84,7 @@ export function AppSidebar() {
     <Sidebar
       collapsible="icon"
       mobileIconStrip={false}
-      mobileClassName={location.pathname === "/" ? "home-official-mobile-sidebar" : undefined}
+      mobileClassName={location.pathname === "/" ? "home-official-mobile-sidebar" : isOfficialSupplierRoute(location.pathname) ? "supplier-official-mobile-sidebar" : undefined}
       className="border-r border-border/40"
       style={{
         background: 'linear-gradient(180deg, #041329 0%, #030E1F 100%)',

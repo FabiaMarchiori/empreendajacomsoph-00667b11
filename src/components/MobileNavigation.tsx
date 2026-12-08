@@ -1,3 +1,4 @@
+import { isOfficialSupplierRoute } from "@/components/suppliers/official-identity";
 import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import {
@@ -34,6 +35,7 @@ const moreItems = [
 export function MobileNavigation() {
   const [open, setOpen] = useState(false);
   const { pathname } = useLocation();
+  const supplierIdentity = isOfficialSupplierRoute(pathname);
   const active = (to: string) =>
     to === "/"
       ? pathname === "/"
@@ -56,7 +58,7 @@ export function MobileNavigation() {
             to={item.to}
             aria-current={!open && active(item.to) ? "page" : undefined}
           >
-            {pathname === "/" ? <HomeIcon size={26} aria-hidden="true" /> : <img
+            {(pathname === "/" || supplierIdentity) ? <HomeIcon size={26} aria-hidden="true" /> : <img
               loading="lazy"
               src={item.icon}
               alt=""
@@ -73,7 +75,7 @@ export function MobileNavigation() {
           aria-haspopup="dialog"
           data-active={moreActive}
         >
-          {pathname === "/" ? <Ellipsis size={26} aria-hidden="true" /> : <img
+          {(pathname === "/" || supplierIdentity) ? <Ellipsis size={26} aria-hidden="true" /> : <img
             loading="lazy"
             src={homeAssets.navigation[3]}
             alt=""
@@ -85,7 +87,7 @@ export function MobileNavigation() {
       </nav>
       <SheetContent
         side="bottom"
-        className={`rounded-t-3xl max-h-[85dvh] overflow-y-auto pb-[calc(24px+env(safe-area-inset-bottom))]${pathname === "/" ? " home-official-more" : ""}`}
+        className={`rounded-t-3xl max-h-[85dvh] overflow-y-auto pb-[calc(24px+env(safe-area-inset-bottom))]${pathname === "/" ? " home-official-more" : supplierIdentity ? " supplier-official-more" : ""}`}
       >
         <SheetHeader>
           <SheetTitle>Mais do seu EmpreendaJá</SheetTitle>

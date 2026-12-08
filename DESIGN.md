@@ -1,6 +1,6 @@
 ---
 name: EmpreendaJá com Soph
-description: Identidade oficial aprovada; aplicação global pendente.
+description: Identidade oficial aprovada; Home e fornecedores em validação no Preview 39.
 colors:
   navy-deep: "#081421"
   navy-satin: "#26384E"
@@ -48,7 +48,7 @@ components:
 
 **Direção: premium comercial, acetinado e acolhedor.** A identidade foi definida pela usuária; não há escolha de nova paleta ou fonte nesta documentação. Categorias é a referência principal de equilíbrio cromático; Home é a referência de composição complementar. A estrutura funcional e os ajustes mobile seguem o PR 38.
 
-**Estado de implementação:** os tokens são normativos para a identidade aprovada, não uma alegação de que a interface atual já os utiliza. Nesta branch a Home recebeu a identidade oficial na etapa 1, com artes fornecidas e estilos restritos à rota inicial. A logomarca horizontal fornecida está aplicada na Home sobre uma base champagne para preservar o contraste das letras, sem recolorir a arte. Categorias e listagens continuam apenas com a validação DM Sans; as demais páginas não receberam a nova paleta. A aplicação global depende de nova aprovação.
+**Estado de implementação:** a Home aprovada permanece preservada. Na etapa 2, a identidade é aplicada em preview à Central de Fornecedores, ao hub Importadoras 25 de Março, à página de Categorias e às 15 listagens autorizadas. A marca e o símbolo S originais permanecem em uso. As demais páginas, dados e permissões não recebem a nova identidade. Sem publicação em produção; ver `docs/design-system/STAGE2.md`.
 
 Os valores exatos aprovados estão no frontmatter. Valores adicionais de neutros, escala, sombras e iluminação são especificações técnicas derivadas para reprodução dos protótipos, sujeitas à validação visual na futura aplicação. A fonte oficial é uma única família; outras combinações sugeridas por ferramentas não têm autoridade sobre este arquivo.
 
@@ -114,3 +114,7 @@ A pedido da usuária, os materiais mobile agora alternam entre colunas de forma 
 ### Destaques e restauração da marca — Home
 
 O degradê framboesa/champagne/marfim limita-se aos destaques de texto, item ativo e bordas/ícones das ações inferiores. Os cards e suas sequências cromáticas permanecem intactos. A marca e o S originais anteriores ao redesign foram restaurados, substituindo a pendência de nova arte. Ver [HOME_ACCENTS.md](docs/design-system/HOME_ACCENTS.md).
+
+### Etapa 2 — fornecedores, Preview39
+
+Materiais compartilhados em `src/styles/suppliers-official.css`; escopo explícito em `official-identity.ts`. Desktop e mobile têm sequências independentes, com alternância por linha e coluna. Botões rosa/champagne e etiquetas champagne claro/pérola/off-white preservam contraste. WhatsApp e Instagram mantêm suas cores originais; produtos, logos e mockups não são recoloridos. As 18 Heroes fornecidas estão mapeadas em `docs/design-system/stage2/assets.json`. Ver [relatório e capturas](docs/design-system/STAGE2.md).

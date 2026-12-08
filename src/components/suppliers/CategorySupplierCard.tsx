@@ -1,3 +1,4 @@
+import { officialMaterialAttributes } from "./official-identity";
 import { useSupplierNameFit } from "./useSupplierNameFit";
 import { Heart, Instagram, MapPin, ChevronRight } from "lucide-react";
 import { Link } from "react-router-dom";
@@ -11,6 +12,7 @@ import "./supplier-studio-finish.css";
 import "./supplier-identity-refinement.css";
 
 interface CategorySupplierCardProps {
+  officialIndex?: number;
   supplier: SupabaseSupplier;
   category: string;
   tone: SupplierCardTone;
@@ -22,7 +24,7 @@ interface CategorySupplierCardProps {
   profileBasePath?: string;
 }
 
-export function CategorySupplierCard({ supplier, category, tone, illustration, isFavorite, isNew, onToggleFavorite, description, profileBasePath = "/fornecedores/importadoras-25" }: CategorySupplierCardProps) {
+export function CategorySupplierCard({ officialIndex, supplier, category, tone, illustration, isFavorite, isNew, onToggleFavorite, description, profileBasePath = "/fornecedores/importadoras-25" }: CategorySupplierCardProps) {
   const to = `${profileBasePath}/fornecedor/${supplier.id}`;
   const contacts = supplierContactLinks(supplier);
   const name = supplier.nome_loja;
@@ -33,7 +35,7 @@ export function CategorySupplierCard({ supplier, category, tone, illustration, i
     { key: "map", href: contacts.map, label: "Localização", icon: <MapPin aria-hidden="true" /> },
   ];
   return (
-    <article className="category-supplier-card" data-tone={tone} data-finish="studio" data-supplier-id={supplier.id} aria-label={name} title={name}>
+    <article {...(officialIndex === undefined ? {} : officialMaterialAttributes(officialIndex))} className="category-supplier-card" data-tone={tone} data-finish="studio" data-supplier-id={supplier.id} aria-label={name} title={name}>
       <Link to={to} className="category-supplier-card-overlay" tabIndex={-1} aria-label={`Abrir perfil de ${name}`} />
       {isNew && <NewBadge className="category-supplier-card-new" />}
       <div className="category-supplier-card-main">

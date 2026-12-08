@@ -1,3 +1,4 @@
+import { officialMaterialAttributes } from "@/components/suppliers/official-identity";
 import { SupplierNews } from "@/components/importadoras/SupplierNews";
 import "@/styles/header-artwork.css";
 import { motion } from "framer-motion";
@@ -93,7 +94,7 @@ export default function ImportadorasHub() {
   ];
 
   return (
-    <div className="importadoras-hub importadoras-hub--premium">
+    <div className="importadoras-hub importadoras-hub--premium suppliers-official">
       <motion.header
         initial={{ opacity: 0, y: 8 }}
         animate={{ opacity: 1, y: 0 }}
@@ -123,6 +124,7 @@ export default function ImportadorasHub() {
             <div
               key={stat.label}
               className="importadoras-hub-stat"
+              {...officialMaterialAttributes(index, 2)}
               data-tone={index}
             >
               <div className="importadoras-hub-stat-art">{stat.icon}</div>
@@ -171,7 +173,8 @@ export default function ImportadorasHub() {
             type="button"
             onClick={() => navigate(card.route)}
             className="importadoras-hub-card"
-            data-tone={index}
+            {...officialMaterialAttributes(index, 2)}
+              data-tone={index}
           >
             <span className="importadoras-hub-card-art">{card.icon}</span>
             <span className="importadoras-hub-card-copy">
