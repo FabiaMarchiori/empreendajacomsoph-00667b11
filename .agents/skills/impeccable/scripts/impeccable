@@ -1,0 +1,11 @@
+#!/bin/sh
+# Project adapter: keep runtime downloads inside this checkout, with telemetry off.
+# The unmodified official launcher is adjacent as impeccable.upstream.
+set -eu
+script_dir=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+project_root=$(CDPATH= cd -- "$script_dir/../../../.." && pwd)
+: "${IMPECCABLE_HOME:=$project_root/.impeccable/runtime}"
+: "${DO_NOT_TRACK:=1}"
+: "${IMPECCABLE_SELF:=$script_dir/impeccable}"
+export IMPECCABLE_HOME DO_NOT_TRACK IMPECCABLE_SELF
+exec "$script_dir/impeccable.upstream" "$@"
