@@ -1,0 +1,3655 @@
+{
+  "base": "http://localhost:4173",
+  "at": "2026-12-08T13:38:51.664Z",
+  "errors": [],
+  "evidence": [
+    {
+      "route": "/",
+      "name": "home",
+      "height": 874,
+      "width": 320,
+      "documentWidth": 320,
+      "rootWidth": 320,
+      "gridColumns": "144px 144px",
+      "fonts": [
+        {
+          "tag": "H1",
+          "text": "Olá, Fábia!Olá, Fábia!",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "20px",
+          "weight": "800",
+          "lineHeight": "23px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "H2",
+          "text": "Novos fornecedores e categorias no ar!",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "15px",
+          "weight": "700",
+          "lineHeight": "18px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "H2",
+          "text": "Ferramentas para impulsionar o seu negócio",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "20px",
+          "weight": "700",
+          "lineHeight": "27px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "H2",
+          "text": "Central de Fornecedores",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "800",
+          "lineHeight": "17.08px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "H2",
+          "text": "Abrir CNPJ / MEI",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "800",
+          "lineHeight": "17.08px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "H2",
+          "text": "Criar Logotipo e Identidade Visual",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "800",
+          "lineHeight": "17.08px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "H2",
+          "text": "Registrar sua Marca",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "800",
+          "lineHeight": "17.08px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "H2",
+          "text": "Criar Domínio e Site",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "800",
+          "lineHeight": "17.08px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "H2",
+          "text": "Como Vender em Marketplaces",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "800",
+          "lineHeight": "17.08px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "H2",
+          "text": "Soph Gestão 2.0",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "800",
+          "lineHeight": "17.08px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "H2",
+          "text": "Sistema de Precificação",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "800",
+          "lineHeight": "17.08px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "H2",
+          "text": "Conversar com a Soph IA",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "800",
+          "lineHeight": "17.08px",
+          "color": "rgb(255, 255, 255)"
+        }
+      ],
+      "fontsLoaded": true,
+      "imageCount": 16,
+      "missingAlt": 0,
+      "smallTargets": 0,
+      "sub24Targets": 0,
+      "h1Count": 1,
+      "nameOverflow": [],
+      "cardHeights": [],
+      "home": {
+        "shortcuts": 4,
+        "sophFullWidth": "1 / -1"
+      },
+      "texts": "Olá, Fábia!\n\nEncontre fornecedores e ferramentas para crescer.\n\nNOVIDADES\nNovos fornecedores e categorias no ar!\nnovos fornecedores\n+98\nnova categoria\n+1\nExplorar novidades\nFornecedores\nEstruture seu Negócio\nVendas e Presença\nGestão do Negócio\nFerramentas para impulsionar o seu negócio\nCentral de Fornecedores\nAbrir CNPJ / MEI\nCriar Logotipo e Identidade Visual\nRegistrar sua Marca\nCriar Domínio e Site\nComo Vender em Marketplaces\nSoph Gestão 2.0\nMódulo adicional\nSistema de Precificação\nConversar com a Soph IA\nÚltimo acesso\nFavoritos\nHistórico\nSuporte"
+    },
+    {
+      "route": "/",
+      "name": "home",
+      "height": 874,
+      "width": 360,
+      "documentWidth": 360,
+      "rootWidth": 360,
+      "gridColumns": "163px 163px",
+      "fonts": [
+        {
+          "tag": "H1",
+          "text": "Olá, Fábia!Olá, Fábia!",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "20.16px",
+          "weight": "800",
+          "lineHeight": "23.184px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "H2",
+          "text": "Novos fornecedores e categorias no ar!",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "15.84px",
+          "weight": "700",
+          "lineHeight": "19.008px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "H2",
+          "text": "Ferramentas para impulsionar o seu negócio",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "20px",
+          "weight": "700",
+          "lineHeight": "27px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "H2",
+          "text": "Central de Fornecedores",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "800",
+          "lineHeight": "17.08px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "H2",
+          "text": "Abrir CNPJ / MEI",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "800",
+          "lineHeight": "17.08px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "H2",
+          "text": "Criar Logotipo e Identidade Visual",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "800",
+          "lineHeight": "17.08px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "H2",
+          "text": "Registrar sua Marca",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "800",
+          "lineHeight": "17.08px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "H2",
+          "text": "Criar Domínio e Site",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "800",
+          "lineHeight": "17.08px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "H2",
+          "text": "Como Vender em Marketplaces",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "800",
+          "lineHeight": "17.08px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "H2",
+          "text": "Soph Gestão 2.0",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "800",
+          "lineHeight": "17.08px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "H2",
+          "text": "Sistema de Precificação",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "800",
+          "lineHeight": "17.08px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "H2",
+          "text": "Conversar com a Soph IA",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "800",
+          "lineHeight": "17.08px",
+          "color": "rgb(255, 255, 255)"
+        }
+      ],
+      "fontsLoaded": true,
+      "imageCount": 16,
+      "missingAlt": 0,
+      "smallTargets": 0,
+      "sub24Targets": 0,
+      "h1Count": 1,
+      "nameOverflow": [],
+      "cardHeights": [],
+      "home": {
+        "shortcuts": 4,
+        "sophFullWidth": "1 / -1"
+      },
+      "texts": "Olá, Fábia!\n\nEncontre fornecedores e ferramentas para crescer.\n\nNOVIDADES\nNovos fornecedores e categorias no ar!\nnovos fornecedores\n+98\nnova categoria\n+1\nExplorar novidades\nFornecedores\nEstruture seu Negócio\nVendas e Presença\nGestão do Negócio\nFerramentas para impulsionar o seu negócio\nCentral de Fornecedores\nAbrir CNPJ / MEI\nCriar Logotipo e Identidade Visual\nRegistrar sua Marca\nCriar Domínio e Site\nComo Vender em Marketplaces\nSoph Gestão 2.0\nMódulo adicional\nSistema de Precificação\nConversar com a Soph IA\nÚltimo acesso\nFavoritos\nHistórico\nSuporte"
+    },
+    {
+      "route": "/",
+      "name": "home",
+      "height": 874,
+      "width": 375,
+      "documentWidth": 375,
+      "rootWidth": 375,
+      "gridColumns": "170.5px 170.5px",
+      "fonts": [
+        {
+          "tag": "H1",
+          "text": "Olá, Fábia!Olá, Fábia!",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "21px",
+          "weight": "800",
+          "lineHeight": "24.15px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "H2",
+          "text": "Novos fornecedores e categorias no ar!",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "16.5px",
+          "weight": "700",
+          "lineHeight": "19.8px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "H2",
+          "text": "Ferramentas para impulsionar o seu negócio",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "20.25px",
+          "weight": "700",
+          "lineHeight": "27.3375px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "H2",
+          "text": "Central de Fornecedores",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14.25px",
+          "weight": "800",
+          "lineHeight": "17.385px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "H2",
+          "text": "Abrir CNPJ / MEI",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14.25px",
+          "weight": "800",
+          "lineHeight": "17.385px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "H2",
+          "text": "Criar Logotipo e Identidade Visual",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14.25px",
+          "weight": "800",
+          "lineHeight": "17.385px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "H2",
+          "text": "Registrar sua Marca",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14.25px",
+          "weight": "800",
+          "lineHeight": "17.385px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "H2",
+          "text": "Criar Domínio e Site",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14.25px",
+          "weight": "800",
+          "lineHeight": "17.385px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "H2",
+          "text": "Como Vender em Marketplaces",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14.25px",
+          "weight": "800",
+          "lineHeight": "17.385px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "H2",
+          "text": "Soph Gestão 2.0",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14.25px",
+          "weight": "800",
+          "lineHeight": "17.385px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "H2",
+          "text": "Sistema de Precificação",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14.25px",
+          "weight": "800",
+          "lineHeight": "17.385px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "H2",
+          "text": "Conversar com a Soph IA",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14.25px",
+          "weight": "800",
+          "lineHeight": "17.385px",
+          "color": "rgb(255, 255, 255)"
+        }
+      ],
+      "fontsLoaded": true,
+      "imageCount": 16,
+      "missingAlt": 0,
+      "smallTargets": 0,
+      "sub24Targets": 0,
+      "h1Count": 1,
+      "nameOverflow": [],
+      "cardHeights": [],
+      "home": {
+        "shortcuts": 4,
+        "sophFullWidth": "1 / -1"
+      },
+      "texts": "Olá, Fábia!\n\nEncontre fornecedores e ferramentas para crescer.\n\nNOVIDADES\nNovos fornecedores e categorias no ar!\nnovos fornecedores\n+98\nnova categoria\n+1\nExplorar novidades\nFornecedores\nEstruture seu Negócio\nVendas e Presença\nGestão do Negócio\nFerramentas para impulsionar o seu negócio\nCentral de Fornecedores\nAbrir CNPJ / MEI\nCriar Logotipo e Identidade Visual\nRegistrar sua Marca\nCriar Domínio e Site\nComo Vender em Marketplaces\nSoph Gestão 2.0\nMódulo adicional\nSistema de Precificação\nConversar com a Soph IA\nÚltimo acesso\nFavoritos\nHistórico\nSuporte"
+    },
+    {
+      "route": "/",
+      "name": "home",
+      "height": 874,
+      "width": 390,
+      "documentWidth": 390,
+      "rootWidth": 390,
+      "gridColumns": "178px 178px",
+      "fonts": [
+        {
+          "tag": "H1",
+          "text": "Olá, Fábia!Olá, Fábia!",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "21.84px",
+          "weight": "800",
+          "lineHeight": "25.116px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "H2",
+          "text": "Novos fornecedores e categorias no ar!",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "17.16px",
+          "weight": "700",
+          "lineHeight": "20.592px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "H2",
+          "text": "Ferramentas para impulsionar o seu negócio",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "21.06px",
+          "weight": "700",
+          "lineHeight": "28.431px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "H2",
+          "text": "Central de Fornecedores",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14.82px",
+          "weight": "800",
+          "lineHeight": "18.0804px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "H2",
+          "text": "Abrir CNPJ / MEI",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14.82px",
+          "weight": "800",
+          "lineHeight": "18.0804px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "H2",
+          "text": "Criar Logotipo e Identidade Visual",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14.82px",
+          "weight": "800",
+          "lineHeight": "18.0804px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "H2",
+          "text": "Registrar sua Marca",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14.82px",
+          "weight": "800",
+          "lineHeight": "18.0804px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "H2",
+          "text": "Criar Domínio e Site",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14.82px",
+          "weight": "800",
+          "lineHeight": "18.0804px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "H2",
+          "text": "Como Vender em Marketplaces",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14.82px",
+          "weight": "800",
+          "lineHeight": "18.0804px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "H2",
+          "text": "Soph Gestão 2.0",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14.82px",
+          "weight": "800",
+          "lineHeight": "18.0804px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "H2",
+          "text": "Sistema de Precificação",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14.82px",
+          "weight": "800",
+          "lineHeight": "18.0804px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "H2",
+          "text": "Conversar com a Soph IA",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14.82px",
+          "weight": "800",
+          "lineHeight": "18.0804px",
+          "color": "rgb(255, 255, 255)"
+        }
+      ],
+      "fontsLoaded": true,
+      "imageCount": 16,
+      "missingAlt": 0,
+      "smallTargets": 0,
+      "sub24Targets": 0,
+      "h1Count": 1,
+      "nameOverflow": [],
+      "cardHeights": [],
+      "home": {
+        "shortcuts": 4,
+        "sophFullWidth": "1 / -1"
+      },
+      "texts": "Olá, Fábia!\n\nEncontre fornecedores e ferramentas para crescer.\n\nNOVIDADES\nNovos fornecedores e categorias no ar!\nnovos fornecedores\n+98\nnova categoria\n+1\nExplorar novidades\nFornecedores\nEstruture seu Negócio\nVendas e Presença\nGestão do Negócio\nFerramentas para impulsionar o seu negócio\nCentral de Fornecedores\nAbrir CNPJ / MEI\nCriar Logotipo e Identidade Visual\nRegistrar sua Marca\nCriar Domínio e Site\nComo Vender em Marketplaces\nSoph Gestão 2.0\nMódulo adicional\nSistema de Precificação\nConversar com a Soph IA\nÚltimo acesso\nFavoritos\nHistórico\nSuporte"
+    },
+    {
+      "route": "/",
+      "name": "home",
+      "height": 874,
+      "width": 402,
+      "documentWidth": 402,
+      "rootWidth": 402,
+      "gridColumns": "184px 184px",
+      "fonts": [
+        {
+          "tag": "H1",
+          "text": "Olá, Fábia!Olá, Fábia!",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "22.512px",
+          "weight": "800",
+          "lineHeight": "25.8888px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "H2",
+          "text": "Novos fornecedores e categorias no ar!",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "17.688px",
+          "weight": "700",
+          "lineHeight": "21.2256px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "H2",
+          "text": "Ferramentas para impulsionar o seu negócio",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "21.708px",
+          "weight": "700",
+          "lineHeight": "29.3058px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "H2",
+          "text": "Central de Fornecedores",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "15.276px",
+          "weight": "800",
+          "lineHeight": "18.6367px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "H2",
+          "text": "Abrir CNPJ / MEI",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "15.276px",
+          "weight": "800",
+          "lineHeight": "18.6367px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "H2",
+          "text": "Criar Logotipo e Identidade Visual",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "15.276px",
+          "weight": "800",
+          "lineHeight": "18.6367px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "H2",
+          "text": "Registrar sua Marca",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "15.276px",
+          "weight": "800",
+          "lineHeight": "18.6367px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "H2",
+          "text": "Criar Domínio e Site",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "15.276px",
+          "weight": "800",
+          "lineHeight": "18.6367px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "H2",
+          "text": "Como Vender em Marketplaces",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "15.276px",
+          "weight": "800",
+          "lineHeight": "18.6367px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "H2",
+          "text": "Soph Gestão 2.0",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "15.276px",
+          "weight": "800",
+          "lineHeight": "18.6367px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "H2",
+          "text": "Sistema de Precificação",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "15.276px",
+          "weight": "800",
+          "lineHeight": "18.6367px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "H2",
+          "text": "Conversar com a Soph IA",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "15.276px",
+          "weight": "800",
+          "lineHeight": "18.6367px",
+          "color": "rgb(255, 255, 255)"
+        }
+      ],
+      "fontsLoaded": true,
+      "imageCount": 16,
+      "missingAlt": 0,
+      "smallTargets": 0,
+      "sub24Targets": 0,
+      "h1Count": 1,
+      "nameOverflow": [],
+      "cardHeights": [],
+      "home": {
+        "shortcuts": 4,
+        "sophFullWidth": "1 / -1"
+      },
+      "texts": "Olá, Fábia!\n\nEncontre fornecedores e ferramentas para crescer.\n\nNOVIDADES\nNovos fornecedores e categorias no ar!\nnovos fornecedores\n+98\nnova categoria\n+1\nExplorar novidades\nFornecedores\nEstruture seu Negócio\nVendas e Presença\nGestão do Negócio\nFerramentas para impulsionar o seu negócio\nCentral de Fornecedores\nAbrir CNPJ / MEI\nCriar Logotipo e Identidade Visual\nRegistrar sua Marca\nCriar Domínio e Site\nComo Vender em Marketplaces\nSoph Gestão 2.0\nMódulo adicional\nSistema de Precificação\nConversar com a Soph IA\nÚltimo acesso\nFavoritos\nHistórico\nSuporte"
+    },
+    {
+      "route": "/",
+      "name": "home",
+      "height": 874,
+      "width": 430,
+      "documentWidth": 430,
+      "rootWidth": 430,
+      "gridColumns": "198px 198px",
+      "fonts": [
+        {
+          "tag": "H1",
+          "text": "Olá, Fábia!Olá, Fábia!",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "24.08px",
+          "weight": "800",
+          "lineHeight": "27.692px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "H2",
+          "text": "Novos fornecedores e categorias no ar!",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "18px",
+          "weight": "700",
+          "lineHeight": "21.6px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "H2",
+          "text": "Ferramentas para impulsionar o seu negócio",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "23.22px",
+          "weight": "700",
+          "lineHeight": "31.347px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "H2",
+          "text": "Central de Fornecedores",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "16px",
+          "weight": "800",
+          "lineHeight": "19.52px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "H2",
+          "text": "Abrir CNPJ / MEI",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "16px",
+          "weight": "800",
+          "lineHeight": "19.52px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "H2",
+          "text": "Criar Logotipo e Identidade Visual",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "16px",
+          "weight": "800",
+          "lineHeight": "19.52px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "H2",
+          "text": "Registrar sua Marca",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "16px",
+          "weight": "800",
+          "lineHeight": "19.52px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "H2",
+          "text": "Criar Domínio e Site",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "16px",
+          "weight": "800",
+          "lineHeight": "19.52px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "H2",
+          "text": "Como Vender em Marketplaces",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "16px",
+          "weight": "800",
+          "lineHeight": "19.52px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "H2",
+          "text": "Soph Gestão 2.0",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "16px",
+          "weight": "800",
+          "lineHeight": "19.52px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "H2",
+          "text": "Sistema de Precificação",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "16px",
+          "weight": "800",
+          "lineHeight": "19.52px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "H2",
+          "text": "Conversar com a Soph IA",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "16px",
+          "weight": "800",
+          "lineHeight": "19.52px",
+          "color": "rgb(255, 255, 255)"
+        }
+      ],
+      "fontsLoaded": true,
+      "imageCount": 16,
+      "missingAlt": 0,
+      "smallTargets": 0,
+      "sub24Targets": 0,
+      "h1Count": 1,
+      "nameOverflow": [],
+      "cardHeights": [],
+      "home": {
+        "shortcuts": 4,
+        "sophFullWidth": "1 / -1"
+      },
+      "texts": "Olá, Fábia!\n\nEncontre fornecedores e ferramentas para crescer.\n\nNOVIDADES\nNovos fornecedores e categorias no ar!\nnovos fornecedores\n+98\nnova categoria\n+1\nExplorar novidades\nFornecedores\nEstruture seu Negócio\nVendas e Presença\nGestão do Negócio\nFerramentas para impulsionar o seu negócio\nCentral de Fornecedores\nAbrir CNPJ / MEI\nCriar Logotipo e Identidade Visual\nRegistrar sua Marca\nCriar Domínio e Site\nComo Vender em Marketplaces\nSoph Gestão 2.0\nMódulo adicional\nSistema de Precificação\nConversar com a Soph IA\nÚltimo acesso\nFavoritos\nHistórico\nSuporte"
+    },
+    {
+      "route": "/",
+      "name": "home",
+      "height": 1024,
+      "width": 768,
+      "documentWidth": 768,
+      "rootWidth": 712,
+      "gridColumns": "324.5px 324.5px",
+      "fonts": [
+        {
+          "tag": "H1",
+          "text": "Olá, Fábia!Olá, Fábia!",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "30px",
+          "weight": "800",
+          "lineHeight": "33px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "H2",
+          "text": "Novos fornecedores e categorias no ar!",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "23px",
+          "weight": "700",
+          "lineHeight": "25.3px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "H2",
+          "text": "Ferramentas para impulsionar o seu negócio",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "23px",
+          "weight": "700",
+          "lineHeight": "31.05px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "H2",
+          "text": "Central de Fornecedores",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "17px",
+          "weight": "800",
+          "lineHeight": "19.72px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "H2",
+          "text": "Abrir CNPJ / MEI",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "17px",
+          "weight": "800",
+          "lineHeight": "19.72px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "H2",
+          "text": "Criar Logotipo e Identidade Visual",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "17px",
+          "weight": "800",
+          "lineHeight": "19.72px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "H2",
+          "text": "Registrar sua Marca",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "17px",
+          "weight": "800",
+          "lineHeight": "19.72px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "H2",
+          "text": "Criar Domínio e Site",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "17px",
+          "weight": "800",
+          "lineHeight": "19.72px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "H2",
+          "text": "Como Vender em Marketplaces",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "17px",
+          "weight": "800",
+          "lineHeight": "19.72px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "H2",
+          "text": "Soph Gestão 2.0",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "17px",
+          "weight": "800",
+          "lineHeight": "19.72px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "H2",
+          "text": "Sistema de Precificação",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "17px",
+          "weight": "800",
+          "lineHeight": "19.72px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "H2",
+          "text": "Conversar com a Soph IA",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "17px",
+          "weight": "800",
+          "lineHeight": "19.72px",
+          "color": "rgb(255, 255, 255)"
+        }
+      ],
+      "fontsLoaded": true,
+      "imageCount": 16,
+      "missingAlt": 0,
+      "smallTargets": 0,
+      "sub24Targets": 0,
+      "h1Count": 1,
+      "nameOverflow": [],
+      "cardHeights": [],
+      "home": {
+        "shortcuts": 5,
+        "sophFullWidth": "auto"
+      },
+      "texts": "Olá, Fábia!\n\nEncontre fornecedores, ferramentas e oportunidades para transformar suas ideias em negócios reais.\n\nNOVIDADES\nNovos fornecedores\ne categorias no ar!\nnovos fornecedores\n+98\nnova categoria\n+1\nExplorar novidades\nFornecedores\nEstruture seu Negócio\nVendas e Presença\nGestão do Negócio\nSoph — Sua Sócia Digital\nFerramentas para impulsionar o seu negócio\nCentral de Fornecedores\n\nEncontre fornecedores e oportunidades para o seu negócio.\n\nAbrir CNPJ / MEI\n\nDê o primeiro passo para formalizar seu negócio.\n\nCriar Logotipo e Identidade Visual\n\nConstrua uma marca com a sua personalidade.\n\nRegistrar sua Marca\n\nConheça os passos para proteger sua marca.\n\nCriar Domínio e Site\n\nPrepare o endereço digital do seu negócio.\n\nComo Vender em Marketplaces\n\nExplore os canais para levar seus produtos mais longe.\n\nSoph Gestão 2.0\n\nOrganize sua operação, estoque e financeiro.\n\nMódulo adicional\nSistema de Precificação\n\nCalcule preços para proteger a sua margem.\n\nConversar com a Soph IA\n\nConte com a sua sócia digital para dar o próximo passo.\n\nÚltimo acesso\nFavoritos\nHistórico\nSuporte"
+    },
+    {
+      "route": "/",
+      "name": "home",
+      "height": 768,
+      "width": 1366,
+      "documentWidth": 1366,
+      "rootWidth": 1310,
+      "gridColumns": "410.656px 410.672px 410.656px",
+      "fonts": [
+        {
+          "tag": "H1",
+          "text": "Olá, Fábia!Olá, Fábia!",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "56.79px",
+          "weight": "800",
+          "lineHeight": "62.469px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "H2",
+          "text": "Novos fornecedores e categorias no ar!",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "30px",
+          "weight": "700",
+          "lineHeight": "33px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "H2",
+          "text": "Ferramentas para impulsionar o seu negócio",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "34px",
+          "weight": "700",
+          "lineHeight": "45.9px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "H2",
+          "text": "Central de Fornecedores",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "23px",
+          "weight": "800",
+          "lineHeight": "26.68px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "H2",
+          "text": "Abrir CNPJ / MEI",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "23px",
+          "weight": "800",
+          "lineHeight": "26.68px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "H2",
+          "text": "Criar Logotipo e Identidade Visual",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "23px",
+          "weight": "800",
+          "lineHeight": "26.68px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "H2",
+          "text": "Registrar sua Marca",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "23px",
+          "weight": "800",
+          "lineHeight": "26.68px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "H2",
+          "text": "Criar Domínio e Site",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "23px",
+          "weight": "800",
+          "lineHeight": "26.68px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "H2",
+          "text": "Como Vender em Marketplaces",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "23px",
+          "weight": "800",
+          "lineHeight": "26.68px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "H2",
+          "text": "Soph Gestão 2.0",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "23px",
+          "weight": "800",
+          "lineHeight": "26.68px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "H2",
+          "text": "Sistema de Precificação",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "23px",
+          "weight": "800",
+          "lineHeight": "26.68px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "H2",
+          "text": "Conversar com a Soph IA",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "23px",
+          "weight": "800",
+          "lineHeight": "26.68px",
+          "color": "rgb(255, 255, 255)"
+        }
+      ],
+      "fontsLoaded": true,
+      "imageCount": 16,
+      "missingAlt": 0,
+      "smallTargets": 0,
+      "sub24Targets": 0,
+      "h1Count": 1,
+      "nameOverflow": [],
+      "cardHeights": [],
+      "home": {
+        "shortcuts": 5,
+        "sophFullWidth": "auto"
+      },
+      "texts": "Olá, Fábia!\n\nEncontre fornecedores, ferramentas e oportunidades para transformar suas ideias em negócios reais.\n\nNOVIDADES\nNovos fornecedores\ne categorias no ar!\nnovos fornecedores\n+98\nnova categoria\n+1\nExplorar novidades\nFornecedores\nEstruture seu Negócio\nVendas e Presença\nGestão do Negócio\nSoph — Sua Sócia Digital\nFerramentas para impulsionar o seu negócio\nCentral de Fornecedores\n\nEncontre fornecedores e oportunidades para o seu negócio.\n\nAbrir CNPJ / MEI\n\nDê o primeiro passo para formalizar seu negócio.\n\nCriar Logotipo e Identidade Visual\n\nConstrua uma marca com a sua personalidade.\n\nRegistrar sua Marca\n\nConheça os passos para proteger sua marca.\n\nCriar Domínio e Site\n\nPrepare o endereço digital do seu negócio.\n\nComo Vender em Marketplaces\n\nExplore os canais para levar seus produtos mais longe.\n\nSoph Gestão 2.0\n\nOrganize sua operação, estoque e financeiro.\n\nMódulo adicional\nSistema de Precificação\n\nCalcule preços para proteger a sua margem.\n\nConversar com a Soph IA\n\nConte com a sua sócia digital para dar o próximo passo.\n\nÚltimo acesso\nFavoritos\nHistórico\nSuporte"
+    },
+    {
+      "name": "home",
+      "sidebar": "expanded",
+      "viewport": 1366,
+      "width": 1366,
+      "columns": "344px 344px 344px"
+    },
+    {
+      "route": "/",
+      "name": "home",
+      "height": 900,
+      "width": 1440,
+      "documentWidth": 1440,
+      "rootWidth": 1384,
+      "gridColumns": "435.328px 435.328px 435.344px",
+      "fonts": [
+        {
+          "tag": "H1",
+          "text": "Olá, Fábia!Olá, Fábia!",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "58px",
+          "weight": "800",
+          "lineHeight": "63.8px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "H2",
+          "text": "Novos fornecedores e categorias no ar!",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "30px",
+          "weight": "700",
+          "lineHeight": "33px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "H2",
+          "text": "Ferramentas para impulsionar o seu negócio",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "34px",
+          "weight": "700",
+          "lineHeight": "45.9px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "H2",
+          "text": "Central de Fornecedores",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "23px",
+          "weight": "800",
+          "lineHeight": "26.68px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "H2",
+          "text": "Abrir CNPJ / MEI",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "23px",
+          "weight": "800",
+          "lineHeight": "26.68px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "H2",
+          "text": "Criar Logotipo e Identidade Visual",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "23px",
+          "weight": "800",
+          "lineHeight": "26.68px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "H2",
+          "text": "Registrar sua Marca",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "23px",
+          "weight": "800",
+          "lineHeight": "26.68px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "H2",
+          "text": "Criar Domínio e Site",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "23px",
+          "weight": "800",
+          "lineHeight": "26.68px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "H2",
+          "text": "Como Vender em Marketplaces",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "23px",
+          "weight": "800",
+          "lineHeight": "26.68px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "H2",
+          "text": "Soph Gestão 2.0",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "23px",
+          "weight": "800",
+          "lineHeight": "26.68px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "H2",
+          "text": "Sistema de Precificação",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "23px",
+          "weight": "800",
+          "lineHeight": "26.68px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "H2",
+          "text": "Conversar com a Soph IA",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "23px",
+          "weight": "800",
+          "lineHeight": "26.68px",
+          "color": "rgb(255, 255, 255)"
+        }
+      ],
+      "fontsLoaded": true,
+      "imageCount": 16,
+      "missingAlt": 0,
+      "smallTargets": 0,
+      "sub24Targets": 0,
+      "h1Count": 1,
+      "nameOverflow": [],
+      "cardHeights": [],
+      "home": {
+        "shortcuts": 5,
+        "sophFullWidth": "auto"
+      },
+      "texts": "Olá, Fábia!\n\nEncontre fornecedores, ferramentas e oportunidades para transformar suas ideias em negócios reais.\n\nNOVIDADES\nNovos fornecedores\ne categorias no ar!\nnovos fornecedores\n+98\nnova categoria\n+1\nExplorar novidades\nFornecedores\nEstruture seu Negócio\nVendas e Presença\nGestão do Negócio\nSoph — Sua Sócia Digital\nFerramentas para impulsionar o seu negócio\nCentral de Fornecedores\n\nEncontre fornecedores e oportunidades para o seu negócio.\n\nAbrir CNPJ / MEI\n\nDê o primeiro passo para formalizar seu negócio.\n\nCriar Logotipo e Identidade Visual\n\nConstrua uma marca com a sua personalidade.\n\nRegistrar sua Marca\n\nConheça os passos para proteger sua marca.\n\nCriar Domínio e Site\n\nPrepare o endereço digital do seu negócio.\n\nComo Vender em Marketplaces\n\nExplore os canais para levar seus produtos mais longe.\n\nSoph Gestão 2.0\n\nOrganize sua operação, estoque e financeiro.\n\nMódulo adicional\nSistema de Precificação\n\nCalcule preços para proteger a sua margem.\n\nConversar com a Soph IA\n\nConte com a sua sócia digital para dar o próximo passo.\n\nÚltimo acesso\nFavoritos\nHistórico\nSuporte"
+    },
+    {
+      "route": "/fornecedores/importadoras-25/categorias",
+      "name": "categorias",
+      "height": 874,
+      "width": 320,
+      "documentWidth": 320,
+      "rootWidth": 320,
+      "gridColumns": "296px",
+      "fonts": [
+        {
+          "tag": "H1",
+          "text": "Categorias",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "28px",
+          "weight": "800",
+          "lineHeight": "31.36px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Acessórios e Laços",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "20px",
+          "weight": "800",
+          "lineHeight": "24px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Aviamentos, Armarinhos e Artesanato",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "20px",
+          "weight": "800",
+          "lineHeight": "24px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Bijouterias e Semijoias",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "20px",
+          "weight": "800",
+          "lineHeight": "24px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Bolsas, Mochilas e Malas",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "20px",
+          "weight": "800",
+          "lineHeight": "24px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Cosméticos e Perfumes",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "20px",
+          "weight": "800",
+          "lineHeight": "24px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Embalagens Personalizadas",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "20px",
+          "weight": "800",
+          "lineHeight": "24px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Games e Eletrônicos",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "20px",
+          "weight": "800",
+          "lineHeight": "24px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Garrafas e Marmitas",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "20px",
+          "weight": "800",
+          "lineHeight": "24px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Maquiagem",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "20px",
+          "weight": "800",
+          "lineHeight": "24px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Papelaria Fofa",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "20px",
+          "weight": "800",
+          "lineHeight": "24px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Películas e Capinhas",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "20px",
+          "weight": "800",
+          "lineHeight": "24px",
+          "color": "rgb(255, 255, 255)"
+        }
+      ],
+      "fontsLoaded": true,
+      "imageCount": 16,
+      "missingAlt": 0,
+      "smallTargets": 1,
+      "sub24Targets": 0,
+      "h1Count": 1,
+      "nameOverflow": [],
+      "cardHeights": [],
+      "home": {
+        "shortcuts": 0,
+        "sophFullWidth": false
+      },
+      "texts": "Categorias\n\nEscolha um nicho para explorar as importadoras.\n\nAcessórios e Laços\n18 Importadoras\nNOVA\nAviamentos, Armarinhos e Artesanato\n6 Importadoras\nBijouterias e Semijoias\n64 Importadoras\nBolsas, Mochilas e Malas\n72 Importadoras\nCosméticos e Perfumes\n29 Importadoras\nEmbalagens Personalizadas\n10 Importadoras\nGames e Eletrônicos\n39 Importadoras\nGarrafas e Marmitas\n19 Importadoras\nMaquiagem\n36 Importadoras\nPapelaria Fofa\n29 Importadoras\nPelículas e Capinhas\n6 Importadoras\nPerucas e Cabelos\n8 Importadoras\nPresentes e Pelúcias\n42 Importadoras\nUnhas e Cílios\n11 Importadoras\nUtilidades Domésticas\n26 Importadoras"
+    },
+    {
+      "route": "/fornecedores/importadoras-25/categorias",
+      "name": "categorias",
+      "height": 874,
+      "width": 360,
+      "documentWidth": 360,
+      "rootWidth": 360,
+      "gridColumns": "162px 162px",
+      "fonts": [
+        {
+          "tag": "H1",
+          "text": "Categorias",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "28px",
+          "weight": "800",
+          "lineHeight": "31.36px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Acessórios e Laços",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "800",
+          "lineHeight": "16.8px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Aviamentos, Armarinhos e Artesanato",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "800",
+          "lineHeight": "16.8px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Bijouterias e Semijoias",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "800",
+          "lineHeight": "16.8px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Bolsas, Mochilas e Malas",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "800",
+          "lineHeight": "16.8px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Cosméticos e Perfumes",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "800",
+          "lineHeight": "16.8px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Embalagens Personalizadas",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "800",
+          "lineHeight": "16.8px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Games e Eletrônicos",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "800",
+          "lineHeight": "16.8px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Garrafas e Marmitas",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "800",
+          "lineHeight": "16.8px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Maquiagem",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "800",
+          "lineHeight": "16.8px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Papelaria Fofa",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "800",
+          "lineHeight": "16.8px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Películas e Capinhas",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "800",
+          "lineHeight": "16.8px",
+          "color": "rgb(255, 255, 255)"
+        }
+      ],
+      "fontsLoaded": true,
+      "imageCount": 16,
+      "missingAlt": 0,
+      "smallTargets": 1,
+      "sub24Targets": 0,
+      "h1Count": 1,
+      "nameOverflow": [],
+      "cardHeights": [],
+      "home": {
+        "shortcuts": 0,
+        "sophFullWidth": false
+      },
+      "texts": "Categorias\n\nEscolha um nicho para explorar as importadoras.\n\nAcessórios e Laços\n18 Importadoras\nNOVA\nAviamentos, Armarinhos e Artesanato\n6 Importadoras\nBijouterias e Semijoias\n64 Importadoras\nBolsas, Mochilas e Malas\n72 Importadoras\nCosméticos e Perfumes\n29 Importadoras\nEmbalagens Personalizadas\n10 Importadoras\nGames e Eletrônicos\n39 Importadoras\nGarrafas e Marmitas\n19 Importadoras\nMaquiagem\n36 Importadoras\nPapelaria Fofa\n29 Importadoras\nPelículas e Capinhas\n6 Importadoras\nPerucas e Cabelos\n8 Importadoras\nPresentes e Pelúcias\n42 Importadoras\nUnhas e Cílios\n11 Importadoras\nUtilidades Domésticas\n26 Importadoras"
+    },
+    {
+      "route": "/fornecedores/importadoras-25/categorias",
+      "name": "categorias",
+      "height": 874,
+      "width": 375,
+      "documentWidth": 375,
+      "rootWidth": 375,
+      "gridColumns": "169.5px 169.5px",
+      "fonts": [
+        {
+          "tag": "H1",
+          "text": "Categorias",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "28px",
+          "weight": "800",
+          "lineHeight": "31.36px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Acessórios e Laços",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "800",
+          "lineHeight": "16.8px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Aviamentos, Armarinhos e Artesanato",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "800",
+          "lineHeight": "16.8px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Bijouterias e Semijoias",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "800",
+          "lineHeight": "16.8px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Bolsas, Mochilas e Malas",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "800",
+          "lineHeight": "16.8px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Cosméticos e Perfumes",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "800",
+          "lineHeight": "16.8px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Embalagens Personalizadas",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "800",
+          "lineHeight": "16.8px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Games e Eletrônicos",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "800",
+          "lineHeight": "16.8px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Garrafas e Marmitas",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "800",
+          "lineHeight": "16.8px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Maquiagem",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "800",
+          "lineHeight": "16.8px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Papelaria Fofa",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "800",
+          "lineHeight": "16.8px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Películas e Capinhas",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "800",
+          "lineHeight": "16.8px",
+          "color": "rgb(255, 255, 255)"
+        }
+      ],
+      "fontsLoaded": true,
+      "imageCount": 16,
+      "missingAlt": 0,
+      "smallTargets": 1,
+      "sub24Targets": 0,
+      "h1Count": 1,
+      "nameOverflow": [],
+      "cardHeights": [],
+      "home": {
+        "shortcuts": 0,
+        "sophFullWidth": false
+      },
+      "texts": "Categorias\n\nEscolha um nicho para explorar as importadoras.\n\nAcessórios e Laços\n18 Importadoras\nNOVA\nAviamentos, Armarinhos e Artesanato\n6 Importadoras\nBijouterias e Semijoias\n64 Importadoras\nBolsas, Mochilas e Malas\n72 Importadoras\nCosméticos e Perfumes\n29 Importadoras\nEmbalagens Personalizadas\n10 Importadoras\nGames e Eletrônicos\n39 Importadoras\nGarrafas e Marmitas\n19 Importadoras\nMaquiagem\n36 Importadoras\nPapelaria Fofa\n29 Importadoras\nPelículas e Capinhas\n6 Importadoras\nPerucas e Cabelos\n8 Importadoras\nPresentes e Pelúcias\n42 Importadoras\nUnhas e Cílios\n11 Importadoras\nUtilidades Domésticas\n26 Importadoras"
+    },
+    {
+      "route": "/fornecedores/importadoras-25/categorias",
+      "name": "categorias",
+      "height": 874,
+      "width": 390,
+      "documentWidth": 390,
+      "rootWidth": 390,
+      "gridColumns": "177px 177px",
+      "fonts": [
+        {
+          "tag": "H1",
+          "text": "Categorias",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "28px",
+          "weight": "800",
+          "lineHeight": "31.36px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Acessórios e Laços",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "800",
+          "lineHeight": "16.8px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Aviamentos, Armarinhos e Artesanato",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "800",
+          "lineHeight": "16.8px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Bijouterias e Semijoias",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "800",
+          "lineHeight": "16.8px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Bolsas, Mochilas e Malas",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "800",
+          "lineHeight": "16.8px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Cosméticos e Perfumes",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "800",
+          "lineHeight": "16.8px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Embalagens Personalizadas",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "800",
+          "lineHeight": "16.8px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Games e Eletrônicos",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "800",
+          "lineHeight": "16.8px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Garrafas e Marmitas",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "800",
+          "lineHeight": "16.8px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Maquiagem",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "800",
+          "lineHeight": "16.8px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Papelaria Fofa",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "800",
+          "lineHeight": "16.8px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Películas e Capinhas",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "800",
+          "lineHeight": "16.8px",
+          "color": "rgb(255, 255, 255)"
+        }
+      ],
+      "fontsLoaded": true,
+      "imageCount": 16,
+      "missingAlt": 0,
+      "smallTargets": 1,
+      "sub24Targets": 0,
+      "h1Count": 1,
+      "nameOverflow": [],
+      "cardHeights": [],
+      "home": {
+        "shortcuts": 0,
+        "sophFullWidth": false
+      },
+      "texts": "Categorias\n\nEscolha um nicho para explorar as importadoras.\n\nAcessórios e Laços\n18 Importadoras\nNOVA\nAviamentos, Armarinhos e Artesanato\n6 Importadoras\nBijouterias e Semijoias\n64 Importadoras\nBolsas, Mochilas e Malas\n72 Importadoras\nCosméticos e Perfumes\n29 Importadoras\nEmbalagens Personalizadas\n10 Importadoras\nGames e Eletrônicos\n39 Importadoras\nGarrafas e Marmitas\n19 Importadoras\nMaquiagem\n36 Importadoras\nPapelaria Fofa\n29 Importadoras\nPelículas e Capinhas\n6 Importadoras\nPerucas e Cabelos\n8 Importadoras\nPresentes e Pelúcias\n42 Importadoras\nUnhas e Cílios\n11 Importadoras\nUtilidades Domésticas\n26 Importadoras"
+    },
+    {
+      "route": "/fornecedores/importadoras-25/categorias",
+      "name": "categorias",
+      "height": 874,
+      "width": 402,
+      "documentWidth": 402,
+      "rootWidth": 402,
+      "gridColumns": "183px 183px",
+      "fonts": [
+        {
+          "tag": "H1",
+          "text": "Categorias",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "28px",
+          "weight": "800",
+          "lineHeight": "31.36px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Acessórios e Laços",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "800",
+          "lineHeight": "16.8px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Aviamentos, Armarinhos e Artesanato",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "800",
+          "lineHeight": "16.8px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Bijouterias e Semijoias",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "800",
+          "lineHeight": "16.8px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Bolsas, Mochilas e Malas",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "800",
+          "lineHeight": "16.8px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Cosméticos e Perfumes",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "800",
+          "lineHeight": "16.8px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Embalagens Personalizadas",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "800",
+          "lineHeight": "16.8px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Games e Eletrônicos",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "800",
+          "lineHeight": "16.8px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Garrafas e Marmitas",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "800",
+          "lineHeight": "16.8px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Maquiagem",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "800",
+          "lineHeight": "16.8px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Papelaria Fofa",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "800",
+          "lineHeight": "16.8px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Películas e Capinhas",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "800",
+          "lineHeight": "16.8px",
+          "color": "rgb(255, 255, 255)"
+        }
+      ],
+      "fontsLoaded": true,
+      "imageCount": 16,
+      "missingAlt": 0,
+      "smallTargets": 1,
+      "sub24Targets": 0,
+      "h1Count": 1,
+      "nameOverflow": [],
+      "cardHeights": [],
+      "home": {
+        "shortcuts": 0,
+        "sophFullWidth": false
+      },
+      "texts": "Categorias\n\nEscolha um nicho para explorar as importadoras.\n\nAcessórios e Laços\n18 Importadoras\nNOVA\nAviamentos, Armarinhos e Artesanato\n6 Importadoras\nBijouterias e Semijoias\n64 Importadoras\nBolsas, Mochilas e Malas\n72 Importadoras\nCosméticos e Perfumes\n29 Importadoras\nEmbalagens Personalizadas\n10 Importadoras\nGames e Eletrônicos\n39 Importadoras\nGarrafas e Marmitas\n19 Importadoras\nMaquiagem\n36 Importadoras\nPapelaria Fofa\n29 Importadoras\nPelículas e Capinhas\n6 Importadoras\nPerucas e Cabelos\n8 Importadoras\nPresentes e Pelúcias\n42 Importadoras\nUnhas e Cílios\n11 Importadoras\nUtilidades Domésticas\n26 Importadoras"
+    },
+    {
+      "route": "/fornecedores/importadoras-25/categorias",
+      "name": "categorias",
+      "height": 874,
+      "width": 430,
+      "documentWidth": 430,
+      "rootWidth": 430,
+      "gridColumns": "197px 197px",
+      "fonts": [
+        {
+          "tag": "H1",
+          "text": "Categorias",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "28px",
+          "weight": "800",
+          "lineHeight": "31.36px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Acessórios e Laços",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "800",
+          "lineHeight": "16.8px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Aviamentos, Armarinhos e Artesanato",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "800",
+          "lineHeight": "16.8px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Bijouterias e Semijoias",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "800",
+          "lineHeight": "16.8px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Bolsas, Mochilas e Malas",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "800",
+          "lineHeight": "16.8px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Cosméticos e Perfumes",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "800",
+          "lineHeight": "16.8px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Embalagens Personalizadas",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "800",
+          "lineHeight": "16.8px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Games e Eletrônicos",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "800",
+          "lineHeight": "16.8px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Garrafas e Marmitas",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "800",
+          "lineHeight": "16.8px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Maquiagem",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "800",
+          "lineHeight": "16.8px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Papelaria Fofa",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "800",
+          "lineHeight": "16.8px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Películas e Capinhas",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "800",
+          "lineHeight": "16.8px",
+          "color": "rgb(255, 255, 255)"
+        }
+      ],
+      "fontsLoaded": true,
+      "imageCount": 16,
+      "missingAlt": 0,
+      "smallTargets": 1,
+      "sub24Targets": 0,
+      "h1Count": 1,
+      "nameOverflow": [],
+      "cardHeights": [],
+      "home": {
+        "shortcuts": 0,
+        "sophFullWidth": false
+      },
+      "texts": "Categorias\n\nEscolha um nicho para explorar as importadoras.\n\nAcessórios e Laços\n18 Importadoras\nNOVA\nAviamentos, Armarinhos e Artesanato\n6 Importadoras\nBijouterias e Semijoias\n64 Importadoras\nBolsas, Mochilas e Malas\n72 Importadoras\nCosméticos e Perfumes\n29 Importadoras\nEmbalagens Personalizadas\n10 Importadoras\nGames e Eletrônicos\n39 Importadoras\nGarrafas e Marmitas\n19 Importadoras\nMaquiagem\n36 Importadoras\nPapelaria Fofa\n29 Importadoras\nPelículas e Capinhas\n6 Importadoras\nPerucas e Cabelos\n8 Importadoras\nPresentes e Pelúcias\n42 Importadoras\nUnhas e Cílios\n11 Importadoras\nUtilidades Domésticas\n26 Importadoras"
+    },
+    {
+      "route": "/fornecedores/importadoras-25/categorias",
+      "name": "categorias",
+      "height": 1024,
+      "width": 768,
+      "documentWidth": 768,
+      "rootWidth": 712,
+      "gridColumns": "323px 323px",
+      "fonts": [
+        {
+          "tag": "H1",
+          "text": "Categorias",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "32px",
+          "weight": "800",
+          "lineHeight": "35.84px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Acessórios e Laços",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "18px",
+          "weight": "800",
+          "lineHeight": "21.6px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Aviamentos, Armarinhos e Artesanato",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "18px",
+          "weight": "800",
+          "lineHeight": "21.6px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Bijouterias e Semijoias",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "18px",
+          "weight": "800",
+          "lineHeight": "21.6px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Bolsas, Mochilas e Malas",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "18px",
+          "weight": "800",
+          "lineHeight": "21.6px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Cosméticos e Perfumes",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "18px",
+          "weight": "800",
+          "lineHeight": "21.6px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Embalagens Personalizadas",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "18px",
+          "weight": "800",
+          "lineHeight": "21.6px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Games e Eletrônicos",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "18px",
+          "weight": "800",
+          "lineHeight": "21.6px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Garrafas e Marmitas",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "18px",
+          "weight": "800",
+          "lineHeight": "21.6px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Maquiagem",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "18px",
+          "weight": "800",
+          "lineHeight": "21.6px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Papelaria Fofa",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "18px",
+          "weight": "800",
+          "lineHeight": "21.6px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Películas e Capinhas",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "18px",
+          "weight": "800",
+          "lineHeight": "21.6px",
+          "color": "rgb(255, 255, 255)"
+        }
+      ],
+      "fontsLoaded": true,
+      "imageCount": 16,
+      "missingAlt": 0,
+      "smallTargets": 0,
+      "sub24Targets": 0,
+      "h1Count": 1,
+      "nameOverflow": [],
+      "cardHeights": [],
+      "home": {
+        "shortcuts": 0,
+        "sophFullWidth": false
+      },
+      "texts": "Categorias\n\nEscolha um nicho para explorar as importadoras.\n\nAcessórios e Laços\n18 Importadoras\nNOVA\nAviamentos, Armarinhos e Artesanato\n6 Importadoras\nBijouterias e Semijoias\n64 Importadoras\nBolsas, Mochilas e Malas\n72 Importadoras\nCosméticos e Perfumes\n29 Importadoras\nEmbalagens Personalizadas\n10 Importadoras\nGames e Eletrônicos\n39 Importadoras\nGarrafas e Marmitas\n19 Importadoras\nMaquiagem\n36 Importadoras\nPapelaria Fofa\n29 Importadoras\nPelículas e Capinhas\n6 Importadoras\nPerucas e Cabelos\n8 Importadoras\nPresentes e Pelúcias\n42 Importadoras\nUnhas e Cílios\n11 Importadoras\nUtilidades Domésticas\n26 Importadoras"
+    },
+    {
+      "route": "/fornecedores/importadoras-25/categorias",
+      "name": "categorias",
+      "height": 768,
+      "width": 1366,
+      "documentWidth": 1366,
+      "rootWidth": 1280,
+      "gridColumns": "398.656px 398.672px 398.656px",
+      "fonts": [
+        {
+          "tag": "H1",
+          "text": "Categorias",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "44px",
+          "weight": "800",
+          "lineHeight": "49.28px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Acessórios e Laços",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "20px",
+          "weight": "800",
+          "lineHeight": "24px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Aviamentos, Armarinhos e Artesanato",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "20px",
+          "weight": "800",
+          "lineHeight": "24px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Bijouterias e Semijoias",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "20px",
+          "weight": "800",
+          "lineHeight": "24px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Bolsas, Mochilas e Malas",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "20px",
+          "weight": "800",
+          "lineHeight": "24px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Cosméticos e Perfumes",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "20px",
+          "weight": "800",
+          "lineHeight": "24px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Embalagens Personalizadas",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "20px",
+          "weight": "800",
+          "lineHeight": "24px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Games e Eletrônicos",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "20px",
+          "weight": "800",
+          "lineHeight": "24px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Garrafas e Marmitas",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "20px",
+          "weight": "800",
+          "lineHeight": "24px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Maquiagem",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "20px",
+          "weight": "800",
+          "lineHeight": "24px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Papelaria Fofa",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "20px",
+          "weight": "800",
+          "lineHeight": "24px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Películas e Capinhas",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "20px",
+          "weight": "800",
+          "lineHeight": "24px",
+          "color": "rgb(255, 255, 255)"
+        }
+      ],
+      "fontsLoaded": true,
+      "imageCount": 16,
+      "missingAlt": 0,
+      "smallTargets": 0,
+      "sub24Targets": 0,
+      "h1Count": 1,
+      "nameOverflow": [],
+      "cardHeights": [],
+      "home": {
+        "shortcuts": 0,
+        "sophFullWidth": false
+      },
+      "texts": "Categorias\n\nEscolha um nicho para explorar as importadoras.\n\nAcessórios e Laços\n18 Importadoras\nNOVA\nAviamentos, Armarinhos e Artesanato\n6 Importadoras\nBijouterias e Semijoias\n64 Importadoras\nBolsas, Mochilas e Malas\n72 Importadoras\nCosméticos e Perfumes\n29 Importadoras\nEmbalagens Personalizadas\n10 Importadoras\nGames e Eletrônicos\n39 Importadoras\nGarrafas e Marmitas\n19 Importadoras\nMaquiagem\n36 Importadoras\nPapelaria Fofa\n29 Importadoras\nPelículas e Capinhas\n6 Importadoras\nPerucas e Cabelos\n8 Importadoras\nPresentes e Pelúcias\n42 Importadoras\nUnhas e Cílios\n11 Importadoras\nUtilidades Domésticas\n26 Importadoras"
+    },
+    {
+      "name": "categorias",
+      "sidebar": "expanded",
+      "viewport": 1366,
+      "width": 1366,
+      "columns": "342px 342px 342px"
+    },
+    {
+      "route": "/fornecedores/importadoras-25/categorias",
+      "name": "categorias",
+      "height": 900,
+      "width": 1440,
+      "documentWidth": 1440,
+      "rootWidth": 1280,
+      "gridColumns": "398.656px 398.672px 398.656px",
+      "fonts": [
+        {
+          "tag": "H1",
+          "text": "Categorias",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "44px",
+          "weight": "800",
+          "lineHeight": "49.28px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Acessórios e Laços",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "20px",
+          "weight": "800",
+          "lineHeight": "24px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Aviamentos, Armarinhos e Artesanato",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "20px",
+          "weight": "800",
+          "lineHeight": "24px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Bijouterias e Semijoias",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "20px",
+          "weight": "800",
+          "lineHeight": "24px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Bolsas, Mochilas e Malas",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "20px",
+          "weight": "800",
+          "lineHeight": "24px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Cosméticos e Perfumes",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "20px",
+          "weight": "800",
+          "lineHeight": "24px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Embalagens Personalizadas",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "20px",
+          "weight": "800",
+          "lineHeight": "24px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Games e Eletrônicos",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "20px",
+          "weight": "800",
+          "lineHeight": "24px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Garrafas e Marmitas",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "20px",
+          "weight": "800",
+          "lineHeight": "24px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Maquiagem",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "20px",
+          "weight": "800",
+          "lineHeight": "24px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Papelaria Fofa",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "20px",
+          "weight": "800",
+          "lineHeight": "24px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "SPAN",
+          "text": "Películas e Capinhas",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "20px",
+          "weight": "800",
+          "lineHeight": "24px",
+          "color": "rgb(255, 255, 255)"
+        }
+      ],
+      "fontsLoaded": true,
+      "imageCount": 16,
+      "missingAlt": 0,
+      "smallTargets": 0,
+      "sub24Targets": 0,
+      "h1Count": 1,
+      "nameOverflow": [],
+      "cardHeights": [],
+      "home": {
+        "shortcuts": 0,
+        "sophFullWidth": false
+      },
+      "texts": "Categorias\n\nEscolha um nicho para explorar as importadoras.\n\nAcessórios e Laços\n18 Importadoras\nNOVA\nAviamentos, Armarinhos e Artesanato\n6 Importadoras\nBijouterias e Semijoias\n64 Importadoras\nBolsas, Mochilas e Malas\n72 Importadoras\nCosméticos e Perfumes\n29 Importadoras\nEmbalagens Personalizadas\n10 Importadoras\nGames e Eletrônicos\n39 Importadoras\nGarrafas e Marmitas\n19 Importadoras\nMaquiagem\n36 Importadoras\nPapelaria Fofa\n29 Importadoras\nPelículas e Capinhas\n6 Importadoras\nPerucas e Cabelos\n8 Importadoras\nPresentes e Pelúcias\n42 Importadoras\nUnhas e Cílios\n11 Importadoras\nUtilidades Domésticas\n26 Importadoras"
+    },
+    {
+      "route": "/fornecedores/importadoras-25/categoria/bolsas-mochilas-e-malas",
+      "name": "fornecedores",
+      "height": 874,
+      "width": 320,
+      "documentWidth": 320,
+      "rootWidth": 320,
+      "gridColumns": "288px",
+      "fonts": [
+        {
+          "tag": "H1",
+          "text": "Bolsas, Mochilas e Malas",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "23px",
+          "weight": "750",
+          "lineHeight": "26.22px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "INPUT",
+          "text": "",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "400",
+          "lineHeight": "19.6px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "H2",
+          "text": "ALEX MALAS",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "700",
+          "lineHeight": "17.22px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "P",
+          "text": "Cód. F244",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "11px",
+          "weight": "500",
+          "lineHeight": "13.75px",
+          "color": "rgba(255, 255, 255, 0.85)"
+        },
+        {
+          "tag": "H2",
+          "text": "ALVARO ATACADÃO",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "700",
+          "lineHeight": "17.22px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "P",
+          "text": "Cód. F067",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "11px",
+          "weight": "500",
+          "lineHeight": "13.75px",
+          "color": "rgba(255, 255, 255, 0.85)"
+        },
+        {
+          "tag": "H2",
+          "text": "AMANDA MALAS",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "700",
+          "lineHeight": "17.22px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "P",
+          "text": "Cód. F056",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "11px",
+          "weight": "500",
+          "lineHeight": "13.75px",
+          "color": "rgba(255, 255, 255, 0.85)"
+        },
+        {
+          "tag": "H2",
+          "text": "ANNA BOLSAS",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "700",
+          "lineHeight": "17.22px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "P",
+          "text": "Cód. F234",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "11px",
+          "weight": "500",
+          "lineHeight": "13.75px",
+          "color": "rgba(255, 255, 255, 0.85)"
+        },
+        {
+          "tag": "H2",
+          "text": "ARARA DOURADA",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "700",
+          "lineHeight": "17.22px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "P",
+          "text": "Cód. F221",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "11px",
+          "weight": "500",
+          "lineHeight": "13.75px",
+          "color": "rgba(255, 255, 255, 0.85)"
+        }
+      ],
+      "fontsLoaded": true,
+      "imageCount": 138,
+      "missingAlt": 0,
+      "smallTargets": 292,
+      "sub24Targets": 0,
+      "h1Count": 1,
+      "nameOverflow": [],
+      "cardHeights": [
+        168,
+        168,
+        168,
+        168,
+        168,
+        168
+      ],
+      "home": {
+        "shortcuts": 0,
+        "sophFullWidth": false
+      },
+      "texts": "IMPORTADORAS 25 DE MARÇO\n\nBolsas, Mochilas e Malas\n\n72 importadoras encontradas\n\nTodos (72)\nFavoritos\nNovos fornecedores\nNome A–Z\nNome Z–A\nMais recentes\nALEX MALAS\n\nCód. F244\n\nImagem ilustrativa\nVer fornecedor\nALVARO ATACADÃO\n\nCód. F067\n\nImagem ilustrativa\nVer fornecedor\nAMANDA MALAS\n\nCód. F056\n\nImagem ilustrativa\nVer fornecedor\nANNA BOLSAS\n\nCód. F234\n\nImagem ilustrativa\nVer fornecedor\nARARA DOURADA\n\nCód. F221\n\nImagem ilustrativa\nVer fornecedor\nATEF DISTRIBUIDORA\n\nCód. F019\n\nImagem ilustrativa\nVer fornecedor\nAUREL PARI\n\nCód. F061\n\nImagem ilustrativa\nVer fornecedor\nBEATRICE FASHION\n\nCód. F216\n\nImagem ilustrativa\nVer fornecedor\nBELLA PAULLA\n\nCód. F228\n\nImagem ilustrativa\nVer fornecedor\nBERELINA ATACADO\n\nCód. F254\n\nImagem ilustrativa\nVer fornecedor\nBIRÔSHOP\n\nCód. F230\n\nImagem ilustrativa\nVer fornecedor\nBOLSA MODA\n\nCód. F220\n\nImagem ilustrativa\nVer fornecedor\nBOLSAS DA HELENA\n\nCód. F224\n\nImagem ilustrativa\nVer fornecedor\nBORBOLETA AZUL\n\nCód. F237\n\nImagem ilustrativa\nVer fornecedor\nCECE´S BAG\n\nCód. F065\n\nImagem ilustrativa\nVer fornecedor\nNOVO\nCB\nCELY BOLSAS\n\nCód. F291\n\nImagem ilustrativa\nVer fornecedor\nCHENSON BOLSAS\n\nCód. F231\n\nImagem ilustrativa\nVer fornecedor\nCHICA FIORE\n\nCód. F212\n\nImagem ilustrativa\nVer fornecedor\nCIAC MALAS\n\nCód. F051\n\nImagem ilustrativa\nVer fornecedor\nDU CARECA PETIT\n\nCód. F037\n\nImagem ilustrativa\nVer fornecedor\nNOVO\nDB\nDUALY BOLSAS\n\nCód. F293\n\nImagem ilustrativa\nVer fornecedor\nNOVO\nEB\nELI BOLSAS\n\nCód. F294\n\nImagem ilustrativa\nVer fornecedor\nFERNET\n\nCód. F059\n\nImagem ilustrativa\nVer fornecedor\nFU BOLSAS\n\nCód. F233\n\nImagem ilustrativa\nVer fornecedor\nGOLDEN FENIX\n\nCód. F229\n\nImagem ilustrativa\nVer fornecedor\nHELENA BOLSA\n\nCód. F225\n\nImagem ilustrativa\nVer fornecedor\nHWJ IMPORTADORA\n\nCód. F240\n\nImagem ilustrativa\nVer fornecedor\nNOVO\nID\nIMPÉRIO DAS BOLSAS\n\nCód. F292\n\nImagem ilustrativa\nVer fornecedor\nJACK BOLSAS\n\nCód. F245\n\nImagem ilustrativa\nVer fornecedor\nJI BOLSAS\n\nCód. F251\n\nImagem ilustrativa\nVer fornecedor\nJM CRIANCAS\n\nCód. F060\n\nImagem ilustrativa\nVer fornecedor\nNOVO\nJM\nJR MALAS\n\nCód. F295\n\nImagem ilustrativa\nVer fornecedor\nKEVIN YANG\n\nCód. F064\n\nImagem ilustrativa\nVer fornecedor\nLA FENICE | BOLSAS\n\nCód. F057\n\nImagem ilustrativa\nVer fornecedor\nLACE LORE\n\nCód. F214\n\nImagem ilustrativa\nVer fornecedor\nLESSA CINTOS E BOLSAS\n\nCód. F226\n\nImagem ilustrativa\nVer fornecedor\nLKS BOLSAS\n\nCód. F223\n\nImagem ilustrativa\nVer fornecedor\nLOJA ATACADO\n\nCód. F238\n\nImagem ilustrativa\nVer fornecedor\nLS SAFIRAS\n\nCód. F246\n\nImagem ilustrativa\nVer fornecedor\nLUCKY GIRL\n\nCód. F217\n\nImagem ilustrativa\nVer fornecedor\nLUCY BOLSA\n\nCód. F252\n\nImagem ilustrativa\nVer fornecedor\nLUIZA BOLSINHAS/ZS FACTORY\n\nCód. F062\n\nImagem ilustrativa\nVer fornecedor\nLUZ CAMILA\n\nCód. F227\n\nImagem ilustrativa\nVer fornecedor\nMAXTOY MALAS E MOCHILAS\n\nCód. F052\n\nImagem ilustrativa\nVer fornecedor\nMAYA BOLSAS\n\nCód. F247\n\nImagem ilustrativa\nVer fornecedor\nMEE KIDS E JUVENIL\n\nCód. F066\n\nImagem ilustrativa\nVer fornecedor\nMINIMODA\n\nCód. F210\n\nImagem ilustrativa\nVer fornecedor\nMISS BELA\n\nCód. F218\n\nImagem ilustrativa\nVer fornecedor\nMIZU SOL E CHUVA\n\nCód. F248\n\nImagem ilustrativa\nVer fornecedor\nMUNDO MODAS PRAIA\n\nCód. F239\n\nImagem ilustrativa\nVer fornecedor\nNINA LUANA\n\nCód. F249\n\nImagem ilustrativa\nVer fornecedor\nNIPO CENTER\n\nCód. F055\n\nImagem ilustrativa\nVer fornecedor\nORIGAMI BOLSAS\n\nCód. F242\n\nImagem ilustrativa\nVer fornecedor\nPACIFIC MOCHILAS\n\nCód. F068\n\nImagem ilustrativa\nVer fornecedor\nPANGEIA\n\nCód. F063\n\nImagem ilustrativa\nVer fornecedor\nPARIS CAMILA\n\nCód. F236\n\nImagem ilustrativa\nVer fornecedor\nPAVÃO DE OURO\n\nCód. F243\n\nImagem ilustrativa\nVer fornecedor\nRED ROSA\n\nCód. F213\n\nImagem ilustrativa\nVer fornecedor\nROBB ACESSORIOS\n\nCód. F235\n\nImagem ilustrativa\nVer fornecedor\nROMANTIC PARIS\n\nCód. F058\n\nImagem ilustrativa\nVer fornecedor\nNOVO\nSY\nSHOPI YOU\n\nCód. F312\n\nImagem ilustrativa\nVer fornecedor\nSILVIA MOCHILAS\n\nCód. F053\n\nImagem ilustrativa\nVer fornecedor\nSNAILS BOLSAS\n\nCód. F250\n\nImagem ilustrativa\nVer fornecedor\nSONHO MIO\n\nCód. F211\n\nImagem ilustrativa\nVer fornecedor\nTHE GUSTA MOCHILAS\n\nCód. F054\n\nImagem ilustrativa\nVer fornecedor\nTIAN YUAN\n\nCód. F253\n\nImagem ilustrativa\nVer fornecedor\nTOQUE ESTILO\n\nCód. F219\n\nImagem ilustrativa\nVer fornecedor\nV&V FINDER\n\nCód. F209\n\nImagem ilustrativa\nVer fornecedor\nVERYRIO OFICIAL\n\nCód. F215\n\nImagem ilustrativa\nVer fornecedor\nVIANCCI BOLSAS\n\nCód. F232\n\nImagem ilustrativa\nVer fornecedor\nXK BOLSAS\n\nCód. F222\n\nImagem ilustrativa\nVer fornecedor\nYAKOUT DUBAI\n\nCód. F241\n\nImagem ilustrativa\nVer fornecedor"
+    },
+    {
+      "route": "/fornecedores/importadoras-25/categoria/bolsas-mochilas-e-malas",
+      "name": "fornecedores",
+      "height": 874,
+      "width": 360,
+      "documentWidth": 360,
+      "rootWidth": 360,
+      "gridColumns": "328px",
+      "fonts": [
+        {
+          "tag": "H1",
+          "text": "Bolsas, Mochilas e Malas",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "23px",
+          "weight": "750",
+          "lineHeight": "26.22px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "INPUT",
+          "text": "",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "400",
+          "lineHeight": "19.6px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "H2",
+          "text": "ALEX MALAS",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "700",
+          "lineHeight": "17.22px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "P",
+          "text": "Cód. F244",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "11px",
+          "weight": "500",
+          "lineHeight": "13.75px",
+          "color": "rgba(255, 255, 255, 0.85)"
+        },
+        {
+          "tag": "H2",
+          "text": "ALVARO ATACADÃO",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "700",
+          "lineHeight": "17.22px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "P",
+          "text": "Cód. F067",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "11px",
+          "weight": "500",
+          "lineHeight": "13.75px",
+          "color": "rgba(255, 255, 255, 0.85)"
+        },
+        {
+          "tag": "H2",
+          "text": "AMANDA MALAS",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "700",
+          "lineHeight": "17.22px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "P",
+          "text": "Cód. F056",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "11px",
+          "weight": "500",
+          "lineHeight": "13.75px",
+          "color": "rgba(255, 255, 255, 0.85)"
+        },
+        {
+          "tag": "H2",
+          "text": "ANNA BOLSAS",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "700",
+          "lineHeight": "17.22px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "P",
+          "text": "Cód. F234",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "11px",
+          "weight": "500",
+          "lineHeight": "13.75px",
+          "color": "rgba(255, 255, 255, 0.85)"
+        },
+        {
+          "tag": "H2",
+          "text": "ARARA DOURADA",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "700",
+          "lineHeight": "17.22px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "P",
+          "text": "Cód. F221",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "11px",
+          "weight": "500",
+          "lineHeight": "13.75px",
+          "color": "rgba(255, 255, 255, 0.85)"
+        }
+      ],
+      "fontsLoaded": true,
+      "imageCount": 138,
+      "missingAlt": 0,
+      "smallTargets": 292,
+      "sub24Targets": 0,
+      "h1Count": 1,
+      "nameOverflow": [],
+      "cardHeights": [
+        168,
+        168,
+        168,
+        168,
+        168,
+        168
+      ],
+      "home": {
+        "shortcuts": 0,
+        "sophFullWidth": false
+      },
+      "texts": "IMPORTADORAS 25 DE MARÇO\n\nBolsas, Mochilas e Malas\n\n72 importadoras encontradas\n\nTodos (72)\nFavoritos\nNovos fornecedores\nNome A–Z\nNome Z–A\nMais recentes\nALEX MALAS\n\nCód. F244\n\nImagem ilustrativa\nVer fornecedor\nALVARO ATACADÃO\n\nCód. F067\n\nImagem ilustrativa\nVer fornecedor\nAMANDA MALAS\n\nCód. F056\n\nImagem ilustrativa\nVer fornecedor\nANNA BOLSAS\n\nCód. F234\n\nImagem ilustrativa\nVer fornecedor\nARARA DOURADA\n\nCód. F221\n\nImagem ilustrativa\nVer fornecedor\nATEF DISTRIBUIDORA\n\nCód. F019\n\nImagem ilustrativa\nVer fornecedor\nAUREL PARI\n\nCód. F061\n\nImagem ilustrativa\nVer fornecedor\nBEATRICE FASHION\n\nCód. F216\n\nImagem ilustrativa\nVer fornecedor\nBELLA PAULLA\n\nCód. F228\n\nImagem ilustrativa\nVer fornecedor\nBERELINA ATACADO\n\nCód. F254\n\nImagem ilustrativa\nVer fornecedor\nBIRÔSHOP\n\nCód. F230\n\nImagem ilustrativa\nVer fornecedor\nBOLSA MODA\n\nCód. F220\n\nImagem ilustrativa\nVer fornecedor\nBOLSAS DA HELENA\n\nCód. F224\n\nImagem ilustrativa\nVer fornecedor\nBORBOLETA AZUL\n\nCód. F237\n\nImagem ilustrativa\nVer fornecedor\nCECE´S BAG\n\nCód. F065\n\nImagem ilustrativa\nVer fornecedor\nNOVO\nCB\nCELY BOLSAS\n\nCód. F291\n\nImagem ilustrativa\nVer fornecedor\nCHENSON BOLSAS\n\nCód. F231\n\nImagem ilustrativa\nVer fornecedor\nCHICA FIORE\n\nCód. F212\n\nImagem ilustrativa\nVer fornecedor\nCIAC MALAS\n\nCód. F051\n\nImagem ilustrativa\nVer fornecedor\nDU CARECA PETIT\n\nCód. F037\n\nImagem ilustrativa\nVer fornecedor\nNOVO\nDB\nDUALY BOLSAS\n\nCód. F293\n\nImagem ilustrativa\nVer fornecedor\nNOVO\nEB\nELI BOLSAS\n\nCód. F294\n\nImagem ilustrativa\nVer fornecedor\nFERNET\n\nCód. F059\n\nImagem ilustrativa\nVer fornecedor\nFU BOLSAS\n\nCód. F233\n\nImagem ilustrativa\nVer fornecedor\nGOLDEN FENIX\n\nCód. F229\n\nImagem ilustrativa\nVer fornecedor\nHELENA BOLSA\n\nCód. F225\n\nImagem ilustrativa\nVer fornecedor\nHWJ IMPORTADORA\n\nCód. F240\n\nImagem ilustrativa\nVer fornecedor\nNOVO\nID\nIMPÉRIO DAS BOLSAS\n\nCód. F292\n\nImagem ilustrativa\nVer fornecedor\nJACK BOLSAS\n\nCód. F245\n\nImagem ilustrativa\nVer fornecedor\nJI BOLSAS\n\nCód. F251\n\nImagem ilustrativa\nVer fornecedor\nJM CRIANCAS\n\nCód. F060\n\nImagem ilustrativa\nVer fornecedor\nNOVO\nJM\nJR MALAS\n\nCód. F295\n\nImagem ilustrativa\nVer fornecedor\nKEVIN YANG\n\nCód. F064\n\nImagem ilustrativa\nVer fornecedor\nLA FENICE | BOLSAS\n\nCód. F057\n\nImagem ilustrativa\nVer fornecedor\nLACE LORE\n\nCód. F214\n\nImagem ilustrativa\nVer fornecedor\nLESSA CINTOS E BOLSAS\n\nCód. F226\n\nImagem ilustrativa\nVer fornecedor\nLKS BOLSAS\n\nCód. F223\n\nImagem ilustrativa\nVer fornecedor\nLOJA ATACADO\n\nCód. F238\n\nImagem ilustrativa\nVer fornecedor\nLS SAFIRAS\n\nCód. F246\n\nImagem ilustrativa\nVer fornecedor\nLUCKY GIRL\n\nCód. F217\n\nImagem ilustrativa\nVer fornecedor\nLUCY BOLSA\n\nCód. F252\n\nImagem ilustrativa\nVer fornecedor\nLUIZA BOLSINHAS/ZS FACTORY\n\nCód. F062\n\nImagem ilustrativa\nVer fornecedor\nLUZ CAMILA\n\nCód. F227\n\nImagem ilustrativa\nVer fornecedor\nMAXTOY MALAS E MOCHILAS\n\nCód. F052\n\nImagem ilustrativa\nVer fornecedor\nMAYA BOLSAS\n\nCód. F247\n\nImagem ilustrativa\nVer fornecedor\nMEE KIDS E JUVENIL\n\nCód. F066\n\nImagem ilustrativa\nVer fornecedor\nMINIMODA\n\nCód. F210\n\nImagem ilustrativa\nVer fornecedor\nMISS BELA\n\nCód. F218\n\nImagem ilustrativa\nVer fornecedor\nMIZU SOL E CHUVA\n\nCód. F248\n\nImagem ilustrativa\nVer fornecedor\nMUNDO MODAS PRAIA\n\nCód. F239\n\nImagem ilustrativa\nVer fornecedor\nNINA LUANA\n\nCód. F249\n\nImagem ilustrativa\nVer fornecedor\nNIPO CENTER\n\nCód. F055\n\nImagem ilustrativa\nVer fornecedor\nORIGAMI BOLSAS\n\nCód. F242\n\nImagem ilustrativa\nVer fornecedor\nPACIFIC MOCHILAS\n\nCód. F068\n\nImagem ilustrativa\nVer fornecedor\nPANGEIA\n\nCód. F063\n\nImagem ilustrativa\nVer fornecedor\nPARIS CAMILA\n\nCód. F236\n\nImagem ilustrativa\nVer fornecedor\nPAVÃO DE OURO\n\nCód. F243\n\nImagem ilustrativa\nVer fornecedor\nRED ROSA\n\nCód. F213\n\nImagem ilustrativa\nVer fornecedor\nROBB ACESSORIOS\n\nCód. F235\n\nImagem ilustrativa\nVer fornecedor\nROMANTIC PARIS\n\nCód. F058\n\nImagem ilustrativa\nVer fornecedor\nNOVO\nSY\nSHOPI YOU\n\nCód. F312\n\nImagem ilustrativa\nVer fornecedor\nSILVIA MOCHILAS\n\nCód. F053\n\nImagem ilustrativa\nVer fornecedor\nSNAILS BOLSAS\n\nCód. F250\n\nImagem ilustrativa\nVer fornecedor\nSONHO MIO\n\nCód. F211\n\nImagem ilustrativa\nVer fornecedor\nTHE GUSTA MOCHILAS\n\nCód. F054\n\nImagem ilustrativa\nVer fornecedor\nTIAN YUAN\n\nCód. F253\n\nImagem ilustrativa\nVer fornecedor\nTOQUE ESTILO\n\nCód. F219\n\nImagem ilustrativa\nVer fornecedor\nV&V FINDER\n\nCód. F209\n\nImagem ilustrativa\nVer fornecedor\nVERYRIO OFICIAL\n\nCód. F215\n\nImagem ilustrativa\nVer fornecedor\nVIANCCI BOLSAS\n\nCód. F232\n\nImagem ilustrativa\nVer fornecedor\nXK BOLSAS\n\nCód. F222\n\nImagem ilustrativa\nVer fornecedor\nYAKOUT DUBAI\n\nCód. F241\n\nImagem ilustrativa\nVer fornecedor"
+    },
+    {
+      "route": "/fornecedores/importadoras-25/categoria/bolsas-mochilas-e-malas",
+      "name": "fornecedores",
+      "height": 874,
+      "width": 375,
+      "documentWidth": 375,
+      "rootWidth": 375,
+      "gridColumns": "166.5px 166.5px",
+      "fonts": [
+        {
+          "tag": "H1",
+          "text": "Bolsas, Mochilas e Malas",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "23px",
+          "weight": "750",
+          "lineHeight": "26.22px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "INPUT",
+          "text": "",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "400",
+          "lineHeight": "19.6px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "H2",
+          "text": "ALEX MALAS",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "12px",
+          "weight": "700",
+          "lineHeight": "14.76px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "P",
+          "text": "Cód. F244",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "10.5px",
+          "weight": "500",
+          "lineHeight": "13.125px",
+          "color": "rgba(255, 255, 255, 0.85)"
+        },
+        {
+          "tag": "H2",
+          "text": "ALVARO ATACADÃO",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "12px",
+          "weight": "700",
+          "lineHeight": "14.76px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "P",
+          "text": "Cód. F067",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "10.5px",
+          "weight": "500",
+          "lineHeight": "13.125px",
+          "color": "rgba(255, 255, 255, 0.85)"
+        },
+        {
+          "tag": "H2",
+          "text": "AMANDA MALAS",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "11.3px",
+          "weight": "700",
+          "lineHeight": "13.899px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "P",
+          "text": "Cód. F056",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "10.5px",
+          "weight": "500",
+          "lineHeight": "13.125px",
+          "color": "rgba(255, 255, 255, 0.85)"
+        },
+        {
+          "tag": "H2",
+          "text": "ANNA BOLSAS",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "12px",
+          "weight": "700",
+          "lineHeight": "14.76px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "P",
+          "text": "Cód. F234",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "10.5px",
+          "weight": "500",
+          "lineHeight": "13.125px",
+          "color": "rgba(255, 255, 255, 0.85)"
+        },
+        {
+          "tag": "H2",
+          "text": "ARARA DOURADA",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "12px",
+          "weight": "700",
+          "lineHeight": "14.76px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "P",
+          "text": "Cód. F221",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "10.5px",
+          "weight": "500",
+          "lineHeight": "13.125px",
+          "color": "rgba(255, 255, 255, 0.85)"
+        }
+      ],
+      "fontsLoaded": true,
+      "imageCount": 138,
+      "missingAlt": 0,
+      "smallTargets": 292,
+      "sub24Targets": 0,
+      "h1Count": 1,
+      "nameOverflow": [],
+      "cardHeights": [
+        280,
+        280,
+        280,
+        280,
+        280,
+        280
+      ],
+      "home": {
+        "shortcuts": 0,
+        "sophFullWidth": false
+      },
+      "texts": "IMPORTADORAS 25 DE MARÇO\n\nBolsas, Mochilas e Malas\n\n72 importadoras encontradas\n\nTodos (72)\nFavoritos\nNovos fornecedores\nNome A–Z\nNome Z–A\nMais recentes\nALEX MALAS\n\nCód. F244\n\nImagem ilustrativa\nVer fornecedor\nALVARO ATACADÃO\n\nCód. F067\n\nImagem ilustrativa\nVer fornecedor\nAMANDA MALAS\n\nCód. F056\n\nImagem ilustrativa\nVer fornecedor\nANNA BOLSAS\n\nCód. F234\n\nImagem ilustrativa\nVer fornecedor\nARARA DOURADA\n\nCód. F221\n\nImagem ilustrativa\nVer fornecedor\nATEF DISTRIBUIDORA\n\nCód. F019\n\nImagem ilustrativa\nVer fornecedor\nAUREL PARI\n\nCód. F061\n\nImagem ilustrativa\nVer fornecedor\nBEATRICE FASHION\n\nCód. F216\n\nImagem ilustrativa\nVer fornecedor\nBELLA PAULLA\n\nCód. F228\n\nImagem ilustrativa\nVer fornecedor\nBERELINA ATACADO\n\nCód. F254\n\nImagem ilustrativa\nVer fornecedor\nBIRÔSHOP\n\nCód. F230\n\nImagem ilustrativa\nVer fornecedor\nBOLSA MODA\n\nCód. F220\n\nImagem ilustrativa\nVer fornecedor\nBOLSAS DA HELENA\n\nCód. F224\n\nImagem ilustrativa\nVer fornecedor\nBORBOLETA AZUL\n\nCód. F237\n\nImagem ilustrativa\nVer fornecedor\nCECE´S BAG\n\nCód. F065\n\nImagem ilustrativa\nVer fornecedor\nNOVO\nCB\nCELY BOLSAS\n\nCód. F291\n\nImagem ilustrativa\nVer fornecedor\nCHENSON BOLSAS\n\nCód. F231\n\nImagem ilustrativa\nVer fornecedor\nCHICA FIORE\n\nCód. F212\n\nImagem ilustrativa\nVer fornecedor\nCIAC MALAS\n\nCód. F051\n\nImagem ilustrativa\nVer fornecedor\nDU CARECA PETIT\n\nCód. F037\n\nImagem ilustrativa\nVer fornecedor\nNOVO\nDB\nDUALY BOLSAS\n\nCód. F293\n\nImagem ilustrativa\nVer fornecedor\nNOVO\nEB\nELI BOLSAS\n\nCód. F294\n\nImagem ilustrativa\nVer fornecedor\nFERNET\n\nCód. F059\n\nImagem ilustrativa\nVer fornecedor\nFU BOLSAS\n\nCód. F233\n\nImagem ilustrativa\nVer fornecedor\nGOLDEN FENIX\n\nCód. F229\n\nImagem ilustrativa\nVer fornecedor\nHELENA BOLSA\n\nCód. F225\n\nImagem ilustrativa\nVer fornecedor\nHWJ IMPORTADORA\n\nCód. F240\n\nImagem ilustrativa\nVer fornecedor\nNOVO\nID\nIMPÉRIO DAS BOLSAS\n\nCód. F292\n\nImagem ilustrativa\nVer fornecedor\nJACK BOLSAS\n\nCód. F245\n\nImagem ilustrativa\nVer fornecedor\nJI BOLSAS\n\nCód. F251\n\nImagem ilustrativa\nVer fornecedor\nJM CRIANCAS\n\nCód. F060\n\nImagem ilustrativa\nVer fornecedor\nNOVO\nJM\nJR MALAS\n\nCód. F295\n\nImagem ilustrativa\nVer fornecedor\nKEVIN YANG\n\nCód. F064\n\nImagem ilustrativa\nVer fornecedor\nLA FENICE | BOLSAS\n\nCód. F057\n\nImagem ilustrativa\nVer fornecedor\nLACE LORE\n\nCód. F214\n\nImagem ilustrativa\nVer fornecedor\nLESSA CINTOS E BOLSAS\n\nCód. F226\n\nImagem ilustrativa\nVer fornecedor\nLKS BOLSAS\n\nCód. F223\n\nImagem ilustrativa\nVer fornecedor\nLOJA ATACADO\n\nCód. F238\n\nImagem ilustrativa\nVer fornecedor\nLS SAFIRAS\n\nCód. F246\n\nImagem ilustrativa\nVer fornecedor\nLUCKY GIRL\n\nCód. F217\n\nImagem ilustrativa\nVer fornecedor\nLUCY BOLSA\n\nCód. F252\n\nImagem ilustrativa\nVer fornecedor\nLUIZA BOLSINHAS/ZS FACTORY\n\nCód. F062\n\nImagem ilustrativa\nVer fornecedor\nLUZ CAMILA\n\nCód. F227\n\nImagem ilustrativa\nVer fornecedor\nMAXTOY MALAS E MOCHILAS\n\nCód. F052\n\nImagem ilustrativa\nVer fornecedor\nMAYA BOLSAS\n\nCód. F247\n\nImagem ilustrativa\nVer fornecedor\nMEE KIDS E JUVENIL\n\nCód. F066\n\nImagem ilustrativa\nVer fornecedor\nMINIMODA\n\nCód. F210\n\nImagem ilustrativa\nVer fornecedor\nMISS BELA\n\nCód. F218\n\nImagem ilustrativa\nVer fornecedor\nMIZU SOL E CHUVA\n\nCód. F248\n\nImagem ilustrativa\nVer fornecedor\nMUNDO MODAS PRAIA\n\nCód. F239\n\nImagem ilustrativa\nVer fornecedor\nNINA LUANA\n\nCód. F249\n\nImagem ilustrativa\nVer fornecedor\nNIPO CENTER\n\nCód. F055\n\nImagem ilustrativa\nVer fornecedor\nORIGAMI BOLSAS\n\nCód. F242\n\nImagem ilustrativa\nVer fornecedor\nPACIFIC MOCHILAS\n\nCód. F068\n\nImagem ilustrativa\nVer fornecedor\nPANGEIA\n\nCód. F063\n\nImagem ilustrativa\nVer fornecedor\nPARIS CAMILA\n\nCód. F236\n\nImagem ilustrativa\nVer fornecedor\nPAVÃO DE OURO\n\nCód. F243\n\nImagem ilustrativa\nVer fornecedor\nRED ROSA\n\nCód. F213\n\nImagem ilustrativa\nVer fornecedor\nROBB ACESSORIOS\n\nCód. F235\n\nImagem ilustrativa\nVer fornecedor\nROMANTIC PARIS\n\nCód. F058\n\nImagem ilustrativa\nVer fornecedor\nNOVO\nSY\nSHOPI YOU\n\nCód. F312\n\nImagem ilustrativa\nVer fornecedor\nSILVIA MOCHILAS\n\nCód. F053\n\nImagem ilustrativa\nVer fornecedor\nSNAILS BOLSAS\n\nCód. F250\n\nImagem ilustrativa\nVer fornecedor\nSONHO MIO\n\nCód. F211\n\nImagem ilustrativa\nVer fornecedor\nTHE GUSTA MOCHILAS\n\nCód. F054\n\nImagem ilustrativa\nVer fornecedor\nTIAN YUAN\n\nCód. F253\n\nImagem ilustrativa\nVer fornecedor\nTOQUE ESTILO\n\nCód. F219\n\nImagem ilustrativa\nVer fornecedor\nV&V FINDER\n\nCód. F209\n\nImagem ilustrativa\nVer fornecedor\nVERYRIO OFICIAL\n\nCód. F215\n\nImagem ilustrativa\nVer fornecedor\nVIANCCI BOLSAS\n\nCód. F232\n\nImagem ilustrativa\nVer fornecedor\nXK BOLSAS\n\nCód. F222\n\nImagem ilustrativa\nVer fornecedor\nYAKOUT DUBAI\n\nCód. F241\n\nImagem ilustrativa\nVer fornecedor"
+    },
+    {
+      "route": "/fornecedores/importadoras-25/categoria/bolsas-mochilas-e-malas",
+      "name": "fornecedores",
+      "height": 874,
+      "width": 390,
+      "documentWidth": 390,
+      "rootWidth": 390,
+      "gridColumns": "174px 174px",
+      "fonts": [
+        {
+          "tag": "H1",
+          "text": "Bolsas, Mochilas e Malas",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "23px",
+          "weight": "750",
+          "lineHeight": "26.22px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "INPUT",
+          "text": "",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "400",
+          "lineHeight": "19.6px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "H2",
+          "text": "ALEX MALAS",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "12px",
+          "weight": "700",
+          "lineHeight": "14.76px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "P",
+          "text": "Cód. F244",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "10.5px",
+          "weight": "500",
+          "lineHeight": "13.125px",
+          "color": "rgba(255, 255, 255, 0.85)"
+        },
+        {
+          "tag": "H2",
+          "text": "ALVARO ATACADÃO",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "12px",
+          "weight": "700",
+          "lineHeight": "14.76px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "P",
+          "text": "Cód. F067",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "10.5px",
+          "weight": "500",
+          "lineHeight": "13.125px",
+          "color": "rgba(255, 255, 255, 0.85)"
+        },
+        {
+          "tag": "H2",
+          "text": "AMANDA MALAS",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "12px",
+          "weight": "700",
+          "lineHeight": "14.76px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "P",
+          "text": "Cód. F056",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "10.5px",
+          "weight": "500",
+          "lineHeight": "13.125px",
+          "color": "rgba(255, 255, 255, 0.85)"
+        },
+        {
+          "tag": "H2",
+          "text": "ANNA BOLSAS",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "12px",
+          "weight": "700",
+          "lineHeight": "14.76px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "P",
+          "text": "Cód. F234",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "10.5px",
+          "weight": "500",
+          "lineHeight": "13.125px",
+          "color": "rgba(255, 255, 255, 0.85)"
+        },
+        {
+          "tag": "H2",
+          "text": "ARARA DOURADA",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "11.7px",
+          "weight": "700",
+          "lineHeight": "14.391px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "P",
+          "text": "Cód. F221",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "10.5px",
+          "weight": "500",
+          "lineHeight": "13.125px",
+          "color": "rgba(255, 255, 255, 0.85)"
+        }
+      ],
+      "fontsLoaded": true,
+      "imageCount": 138,
+      "missingAlt": 0,
+      "smallTargets": 292,
+      "sub24Targets": 0,
+      "h1Count": 1,
+      "nameOverflow": [],
+      "cardHeights": [
+        280,
+        280,
+        280,
+        280,
+        280,
+        280
+      ],
+      "home": {
+        "shortcuts": 0,
+        "sophFullWidth": false
+      },
+      "texts": "IMPORTADORAS 25 DE MARÇO\n\nBolsas, Mochilas e Malas\n\n72 importadoras encontradas\n\nTodos (72)\nFavoritos\nNovos fornecedores\nNome A–Z\nNome Z–A\nMais recentes\nALEX MALAS\n\nCód. F244\n\nImagem ilustrativa\nVer fornecedor\nALVARO ATACADÃO\n\nCód. F067\n\nImagem ilustrativa\nVer fornecedor\nAMANDA MALAS\n\nCód. F056\n\nImagem ilustrativa\nVer fornecedor\nANNA BOLSAS\n\nCód. F234\n\nImagem ilustrativa\nVer fornecedor\nARARA DOURADA\n\nCód. F221\n\nImagem ilustrativa\nVer fornecedor\nATEF DISTRIBUIDORA\n\nCód. F019\n\nImagem ilustrativa\nVer fornecedor\nAUREL PARI\n\nCód. F061\n\nImagem ilustrativa\nVer fornecedor\nBEATRICE FASHION\n\nCód. F216\n\nImagem ilustrativa\nVer fornecedor\nBELLA PAULLA\n\nCód. F228\n\nImagem ilustrativa\nVer fornecedor\nBERELINA ATACADO\n\nCód. F254\n\nImagem ilustrativa\nVer fornecedor\nBIRÔSHOP\n\nCód. F230\n\nImagem ilustrativa\nVer fornecedor\nBOLSA MODA\n\nCód. F220\n\nImagem ilustrativa\nVer fornecedor\nBOLSAS DA HELENA\n\nCód. F224\n\nImagem ilustrativa\nVer fornecedor\nBORBOLETA AZUL\n\nCód. F237\n\nImagem ilustrativa\nVer fornecedor\nCECE´S BAG\n\nCód. F065\n\nImagem ilustrativa\nVer fornecedor\nNOVO\nCB\nCELY BOLSAS\n\nCód. F291\n\nImagem ilustrativa\nVer fornecedor\nCHENSON BOLSAS\n\nCód. F231\n\nImagem ilustrativa\nVer fornecedor\nCHICA FIORE\n\nCód. F212\n\nImagem ilustrativa\nVer fornecedor\nCIAC MALAS\n\nCód. F051\n\nImagem ilustrativa\nVer fornecedor\nDU CARECA PETIT\n\nCód. F037\n\nImagem ilustrativa\nVer fornecedor\nNOVO\nDB\nDUALY BOLSAS\n\nCód. F293\n\nImagem ilustrativa\nVer fornecedor\nNOVO\nEB\nELI BOLSAS\n\nCód. F294\n\nImagem ilustrativa\nVer fornecedor\nFERNET\n\nCód. F059\n\nImagem ilustrativa\nVer fornecedor\nFU BOLSAS\n\nCód. F233\n\nImagem ilustrativa\nVer fornecedor\nGOLDEN FENIX\n\nCód. F229\n\nImagem ilustrativa\nVer fornecedor\nHELENA BOLSA\n\nCód. F225\n\nImagem ilustrativa\nVer fornecedor\nHWJ IMPORTADORA\n\nCód. F240\n\nImagem ilustrativa\nVer fornecedor\nNOVO\nID\nIMPÉRIO DAS BOLSAS\n\nCód. F292\n\nImagem ilustrativa\nVer fornecedor\nJACK BOLSAS\n\nCód. F245\n\nImagem ilustrativa\nVer fornecedor\nJI BOLSAS\n\nCód. F251\n\nImagem ilustrativa\nVer fornecedor\nJM CRIANCAS\n\nCód. F060\n\nImagem ilustrativa\nVer fornecedor\nNOVO\nJM\nJR MALAS\n\nCód. F295\n\nImagem ilustrativa\nVer fornecedor\nKEVIN YANG\n\nCód. F064\n\nImagem ilustrativa\nVer fornecedor\nLA FENICE | BOLSAS\n\nCód. F057\n\nImagem ilustrativa\nVer fornecedor\nLACE LORE\n\nCód. F214\n\nImagem ilustrativa\nVer fornecedor\nLESSA CINTOS E BOLSAS\n\nCód. F226\n\nImagem ilustrativa\nVer fornecedor\nLKS BOLSAS\n\nCód. F223\n\nImagem ilustrativa\nVer fornecedor\nLOJA ATACADO\n\nCód. F238\n\nImagem ilustrativa\nVer fornecedor\nLS SAFIRAS\n\nCód. F246\n\nImagem ilustrativa\nVer fornecedor\nLUCKY GIRL\n\nCód. F217\n\nImagem ilustrativa\nVer fornecedor\nLUCY BOLSA\n\nCód. F252\n\nImagem ilustrativa\nVer fornecedor\nLUIZA BOLSINHAS/ZS FACTORY\n\nCód. F062\n\nImagem ilustrativa\nVer fornecedor\nLUZ CAMILA\n\nCód. F227\n\nImagem ilustrativa\nVer fornecedor\nMAXTOY MALAS E MOCHILAS\n\nCód. F052\n\nImagem ilustrativa\nVer fornecedor\nMAYA BOLSAS\n\nCód. F247\n\nImagem ilustrativa\nVer fornecedor\nMEE KIDS E JUVENIL\n\nCód. F066\n\nImagem ilustrativa\nVer fornecedor\nMINIMODA\n\nCód. F210\n\nImagem ilustrativa\nVer fornecedor\nMISS BELA\n\nCód. F218\n\nImagem ilustrativa\nVer fornecedor\nMIZU SOL E CHUVA\n\nCód. F248\n\nImagem ilustrativa\nVer fornecedor\nMUNDO MODAS PRAIA\n\nCód. F239\n\nImagem ilustrativa\nVer fornecedor\nNINA LUANA\n\nCód. F249\n\nImagem ilustrativa\nVer fornecedor\nNIPO CENTER\n\nCód. F055\n\nImagem ilustrativa\nVer fornecedor\nORIGAMI BOLSAS\n\nCód. F242\n\nImagem ilustrativa\nVer fornecedor\nPACIFIC MOCHILAS\n\nCód. F068\n\nImagem ilustrativa\nVer fornecedor\nPANGEIA\n\nCód. F063\n\nImagem ilustrativa\nVer fornecedor\nPARIS CAMILA\n\nCód. F236\n\nImagem ilustrativa\nVer fornecedor\nPAVÃO DE OURO\n\nCód. F243\n\nImagem ilustrativa\nVer fornecedor\nRED ROSA\n\nCód. F213\n\nImagem ilustrativa\nVer fornecedor\nROBB ACESSORIOS\n\nCód. F235\n\nImagem ilustrativa\nVer fornecedor\nROMANTIC PARIS\n\nCód. F058\n\nImagem ilustrativa\nVer fornecedor\nNOVO\nSY\nSHOPI YOU\n\nCód. F312\n\nImagem ilustrativa\nVer fornecedor\nSILVIA MOCHILAS\n\nCód. F053\n\nImagem ilustrativa\nVer fornecedor\nSNAILS BOLSAS\n\nCód. F250\n\nImagem ilustrativa\nVer fornecedor\nSONHO MIO\n\nCód. F211\n\nImagem ilustrativa\nVer fornecedor\nTHE GUSTA MOCHILAS\n\nCód. F054\n\nImagem ilustrativa\nVer fornecedor\nTIAN YUAN\n\nCód. F253\n\nImagem ilustrativa\nVer fornecedor\nTOQUE ESTILO\n\nCód. F219\n\nImagem ilustrativa\nVer fornecedor\nV&V FINDER\n\nCód. F209\n\nImagem ilustrativa\nVer fornecedor\nVERYRIO OFICIAL\n\nCód. F215\n\nImagem ilustrativa\nVer fornecedor\nVIANCCI BOLSAS\n\nCód. F232\n\nImagem ilustrativa\nVer fornecedor\nXK BOLSAS\n\nCód. F222\n\nImagem ilustrativa\nVer fornecedor\nYAKOUT DUBAI\n\nCód. F241\n\nImagem ilustrativa\nVer fornecedor"
+    },
+    {
+      "route": "/fornecedores/importadoras-25/categoria/bolsas-mochilas-e-malas",
+      "name": "fornecedores",
+      "height": 874,
+      "width": 402,
+      "documentWidth": 402,
+      "rootWidth": 402,
+      "gridColumns": "180px 180px",
+      "fonts": [
+        {
+          "tag": "H1",
+          "text": "Bolsas, Mochilas e Malas",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "23px",
+          "weight": "750",
+          "lineHeight": "26.22px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "INPUT",
+          "text": "",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "400",
+          "lineHeight": "19.6px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "H2",
+          "text": "ALEX MALAS",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "12px",
+          "weight": "700",
+          "lineHeight": "14.76px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "P",
+          "text": "Cód. F244",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "10.5px",
+          "weight": "500",
+          "lineHeight": "13.125px",
+          "color": "rgba(255, 255, 255, 0.85)"
+        },
+        {
+          "tag": "H2",
+          "text": "ALVARO ATACADÃO",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "11.1px",
+          "weight": "700",
+          "lineHeight": "13.653px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "P",
+          "text": "Cód. F067",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "10.5px",
+          "weight": "500",
+          "lineHeight": "13.125px",
+          "color": "rgba(255, 255, 255, 0.85)"
+        },
+        {
+          "tag": "H2",
+          "text": "AMANDA MALAS",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "12px",
+          "weight": "700",
+          "lineHeight": "14.76px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "P",
+          "text": "Cód. F056",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "10.5px",
+          "weight": "500",
+          "lineHeight": "13.125px",
+          "color": "rgba(255, 255, 255, 0.85)"
+        },
+        {
+          "tag": "H2",
+          "text": "ANNA BOLSAS",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "12px",
+          "weight": "700",
+          "lineHeight": "14.76px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "P",
+          "text": "Cód. F234",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "10.5px",
+          "weight": "500",
+          "lineHeight": "13.125px",
+          "color": "rgba(255, 255, 255, 0.85)"
+        },
+        {
+          "tag": "H2",
+          "text": "ARARA DOURADA",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "12px",
+          "weight": "700",
+          "lineHeight": "14.76px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "P",
+          "text": "Cód. F221",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "10.5px",
+          "weight": "500",
+          "lineHeight": "13.125px",
+          "color": "rgba(255, 255, 255, 0.85)"
+        }
+      ],
+      "fontsLoaded": true,
+      "imageCount": 138,
+      "missingAlt": 0,
+      "smallTargets": 292,
+      "sub24Targets": 0,
+      "h1Count": 1,
+      "nameOverflow": [],
+      "cardHeights": [
+        280,
+        280,
+        280,
+        280,
+        280,
+        280
+      ],
+      "home": {
+        "shortcuts": 0,
+        "sophFullWidth": false
+      },
+      "texts": "IMPORTADORAS 25 DE MARÇO\n\nBolsas, Mochilas e Malas\n\n72 importadoras encontradas\n\nTodos (72)\nFavoritos\nNovos fornecedores\nNome A–Z\nNome Z–A\nMais recentes\nALEX MALAS\n\nCód. F244\n\nImagem ilustrativa\nVer fornecedor\nALVARO ATACADÃO\n\nCód. F067\n\nImagem ilustrativa\nVer fornecedor\nAMANDA MALAS\n\nCód. F056\n\nImagem ilustrativa\nVer fornecedor\nANNA BOLSAS\n\nCód. F234\n\nImagem ilustrativa\nVer fornecedor\nARARA DOURADA\n\nCód. F221\n\nImagem ilustrativa\nVer fornecedor\nATEF DISTRIBUIDORA\n\nCód. F019\n\nImagem ilustrativa\nVer fornecedor\nAUREL PARI\n\nCód. F061\n\nImagem ilustrativa\nVer fornecedor\nBEATRICE FASHION\n\nCód. F216\n\nImagem ilustrativa\nVer fornecedor\nBELLA PAULLA\n\nCód. F228\n\nImagem ilustrativa\nVer fornecedor\nBERELINA ATACADO\n\nCód. F254\n\nImagem ilustrativa\nVer fornecedor\nBIRÔSHOP\n\nCód. F230\n\nImagem ilustrativa\nVer fornecedor\nBOLSA MODA\n\nCód. F220\n\nImagem ilustrativa\nVer fornecedor\nBOLSAS DA HELENA\n\nCód. F224\n\nImagem ilustrativa\nVer fornecedor\nBORBOLETA AZUL\n\nCód. F237\n\nImagem ilustrativa\nVer fornecedor\nCECE´S BAG\n\nCód. F065\n\nImagem ilustrativa\nVer fornecedor\nNOVO\nCB\nCELY BOLSAS\n\nCód. F291\n\nImagem ilustrativa\nVer fornecedor\nCHENSON BOLSAS\n\nCód. F231\n\nImagem ilustrativa\nVer fornecedor\nCHICA FIORE\n\nCód. F212\n\nImagem ilustrativa\nVer fornecedor\nCIAC MALAS\n\nCód. F051\n\nImagem ilustrativa\nVer fornecedor\nDU CARECA PETIT\n\nCód. F037\n\nImagem ilustrativa\nVer fornecedor\nNOVO\nDB\nDUALY BOLSAS\n\nCód. F293\n\nImagem ilustrativa\nVer fornecedor\nNOVO\nEB\nELI BOLSAS\n\nCód. F294\n\nImagem ilustrativa\nVer fornecedor\nFERNET\n\nCód. F059\n\nImagem ilustrativa\nVer fornecedor\nFU BOLSAS\n\nCód. F233\n\nImagem ilustrativa\nVer fornecedor\nGOLDEN FENIX\n\nCód. F229\n\nImagem ilustrativa\nVer fornecedor\nHELENA BOLSA\n\nCód. F225\n\nImagem ilustrativa\nVer fornecedor\nHWJ IMPORTADORA\n\nCód. F240\n\nImagem ilustrativa\nVer fornecedor\nNOVO\nID\nIMPÉRIO DAS BOLSAS\n\nCód. F292\n\nImagem ilustrativa\nVer fornecedor\nJACK BOLSAS\n\nCód. F245\n\nImagem ilustrativa\nVer fornecedor\nJI BOLSAS\n\nCód. F251\n\nImagem ilustrativa\nVer fornecedor\nJM CRIANCAS\n\nCód. F060\n\nImagem ilustrativa\nVer fornecedor\nNOVO\nJM\nJR MALAS\n\nCód. F295\n\nImagem ilustrativa\nVer fornecedor\nKEVIN YANG\n\nCód. F064\n\nImagem ilustrativa\nVer fornecedor\nLA FENICE | BOLSAS\n\nCód. F057\n\nImagem ilustrativa\nVer fornecedor\nLACE LORE\n\nCód. F214\n\nImagem ilustrativa\nVer fornecedor\nLESSA CINTOS E BOLSAS\n\nCód. F226\n\nImagem ilustrativa\nVer fornecedor\nLKS BOLSAS\n\nCód. F223\n\nImagem ilustrativa\nVer fornecedor\nLOJA ATACADO\n\nCód. F238\n\nImagem ilustrativa\nVer fornecedor\nLS SAFIRAS\n\nCód. F246\n\nImagem ilustrativa\nVer fornecedor\nLUCKY GIRL\n\nCód. F217\n\nImagem ilustrativa\nVer fornecedor\nLUCY BOLSA\n\nCód. F252\n\nImagem ilustrativa\nVer fornecedor\nLUIZA BOLSINHAS/ZS FACTORY\n\nCód. F062\n\nImagem ilustrativa\nVer fornecedor\nLUZ CAMILA\n\nCód. F227\n\nImagem ilustrativa\nVer fornecedor\nMAXTOY MALAS E MOCHILAS\n\nCód. F052\n\nImagem ilustrativa\nVer fornecedor\nMAYA BOLSAS\n\nCód. F247\n\nImagem ilustrativa\nVer fornecedor\nMEE KIDS E JUVENIL\n\nCód. F066\n\nImagem ilustrativa\nVer fornecedor\nMINIMODA\n\nCód. F210\n\nImagem ilustrativa\nVer fornecedor\nMISS BELA\n\nCód. F218\n\nImagem ilustrativa\nVer fornecedor\nMIZU SOL E CHUVA\n\nCód. F248\n\nImagem ilustrativa\nVer fornecedor\nMUNDO MODAS PRAIA\n\nCód. F239\n\nImagem ilustrativa\nVer fornecedor\nNINA LUANA\n\nCód. F249\n\nImagem ilustrativa\nVer fornecedor\nNIPO CENTER\n\nCód. F055\n\nImagem ilustrativa\nVer fornecedor\nORIGAMI BOLSAS\n\nCód. F242\n\nImagem ilustrativa\nVer fornecedor\nPACIFIC MOCHILAS\n\nCód. F068\n\nImagem ilustrativa\nVer fornecedor\nPANGEIA\n\nCód. F063\n\nImagem ilustrativa\nVer fornecedor\nPARIS CAMILA\n\nCód. F236\n\nImagem ilustrativa\nVer fornecedor\nPAVÃO DE OURO\n\nCód. F243\n\nImagem ilustrativa\nVer fornecedor\nRED ROSA\n\nCód. F213\n\nImagem ilustrativa\nVer fornecedor\nROBB ACESSORIOS\n\nCód. F235\n\nImagem ilustrativa\nVer fornecedor\nROMANTIC PARIS\n\nCód. F058\n\nImagem ilustrativa\nVer fornecedor\nNOVO\nSY\nSHOPI YOU\n\nCód. F312\n\nImagem ilustrativa\nVer fornecedor\nSILVIA MOCHILAS\n\nCód. F053\n\nImagem ilustrativa\nVer fornecedor\nSNAILS BOLSAS\n\nCód. F250\n\nImagem ilustrativa\nVer fornecedor\nSONHO MIO\n\nCód. F211\n\nImagem ilustrativa\nVer fornecedor\nTHE GUSTA MOCHILAS\n\nCód. F054\n\nImagem ilustrativa\nVer fornecedor\nTIAN YUAN\n\nCód. F253\n\nImagem ilustrativa\nVer fornecedor\nTOQUE ESTILO\n\nCód. F219\n\nImagem ilustrativa\nVer fornecedor\nV&V FINDER\n\nCód. F209\n\nImagem ilustrativa\nVer fornecedor\nVERYRIO OFICIAL\n\nCód. F215\n\nImagem ilustrativa\nVer fornecedor\nVIANCCI BOLSAS\n\nCód. F232\n\nImagem ilustrativa\nVer fornecedor\nXK BOLSAS\n\nCód. F222\n\nImagem ilustrativa\nVer fornecedor\nYAKOUT DUBAI\n\nCód. F241\n\nImagem ilustrativa\nVer fornecedor"
+    },
+    {
+      "route": "/fornecedores/importadoras-25/categoria/bolsas-mochilas-e-malas",
+      "name": "fornecedores",
+      "height": 874,
+      "width": 430,
+      "documentWidth": 430,
+      "rootWidth": 430,
+      "gridColumns": "194px 194px",
+      "fonts": [
+        {
+          "tag": "H1",
+          "text": "Bolsas, Mochilas e Malas",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "23px",
+          "weight": "750",
+          "lineHeight": "26.22px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "INPUT",
+          "text": "",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "400",
+          "lineHeight": "19.6px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "H2",
+          "text": "ALEX MALAS",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "12px",
+          "weight": "700",
+          "lineHeight": "14.76px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "P",
+          "text": "Cód. F244",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "10.5px",
+          "weight": "500",
+          "lineHeight": "13.125px",
+          "color": "rgba(255, 255, 255, 0.85)"
+        },
+        {
+          "tag": "H2",
+          "text": "ALVARO ATACADÃO",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "12px",
+          "weight": "700",
+          "lineHeight": "14.76px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "P",
+          "text": "Cód. F067",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "10.5px",
+          "weight": "500",
+          "lineHeight": "13.125px",
+          "color": "rgba(255, 255, 255, 0.85)"
+        },
+        {
+          "tag": "H2",
+          "text": "AMANDA MALAS",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "12px",
+          "weight": "700",
+          "lineHeight": "14.76px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "P",
+          "text": "Cód. F056",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "10.5px",
+          "weight": "500",
+          "lineHeight": "13.125px",
+          "color": "rgba(255, 255, 255, 0.85)"
+        },
+        {
+          "tag": "H2",
+          "text": "ANNA BOLSAS",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "12px",
+          "weight": "700",
+          "lineHeight": "14.76px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "P",
+          "text": "Cód. F234",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "10.5px",
+          "weight": "500",
+          "lineHeight": "13.125px",
+          "color": "rgba(255, 255, 255, 0.85)"
+        },
+        {
+          "tag": "H2",
+          "text": "ARARA DOURADA",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "12px",
+          "weight": "700",
+          "lineHeight": "14.76px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "P",
+          "text": "Cód. F221",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "10.5px",
+          "weight": "500",
+          "lineHeight": "13.125px",
+          "color": "rgba(255, 255, 255, 0.85)"
+        }
+      ],
+      "fontsLoaded": true,
+      "imageCount": 138,
+      "missingAlt": 0,
+      "smallTargets": 4,
+      "sub24Targets": 0,
+      "h1Count": 1,
+      "nameOverflow": [],
+      "cardHeights": [
+        280,
+        280,
+        280,
+        280,
+        280,
+        280
+      ],
+      "home": {
+        "shortcuts": 0,
+        "sophFullWidth": false
+      },
+      "texts": "IMPORTADORAS 25 DE MARÇO\n\nBolsas, Mochilas e Malas\n\n72 importadoras encontradas\n\nTodos (72)\nFavoritos\nNovos fornecedores\nNome A–Z\nNome Z–A\nMais recentes\nALEX MALAS\n\nCód. F244\n\nImagem ilustrativa\nVer fornecedor\nALVARO ATACADÃO\n\nCód. F067\n\nImagem ilustrativa\nVer fornecedor\nAMANDA MALAS\n\nCód. F056\n\nImagem ilustrativa\nVer fornecedor\nANNA BOLSAS\n\nCód. F234\n\nImagem ilustrativa\nVer fornecedor\nARARA DOURADA\n\nCód. F221\n\nImagem ilustrativa\nVer fornecedor\nATEF DISTRIBUIDORA\n\nCód. F019\n\nImagem ilustrativa\nVer fornecedor\nAUREL PARI\n\nCód. F061\n\nImagem ilustrativa\nVer fornecedor\nBEATRICE FASHION\n\nCód. F216\n\nImagem ilustrativa\nVer fornecedor\nBELLA PAULLA\n\nCód. F228\n\nImagem ilustrativa\nVer fornecedor\nBERELINA ATACADO\n\nCód. F254\n\nImagem ilustrativa\nVer fornecedor\nBIRÔSHOP\n\nCód. F230\n\nImagem ilustrativa\nVer fornecedor\nBOLSA MODA\n\nCód. F220\n\nImagem ilustrativa\nVer fornecedor\nBOLSAS DA HELENA\n\nCód. F224\n\nImagem ilustrativa\nVer fornecedor\nBORBOLETA AZUL\n\nCód. F237\n\nImagem ilustrativa\nVer fornecedor\nCECE´S BAG\n\nCód. F065\n\nImagem ilustrativa\nVer fornecedor\nNOVO\nCB\nCELY BOLSAS\n\nCód. F291\n\nImagem ilustrativa\nVer fornecedor\nCHENSON BOLSAS\n\nCód. F231\n\nImagem ilustrativa\nVer fornecedor\nCHICA FIORE\n\nCód. F212\n\nImagem ilustrativa\nVer fornecedor\nCIAC MALAS\n\nCód. F051\n\nImagem ilustrativa\nVer fornecedor\nDU CARECA PETIT\n\nCód. F037\n\nImagem ilustrativa\nVer fornecedor\nNOVO\nDB\nDUALY BOLSAS\n\nCód. F293\n\nImagem ilustrativa\nVer fornecedor\nNOVO\nEB\nELI BOLSAS\n\nCód. F294\n\nImagem ilustrativa\nVer fornecedor\nFERNET\n\nCód. F059\n\nImagem ilustrativa\nVer fornecedor\nFU BOLSAS\n\nCód. F233\n\nImagem ilustrativa\nVer fornecedor\nGOLDEN FENIX\n\nCód. F229\n\nImagem ilustrativa\nVer fornecedor\nHELENA BOLSA\n\nCód. F225\n\nImagem ilustrativa\nVer fornecedor\nHWJ IMPORTADORA\n\nCód. F240\n\nImagem ilustrativa\nVer fornecedor\nNOVO\nID\nIMPÉRIO DAS BOLSAS\n\nCód. F292\n\nImagem ilustrativa\nVer fornecedor\nJACK BOLSAS\n\nCód. F245\n\nImagem ilustrativa\nVer fornecedor\nJI BOLSAS\n\nCód. F251\n\nImagem ilustrativa\nVer fornecedor\nJM CRIANCAS\n\nCód. F060\n\nImagem ilustrativa\nVer fornecedor\nNOVO\nJM\nJR MALAS\n\nCód. F295\n\nImagem ilustrativa\nVer fornecedor\nKEVIN YANG\n\nCód. F064\n\nImagem ilustrativa\nVer fornecedor\nLA FENICE | BOLSAS\n\nCód. F057\n\nImagem ilustrativa\nVer fornecedor\nLACE LORE\n\nCód. F214\n\nImagem ilustrativa\nVer fornecedor\nLESSA CINTOS E BOLSAS\n\nCód. F226\n\nImagem ilustrativa\nVer fornecedor\nLKS BOLSAS\n\nCód. F223\n\nImagem ilustrativa\nVer fornecedor\nLOJA ATACADO\n\nCód. F238\n\nImagem ilustrativa\nVer fornecedor\nLS SAFIRAS\n\nCód. F246\n\nImagem ilustrativa\nVer fornecedor\nLUCKY GIRL\n\nCód. F217\n\nImagem ilustrativa\nVer fornecedor\nLUCY BOLSA\n\nCód. F252\n\nImagem ilustrativa\nVer fornecedor\nLUIZA BOLSINHAS/ZS FACTORY\n\nCód. F062\n\nImagem ilustrativa\nVer fornecedor\nLUZ CAMILA\n\nCód. F227\n\nImagem ilustrativa\nVer fornecedor\nMAXTOY MALAS E MOCHILAS\n\nCód. F052\n\nImagem ilustrativa\nVer fornecedor\nMAYA BOLSAS\n\nCód. F247\n\nImagem ilustrativa\nVer fornecedor\nMEE KIDS E JUVENIL\n\nCód. F066\n\nImagem ilustrativa\nVer fornecedor\nMINIMODA\n\nCód. F210\n\nImagem ilustrativa\nVer fornecedor\nMISS BELA\n\nCód. F218\n\nImagem ilustrativa\nVer fornecedor\nMIZU SOL E CHUVA\n\nCód. F248\n\nImagem ilustrativa\nVer fornecedor\nMUNDO MODAS PRAIA\n\nCód. F239\n\nImagem ilustrativa\nVer fornecedor\nNINA LUANA\n\nCód. F249\n\nImagem ilustrativa\nVer fornecedor\nNIPO CENTER\n\nCód. F055\n\nImagem ilustrativa\nVer fornecedor\nORIGAMI BOLSAS\n\nCód. F242\n\nImagem ilustrativa\nVer fornecedor\nPACIFIC MOCHILAS\n\nCód. F068\n\nImagem ilustrativa\nVer fornecedor\nPANGEIA\n\nCód. F063\n\nImagem ilustrativa\nVer fornecedor\nPARIS CAMILA\n\nCód. F236\n\nImagem ilustrativa\nVer fornecedor\nPAVÃO DE OURO\n\nCód. F243\n\nImagem ilustrativa\nVer fornecedor\nRED ROSA\n\nCód. F213\n\nImagem ilustrativa\nVer fornecedor\nROBB ACESSORIOS\n\nCód. F235\n\nImagem ilustrativa\nVer fornecedor\nROMANTIC PARIS\n\nCód. F058\n\nImagem ilustrativa\nVer fornecedor\nNOVO\nSY\nSHOPI YOU\n\nCód. F312\n\nImagem ilustrativa\nVer fornecedor\nSILVIA MOCHILAS\n\nCód. F053\n\nImagem ilustrativa\nVer fornecedor\nSNAILS BOLSAS\n\nCód. F250\n\nImagem ilustrativa\nVer fornecedor\nSONHO MIO\n\nCód. F211\n\nImagem ilustrativa\nVer fornecedor\nTHE GUSTA MOCHILAS\n\nCód. F054\n\nImagem ilustrativa\nVer fornecedor\nTIAN YUAN\n\nCód. F253\n\nImagem ilustrativa\nVer fornecedor\nTOQUE ESTILO\n\nCód. F219\n\nImagem ilustrativa\nVer fornecedor\nV&V FINDER\n\nCód. F209\n\nImagem ilustrativa\nVer fornecedor\nVERYRIO OFICIAL\n\nCód. F215\n\nImagem ilustrativa\nVer fornecedor\nVIANCCI BOLSAS\n\nCód. F232\n\nImagem ilustrativa\nVer fornecedor\nXK BOLSAS\n\nCód. F222\n\nImagem ilustrativa\nVer fornecedor\nYAKOUT DUBAI\n\nCód. F241\n\nImagem ilustrativa\nVer fornecedor"
+    },
+    {
+      "route": "/fornecedores/importadoras-25/categoria/bolsas-mochilas-e-malas",
+      "name": "fornecedores",
+      "height": 1024,
+      "width": 768,
+      "documentWidth": 768,
+      "rootWidth": 712,
+      "gridColumns": "330px 330px",
+      "fonts": [
+        {
+          "tag": "H1",
+          "text": "Bolsas, Mochilas e Malas",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "23px",
+          "weight": "750",
+          "lineHeight": "26.22px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "INPUT",
+          "text": "",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "16px",
+          "weight": "400",
+          "lineHeight": "22.4px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "H2",
+          "text": "ALEX MALAS",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "700",
+          "lineHeight": "17.22px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "P",
+          "text": "Cód. F244",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "11px",
+          "weight": "500",
+          "lineHeight": "13.75px",
+          "color": "rgba(255, 255, 255, 0.85)"
+        },
+        {
+          "tag": "H2",
+          "text": "ALVARO ATACADÃO",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "700",
+          "lineHeight": "17.22px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "P",
+          "text": "Cód. F067",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "11px",
+          "weight": "500",
+          "lineHeight": "13.75px",
+          "color": "rgba(255, 255, 255, 0.85)"
+        },
+        {
+          "tag": "H2",
+          "text": "AMANDA MALAS",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "700",
+          "lineHeight": "17.22px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "P",
+          "text": "Cód. F056",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "11px",
+          "weight": "500",
+          "lineHeight": "13.75px",
+          "color": "rgba(255, 255, 255, 0.85)"
+        },
+        {
+          "tag": "H2",
+          "text": "ANNA BOLSAS",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "700",
+          "lineHeight": "17.22px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "P",
+          "text": "Cód. F234",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "11px",
+          "weight": "500",
+          "lineHeight": "13.75px",
+          "color": "rgba(255, 255, 255, 0.85)"
+        },
+        {
+          "tag": "H2",
+          "text": "ARARA DOURADA",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "700",
+          "lineHeight": "17.22px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "P",
+          "text": "Cód. F221",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "11px",
+          "weight": "500",
+          "lineHeight": "13.75px",
+          "color": "rgba(255, 255, 255, 0.85)"
+        }
+      ],
+      "fontsLoaded": true,
+      "imageCount": 138,
+      "missingAlt": 0,
+      "smallTargets": 365,
+      "sub24Targets": 0,
+      "h1Count": 1,
+      "nameOverflow": [],
+      "cardHeights": [
+        168,
+        168,
+        168,
+        168,
+        168,
+        168
+      ],
+      "home": {
+        "shortcuts": 0,
+        "sophFullWidth": false
+      },
+      "texts": "IMPORTADORAS 25 DE MARÇO\n\nBolsas, Mochilas e Malas\n\n72 importadoras encontradas\n\nTodos (72)\nFavoritos\nNovos fornecedores\nOrdenar:\nNome A–Z\nNome Z–A\nMais recentes\nALEX MALAS\n\nCód. F244\n\nImagem ilustrativa\nVer fornecedor\nALVARO ATACADÃO\n\nCód. F067\n\nImagem ilustrativa\nVer fornecedor\nAMANDA MALAS\n\nCód. F056\n\nImagem ilustrativa\nVer fornecedor\nANNA BOLSAS\n\nCód. F234\n\nImagem ilustrativa\nVer fornecedor\nARARA DOURADA\n\nCód. F221\n\nImagem ilustrativa\nVer fornecedor\nATEF DISTRIBUIDORA\n\nCód. F019\n\nImagem ilustrativa\nVer fornecedor\nAUREL PARI\n\nCód. F061\n\nImagem ilustrativa\nVer fornecedor\nBEATRICE FASHION\n\nCód. F216\n\nImagem ilustrativa\nVer fornecedor\nBELLA PAULLA\n\nCód. F228\n\nImagem ilustrativa\nVer fornecedor\nBERELINA ATACADO\n\nCód. F254\n\nImagem ilustrativa\nVer fornecedor\nBIRÔSHOP\n\nCód. F230\n\nImagem ilustrativa\nVer fornecedor\nBOLSA MODA\n\nCód. F220\n\nImagem ilustrativa\nVer fornecedor\nBOLSAS DA HELENA\n\nCód. F224\n\nImagem ilustrativa\nVer fornecedor\nBORBOLETA AZUL\n\nCód. F237\n\nImagem ilustrativa\nVer fornecedor\nCECE´S BAG\n\nCód. F065\n\nImagem ilustrativa\nVer fornecedor\nNOVO\nCB\nCELY BOLSAS\n\nCód. F291\n\nImagem ilustrativa\nVer fornecedor\nCHENSON BOLSAS\n\nCód. F231\n\nImagem ilustrativa\nVer fornecedor\nCHICA FIORE\n\nCód. F212\n\nImagem ilustrativa\nVer fornecedor\nCIAC MALAS\n\nCód. F051\n\nImagem ilustrativa\nVer fornecedor\nDU CARECA PETIT\n\nCód. F037\n\nImagem ilustrativa\nVer fornecedor\nNOVO\nDB\nDUALY BOLSAS\n\nCód. F293\n\nImagem ilustrativa\nVer fornecedor\nNOVO\nEB\nELI BOLSAS\n\nCód. F294\n\nImagem ilustrativa\nVer fornecedor\nFERNET\n\nCód. F059\n\nImagem ilustrativa\nVer fornecedor\nFU BOLSAS\n\nCód. F233\n\nImagem ilustrativa\nVer fornecedor\nGOLDEN FENIX\n\nCód. F229\n\nImagem ilustrativa\nVer fornecedor\nHELENA BOLSA\n\nCód. F225\n\nImagem ilustrativa\nVer fornecedor\nHWJ IMPORTADORA\n\nCód. F240\n\nImagem ilustrativa\nVer fornecedor\nNOVO\nID\nIMPÉRIO DAS BOLSAS\n\nCód. F292\n\nImagem ilustrativa\nVer fornecedor\nJACK BOLSAS\n\nCód. F245\n\nImagem ilustrativa\nVer fornecedor\nJI BOLSAS\n\nCód. F251\n\nImagem ilustrativa\nVer fornecedor\nJM CRIANCAS\n\nCód. F060\n\nImagem ilustrativa\nVer fornecedor\nNOVO\nJM\nJR MALAS\n\nCód. F295\n\nImagem ilustrativa\nVer fornecedor\nKEVIN YANG\n\nCód. F064\n\nImagem ilustrativa\nVer fornecedor\nLA FENICE | BOLSAS\n\nCód. F057\n\nImagem ilustrativa\nVer fornecedor\nLACE LORE\n\nCód. F214\n\nImagem ilustrativa\nVer fornecedor\nLESSA CINTOS E BOLSAS\n\nCód. F226\n\nImagem ilustrativa\nVer fornecedor\nLKS BOLSAS\n\nCód. F223\n\nImagem ilustrativa\nVer fornecedor\nLOJA ATACADO\n\nCód. F238\n\nImagem ilustrativa\nVer fornecedor\nLS SAFIRAS\n\nCód. F246\n\nImagem ilustrativa\nVer fornecedor\nLUCKY GIRL\n\nCód. F217\n\nImagem ilustrativa\nVer fornecedor\nLUCY BOLSA\n\nCód. F252\n\nImagem ilustrativa\nVer fornecedor\nLUIZA BOLSINHAS/ZS FACTORY\n\nCód. F062\n\nImagem ilustrativa\nVer fornecedor\nLUZ CAMILA\n\nCód. F227\n\nImagem ilustrativa\nVer fornecedor\nMAXTOY MALAS E MOCHILAS\n\nCód. F052\n\nImagem ilustrativa\nVer fornecedor\nMAYA BOLSAS\n\nCód. F247\n\nImagem ilustrativa\nVer fornecedor\nMEE KIDS E JUVENIL\n\nCód. F066\n\nImagem ilustrativa\nVer fornecedor\nMINIMODA\n\nCód. F210\n\nImagem ilustrativa\nVer fornecedor\nMISS BELA\n\nCód. F218\n\nImagem ilustrativa\nVer fornecedor\nMIZU SOL E CHUVA\n\nCód. F248\n\nImagem ilustrativa\nVer fornecedor\nMUNDO MODAS PRAIA\n\nCód. F239\n\nImagem ilustrativa\nVer fornecedor\nNINA LUANA\n\nCód. F249\n\nImagem ilustrativa\nVer fornecedor\nNIPO CENTER\n\nCód. F055\n\nImagem ilustrativa\nVer fornecedor\nORIGAMI BOLSAS\n\nCód. F242\n\nImagem ilustrativa\nVer fornecedor\nPACIFIC MOCHILAS\n\nCód. F068\n\nImagem ilustrativa\nVer fornecedor\nPANGEIA\n\nCód. F063\n\nImagem ilustrativa\nVer fornecedor\nPARIS CAMILA\n\nCód. F236\n\nImagem ilustrativa\nVer fornecedor\nPAVÃO DE OURO\n\nCód. F243\n\nImagem ilustrativa\nVer fornecedor\nRED ROSA\n\nCód. F213\n\nImagem ilustrativa\nVer fornecedor\nROBB ACESSORIOS\n\nCód. F235\n\nImagem ilustrativa\nVer fornecedor\nROMANTIC PARIS\n\nCód. F058\n\nImagem ilustrativa\nVer fornecedor\nNOVO\nSY\nSHOPI YOU\n\nCód. F312\n\nImagem ilustrativa\nVer fornecedor\nSILVIA MOCHILAS\n\nCód. F053\n\nImagem ilustrativa\nVer fornecedor\nSNAILS BOLSAS\n\nCód. F250\n\nImagem ilustrativa\nVer fornecedor\nSONHO MIO\n\nCód. F211\n\nImagem ilustrativa\nVer fornecedor\nTHE GUSTA MOCHILAS\n\nCód. F054\n\nImagem ilustrativa\nVer fornecedor\nTIAN YUAN\n\nCód. F253\n\nImagem ilustrativa\nVer fornecedor\nTOQUE ESTILO\n\nCód. F219\n\nImagem ilustrativa\nVer fornecedor\nV&V FINDER\n\nCód. F209\n\nImagem ilustrativa\nVer fornecedor\nVERYRIO OFICIAL\n\nCód. F215\n\nImagem ilustrativa\nVer fornecedor\nVIANCCI BOLSAS\n\nCód. F232\n\nImagem ilustrativa\nVer fornecedor\nXK BOLSAS\n\nCód. F222\n\nImagem ilustrativa\nVer fornecedor\nYAKOUT DUBAI\n\nCód. F241\n\nImagem ilustrativa\nVer fornecedor"
+    },
+    {
+      "route": "/fornecedores/importadoras-25/categoria/bolsas-mochilas-e-malas",
+      "name": "fornecedores",
+      "height": 768,
+      "width": 1366,
+      "documentWidth": 1366,
+      "rootWidth": 1000,
+      "gridColumns": "309.328px 309.328px 309.344px",
+      "fonts": [
+        {
+          "tag": "H1",
+          "text": "Bolsas, Mochilas e Malas",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "32px",
+          "weight": "750",
+          "lineHeight": "36.48px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "INPUT",
+          "text": "",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "16px",
+          "weight": "400",
+          "lineHeight": "22.4px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "H2",
+          "text": "ALEX MALAS",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "700",
+          "lineHeight": "17.22px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "P",
+          "text": "Cód. F244",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "11px",
+          "weight": "500",
+          "lineHeight": "13.75px",
+          "color": "rgba(255, 255, 255, 0.85)"
+        },
+        {
+          "tag": "H2",
+          "text": "ALVARO ATACADÃO",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "700",
+          "lineHeight": "17.22px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "P",
+          "text": "Cód. F067",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "11px",
+          "weight": "500",
+          "lineHeight": "13.75px",
+          "color": "rgba(255, 255, 255, 0.85)"
+        },
+        {
+          "tag": "H2",
+          "text": "AMANDA MALAS",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "700",
+          "lineHeight": "17.22px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "P",
+          "text": "Cód. F056",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "11px",
+          "weight": "500",
+          "lineHeight": "13.75px",
+          "color": "rgba(255, 255, 255, 0.85)"
+        },
+        {
+          "tag": "H2",
+          "text": "ANNA BOLSAS",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "700",
+          "lineHeight": "17.22px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "P",
+          "text": "Cód. F234",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "11px",
+          "weight": "500",
+          "lineHeight": "13.75px",
+          "color": "rgba(255, 255, 255, 0.85)"
+        },
+        {
+          "tag": "H2",
+          "text": "ARARA DOURADA",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "700",
+          "lineHeight": "17.22px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "P",
+          "text": "Cód. F221",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "11px",
+          "weight": "500",
+          "lineHeight": "13.75px",
+          "color": "rgba(255, 255, 255, 0.85)"
+        }
+      ],
+      "fontsLoaded": true,
+      "imageCount": 138,
+      "missingAlt": 0,
+      "smallTargets": 365,
+      "sub24Targets": 0,
+      "h1Count": 1,
+      "nameOverflow": [],
+      "cardHeights": [
+        168,
+        168,
+        168,
+        168,
+        168,
+        168
+      ],
+      "home": {
+        "shortcuts": 0,
+        "sophFullWidth": false
+      },
+      "texts": "IMPORTADORAS 25 DE MARÇO\n\nBolsas, Mochilas e Malas\n\n72 importadoras encontradas\n\nTodos (72)\nFavoritos\nNovos fornecedores\nOrdenar:\nNome A–Z\nNome Z–A\nMais recentes\nALEX MALAS\n\nCód. F244\n\nImagem ilustrativa\nVer fornecedor\nALVARO ATACADÃO\n\nCód. F067\n\nImagem ilustrativa\nVer fornecedor\nAMANDA MALAS\n\nCód. F056\n\nImagem ilustrativa\nVer fornecedor\nANNA BOLSAS\n\nCód. F234\n\nImagem ilustrativa\nVer fornecedor\nARARA DOURADA\n\nCód. F221\n\nImagem ilustrativa\nVer fornecedor\nATEF DISTRIBUIDORA\n\nCód. F019\n\nImagem ilustrativa\nVer fornecedor\nAUREL PARI\n\nCód. F061\n\nImagem ilustrativa\nVer fornecedor\nBEATRICE FASHION\n\nCód. F216\n\nImagem ilustrativa\nVer fornecedor\nBELLA PAULLA\n\nCód. F228\n\nImagem ilustrativa\nVer fornecedor\nBERELINA ATACADO\n\nCód. F254\n\nImagem ilustrativa\nVer fornecedor\nBIRÔSHOP\n\nCód. F230\n\nImagem ilustrativa\nVer fornecedor\nBOLSA MODA\n\nCód. F220\n\nImagem ilustrativa\nVer fornecedor\nBOLSAS DA HELENA\n\nCód. F224\n\nImagem ilustrativa\nVer fornecedor\nBORBOLETA AZUL\n\nCód. F237\n\nImagem ilustrativa\nVer fornecedor\nCECE´S BAG\n\nCód. F065\n\nImagem ilustrativa\nVer fornecedor\nNOVO\nCB\nCELY BOLSAS\n\nCód. F291\n\nImagem ilustrativa\nVer fornecedor\nCHENSON BOLSAS\n\nCód. F231\n\nImagem ilustrativa\nVer fornecedor\nCHICA FIORE\n\nCód. F212\n\nImagem ilustrativa\nVer fornecedor\nCIAC MALAS\n\nCód. F051\n\nImagem ilustrativa\nVer fornecedor\nDU CARECA PETIT\n\nCód. F037\n\nImagem ilustrativa\nVer fornecedor\nNOVO\nDB\nDUALY BOLSAS\n\nCód. F293\n\nImagem ilustrativa\nVer fornecedor\nNOVO\nEB\nELI BOLSAS\n\nCód. F294\n\nImagem ilustrativa\nVer fornecedor\nFERNET\n\nCód. F059\n\nImagem ilustrativa\nVer fornecedor\nFU BOLSAS\n\nCód. F233\n\nImagem ilustrativa\nVer fornecedor\nGOLDEN FENIX\n\nCód. F229\n\nImagem ilustrativa\nVer fornecedor\nHELENA BOLSA\n\nCód. F225\n\nImagem ilustrativa\nVer fornecedor\nHWJ IMPORTADORA\n\nCód. F240\n\nImagem ilustrativa\nVer fornecedor\nNOVO\nID\nIMPÉRIO DAS BOLSAS\n\nCód. F292\n\nImagem ilustrativa\nVer fornecedor\nJACK BOLSAS\n\nCód. F245\n\nImagem ilustrativa\nVer fornecedor\nJI BOLSAS\n\nCód. F251\n\nImagem ilustrativa\nVer fornecedor\nJM CRIANCAS\n\nCód. F060\n\nImagem ilustrativa\nVer fornecedor\nNOVO\nJM\nJR MALAS\n\nCód. F295\n\nImagem ilustrativa\nVer fornecedor\nKEVIN YANG\n\nCód. F064\n\nImagem ilustrativa\nVer fornecedor\nLA FENICE | BOLSAS\n\nCód. F057\n\nImagem ilustrativa\nVer fornecedor\nLACE LORE\n\nCód. F214\n\nImagem ilustrativa\nVer fornecedor\nLESSA CINTOS E BOLSAS\n\nCód. F226\n\nImagem ilustrativa\nVer fornecedor\nLKS BOLSAS\n\nCód. F223\n\nImagem ilustrativa\nVer fornecedor\nLOJA ATACADO\n\nCód. F238\n\nImagem ilustrativa\nVer fornecedor\nLS SAFIRAS\n\nCód. F246\n\nImagem ilustrativa\nVer fornecedor\nLUCKY GIRL\n\nCód. F217\n\nImagem ilustrativa\nVer fornecedor\nLUCY BOLSA\n\nCód. F252\n\nImagem ilustrativa\nVer fornecedor\nLUIZA BOLSINHAS/ZS FACTORY\n\nCód. F062\n\nImagem ilustrativa\nVer fornecedor\nLUZ CAMILA\n\nCód. F227\n\nImagem ilustrativa\nVer fornecedor\nMAXTOY MALAS E MOCHILAS\n\nCód. F052\n\nImagem ilustrativa\nVer fornecedor\nMAYA BOLSAS\n\nCód. F247\n\nImagem ilustrativa\nVer fornecedor\nMEE KIDS E JUVENIL\n\nCód. F066\n\nImagem ilustrativa\nVer fornecedor\nMINIMODA\n\nCód. F210\n\nImagem ilustrativa\nVer fornecedor\nMISS BELA\n\nCód. F218\n\nImagem ilustrativa\nVer fornecedor\nMIZU SOL E CHUVA\n\nCód. F248\n\nImagem ilustrativa\nVer fornecedor\nMUNDO MODAS PRAIA\n\nCód. F239\n\nImagem ilustrativa\nVer fornecedor\nNINA LUANA\n\nCód. F249\n\nImagem ilustrativa\nVer fornecedor\nNIPO CENTER\n\nCód. F055\n\nImagem ilustrativa\nVer fornecedor\nORIGAMI BOLSAS\n\nCód. F242\n\nImagem ilustrativa\nVer fornecedor\nPACIFIC MOCHILAS\n\nCód. F068\n\nImagem ilustrativa\nVer fornecedor\nPANGEIA\n\nCód. F063\n\nImagem ilustrativa\nVer fornecedor\nPARIS CAMILA\n\nCód. F236\n\nImagem ilustrativa\nVer fornecedor\nPAVÃO DE OURO\n\nCód. F243\n\nImagem ilustrativa\nVer fornecedor\nRED ROSA\n\nCód. F213\n\nImagem ilustrativa\nVer fornecedor\nROBB ACESSORIOS\n\nCód. F235\n\nImagem ilustrativa\nVer fornecedor\nROMANTIC PARIS\n\nCód. F058\n\nImagem ilustrativa\nVer fornecedor\nNOVO\nSY\nSHOPI YOU\n\nCód. F312\n\nImagem ilustrativa\nVer fornecedor\nSILVIA MOCHILAS\n\nCód. F053\n\nImagem ilustrativa\nVer fornecedor\nSNAILS BOLSAS\n\nCód. F250\n\nImagem ilustrativa\nVer fornecedor\nSONHO MIO\n\nCód. F211\n\nImagem ilustrativa\nVer fornecedor\nTHE GUSTA MOCHILAS\n\nCód. F054\n\nImagem ilustrativa\nVer fornecedor\nTIAN YUAN\n\nCód. F253\n\nImagem ilustrativa\nVer fornecedor\nTOQUE ESTILO\n\nCód. F219\n\nImagem ilustrativa\nVer fornecedor\nV&V FINDER\n\nCód. F209\n\nImagem ilustrativa\nVer fornecedor\nVERYRIO OFICIAL\n\nCód. F215\n\nImagem ilustrativa\nVer fornecedor\nVIANCCI BOLSAS\n\nCód. F232\n\nImagem ilustrativa\nVer fornecedor\nXK BOLSAS\n\nCód. F222\n\nImagem ilustrativa\nVer fornecedor\nYAKOUT DUBAI\n\nCód. F241\n\nImagem ilustrativa\nVer fornecedor"
+    },
+    {
+      "name": "fornecedores",
+      "sidebar": "expanded",
+      "viewport": 1366,
+      "width": 1366,
+      "columns": "309.328px 309.328px 309.344px"
+    },
+    {
+      "route": "/fornecedores/importadoras-25/categoria/bolsas-mochilas-e-malas",
+      "name": "fornecedores",
+      "height": 900,
+      "width": 1440,
+      "documentWidth": 1440,
+      "rootWidth": 1000,
+      "gridColumns": "309.328px 309.328px 309.344px",
+      "fonts": [
+        {
+          "tag": "H1",
+          "text": "Bolsas, Mochilas e Malas",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "32px",
+          "weight": "750",
+          "lineHeight": "36.48px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "INPUT",
+          "text": "",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "16px",
+          "weight": "400",
+          "lineHeight": "22.4px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "H2",
+          "text": "ALEX MALAS",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "700",
+          "lineHeight": "17.22px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "P",
+          "text": "Cód. F244",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "11px",
+          "weight": "500",
+          "lineHeight": "13.75px",
+          "color": "rgba(255, 255, 255, 0.85)"
+        },
+        {
+          "tag": "H2",
+          "text": "ALVARO ATACADÃO",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "700",
+          "lineHeight": "17.22px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "P",
+          "text": "Cód. F067",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "11px",
+          "weight": "500",
+          "lineHeight": "13.75px",
+          "color": "rgba(255, 255, 255, 0.85)"
+        },
+        {
+          "tag": "H2",
+          "text": "AMANDA MALAS",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "700",
+          "lineHeight": "17.22px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "P",
+          "text": "Cód. F056",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "11px",
+          "weight": "500",
+          "lineHeight": "13.75px",
+          "color": "rgba(255, 255, 255, 0.85)"
+        },
+        {
+          "tag": "H2",
+          "text": "ANNA BOLSAS",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "700",
+          "lineHeight": "17.22px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "P",
+          "text": "Cód. F234",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "11px",
+          "weight": "500",
+          "lineHeight": "13.75px",
+          "color": "rgba(255, 255, 255, 0.85)"
+        },
+        {
+          "tag": "H2",
+          "text": "ARARA DOURADA",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "14px",
+          "weight": "700",
+          "lineHeight": "17.22px",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "tag": "P",
+          "text": "Cód. F221",
+          "family": "\"DM Sans\", Arial, sans-serif",
+          "size": "11px",
+          "weight": "500",
+          "lineHeight": "13.75px",
+          "color": "rgba(255, 255, 255, 0.85)"
+        }
+      ],
+      "fontsLoaded": true,
+      "imageCount": 138,
+      "missingAlt": 0,
+      "smallTargets": 365,
+      "sub24Targets": 0,
+      "h1Count": 1,
+      "nameOverflow": [],
+      "cardHeights": [
+        168,
+        168,
+        168,
+        168,
+        168,
+        168
+      ],
+      "home": {
+        "shortcuts": 0,
+        "sophFullWidth": false
+      },
+      "texts": "IMPORTADORAS 25 DE MARÇO\n\nBolsas, Mochilas e Malas\n\n72 importadoras encontradas\n\nTodos (72)\nFavoritos\nNovos fornecedores\nOrdenar:\nNome A–Z\nNome Z–A\nMais recentes\nALEX MALAS\n\nCód. F244\n\nImagem ilustrativa\nVer fornecedor\nALVARO ATACADÃO\n\nCód. F067\n\nImagem ilustrativa\nVer fornecedor\nAMANDA MALAS\n\nCód. F056\n\nImagem ilustrativa\nVer fornecedor\nANNA BOLSAS\n\nCód. F234\n\nImagem ilustrativa\nVer fornecedor\nARARA DOURADA\n\nCód. F221\n\nImagem ilustrativa\nVer fornecedor\nATEF DISTRIBUIDORA\n\nCód. F019\n\nImagem ilustrativa\nVer fornecedor\nAUREL PARI\n\nCód. F061\n\nImagem ilustrativa\nVer fornecedor\nBEATRICE FASHION\n\nCód. F216\n\nImagem ilustrativa\nVer fornecedor\nBELLA PAULLA\n\nCód. F228\n\nImagem ilustrativa\nVer fornecedor\nBERELINA ATACADO\n\nCód. F254\n\nImagem ilustrativa\nVer fornecedor\nBIRÔSHOP\n\nCód. F230\n\nImagem ilustrativa\nVer fornecedor\nBOLSA MODA\n\nCód. F220\n\nImagem ilustrativa\nVer fornecedor\nBOLSAS DA HELENA\n\nCód. F224\n\nImagem ilustrativa\nVer fornecedor\nBORBOLETA AZUL\n\nCód. F237\n\nImagem ilustrativa\nVer fornecedor\nCECE´S BAG\n\nCód. F065\n\nImagem ilustrativa\nVer fornecedor\nNOVO\nCB\nCELY BOLSAS\n\nCód. F291\n\nImagem ilustrativa\nVer fornecedor\nCHENSON BOLSAS\n\nCód. F231\n\nImagem ilustrativa\nVer fornecedor\nCHICA FIORE\n\nCód. F212\n\nImagem ilustrativa\nVer fornecedor\nCIAC MALAS\n\nCód. F051\n\nImagem ilustrativa\nVer fornecedor\nDU CARECA PETIT\n\nCód. F037\n\nImagem ilustrativa\nVer fornecedor\nNOVO\nDB\nDUALY BOLSAS\n\nCód. F293\n\nImagem ilustrativa\nVer fornecedor\nNOVO\nEB\nELI BOLSAS\n\nCód. F294\n\nImagem ilustrativa\nVer fornecedor\nFERNET\n\nCód. F059\n\nImagem ilustrativa\nVer fornecedor\nFU BOLSAS\n\nCód. F233\n\nImagem ilustrativa\nVer fornecedor\nGOLDEN FENIX\n\nCód. F229\n\nImagem ilustrativa\nVer fornecedor\nHELENA BOLSA\n\nCód. F225\n\nImagem ilustrativa\nVer fornecedor\nHWJ IMPORTADORA\n\nCód. F240\n\nImagem ilustrativa\nVer fornecedor\nNOVO\nID\nIMPÉRIO DAS BOLSAS\n\nCód. F292\n\nImagem ilustrativa\nVer fornecedor\nJACK BOLSAS\n\nCód. F245\n\nImagem ilustrativa\nVer fornecedor\nJI BOLSAS\n\nCód. F251\n\nImagem ilustrativa\nVer fornecedor\nJM CRIANCAS\n\nCód. F060\n\nImagem ilustrativa\nVer fornecedor\nNOVO\nJM\nJR MALAS\n\nCód. F295\n\nImagem ilustrativa\nVer fornecedor\nKEVIN YANG\n\nCód. F064\n\nImagem ilustrativa\nVer fornecedor\nLA FENICE | BOLSAS\n\nCód. F057\n\nImagem ilustrativa\nVer fornecedor\nLACE LORE\n\nCód. F214\n\nImagem ilustrativa\nVer fornecedor\nLESSA CINTOS E BOLSAS\n\nCód. F226\n\nImagem ilustrativa\nVer fornecedor\nLKS BOLSAS\n\nCód. F223\n\nImagem ilustrativa\nVer fornecedor\nLOJA ATACADO\n\nCód. F238\n\nImagem ilustrativa\nVer fornecedor\nLS SAFIRAS\n\nCód. F246\n\nImagem ilustrativa\nVer fornecedor\nLUCKY GIRL\n\nCód. F217\n\nImagem ilustrativa\nVer fornecedor\nLUCY BOLSA\n\nCód. F252\n\nImagem ilustrativa\nVer fornecedor\nLUIZA BOLSINHAS/ZS FACTORY\n\nCód. F062\n\nImagem ilustrativa\nVer fornecedor\nLUZ CAMILA\n\nCód. F227\n\nImagem ilustrativa\nVer fornecedor\nMAXTOY MALAS E MOCHILAS\n\nCód. F052\n\nImagem ilustrativa\nVer fornecedor\nMAYA BOLSAS\n\nCód. F247\n\nImagem ilustrativa\nVer fornecedor\nMEE KIDS E JUVENIL\n\nCód. F066\n\nImagem ilustrativa\nVer fornecedor\nMINIMODA\n\nCód. F210\n\nImagem ilustrativa\nVer fornecedor\nMISS BELA\n\nCód. F218\n\nImagem ilustrativa\nVer fornecedor\nMIZU SOL E CHUVA\n\nCód. F248\n\nImagem ilustrativa\nVer fornecedor\nMUNDO MODAS PRAIA\n\nCód. F239\n\nImagem ilustrativa\nVer fornecedor\nNINA LUANA\n\nCód. F249\n\nImagem ilustrativa\nVer fornecedor\nNIPO CENTER\n\nCód. F055\n\nImagem ilustrativa\nVer fornecedor\nORIGAMI BOLSAS\n\nCód. F242\n\nImagem ilustrativa\nVer fornecedor\nPACIFIC MOCHILAS\n\nCód. F068\n\nImagem ilustrativa\nVer fornecedor\nPANGEIA\n\nCód. F063\n\nImagem ilustrativa\nVer fornecedor\nPARIS CAMILA\n\nCód. F236\n\nImagem ilustrativa\nVer fornecedor\nPAVÃO DE OURO\n\nCód. F243\n\nImagem ilustrativa\nVer fornecedor\nRED ROSA\n\nCód. F213\n\nImagem ilustrativa\nVer fornecedor\nROBB ACESSORIOS\n\nCód. F235\n\nImagem ilustrativa\nVer fornecedor\nROMANTIC PARIS\n\nCód. F058\n\nImagem ilustrativa\nVer fornecedor\nNOVO\nSY\nSHOPI YOU\n\nCód. F312\n\nImagem ilustrativa\nVer fornecedor\nSILVIA MOCHILAS\n\nCód. F053\n\nImagem ilustrativa\nVer fornecedor\nSNAILS BOLSAS\n\nCód. F250\n\nImagem ilustrativa\nVer fornecedor\nSONHO MIO\n\nCód. F211\n\nImagem ilustrativa\nVer fornecedor\nTHE GUSTA MOCHILAS\n\nCód. F054\n\nImagem ilustrativa\nVer fornecedor\nTIAN YUAN\n\nCód. F253\n\nImagem ilustrativa\nVer fornecedor\nTOQUE ESTILO\n\nCód. F219\n\nImagem ilustrativa\nVer fornecedor\nV&V FINDER\n\nCód. F209\n\nImagem ilustrativa\nVer fornecedor\nVERYRIO OFICIAL\n\nCód. F215\n\nImagem ilustrativa\nVer fornecedor\nVIANCCI BOLSAS\n\nCód. F232\n\nImagem ilustrativa\nVer fornecedor\nXK BOLSAS\n\nCód. F222\n\nImagem ilustrativa\nVer fornecedor\nYAKOUT DUBAI\n\nCód. F241\n\nImagem ilustrativa\nVer fornecedor"
+    }
+  ]
+}

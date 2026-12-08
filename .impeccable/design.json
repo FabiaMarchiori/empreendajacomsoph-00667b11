@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T13:41:39.236629+00:00",
+  "title": "Design System oficial: EmpreendaJá com Soph",
+  "extensions": {
+    "implementationStatus": "Approved identity; global application pending. DM Sans preview only.",
+    "shadows": [
+      {
+        "name": "card",
+        "value": "0 8px 24px rgba(0,0,0,.26), inset 0 1px 1px rgba(247,228,234,.30)",
+        "purpose": "Future approved visual application; not imported globally"
+      },
+      {
+        "name": "product",
+        "value": "drop-shadow(0 7px 5px rgba(8,20,33,.25))",
+        "purpose": "Future approved visual application; not imported globally"
+      },
+      {
+        "name": "focus",
+        "value": "0 0 0 2px #081421, 0 0 0 4px #D4A57E",
+        "purpose": "Future approved visual application; not imported globally"
+      }
+    ],
+    "motion": [
+      {
+        "name": "feedback",
+        "value": "160ms",
+        "purpose": "State feedback; reduced-motion supported"
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "tablet",
+        "value": "768px"
+      },
+      {
+        "name": "desktop",
+        "value": "1024px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Botão rosa",
+      "kind": "button",
+      "refersTo": "button-pink",
+      "description": "Token de ação oficial; não aplicado nesta etapa.",
+      "html": "<button class=\"ds-pink\">Ver fornecedor</button>",
+      "css": ".ds-pink{font:600 16px \"DM Sans\",Arial,sans-serif;min-height:44px;padding:10px 20px;border:1px solid #E8899B;border-radius:12px;background:#ED527F;color:#081421}.ds-pink:focus-visible{outline:2px solid #D4A57E;outline-offset:3px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Premium comercial, acetinado e acolhedor",
+    "overview": "Identidade aprovada pela usuária; Categorias é a principal referência. Aplicação global pendente.",
+    "dos": [
+      "Preservar ícones 3D, imagens e funcionalidades.",
+      "Alternar marinho, amora, rosa e champagne."
+    ],
+    "donts": [
+      "Não aplicar a nova paleta globalmente nesta branch.",
+      "Não criar menus ou alterar dados."
+    ]
+  }
+}
