@@ -175,8 +175,8 @@
 @media(min-width:768px) and (max-width:1023px) {
   [data-supplier-identity="official"] .suppliers-official :is(.supplier-pilot-grid,.importadoras-categories-grid) { grid-template-columns:repeat(2,minmax(0,1fr)); }
 }
-/* Categories desktop only. Phone and tablet recipes above remain unchanged. */
-@media(min-width:1024px) {
+/* Desktop includes narrow notebooks with a mouse/trackpad. Touch-phone rules stay intact. */
+@media(min-width:1024px), (min-width:900px) and (hover:hover) and (pointer:fine) {
   [data-supplier-identity="official"] .suppliers-official.importadoras-categories--showcase { max-width:none; }
   [data-supplier-identity="official"] .suppliers-official.importadoras-categories--showcase .importadoras-categories-header {
     height:auto; min-height:0; aspect-ratio:16 / 5;
@@ -194,4 +194,53 @@
   [data-supplier-identity="official"] .suppliers-official.importadoras-categories--showcase .importadoras-category-art {
     width:80%; height:156px; bottom:38px; right:6px;
   }
+}
+
+/* Unify desktop grids across the three requested surfaces. Keep the same
+   desktop criterion as the incumbent mouse/trackpad supplier grid. */
+@media(min-width:1024px), (min-width:900px) and (hover:hover) and (pointer:fine) {
+  [data-supplier-identity="official"] .suppliers-official.suppliers-central--premium :is(.suppliers-central-available,.suppliers-central-upcoming),
+  [data-supplier-identity="official"] .suppliers-official.supplier-pilot .supplier-pilot-grid {
+    grid-template-columns:repeat(3,minmax(0,1fr));
+  }
+  [data-supplier-identity="official"] .suppliers-official.suppliers-central--premium :is(.suppliers-central-available,.suppliers-central-upcoming) > .supplier-product-card {
+    grid-column:auto; justify-self:stretch; width:100%; min-width:0;
+    grid-template-columns:56% minmax(0,1fr); height:118px; min-height:118px;
+    padding:2px 6px; gap:6px;
+  }
+  [data-supplier-identity="official"] .suppliers-official.suppliers-central--premium .supplier-product-card .product-card-icon { width:100%; height:112px; max-height:100%; }
+  [data-supplier-identity="official"] .suppliers-official.suppliers-central--premium .supplier-product-card .central-premium-art { width:100%; height:100%; max-height:100%; object-fit:contain; object-position:center; }
+  [data-supplier-identity="official"] .suppliers-official.suppliers-central--premium .supplier-product-card .product-card-title { font-size:clamp(13px,1.6cqw,20px); line-height:1.2; padding-bottom:26px; }
+  [data-supplier-identity="official"] .suppliers-official.suppliers-central--premium .supplier-product-card .product-card-title::after { top:auto; bottom:7px; right:7px; width:26px; height:26px; font-size:20px; transform:none; }
+  [data-supplier-identity="official"] .suppliers-official.supplier-pilot .category-supplier-card { --card-height:160px; --card-action-height:28px; }
+  [data-supplier-identity="official"] .suppliers-official.supplier-pilot .category-supplier-card :is(.category-supplier-card-action,.category-supplier-card-contact) { height:28px; }
+}
+
+@media(min-width:900px) and (max-width:1023px) and (hover:hover) and (pointer:fine) {
+  [data-supplier-identity="official"] .suppliers-official.importadoras-categories--showcase .importadoras-categories-heading { max-width:calc(50cqw - 72px); }
+  [data-supplier-identity="official"] .suppliers-official.importadoras-categories--showcase .importadoras-categories-heading h1 { font-size:clamp(28px,4cqw,40px); }
+}
+
+/* Preserve the incumbent narrow-card action wrapping, with less vertical waste. */
+@media(min-width:1024px), (min-width:900px) and (hover:hover) and (pointer:fine) {
+  @container supplier-pilot-results (max-width:736px) {
+    [data-supplier-identity="official"] .suppliers-official.supplier-pilot .category-supplier-card { --card-height:184px; --card-action-height:56px; }
+  }
+  @container suppliers-central (max-width:800px) {
+    [data-supplier-identity="official"] .suppliers-official.suppliers-central--premium :is(.suppliers-central-available,.suppliers-central-upcoming) > .supplier-product-card { grid-template-columns:50% minmax(0,1fr); }
+  }
+  @container importadoras-categories (max-width:800px) {
+    [data-supplier-identity="official"] .suppliers-official.importadoras-categories--showcase .importadoras-category-title { width:100%; font-size:14px; }
+    [data-supplier-identity="official"] .suppliers-official.importadoras-categories--showcase .importadoras-category-art { height:120px; }
+    [data-supplier-identity="official"] .suppliers-official.importadoras-categories--showcase .importadoras-category-card:has(.importadoras-category-new) .importadoras-category-art { height:96px; }
+  }
+}
+/* Three-column notebook layouts use desktop materials and CTA alternation; mobile and the hub are untouched. */
+@media (min-width:900px) and (max-width:1023px) and (hover:hover) and (pointer:fine) {
+[data-supplier-identity="official"] .suppliers-official:is(.suppliers-central--premium,.importadoras-categories--showcase,.supplier-pilot) :is(.supplier-product-card,.importadoras-hub-card,.importadoras-hub-stat,.importadoras-category-card,.category-supplier-card)[data-material-desktop][data-material-desktop="navy"] { --official-lit:#26384E;--official-mid:color-mix(in srgb,#26384E 30%,#081421);--official-deep:#081421;--official-ink:#FAF7F3;--official-reading:#08142166;--official-reading-top:#081421BB;--official-caption:#081421E6;--official-edge:#D4A57E88;--supplier-ring:#D4A57E; }
+[data-supplier-identity="official"] .suppliers-official:is(.suppliers-central--premium,.importadoras-categories--showcase,.supplier-pilot) :is(.supplier-product-card,.importadoras-hub-card,.importadoras-hub-stat,.importadoras-category-card,.category-supplier-card)[data-material-desktop][data-material-desktop="raspberry"] { --official-lit:#ED527F;--official-mid:#8C3057;--official-deep:#081421;--official-ink:#FAF7F3;--official-reading:#08142166;--official-reading-top:#081421BB;--official-caption:#081421E6;--official-edge:#E8899BAA;--supplier-ring:#E8899B; }
+[data-supplier-identity="official"] .suppliers-official:is(.suppliers-central--premium,.importadoras-categories--showcase,.supplier-pilot) :is(.supplier-product-card,.importadoras-hub-card,.importadoras-hub-stat,.importadoras-category-card,.category-supplier-card)[data-material-desktop][data-material-desktop="blackberry"] { --official-lit:#8C3057;--official-mid:#8C3057;--official-deep:#081421;--official-ink:#FAF7F3;--official-reading:#08142166;--official-reading-top:#081421BB;--official-caption:#081421E6;--official-edge:#E8899BAA;--supplier-ring:#E8899B; }
+[data-supplier-identity="official"] .suppliers-official:is(.suppliers-central--premium,.importadoras-categories--showcase,.supplier-pilot) :is(.supplier-product-card,.importadoras-hub-card,.importadoras-hub-stat,.importadoras-category-card,.category-supplier-card)[data-material-desktop][data-material-desktop="champagne"] { --official-lit:#F2D9C4;--official-mid:#D4A57E;--official-deep:color-mix(in srgb,#D4A57E 72%,#081421);--official-ink:#081421;--official-reading:transparent;--official-reading-top:transparent;--official-caption:#F2D9C4E6;--official-edge:#D4A57E;--supplier-ring:#8C3057; }
+[data-supplier-identity="official"] .suppliers-official:is(.suppliers-central--premium,.importadoras-categories--showcase,.supplier-pilot) [data-action-desktop] .category-supplier-card-action { color:#081421; --official-action:linear-gradient(180deg,#E8899B,#ED527F); }
+[data-supplier-identity="official"] .suppliers-official:is(.suppliers-central--premium,.importadoras-categories--showcase,.supplier-pilot) [data-action-desktop="champagne"] .category-supplier-card-action { --official-action:linear-gradient(180deg,#F2D9C4,#D4A57E); }
 }

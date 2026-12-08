@@ -1,3 +1,5 @@
+> Atualização: o critério desktop foi ampliado para notebooks de 900px com mouse/trackpad. Consulte [DESKTOP_GRIDS.md](DESKTOP_GRIDS.md) para a correção e validação atuais.
+
 # Categorias — refinamento exclusivo do desktop, Preview 39
 
 Alteração limitada a `suppliers-official.css`, dentro de `@media(min-width:1024px)` e somente no namespace da página de Categorias.
