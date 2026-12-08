@@ -179,10 +179,13 @@
 /* Compact mobile Home: keep approved desktop composition, artwork and palette. */
 .home-premium.home-premium--approved .premium-hero p.premium-hero-mobile-compact { display:none; }
 @media (max-width:767px) {
-  .home-premium.home-premium--approved .premium-hero { height:auto; min-height:156px; aspect-ratio:auto; display:grid; grid-template-columns:minmax(0,47%) minmax(0,53%); align-items:center; }
-  .home-premium.home-premium--approved .premium-hero picture { position:absolute; inset:0 0 0 auto; width:53%; height:100%; overflow:hidden; }
-  .home-premium.home-premium--approved .premium-hero picture img { position:absolute; width:150%; max-width:none; height:auto; right:0; top:50%; transform:translateY(-50%); object-fit:contain; }
-  .home-premium.home-premium--approved .premium-hero-copy { position:relative; inset:auto; grid-column:1; width:100%; padding:16px 3px 16px 0; min-width:0; }
+  .home-premium.home-premium--approved .premium-hero { height:auto; min-height:clamp(156px,42vw,280px); aspect-ratio:auto; display:grid; grid-template-columns:minmax(0,46%) minmax(0,54%); align-items:center; isolation:isolate; }
+  .home-premium.home-premium--approved .premium-hero picture { position:absolute; inset:0; width:100%; height:100%; overflow:hidden; z-index:0; }
+  .home-premium.home-premium--approved .premium-hero picture img { position:absolute; inset:0; width:100%; max-width:none; height:100%; transform:none; object-fit:cover; object-position:right center; }
+  /* Full-width artwork, continuous behind the copy; protect text contrast at narrow widths. */
+  .home-premium.home-premium--approved .premium-hero::before { content:''; position:absolute; inset:0; z-index:0; pointer-events:none; background:linear-gradient(90deg,#001529 0%,#001529d9 22%,#00152985 38%,#00152900 56%); }
+  .home-premium.home-premium--approved .premium-hero picture { z-index:-1; }
+  .home-premium.home-premium--approved .premium-hero-copy { position:relative; inset:auto; grid-column:1; width:100%; padding:16px 8px 16px 10px; min-width:0; }
   .home-premium.home-premium--approved .premium-hero h1 { font-size:clamp(20px,5.6vw,27px); line-height:1.15; letter-spacing:-.4px; overflow-wrap:anywhere; }
   .home-premium.home-premium--approved .premium-hero-copy-long-name h1 { font-size:clamp(18px,4.8vw,22px); }
   .home-premium.home-premium--approved .premium-hero-copy-very-long-name h1 { font-size:18px; }
