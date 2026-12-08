@@ -11,6 +11,7 @@ O shell continua com a fonte anterior porque a migração global não foi autori
 ## Verificações executadas
 
 - Build Vite de produção: aprovado (26,71s). Saída temporária fora da árvore de código; não enviada à produção.
+- Detector final Impeccable nos arquivos alterados: zero achados.
 - TypeScript: `tsc --noEmit -p tsconfig.app.json`, aprovado.
 - Vitest: Home (27), CategorySupplierCard (3), SupplierDirectoryGrid (3): **33 testes aprovados**, três arquivos. Warnings preexistentes de fetchPriority/React Router, sem falha.
 - Chromium headless: **30 cenários** — três áreas × larguras 320/360/375/390/402/430/768/1366/1440, mais sidebar expandida em 1366 para cada área. Zero erros JS capturados e zero overflow horizontal.
