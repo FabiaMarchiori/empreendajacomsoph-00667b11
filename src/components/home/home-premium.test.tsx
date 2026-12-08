@@ -208,6 +208,9 @@ describe("Saudação mobile com perfil existente", () => {
     expect(
       screen.getAllByText("Encontre fornecedores, ferramentas e oportunidades para transformar suas ideias em negócios reais."),
     ).toHaveLength(2);
+    expect(document.querySelector(".premium-hero-mobile-compact")?.textContent?.trim()).toBe(
+      "Encontre fornecedores e ferramentas para crescer.",
+    );
     expect(
       screen.queryByText("Explorar novas soluções"),
     ).not.toBeInTheDocument();
