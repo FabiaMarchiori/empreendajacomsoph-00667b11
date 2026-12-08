@@ -14,6 +14,7 @@ Os nove cards compartilham exatamente as mesmas propriedades computadas de fundo
 - Reordenação temporária dos elementos no navegador mantém a cor por identidade; ordem original restaurada após a verificação.
 - Comparação das árvores CSS confirma declarações e ordem das regras não relacionadas à Home intactas nos três arquivos legados.
 - TypeScript sem erros; build Vite concluído; 33 testes Home/banner aprovados.
+- Matriz de 28 cenários responsivos em Home, Categorias e Fornecedores: zero erros JavaScript e transbordamento; pesquisa e favoritos aprovados com dados isolados, sem gravação real.
 - 30 regiões de texto medidas sobre os fundos renderizados: contraste aprovado, mínimo exigido 4,5:1 para texto comum e 3:1 para texto grande. A imagem da marca não integra essa medição.
 - Capturas desktop em 1366px, sidebar aberta e recolhida; mobile em 402px. A captura mobile longa mantém as mesmas dimensões do conteúdo e posiciona a navegação no fim da exportação; o viewport de 402 × 874 é fornecido separadamente.
 
