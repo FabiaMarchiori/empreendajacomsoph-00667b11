@@ -219,7 +219,7 @@
   color: #E0F2F9;
 }
 
-/* Wide names in narrow tablet/notebook columns need their own header row.
+/* Narrow cards need the full width for the supplier identity.
    Its growth is independent of the original product track. */
 @media (min-width: 768px) and (max-width: 1023px) {
   @container supplier-pilot-results (max-width: 520px) {
@@ -227,9 +227,15 @@
   }
 }
 @media (min-width: 1024px), (min-width: 900px) and (hover: hover) and (pointer: fine) {
-  @container supplier-pilot-results (max-width: 790px) {
+  @container supplier-pilot-results (max-width: 880px) {
     .supplier-pilot-grid { --supplier-full-identity: 1; }
   }
+}
+@media (max-width: 374px) {
+  .supplier-pilot-grid { --supplier-full-identity: 1; }
+}
+@media (min-width: 360px) and (max-width: 374px) {
+  .supplier-directory .supplier-pilot-grid { --supplier-full-identity: 0; }
 }
 @container supplier-card-layout style(--supplier-full-identity: 1) {
     .category-supplier-card {
@@ -239,7 +245,7 @@
         calc(var(--card-height, 168px) - var(--card-action-height, 36px) - 28px)
         var(--card-action-height, 36px);
       height: auto;
-      row-gap: 12px;
+      row-gap: 17px;
     }
   .category-supplier-card-product figcaption {
     right: calc(130% + 4px);
