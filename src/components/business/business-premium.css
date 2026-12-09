@@ -1,18 +1,18 @@
-/* Presentation scoped to the three authorised business pages. */
+/* Shared premium presentation for the business pages. */
 .business-premium {
-  --business-teal: linear-gradient(125deg, #189da8, #0b747e 48%, #103c54);
-  --business-blue: linear-gradient(125deg, #5797d8, #245ea9 48%, #193e7b);
-  --business-purple: linear-gradient(125deg, #a26fc0, #68408d 48%, #44305f);
-  --business-pink: linear-gradient(125deg, #d078b5, #9a3b83 48%, #612958);
+  --business-navy: var(--brand-navy-finish);
+  --business-satin: var(--brand-reflections), linear-gradient(125deg, var(--brand-satin), #26384E 58%, var(--brand-navy));
+  --business-berry: var(--brand-berry-finish);
+  --business-warm: var(--brand-warm-finish);
   max-width: 1320px;
   margin: 0 auto;
   padding: 22px 26px 40px;
   color: #fff;
-  font-family: Inter, system-ui, sans-serif;
-  background: radial-gradient(ellipse at 90% 0%, #12505b22, transparent 45%);
+  font-family: var(--brand-font);
+  background: radial-gradient(ellipse at 90% 0%, #D4A57E18, transparent 45%);
 }
 .business-premium :is(h1, h2, h3, h4, button, .business-action) {
-  font-family: "Plus Jakarta Sans", Inter, sans-serif;
+  font-family: var(--brand-font);
   font-synthesis: none;
 }
 .business-premium :is(h1, h2, h3, h4) {
@@ -26,7 +26,9 @@
   letter-spacing: -0.035em;
 }
 .business-premium h1 span {
-  color: #20e1e4;
+  background: var(--brand-highlight);
+  background-clip: text;
+  color: transparent;
 }
 .business-premium h2 {
   font-size: clamp(21px, 2vw, 28px);
@@ -55,7 +57,7 @@
 }
 .business-eyebrow {
   margin: 0 0 12px;
-  color: #20e1e4;
+  color: #D4A57E;
   font-size: 14px;
   font-weight: 800;
   text-transform: uppercase;
@@ -64,7 +66,7 @@
 .business-intro {
   max-width: 760px;
   margin: 12px 0 0;
-  color: #e9f2f8;
+  color: #FAF7F3;
   font-size: 16px;
 }
 .business-hero-art {
@@ -86,9 +88,9 @@
   object-fit: contain;
 }
 .business-panel {
-  border: 1px solid #39728a;
+  border: 1px solid #8D7164;
   border-radius: 24px;
-  background: linear-gradient(125deg, #0b4257, #102c4e 62%, #071e38);
+  background: var(--brand-navy-finish);
   box-shadow:
     inset 0 1px 0 #ffffff12,
     0 8px 22px #00000018;
@@ -105,7 +107,7 @@
   gap: 12px;
   min-width: 0;
   padding: 20px 16px;
-  border: 1px solid #88e3ed99;
+  border: 1px solid #D4A57E99;
   border-radius: 22px;
   box-shadow:
     inset 0 1px 0 #ffffff21,
@@ -115,13 +117,13 @@
     box-shadow 0.18s;
 }
 .business-tool-link:nth-child(1) {
-  background: var(--business-teal);
+  background: var(--business-navy);
 }
 .business-tool-link:nth-child(2) {
-  background: var(--business-blue);
+  background: var(--business-satin);
 }
 .business-tool-link:nth-child(3) {
-  background: var(--business-purple);
+  background: var(--business-berry);
 }
 .business-tool-link > div {
   min-width: 0;
@@ -145,8 +147,8 @@
   width: 34px;
   height: 34px;
   border-radius: 50%;
-  background: #e8f6fc;
-  color: #16344c;
+  background: #F2D9C4;
+  color: #081421;
 }
 .business-action {
   display: inline-flex;
@@ -156,24 +158,24 @@
   min-height: 48px;
   padding: 12px 22px;
   border-radius: 15px;
-  background: linear-gradient(105deg, #e7fcff, #89e7ed 55%, #20d7dc);
-  color: #05273c;
+  background: var(--brand-action-warm);
+  color: #081421;
   font-size: 14px;
   font-weight: 750;
   text-align: center;
   line-height: 1.4;
-  border: 1px solid #b8f2f5;
+  border: 1px solid #F2D9C4;
   transition:
     background 0.18s,
     transform 0.18s;
 }
 .business-action--rose {
-  background: linear-gradient(110deg, #f5dcf3, #d19ddd);
-  border-color: #edcaf1;
-  color: #37254d;
+  background: var(--brand-action);
+  border-color: #E8899B;
+  color: #081421;
 }
 .business-premium :is(button, a):focus-visible {
-  outline: 3px solid #d6f6f8;
+  outline: 3px solid #F2D9C4;
   outline-offset: 4px;
 }
 .business-premium button:disabled {
@@ -191,12 +193,12 @@
   margin-bottom: 20px;
 }
 .business-section-heading > svg {
-  color: #20e1e4;
+  color: #D4A57E;
   flex-shrink: 0;
 }
 .business-section-heading p {
   margin-top: 4px;
-  color: #e2eef5;
+  color: #F2D9C4;
   font-size: 14px;
 }
 .business-journey-summary {
@@ -205,7 +207,7 @@
   justify-content: space-between;
   gap: 20px;
   padding-bottom: 20px;
-  border-bottom: 1px solid #8cc7de33;
+  border-bottom: 1px solid #D4A57E33;
 }
 .business-journey-summary .business-section-heading {
   margin: 0;
@@ -217,26 +219,26 @@
 .business-journey-overall strong {
   float: right;
   font-size: 20px;
-  color: #20e1e4;
+  color: #D4A57E;
   margin-left: 20px;
 }
 .business-progress-track {
   height: 8px;
   margin-top: 10px;
   overflow: hidden;
-  border: 1px solid #9ad0e333;
+  border: 1px solid #D4A57E33;
   border-radius: 999px;
-  background: #244b69;
+  background: #36485A;
 }
 .business-progress-track > span {
   display: block;
   height: 100%;
-  background: #20dfe2;
+  background: #80665D;
   border-radius: inherit;
   transition: width 0.3s;
 }
 .business-guide {
-  border-bottom: 1px solid #90bfd733;
+  border-bottom: 1px solid #D4A57E33;
 }
 .business-guide:last-child {
   border-bottom: 0;
@@ -256,7 +258,7 @@
   display: grid;
   place-items: center;
   border-radius: 50%;
-  background: #0a7286;
+  background: #36485A;
   color: #fff;
   font-weight: 800;
   flex-shrink: 0;
@@ -273,11 +275,11 @@
   font-family: Inter, sans-serif;
   font-size: 13px;
   font-weight: 400;
-  color: #e0edf4;
+  color: #F2D9C4;
 }
 .business-guide-count {
   font-size: 12px;
-  color: #e0edf4;
+  color: #F2D9C4;
   white-space: nowrap;
 }
 .business-state {
@@ -287,16 +289,16 @@
   min-width: 108px;
   border-radius: 999px;
   padding: 6px 10px;
-  background: #264b68;
-  color: #effaff;
+  background: #36485A;
+  color: #FAF7F3;
   font-size: 12px;
   font-weight: 650;
 }
 .business-state[data-state="done"] {
-  background: #0a6268;
+  background: #36485A;
 }
 .business-state[data-state="started"] {
-  background: #14577d;
+  background: #36485A;
 }
 .business-guide-details {
   padding: 0 0 18px 50px;
@@ -315,19 +317,19 @@
   padding: 10px 12px;
   border: 1px solid transparent;
   border-radius: 12px;
-  color: #f1f7fb;
+  color: #FAF7F3;
   font-family: Inter, sans-serif;
   font-size: 14px;
   line-height: 1.5;
 }
 .business-checklist button[aria-pressed="true"] {
-  color: #bde8df;
-  background: #0e4859;
+  color: #F2D9C4;
+  background: #26384E;
 }
 .business-checklist button svg {
   flex-shrink: 0;
   margin-top: 2px;
-  color: #3de0d6;
+  color: #AD8875;
 }
 .business-checklist button[aria-pressed="true"] span {
   text-decoration: line-through;
@@ -340,8 +342,8 @@
 }
 .business-advice {
   padding: 24px;
-  background: var(--business-purple);
-  border-color: #b291d0;
+  background: var(--business-berry);
+  border-color: #E8899B;
 }
 .business-advice-header {
   display: flex;
@@ -358,15 +360,15 @@
 }
 .business-advice blockquote {
   padding: 16px 18px;
-  border: 1px solid #ead1ed55;
+  border: 1px solid #F7E4EA55;
   background: #ffffff0b;
   border-radius: 16px;
   line-height: 1.65;
 }
 .business-overall {
   padding: 24px;
-  background: var(--business-blue);
-  border-color: #6997d8;
+  background: var(--business-satin);
+  border-color: #AD8875;
 }
 .business-overall-main {
   display: flex;
@@ -377,7 +379,7 @@
 .business-overall-main p {
   margin-top: 6px;
   font-size: 14px;
-  color: #e4f0fb;
+  color: #FAF7F3;
 }
 .business-progress-ring {
   display: grid;
@@ -386,14 +388,14 @@
   width: 120px;
   height: 120px;
   border-radius: 50%;
-  background: conic-gradient(#22e1dd var(--progress), #ffffff20 0);
+  background: conic-gradient(#80665D var(--progress), #ffffff20 0);
 }
 .business-progress-ring > span {
   display: grid;
   place-items: center;
   width: 90px;
   height: 90px;
-  background: #153e6b;
+  background: #36485A;
   border-radius: 50%;
   font-size: 28px;
   font-weight: 800;
@@ -424,7 +426,7 @@
   font-size: 14px;
 }
 .business-recommendations li svg {
-  color: #35e4dd;
+  color: #AD8875;
   flex-shrink: 0;
 }
 .business-sales-grid {
@@ -436,12 +438,12 @@
   display: flex;
   flex-direction: column;
   padding: 26px;
-  background: var(--business-teal);
-  border-color: #54c6d2;
+  background: var(--business-navy);
+  border-color: #D4A57E;
 }
 .business-sales-card:nth-child(2) {
-  background: var(--business-blue);
-  border-color: #80afe5;
+  background: var(--business-satin);
+  border-color: #A98375;
 }
 .business-sales-intro {
   display: flex;
@@ -467,7 +469,7 @@
   display: grid;
   gap: 16px;
   margin: 20px 0 24px;
-  border-top: 1px solid #e9f8ff33;
+  border-top: 1px solid #F2D9C433;
   padding-top: 20px;
   flex: 1;
 }
@@ -484,8 +486,8 @@
   flex-shrink: 0;
   width: 24px;
   height: 24px;
-  background: #b5f5f5;
-  color: #11465a;
+  background: #F2D9C4;
+  color: #081421;
   border-radius: 50%;
   font-size: 11px;
   font-weight: 800;
@@ -493,7 +495,7 @@
 .business-sales-steps small {
   display: block;
   margin-top: 3px;
-  color: #dfedf7;
+  color: #F2D9C4;
   font-size: 11px;
 }
 .business-tips {
@@ -507,16 +509,16 @@
 .business-tip {
   padding: 24px;
   border-radius: 22px;
-  border: 1px solid #84d6df;
-  background: var(--business-teal);
+  border: 1px solid #9B7B6B;
+  background: var(--business-navy);
 }
 .business-tip:nth-child(2) {
-  background: var(--business-purple);
-  border-color: #b695d6;
+  background: var(--business-berry);
+  border-color: #B77C93;
 }
 .business-tip:nth-child(3) {
-  background: var(--business-pink);
-  border-color: #d794c3;
+  background: var(--business-warm);
+  border-color: #BD9575;
 }
 .business-tip-icon {
   display: grid;
@@ -553,14 +555,14 @@
 .business-soph-access p {
   margin-top: 8px;
   font-size: 14px;
-  color: #dfecf5;
+  color: #F2D9C4;
 }
 .business-small-tag {
   display: inline-flex;
   vertical-align: middle;
   margin-left: 8px;
   padding: 5px 10px;
-  border: 1px solid #8fc8dd66;
+  border: 1px solid #D4A57E66;
   border-radius: 999px;
   font-size: 11px;
   font-weight: 600;
@@ -574,8 +576,8 @@
 .business-chips span {
   padding: 5px 12px;
   border-radius: 999px;
-  border: 1px solid #20d9df70;
-  background: #08263e;
+  border: 1px solid #80665D70;
+  background: #172233;
   font-size: 12px;
 }
 .business-management-stack {
@@ -584,11 +586,11 @@
 }
 .business-management-card {
   padding: 24px 26px;
-  background: linear-gradient(120deg, #0e8b94, #104665 55%, #08223e);
+  background: linear-gradient(120deg, #36485A, #36485A 55%, #172233);
 }
 .business-management-card--pricing {
-  background: linear-gradient(120deg, #8e59a6, #494383 55%, #232e62);
-  border-color: #b29ad4;
+  background: linear-gradient(120deg, #8C3057, #80665D 55%, #36485A);
+  border-color: #E8899B;
 }
 .business-management-heading {
   display: flex;
@@ -612,7 +614,7 @@
   margin-bottom: 6px;
 }
 .business-management-heading p {
-  color: #e4f0f7;
+  color: #F2D9C4;
   font-size: 14px;
 }
 .business-management-body {
@@ -639,15 +641,15 @@
   min-width: 0;
   padding: 14px;
   text-align: center;
-  border: 1px solid #b8d6e044;
+  border: 1px solid #D4A57E44;
   border-radius: 17px;
-  background: #08263e40;
+  background: #17223340;
 }
 .business-metric svg {
   width: 24px;
   height: 24px;
   margin: 0 auto 8px;
-  color: #b9f2ed;
+  color: #F2D9C4;
 }
 .business-metric strong {
   display: block;
@@ -658,7 +660,7 @@
 }
 .business-metric p {
   margin-top: 5px;
-  color: #e1edf6;
+  color: #F2D9C4;
   font-size: 12px;
 }
 .business-data-grid {
@@ -672,7 +674,7 @@
   min-width: 0;
 }
 .business-data-card:nth-child(2) {
-  background: linear-gradient(130deg, #173d62, #12254c);
+  background: linear-gradient(130deg, #36485A, #26384E);
 }
 .business-data-card .business-section-heading {
   gap: 12px;
@@ -690,19 +692,19 @@
   gap: 8px;
 }
 .business-data-empty > svg {
-  color: #7dacbf;
+  color: #AD8875;
 }
 .business-data-empty p {
-  color: #dfedf7;
+  color: #F2D9C4;
   font-size: 14px;
 }
 .business-data-empty small {
-  color: #b6ccdd;
+  color: #D4A57E;
   line-height: 1.5;
 }
 .business-data-empty button {
   margin-top: 8px;
-  color: #b2f1f2;
+  color: #F2D9C4;
   font-size: 13px;
   text-decoration: underline;
   text-underline-offset: 4px;
@@ -723,7 +725,7 @@
   align-items: flex-start;
   gap: 8px;
   margin-top: 16px;
-  color: #bed1e1;
+  color: #D4A57E;
   font-size: 12px;
   line-height: 1.5;
 }
@@ -748,7 +750,7 @@
   display: grid;
   place-items: center;
   font-size: 27px;
-  color: #2ce3e3;
+  color: #AD8875;
 }
 .business-health-states {
   display: grid;
@@ -758,7 +760,7 @@
 .business-health-states > div {
   padding: 10px 6px;
   text-align: center;
-  border: 1px solid #7496b44d;
+  border: 1px solid #AD88754d;
   border-radius: 12px;
   background: #ffffff06;
 }
@@ -776,7 +778,7 @@
   font-size: 22px;
 }
 .business-faq-item {
-  border: 1px solid #587994;
+  border: 1px solid #80665D;
   border-radius: 12px;
   margin-top: 8px;
   overflow: hidden;
@@ -796,11 +798,11 @@
 }
 .business-faq-item button svg {
   flex-shrink: 0;
-  color: #b7d8e9;
+  color: #D4A57E;
 }
 .business-faq-item p {
   padding: 0 14px 16px;
-  color: #ddeaf4;
+  color: #F2D9C4;
   font-size: 14px;
 }
 .business-management-footer {
@@ -1250,7 +1252,7 @@
   height: 136px;
 }
 .business-structure .business-journey {
-  background: linear-gradient(120deg, #0f6679, #164b70 58%, #102e50);
+  background: linear-gradient(120deg, #36485A, #36485A 58%, #26384E);
 }
 .business-journey-summary .business-section-heading > svg {
   width: 54px;
@@ -1321,24 +1323,24 @@
 .business-management-tool {
   min-width: 0;
   padding: 18px;
-  border: 1px solid #84d6df;
+  border: 1px solid #9B7B6B;
   border-radius: 22px;
-  background: var(--business-teal);
+  background: var(--business-navy);
   box-shadow:
     inset 0 1px 0 #ffffff21,
     0 8px 22px #0000001c;
 }
 .business-management-tool:nth-child(2) {
-  background: var(--business-blue);
-  border-color: #80afe5;
+  background: var(--business-satin);
+  border-color: #A98375;
 }
 .business-management-tool:nth-child(3) {
-  background: var(--business-purple);
-  border-color: #b695d6;
+  background: var(--business-berry);
+  border-color: #B77C93;
 }
 .business-management-tool:nth-child(4) {
-  background: var(--business-pink);
-  border-color: #d794c3;
+  background: var(--business-warm);
+  border-color: #BD9575;
 }
 .business-management-tool .business-tool-art {
   width: 134px;
@@ -1520,14 +1522,14 @@
 }
 .business-management-card--erp .business-title-line > span {
   padding: 6px 12px;
-  border: 1px solid #91eced;
+  border: 1px solid #D4A57E;
   border-radius: 999px;
-  background: #12596a;
+  background: #36485A;
   color: #fff;
   font-size: 12px;
   font-weight: 800;
   letter-spacing: 0.06em;
-  box-shadow: 0 2px 8px #08263e33;
+  box-shadow: 0 2px 8px #17223333;
 }
 .business-management-card--erp .business-metric:nth-child(1) :is(strong, svg) {
   color: #80ef9e;
@@ -1542,7 +1544,7 @@
   --pricing-metric-accent: #92f0ae;
 }
 .business-management-card--pricing .business-metric:last-child {
-  --pricing-metric-accent: #8fe9ff;
+  --pricing-metric-accent: #D4A57E;
 }
 .business-management-card--pricing .business-metric .business-metric-icon svg {
   color: var(--pricing-metric-accent);
@@ -1667,8 +1669,8 @@
   margin: 0;
 }
 .business-structure .business-journey {
-  background: linear-gradient(115deg, #0b7b88, #166180 48%, #102c4e);
-  border-color: #58b7c7;
+  background: linear-gradient(115deg, #36485A, #4B293D 48%, #081421);
+  border-color: #A98375;
 }
 .business-structure .business-journey-summary .business-section-heading > svg {
   width: 64px;
@@ -1679,13 +1681,13 @@
 }
 .business-structure .business-journey-overall .business-progress-track {
   height: 12px;
-  border-color: #a2e1e666;
-  background: #082c4659;
+  border-color: #D4A57E66;
+  background: #08142159;
 }
 .business-structure .business-journey .business-step-number {
   width: 44px;
   height: 44px;
-  background: #087b8f;
+  background: #8C3057;
   font-size: 20px;
 }
 .business-structure .business-journey .business-checklist button > svg {
@@ -1797,8 +1799,8 @@
   gap: 6px;
   padding: 20px 16px;
   text-align: center;
-  border-color: #d8c4f059;
-  background: linear-gradient(168deg, #ffffff14, #08263e6b 58%, #061c3491);
+  border-color: #F7E4EA59;
+  background: linear-gradient(168deg, #ffffff14, #1722336b 58%, #17223391);
 }
 .business-metric-icon {
   display: grid;
@@ -1812,7 +1814,7 @@
   background: linear-gradient(150deg, #ffffff2e, #ffffff0a);
   box-shadow:
     inset 0 1px 0 #ffffff42,
-    0 8px 18px #04132959;
+    0 8px 18px #08142159;
 }
 .business-metric-icon svg {
   width: 29px;
@@ -1896,5 +1898,67 @@
   .business-management-heading .business-tool-art {
     width: 126px;
     height: 96px;
+  }
+}
+
+/* Let the headings use the full card width, including the marketplace name. */
+.business-sales .business-sales-card {
+  border-color: var(--brand-edge);
+  box-shadow: var(--brand-depth);
+  padding-inline: clamp(14px, 1.7cqw, 20px);
+}
+.business-sales .business-sales-card:nth-child(2) {
+  background: var(--brand-berry-finish);
+}
+.business-sales .business-sales-card:nth-child(2) .business-action {
+  background: var(--brand-action);
+  border-color: var(--brand-rose);
+}
+.business-sales .business-sales-card h2 {
+  word-break: normal;
+  overflow-wrap: normal;
+  text-wrap: balance;
+}
+.business-sales .business-sales-intro p {
+  margin: 0;
+}
+.business-sales .business-sales-steps {
+  gap: 9px;
+  margin-block: 8px 16px;
+  padding-top: 14px;
+}
+.business-sales .business-tip {
+  box-shadow: var(--brand-depth);
+}
+@media (min-width: 768px) {
+  .business-sales .business-sales-intro {
+    grid-template-columns: minmax(0, 1fr) clamp(132px, calc(14cqw + 20px), 184px);
+  }
+  /* The assets keep their paint size. Their transparent top/bottom margins
+     can extend into the padding without reserving space in the card. */
+  .business-sales .business-tip {
+    padding-block: 8px;
+    column-gap: 6px;
+  }
+  .business-sales .business-tip-icon {
+    margin-block: -21px;
+  }
+  .business-sales .business-tip p {
+    margin-top: 5px;
+    line-height: 1.4;
+  }
+}
+@media (max-width: 767px) {
+  .business-sales .business-sales-intro :is(p, .business-tool-art) {
+    grid-row: 1;
+  }
+  .business-sales .business-sales-intro .business-tool-art {
+    grid-column: 1;
+  }
+  .business-sales .business-sales-intro p {
+    grid-column: 2;
+  }
+  .business-sales .business-tip-grid {
+    grid-auto-rows: 1fr;
   }
 }

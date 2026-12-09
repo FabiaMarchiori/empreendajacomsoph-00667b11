@@ -100,7 +100,7 @@ export default function ImportadorasFornecedor() {
             <Heart
               className={cn(
                 "h-4 w-4 transition-colors",
-                fav ? "fill-[#00EFFF] text-[#00EFFF]" : "text-white",
+                fav ? "fill-[#D4A57E] text-[#D4A57E]" : "text-white",
               )}
             />
           </button>

@@ -231,7 +231,7 @@ export default function VendasMarketplacesPage() {
           <span
             className="bg-clip-text text-transparent"
             style={{
-              backgroundImage: "linear-gradient(90deg, #F2FBFF 0%, #9EEBFF 40%, #00EFFF 100%)",
+              backgroundImage: "var(--brand-highlight)",
             }}
           >
             Marketplaces
@@ -278,7 +278,7 @@ export default function VendasMarketplacesPage() {
       {/* PROGRESS TIMELINE */}
       <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }} id="etapas" className="space-y-6">
         {/* Progress bar */}
-        <div className="rounded-2xl border border-border p-6 space-y-5" style={{ background: "linear-gradient(135deg, #102A43 0%, #0A192F 100%)" }}>
+        <div className="rounded-2xl border border-border p-6 space-y-5" style={{ background: "var(--brand-navy-finish)" }}>
           <div className="flex items-center justify-between">
             <h2 className="font-display font-bold text-lg text-white">Progresso da Jornada</h2>
             <span className="text-white text-base font-bold">{progressPct}%</span>
@@ -292,7 +292,7 @@ export default function VendasMarketplacesPage() {
             <div
               className="absolute top-[2.25rem] left-[calc(16.66%)] h-0.5 transition-all duration-500 hidden sm:block"
               style={{
-                background: "linear-gradient(90deg, #F2FBFF 0%, #9EEBFF 40%, #00EFFF 100%)",
+                background: "var(--brand-highlight)",
                 width: progressPct >= 100
                   ? "calc(66.66%)"
                   : stageProgress(0).done === stageProgress(0).total && stageProgress(1).done === stageProgress(1).total
@@ -344,7 +344,7 @@ export default function VendasMarketplacesPage() {
               key={mp.name}
               variants={item}
               className="rounded-2xl border border-border p-6 hover:border-primary/40 transition-all space-y-4 flex flex-col"
-              style={{ background: "linear-gradient(135deg, #102A43 0%, #0A192F 100%)" }}
+              style={{ background: "var(--brand-navy-finish)" }}
             >
               <div className="flex items-center justify-between">
                 <div className="h-11 w-11 rounded-xl flex items-center justify-center flex-shrink-0 bg-gradient-primary-btn">
@@ -388,7 +388,7 @@ export default function VendasMarketplacesPage() {
           return (
             <Collapsible key={idx} open={isOpen} onOpenChange={(v) => setOpenStages((p) => ({ ...p, [idx]: v }))}>
               <CollapsibleTrigger asChild>
-                <button className="w-full rounded-2xl border border-border p-5 hover:border-primary/30 transition-all text-left" style={{ background: "linear-gradient(135deg, #102A43 0%, #0A192F 100%)" }}>
+                <button className="w-full rounded-2xl border border-border p-5 hover:border-primary/30 transition-all text-left" style={{ background: "var(--brand-navy-finish)" }}>
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-3">
                       <span
@@ -406,7 +406,7 @@ export default function VendasMarketplacesPage() {
                 </button>
               </CollapsibleTrigger>
               <CollapsibleContent>
-                <div className="rounded-2xl border border-border border-t-0 rounded-t-none p-6 space-y-5 -mt-2" style={{ background: "linear-gradient(180deg, #0A192F 0%, #102A43 100%)" }}>
+                <div className="rounded-2xl border border-border border-t-0 rounded-t-none p-6 space-y-5 -mt-2" style={{ background: "var(--brand-navy-finish)" }}>
                   {/* Checklist */}
                   <div className="space-y-1">
                     {stage.items.map((ci) => (
@@ -429,7 +429,7 @@ export default function VendasMarketplacesPage() {
                   {stage.tools.length > 0 && (
                     <div className="space-y-3 pt-2">
                       <div className="flex items-center gap-2">
-                        <Sparkles className="h-4 w-4" style={{ color: "#00EFFF" }} />
+                        <Sparkles className="h-4 w-4" style={{ color: "#D4A57E" }} />
                         <p className="text-white text-sm font-bold">Ferramentas Úteis</p>
                       </div>
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -476,15 +476,15 @@ export default function VendasMarketplacesPage() {
       {/* ESTRATÉGIAS */}
       <motion.div variants={container} initial="hidden" animate="show" className="space-y-6">
         <div className="flex items-center gap-2">
-          <TrendingUp className="h-5 w-5" style={{ color: "#00EFFF" }} />
+          <TrendingUp className="h-5 w-5" style={{ color: "#D4A57E" }} />
           <h2 className="font-display font-bold text-2xl text-white">Estratégias para Vencer</h2>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-5">
           {/* Top sellers */}
-          <div className="rounded-2xl border border-border p-6 space-y-4" style={{ background: "linear-gradient(135deg, #102A43 0%, #0A192F 100%)" }}>
+          <div className="rounded-2xl border border-border p-6 space-y-4" style={{ background: "var(--brand-navy-finish)" }}>
             <div className="flex items-center gap-2">
-              <TrendingUp className="h-5 w-5" style={{ color: "#00EFFF" }} />
+              <TrendingUp className="h-5 w-5" style={{ color: "#D4A57E" }} />
               <h3 className="font-display font-bold text-lg text-white">O que os Top Sellers fazem</h3>
             </div>
             <div className="space-y-3">
@@ -498,7 +498,7 @@ export default function VendasMarketplacesPage() {
           </div>
 
           {/* Errors that kill sales */}
-          <div className="rounded-2xl border border-border p-6 space-y-4" style={{ background: "linear-gradient(135deg, #102A43 0%, #0A192F 100%)" }}>
+          <div className="rounded-2xl border border-border p-6 space-y-4" style={{ background: "var(--brand-navy-finish)" }}>
             <div className="flex items-center gap-2">
               <AlertTriangle className="h-5 w-5 text-yellow-400" />
               <h3 className="font-display font-bold text-lg text-white">Erros que matam suas vendas</h3>
@@ -529,7 +529,7 @@ export default function VendasMarketplacesPage() {
       {/* FERRAMENTAS ÚTEIS */}
       <div className="space-y-6" id="ferramentas">
         <div className="flex items-center gap-2">
-          <Wrench className="h-5 w-5" style={{ color: "#00EFFF" }} />
+          <Wrench className="h-5 w-5" style={{ color: "#D4A57E" }} />
           <h2 className="font-display font-bold text-2xl text-white">Ferramentas Úteis</h2>
         </div>
         {toolsDetailed.map((sec) => (
@@ -543,7 +543,7 @@ export default function VendasMarketplacesPage() {
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-center gap-3 p-4 rounded-xl border border-border hover:border-primary/40 transition-all group"
-                  style={{ background: "linear-gradient(135deg, #102A43 0%, #0A192F 100%)" }}
+                  style={{ background: "var(--brand-navy-finish)" }}
                 >
                   <div className="h-10 w-10 rounded-xl flex items-center justify-center flex-shrink-0 bg-gradient-primary-btn text-primary-foreground">
                     <span>{t.icon}</span>
@@ -565,8 +565,8 @@ export default function VendasMarketplacesPage() {
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.2 }}
-        className="rounded-2xl border border-[#00EFFF]/25 p-8 text-center space-y-5"
-        style={{ background: "linear-gradient(135deg, #102A43 0%, #0A192F 100%)" }}
+        className="rounded-2xl border border-[#D4A57E]/25 p-8 text-center space-y-5"
+        style={{ background: "var(--brand-navy-finish)" }}
       >
         <h2 className="font-display font-extrabold text-2xl lg:text-3xl text-white">Pronto para começar?</h2>
         <p className="text-white text-base max-w-lg mx-auto leading-relaxed">
@@ -575,8 +575,8 @@ export default function VendasMarketplacesPage() {
         <div className="flex flex-wrap justify-center gap-3 pt-2">
           <a
             href="#etapas"
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-bold text-sm text-[#0A192F] transition-all hover:opacity-90 shadow-[0_0_20px_-4px_rgba(0,239,255,0.4)]"
-            style={{ background: "linear-gradient(90deg, #F2FBFF 0%, #9EEBFF 40%, #00EFFF 100%)" }}
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-bold text-sm text-[#081421] transition-all hover:opacity-90 shadow-[0_0_20px_-4px_rgba(212,165,126,0.4)]"
+            style={{ background: "var(--brand-highlight)" }}
           >
             Continuar jornada <ArrowRight className="h-4 w-4" />
           </a>

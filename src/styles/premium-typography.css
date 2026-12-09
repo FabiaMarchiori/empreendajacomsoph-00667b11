@@ -35,7 +35,7 @@
   .bolsas-hub,
   .bolsas-listing
 ) {
-  font-family: Inter, system-ui, sans-serif;
+  font-family: var(--premium-body-font, Inter, system-ui, sans-serif);
 }
 :is(
     .home-premium,
@@ -64,7 +64,7 @@
     .supplier-profile-contact-title,
     .supplier-profile-contact-action
   ) {
-  font-family: "Plus Jakarta Sans", Inter, sans-serif;
+  font-family: var(--premium-heading-font, "Plus Jakarta Sans", Inter, sans-serif);
   font-synthesis: none;
 }
 :is(
@@ -118,10 +118,10 @@
 .importadoras-hub-card-description,
 .bolsas-hub-card-description,
 .importadoras-category-count {
-  font-family: Inter, system-ui, sans-serif;
+  font-family: var(--premium-body-font, Inter, system-ui, sans-serif);
 }
 :is(.importadoras-hub-stat, .bolsas-hub-stat) dd {
-  font-family: "Plus Jakarta Sans", Inter, sans-serif;
+  font-family: var(--premium-heading-font, "Plus Jakarta Sans", Inter, sans-serif);
   font-weight: 700;
   font-variant-numeric: tabular-nums;
 }

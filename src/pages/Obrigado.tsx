@@ -104,7 +104,7 @@ export default function ObrigadoPage() {
     return (
       <div
         className="min-h-screen flex items-center justify-center px-4 py-12"
-        style={{ background: "linear-gradient(135deg, #0A192F 0%, #102A43 55%, #0A192F 100%)" }}
+        style={{ background: "var(--brand-navy-finish)" }}
       >
         <motion.div
           initial={{ opacity: 0, y: 12 }}
@@ -113,7 +113,7 @@ export default function ObrigadoPage() {
           className="text-center"
         >
           <img src={logoOficial} alt="EmpreendaJá com Soph" className="h-14 w-auto max-w-[220px] mx-auto object-contain mb-6" />
-          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-primary/10 ring-2 ring-primary/30 mb-4" style={{ boxShadow: '0 0 20px hsl(184 100% 50% / 0.2)' }}>
+          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-primary/10 ring-2 ring-primary/30 mb-4" style={{ boxShadow: '0 0 20px hsl(27.21 50% 66.27% / 0.2)' }}>
             <Loader2 className="h-7 w-7 text-primary animate-spin" />
           </div>
           <h2 className="font-display text-lg font-bold text-white mb-1.5">Confirmando seu acesso…</h2>
@@ -126,7 +126,7 @@ export default function ObrigadoPage() {
   return (
     <div
       className="min-h-screen flex items-center justify-center px-4 py-12"
-      style={{ background: "linear-gradient(135deg, #0A192F 0%, #102A43 55%, #0A192F 100%)" }}
+      style={{ background: "var(--brand-navy-finish)" }}
     >
       <motion.div
         initial={{ opacity: 0, y: 24 }}
@@ -140,8 +140,8 @@ export default function ObrigadoPage() {
         </div>
 
         {/* Ícone de confirmação */}
-        <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-primary/15 ring-2 ring-primary/40 mb-5" style={{ boxShadow: '0 0 20px hsl(184 100% 50% / 0.2)' }}>
-          <CheckCircle className="h-8 w-8 text-primary drop-shadow-[0_0_6px_hsl(184,100%,50%,0.4)]" />
+        <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-primary/15 ring-2 ring-primary/40 mb-5" style={{ boxShadow: '0 0 20px hsl(27.21 50% 66.27% / 0.2)' }}>
+          <CheckCircle className="h-8 w-8 text-primary drop-shadow-[0_0_6px_hsl(27.21,50%,66.27%,0.4)]" />
         </div>
 
         {/* Title */}
@@ -157,7 +157,7 @@ export default function ObrigadoPage() {
 
         {/* Info card dinâmico */}
         {isBolsas ? (
-          <div className="rounded-2xl border border-primary/20 bg-card/90 backdrop-blur p-6 mb-6 text-left" style={{ boxShadow: '0 0 16px -4px hsl(184 100% 50% / 0.08)' }}>
+          <div className="rounded-2xl border border-primary/20 bg-card/90 backdrop-blur p-6 mb-6 text-left" style={{ boxShadow: '0 0 16px -4px hsl(27.21 50% 66.27% / 0.08)' }}>
             <div className="flex items-center gap-2.5 mb-3">
               <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary/15 ring-1 ring-primary/30">
                 <ShoppingBag className="h-5 w-5 text-primary" />
@@ -166,7 +166,7 @@ export default function ObrigadoPage() {
             </div>
             <p className="text-sm text-white/90 leading-relaxed mb-4">
               Use o{" "}
-              <span className="font-bold text-primary drop-shadow-[0_0_4px_hsl(184,100%,50%,0.3)]">mesmo e-mail informado na compra</span>{" "}
+              <span className="font-bold text-primary drop-shadow-[0_0_4px_hsl(27.21,50%,66.27%,0.3)]">mesmo e-mail informado na compra</span>{" "}
               para acessar sua conta. Se ainda não tiver uma conta, basta criar uma utilizando esse mesmo e-mail.
             </p>
             <ul className="space-y-2">
@@ -185,7 +185,7 @@ export default function ObrigadoPage() {
             </ul>
           </div>
         ) : (
-          <div className="rounded-2xl border border-primary/20 bg-card/90 backdrop-blur p-6 mb-6 text-left" style={{ boxShadow: '0 0 16px -4px hsl(184 100% 50% / 0.08)' }}>
+          <div className="rounded-2xl border border-primary/20 bg-card/90 backdrop-blur p-6 mb-6 text-left" style={{ boxShadow: '0 0 16px -4px hsl(27.21 50% 66.27% / 0.08)' }}>
             <div className="flex items-start gap-3">
               <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-primary/15 ring-1 ring-primary/30">
                 <Check className="h-5 w-5 text-primary" />
@@ -194,7 +194,7 @@ export default function ObrigadoPage() {
                 <h2 className="text-sm font-extrabold text-white tracking-tight mb-1.5">Use o mesmo e-mail da compra</h2>
                 <p className="text-sm text-white/90 leading-relaxed">
                   Use o{" "}
-                  <span className="font-bold text-primary drop-shadow-[0_0_4px_hsl(184,100%,50%,0.3)]">mesmo e-mail informado na compra</span>{" "}
+                  <span className="font-bold text-primary drop-shadow-[0_0_4px_hsl(27.21,50%,66.27%,0.3)]">mesmo e-mail informado na compra</span>{" "}
                   para acessar sua conta. Se ainda não tiver uma conta, basta criar uma utilizando esse mesmo e-mail.
                 </p>
               </div>
@@ -220,14 +220,14 @@ export default function ObrigadoPage() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.4, delay: 0.15 }}
           className="relative rounded-2xl border-2 border-primary/40 bg-card/80 backdrop-blur p-6 mb-4 text-left overflow-hidden"
-          style={{ boxShadow: '0 0 28px -4px hsl(184 100% 50% / 0.15), 0 0 8px -2px hsl(184 100% 50% / 0.1)' }}
+          style={{ boxShadow: '0 0 28px -4px hsl(27.21 50% 66.27% / 0.15), 0 0 8px -2px hsl(27.21 50% 66.27% / 0.1)' }}
         >
           {/* Glow accent bar */}
-          <div className="absolute top-0 left-0 right-0 h-[2px]" style={{ background: 'linear-gradient(90deg, transparent, hsl(184 100% 50% / 0.6), transparent)' }} />
+          <div className="absolute top-0 left-0 right-0 h-[2px]" style={{ background: 'linear-gradient(90deg, transparent, hsl(27.21 50% 66.27% / 0.6), transparent)' }} />
 
           <div className="flex items-center gap-3 mb-3">
-            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-primary/15 ring-1 ring-primary/30" style={{ boxShadow: '0 0 14px hsl(184 100% 50% / 0.2)' }}>
-              <Download className="h-6 w-6 text-primary drop-shadow-[0_0_6px_hsl(184,100%,50%,0.5)]" />
+            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-primary/15 ring-1 ring-primary/30" style={{ boxShadow: '0 0 14px hsl(27.21 50% 66.27% / 0.2)' }}>
+              <Download className="h-6 w-6 text-primary drop-shadow-[0_0_6px_hsl(27.21,50%,66.27%,0.5)]" />
             </div>
             <div>
               <h2 className="text-base font-extrabold text-white tracking-tight">Instale o app e acesse com mais facilidade</h2>
@@ -251,7 +251,7 @@ export default function ObrigadoPage() {
                 {/* Computador */}
                 <button
                   onClick={handleDesktopInstall}
-                  className="flex items-center justify-center gap-2 w-full py-3 rounded-xl text-sm font-bold text-white transition-all hover:brightness-110 hover:shadow-[0_0_20px_-4px_hsl(184,100%,50%,0.35)]"
+                  className="flex items-center justify-center gap-2 w-full py-3 rounded-xl text-sm font-bold text-white transition-all hover:brightness-110 hover:shadow-[0_0_20px_-4px_hsl(27.21,50%,66.27%,0.35)]"
                   style={{ background: 'linear-gradient(135deg, hsl(184 100% 40%), hsl(184 80% 50%), hsl(190 100% 45%))' }}
                 >
                   <Monitor className="h-5 w-5" />
@@ -261,7 +261,7 @@ export default function ObrigadoPage() {
                 {/* Android */}
                 <button
                   onClick={handleAndroidInstall}
-                  className="flex items-center justify-center gap-2 w-full py-3 rounded-xl text-sm font-bold text-white transition-all hover:brightness-110 hover:shadow-[0_0_20px_-4px_hsl(184,100%,50%,0.35)]"
+                  className="flex items-center justify-center gap-2 w-full py-3 rounded-xl text-sm font-bold text-white transition-all hover:brightness-110 hover:shadow-[0_0_20px_-4px_hsl(27.21,50%,66.27%,0.35)]"
                   style={{ background: 'linear-gradient(135deg, hsl(160 60% 35%), hsl(170 70% 40%), hsl(184 80% 42%))' }}
                 >
                   <Smartphone className="h-5 w-5" />
@@ -271,7 +271,7 @@ export default function ObrigadoPage() {
                 {/* iPhone */}
                 <button
                   onClick={() => setShowIOSModal(true)}
-                  className="flex items-center justify-center gap-2 w-full py-3 rounded-xl text-sm font-bold text-white transition-all hover:brightness-110 hover:shadow-[0_0_20px_-4px_hsl(184,100%,50%,0.35)]"
+                  className="flex items-center justify-center gap-2 w-full py-3 rounded-xl text-sm font-bold text-white transition-all hover:brightness-110 hover:shadow-[0_0_20px_-4px_hsl(27.21,50%,66.27%,0.35)]"
                   style={{ background: 'linear-gradient(135deg, hsl(220 60% 35%), hsl(200 70% 40%), hsl(184 80% 42%))' }}
                 >
                   <PlusSquare className="h-5 w-5" />
@@ -287,10 +287,10 @@ export default function ObrigadoPage() {
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.4, delay: 0.25 }}
-          className="rounded-2xl border border-primary/15 bg-card/70 backdrop-blur p-5 mb-4 text-left" style={{ boxShadow: '0 0 14px -4px hsl(184 100% 50% / 0.06)' }}
+          className="rounded-2xl border border-primary/15 bg-card/70 backdrop-blur p-5 mb-4 text-left" style={{ boxShadow: '0 0 14px -4px hsl(27.21 50% 66.27% / 0.06)' }}
         >
           <div className="flex items-center gap-2.5 mb-2.5">
-            <ExternalLink className="h-6 w-6 text-primary drop-shadow-[0_0_5px_hsl(184,100%,50%,0.35)]" />
+            <ExternalLink className="h-6 w-6 text-primary drop-shadow-[0_0_5px_hsl(27.21,50%,66.27%,0.35)]" />
             <h2 className="text-sm font-extrabold text-white tracking-tight">Salve seu acesso</h2>
           </div>
           <p className="text-xs text-white/80 leading-relaxed mb-3">
@@ -302,7 +302,7 @@ export default function ObrigadoPage() {
             </div>
             <button
               onClick={handleCopy}
-              className="shrink-0 inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-bold transition-all border border-primary/50 text-primary bg-primary/10 hover:bg-primary/20 hover:border-primary/70 hover:shadow-[0_0_12px_-3px_hsl(184,100%,50%,0.25)]"
+              className="shrink-0 inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-bold transition-all border border-primary/50 text-primary bg-primary/10 hover:bg-primary/20 hover:border-primary/70 hover:shadow-[0_0_12px_-3px_hsl(27.21,50%,66.27%,0.25)]"
             >
               {copied ? (
                 <>
@@ -324,10 +324,10 @@ export default function ObrigadoPage() {
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.4, delay: 0.35 }}
-          className="rounded-2xl border border-primary/15 bg-card/70 backdrop-blur p-5 text-left" style={{ boxShadow: '0 0 14px -4px hsl(184 100% 50% / 0.06)' }}
+          className="rounded-2xl border border-primary/15 bg-card/70 backdrop-blur p-5 text-left" style={{ boxShadow: '0 0 14px -4px hsl(27.21 50% 66.27% / 0.06)' }}
         >
           <div className="flex items-center gap-2.5 mb-2.5">
-            <MessageCircle className="h-6 w-6 text-primary drop-shadow-[0_0_5px_hsl(184,100%,50%,0.35)]" />
+            <MessageCircle className="h-6 w-6 text-primary drop-shadow-[0_0_5px_hsl(27.21,50%,66.27%,0.35)]" />
             <h2 className="text-sm font-extrabold text-white tracking-tight">Precisa de ajuda para acessar?</h2>
           </div>
           <p className="text-xs text-white/80 leading-relaxed mb-3">
@@ -338,7 +338,7 @@ export default function ObrigadoPage() {
               href={WHATSAPP_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 flex-1 py-2.5 rounded-xl text-xs font-bold border border-primary/40 bg-primary/10 text-white hover:bg-primary/20 hover:border-primary/60 hover:shadow-[0_0_14px_-3px_hsl(184,100%,50%,0.25)] transition-all"
+              className="inline-flex items-center justify-center gap-2 flex-1 py-2.5 rounded-xl text-xs font-bold border border-primary/40 bg-primary/10 text-white hover:bg-primary/20 hover:border-primary/60 hover:shadow-[0_0_14px_-3px_hsl(27.21,50%,66.27%,0.25)] transition-all"
             >
               <MessageCircle className="h-4 w-4 text-primary" />
               WhatsApp
@@ -347,7 +347,7 @@ export default function ObrigadoPage() {
               href={INSTAGRAM_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 flex-1 py-2.5 rounded-xl text-xs font-bold border border-border/60 bg-card/80 text-white hover:border-primary/40 hover:bg-primary/10 hover:shadow-[0_0_12px_-3px_hsl(184,100%,50%,0.15)] transition-all"
+              className="inline-flex items-center justify-center gap-2 flex-1 py-2.5 rounded-xl text-xs font-bold border border-border/60 bg-card/80 text-white hover:border-primary/40 hover:bg-primary/10 hover:shadow-[0_0_12px_-3px_hsl(27.21,50%,66.27%,0.15)] transition-all"
             >
               <Instagram className="h-4 w-4 text-primary" />
               Instagram
@@ -358,7 +358,7 @@ export default function ObrigadoPage() {
 
       {/* Modal de instrução iOS */}
       <Dialog open={showIOSModal} onOpenChange={setShowIOSModal}>
-        <DialogContent className="max-w-sm border-primary/20 bg-[#0f2233]" style={{ boxShadow: '0 0 40px -8px hsl(184 100% 50% / 0.15)' }}>
+        <DialogContent className="max-w-sm border-primary/20 bg-[#0f2233]" style={{ boxShadow: '0 0 40px -8px hsl(27.21 50% 66.27% / 0.15)' }}>
           <DialogHeader>
             <DialogTitle className="text-white text-lg font-extrabold flex items-center gap-2">
               <Smartphone className="h-5 w-5 text-primary" />
@@ -400,7 +400,7 @@ export default function ObrigadoPage() {
           <button
             onClick={() => setShowIOSModal(false)}
             className="mt-4 w-full py-2.5 rounded-xl text-sm font-bold text-white transition-all hover:brightness-110"
-            style={{ background: 'linear-gradient(135deg, hsl(184 100% 40%), hsl(190 100% 45%))' }}
+            style={{ background: 'linear-gradient(135deg, var(--brand-blackberry), #663C50)' }}
           >
             Entendi
           </button>
@@ -408,7 +408,7 @@ export default function ObrigadoPage() {
       </Dialog>
       {/* Modal de instrução Desktop */}
       <Dialog open={showDesktopModal} onOpenChange={setShowDesktopModal}>
-        <DialogContent className="max-w-sm border-primary/20 bg-[#0f2233]" style={{ boxShadow: '0 0 40px -8px hsl(184 100% 50% / 0.15)' }}>
+        <DialogContent className="max-w-sm border-primary/20 bg-[#0f2233]" style={{ boxShadow: '0 0 40px -8px hsl(27.21 50% 66.27% / 0.15)' }}>
           <DialogHeader>
             <DialogTitle className="text-white text-lg font-extrabold flex items-center gap-2">
               <Monitor className="h-5 w-5 text-primary" />
@@ -446,7 +446,7 @@ export default function ObrigadoPage() {
               No computador, a instalação real aparece apenas na versão publicada do app e em navegadores compatíveis, como Chrome ou Edge.
             </p>
           </div>
-          <button onClick={() => setShowDesktopModal(false)} className="mt-4 w-full py-2.5 rounded-xl text-sm font-bold text-white transition-all hover:brightness-110" style={{ background: 'linear-gradient(135deg, hsl(184 100% 40%), hsl(190 100% 45%))' }}>
+          <button onClick={() => setShowDesktopModal(false)} className="mt-4 w-full py-2.5 rounded-xl text-sm font-bold text-white transition-all hover:brightness-110" style={{ background: 'linear-gradient(135deg, var(--brand-blackberry), #663C50)' }}>
             Entendi
           </button>
         </DialogContent>
@@ -454,7 +454,7 @@ export default function ObrigadoPage() {
 
       {/* Modal de instrução Android */}
       <Dialog open={showAndroidModal} onOpenChange={setShowAndroidModal}>
-        <DialogContent className="max-w-sm border-primary/20 bg-[#0f2233]" style={{ boxShadow: '0 0 40px -8px hsl(184 100% 50% / 0.15)' }}>
+        <DialogContent className="max-w-sm border-primary/20 bg-[#0f2233]" style={{ boxShadow: '0 0 40px -8px hsl(27.21 50% 66.27% / 0.15)' }}>
           <DialogHeader>
             <DialogTitle className="text-white text-lg font-extrabold flex items-center gap-2">
               <Smartphone className="h-5 w-5 text-primary" />
@@ -486,7 +486,7 @@ export default function ObrigadoPage() {
               </div>
             </div>
           </div>
-          <button onClick={() => setShowAndroidModal(false)} className="mt-4 w-full py-2.5 rounded-xl text-sm font-bold text-white transition-all hover:brightness-110" style={{ background: 'linear-gradient(135deg, hsl(184 100% 40%), hsl(190 100% 45%))' }}>
+          <button onClick={() => setShowAndroidModal(false)} className="mt-4 w-full py-2.5 rounded-xl text-sm font-bold text-white transition-all hover:brightness-110" style={{ background: 'linear-gradient(135deg, var(--brand-blackberry), #663C50)' }}>
             Entendi
           </button>
         </DialogContent>

@@ -15,12 +15,12 @@ export default function PricingLayout() {
   return (
     <div className="flex flex-col min-h-[calc(100vh-4rem)]">
       {/* Top horizontal nav */}
-      <div className="sticky top-0 z-30 border-b border-border/40" style={{ background: "#041329" }}>
+      <div className="sticky top-0 z-30 border-b border-border/40" style={{ background: "var(--brand-navy)" }}>
         <div className="max-w-5xl mx-auto px-4 lg:px-8">
           <div className="flex items-center gap-1 py-2">
             <button
               onClick={() => navigate("/gestao")}
-              className="flex items-center gap-1.5 text-sm font-semibold text-white hover:text-[#00EFFF] transition-colors mr-4 shrink-0"
+              className="flex items-center gap-1.5 text-sm font-semibold text-white hover:text-[#D4A57E] transition-colors mr-4 shrink-0"
             >
               <ArrowLeft className="h-4 w-4" /> Gestão
             </button>
@@ -37,13 +37,13 @@ export default function PricingLayout() {
                     cn(
                       "flex items-center gap-2 rounded-lg px-3.5 py-2 text-sm font-bold whitespace-nowrap transition-all",
                       isActive
-                        ? "text-[#062638] shadow-[0_0_16px_rgba(0,239,255,0.25)]"
+                        ? "text-[#081421] shadow-[0_0_16px_rgba(237,82,127,0.25)]"
                         : "text-white/70 hover:text-white hover:bg-white/5"
                     )
                   }
                   style={({ isActive }) =>
                     isActive
-                      ? { background: "linear-gradient(90deg, #F2FBFF 0%, #9EEBFF 50%, #00EFFF 100%)" }
+                      ? { background: "var(--brand-highlight)" }
                       : undefined
                   }
                 >

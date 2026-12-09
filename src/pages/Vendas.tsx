@@ -78,12 +78,10 @@ export default function VendasPage() {
             key={card.title}
             className="business-sales-card business-panel"
           >
+            <h2>{card.title}</h2>
             <div className="business-sales-intro">
+              <p>{card.description}</p>
               <ToolIllustration src={card.image} />
-              <div>
-                <h2>{card.title}</h2>
-                <p>{card.description}</p>
-              </div>
             </div>
             <ol className="business-sales-steps">
               {card.steps.map((step, index) => (

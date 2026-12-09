@@ -7,8 +7,8 @@
   margin: 0 auto;
   padding: 28px 24px 56px;
   color: #fff;
-  background-color: #04162b;
-  background-image: radial-gradient(ellipse 38% 320px at 50% 160px,#007c9145,transparent 80%),radial-gradient(ellipse 50% 180px at 50% 95%,#006b8933,transparent 78%);
+  background-color: #081421;
+  background-image: radial-gradient(ellipse 38% 320px at 50% 160px,#36485A45,transparent 80%),radial-gradient(ellipse 50% 180px at 50% 95%,#36485A33,transparent 78%);
 }
 .supplier-profile-back-row { position: relative; z-index: 2; }
 .supplier-profile-back {
@@ -18,15 +18,15 @@
   gap: 10px;
   min-height: 44px;
   padding: 8px 22px;
-  border: 1px solid #4ad9e89c;
+  border: 1px solid #AD88759c;
   border-radius: 30px;
-  background: radial-gradient(ellipse at 45% 0,#14839e80,transparent 85%),linear-gradient(135deg,#063747bb,#052035dd);
-  box-shadow: inset 0 1px 6px #89f9ff25;
+  background: radial-gradient(ellipse at 45% 0,#36485A80,transparent 85%),linear-gradient(135deg,#172233bb,#172233dd);
+  box-shadow: inset 0 1px 6px #D4A57E25;
   color: #fff;
   font-weight: 600;
   transition: background 180ms;
 }
-.supplier-profile-back:hover { background-color: #07516a; }
+.supplier-profile-back:hover { background-color: #36485A; }
 .supplier-profile :is(button,a):focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
 .supplier-profile-identity {
   position: relative;
@@ -46,7 +46,7 @@
   inset: -36px;
   z-index: -1;
   border-radius: 50%;
-  background: radial-gradient(circle,#00eaff38,transparent 70%);
+  background: radial-gradient(circle,#80665D38,transparent 70%);
 }
 .supplier-profile-logo {
   display: flex;
@@ -55,10 +55,10 @@
   width: 100%;
   height: 100%;
   padding: 12px;
-  border: 2px solid #79faff;
+  border: 2px solid #D4A57E;
   border-radius: 50%;
-  background: linear-gradient(145deg,#0e6e83,#021c32 55%,#12617a);
-  box-shadow: 0 0 9px #00efff,0 0 32px #00c8dc66,inset 0 0 15px #00eaff5c,0 12px 25px #0005;
+  background: linear-gradient(145deg,#36485A,#081421 55%,#36485A);
+  box-shadow: 0 0 9px #80665D,0 0 32px #80665D66,inset 0 0 15px #80665D5c,0 12px 25px #0005;
 }
 .supplier-profile-logo img { object-fit: contain; }
 .supplier-profile-favorite {
@@ -70,14 +70,14 @@
   width: 46px;
   height: 46px;
   border-radius: 50%;
-  border: 1px solid #5ae8f4;
-  background: radial-gradient(ellipse at 30% 0,#17647a,#06253be8 75%);
-  box-shadow: inset 0 0 10px #00eaff33,0 0 10px #00eaff44;
+  border: 1px solid #D4A57E;
+  background: radial-gradient(ellipse at 30% 0,#36485A,#172233e8 75%);
+  box-shadow: inset 0 0 10px #80665D33,0 0 10px #80665D44;
 }
 .supplier-profile-favorite svg { width: 23px; height: 23px; }
 .supplier-profile-heading { position: relative; width: 100%; min-width: 0; }
 .supplier-profile-heading h1 {
-  font-family: "Plus Jakarta Sans",Inter,sans-serif;
+  font-family: var(--brand-font);
   font-size: clamp(28px,4.4cqw,46px);
   font-weight: 800;
   line-height: 1.2;
@@ -85,7 +85,7 @@
   word-break: normal;
   overflow-wrap: break-word;
   text-wrap: balance;
-  text-shadow: 0 2px 14px #8ef5ff22;
+  text-shadow: 0 2px 14px #D4A57E22;
 }
 .supplier-profile-heading p {
   display: flex;
@@ -93,7 +93,7 @@
   justify-content: center;
   gap: 24px;
   margin-top: 8px;
-  color: #00efff;
+  color: var(--brand-copper);
   font-size: clamp(15px,2.4cqw,23px);
   line-height: 1.4;
   font-weight: 600;
@@ -106,8 +106,8 @@
   flex: 0 1 150px;
   min-width: 10px;
   height: 2px;
-  background: linear-gradient(90deg,transparent,#00efff);
-  box-shadow: 0 3px 8px #00eaff25;
+  background: linear-gradient(90deg,transparent,#80665D);
+  box-shadow: 0 3px 8px #80665D25;
 }
 .supplier-profile-heading p::after { transform: rotate(180deg); }
 .supplier-profile.supplier-profile--premium .supplier-profile-contacts {
@@ -122,9 +122,9 @@
 .supplier-profile.supplier-profile--premium .supplier-profile-contacts:where(:has(> a:nth-child(2):last-child)) { grid-template-columns: repeat(2,minmax(0,1fr)); }
 .supplier-profile.supplier-profile--premium .supplier-profile-contact {
   --contact-rgb: 46,255,190;
-  --contact-light: #008e75;
-  --contact-main: #075c46;
-  --contact-dark: #012e2d;
+  --contact-light: #36485A;
+  --contact-main: #26384E;
+  --contact-dark: #081421;
   position: relative;
   isolation: isolate;
   display: grid;
@@ -142,7 +142,7 @@
   transition: transform 180ms,box-shadow 180ms;
 }
 .supplier-profile.supplier-profile--premium .supplier-profile-contact--instagram { --contact-rgb: 255,102,228; --contact-light: #b92e98; --contact-main: #6b235f; --contact-dark: #301334; }
-.supplier-profile.supplier-profile--premium .supplier-profile-contact--map { --contact-rgb: 70,208,255; --contact-light: #067ab7; --contact-main: #074677; --contact-dark: #032843; }
+.supplier-profile.supplier-profile--premium .supplier-profile-contact--map { --contact-rgb: 70,208,255; --contact-light: #80665D; --contact-main: #36485A; --contact-dark: #172233; }
 .supplier-profile.supplier-profile--premium .supplier-profile-contact-icon { width: 30px; height: 30px; stroke-width: 1.8; }
 .supplier-profile.supplier-profile--premium .supplier-profile-contact-copy {
   display: flex;
@@ -152,7 +152,7 @@
   padding-left: 8px;
   border-left: 1px solid rgba(var(--contact-rgb),.7);
 }
-.supplier-profile.supplier-profile--premium .supplier-profile-contact-title { font-size: 20px; line-height: 1.1; font-weight: 700; letter-spacing: -.4px; word-break: normal; overflow-wrap: break-word; text-shadow: 0 1px 3px #001b4040; }
+.supplier-profile.supplier-profile--premium .supplier-profile-contact-title { font-size: 20px; line-height: 1.1; font-weight: 700; letter-spacing: -.4px; word-break: normal; overflow-wrap: break-word; text-shadow: 0 1px 3px #17223340; }
 .supplier-profile.supplier-profile--premium .supplier-profile-contact-detail { font-size: 16px; line-height: 1.2; font-weight: 600; word-break: normal; overflow-wrap: break-word; text-wrap: balance; }
 .supplier-profile.supplier-profile--premium .supplier-profile-contact-action { font-size: 15px; line-height: 1.2; font-weight: 500; }
 .supplier-profile.supplier-profile--premium .supplier-profile-contact-arrow {
@@ -172,10 +172,10 @@
   width: min(100%,404px);
   margin: 42px auto 8px;
   padding: 12px;
-  border: 2px solid #a6d1dd;
+  border: 2px solid #D4A57E;
   border-radius: 38px;
-  background: linear-gradient(115deg,#071621 0%,#7897a4 2%,#15212c 4%,#030b16 48%,#6f7f8d 98%,#031322);
-  box-shadow: inset 0 0 0 3px #0c1a25,inset 0 0 0 5px #7a8c9c88,0 0 0 2px #003442,0 0 22px #00eaff45,0 16px 32px #0007;
+  background: linear-gradient(115deg,#081421 0%,#7897a4 2%,#172233 4%,#081421 48%,#6f7f8d 98%,#081421);
+  box-shadow: inset 0 0 0 3px #081421,inset 0 0 0 5px #7a8c9c88,0 0 0 2px #172233,0 0 22px #80665D45,0 16px 32px #0007;
 }
 .supplier-profile-media::before {
   content: "";
@@ -186,14 +186,14 @@
   right: -14%;
   bottom: -26px;
   height: 24px;
-  background: radial-gradient(ellipse,#26deec77,transparent 72%);
+  background: radial-gradient(ellipse,#AD887577,transparent 72%);
   filter: blur(6px);
 }
 .supplier-profile-media img { display: block; width: 100%; height: auto; padding: 8px; border-radius: 26px; background: #fff; object-fit: contain; }
-.supplier-profile-media-empty { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; max-width: 360px; min-height: 140px; margin: 32px auto 0; padding: 24px 16px; border: 1px dashed #00d8e040; border-radius: 20px; background: #06283b55; color: #adccd9; font-size: 14px; line-height: 1.5; text-align: center; }
-.supplier-profile-state { display: flex; align-items: center; justify-content: center; gap: 12px; padding: 80px 16px; color: #c4e4ed; font-size: 14px; text-align: center; }
+.supplier-profile-media-empty { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; max-width: 360px; min-height: 140px; margin: 32px auto 0; padding: 24px 16px; border: 1px dashed #80665D40; border-radius: 20px; background: #17223355; color: #D4A57E; font-size: 14px; line-height: 1.5; text-align: center; }
+.supplier-profile-state { display: flex; align-items: center; justify-content: center; gap: 12px; padding: 80px 16px; color: #F2D9C4; font-size: 14px; text-align: center; }
 .supplier-profile-state--missing { flex-direction: column; }
-.supplier-profile-state--missing button { color: #00efff; text-decoration: underline; }
+.supplier-profile-state--missing button { color: var(--brand-copper); text-decoration: underline; }
 
 @container supplier-profile (max-width:700px) {
   .supplier-profile.supplier-profile--premium .supplier-profile-contacts { grid-template-columns: minmax(0,1fr); gap: 14px; }

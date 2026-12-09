@@ -55,7 +55,7 @@ function PasswordChangeModal({ open, onClose }: { open: boolean; onClose: () => 
       <motion.div
         initial={{ opacity: 0, scale: 0.95 }}
         animate={{ opacity: 1, scale: 1 }}
-        className="bg-[#0A192F] border border-white/10 rounded-2xl p-6 w-full max-w-md mx-4 space-y-4"
+        className="bg-[#081421] border border-white/10 rounded-2xl p-6 w-full max-w-md mx-4 space-y-4"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between">

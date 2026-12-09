@@ -36,7 +36,7 @@ export default function PrecificacaoPage() {
           <span className="text-foreground">Sistema de </span>
           <span
             className="bg-clip-text text-transparent"
-            style={{ backgroundImage: "linear-gradient(90deg, #F2FBFF 0%, #9EEBFF 40%, #00EFFF 100%)" }}
+            style={{ backgroundImage: "var(--brand-highlight)" }}
           >
             Precificação
           </span>

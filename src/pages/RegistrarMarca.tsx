@@ -15,7 +15,7 @@ const container = { hidden: { opacity: 0 }, show: { opacity: 1, transition: { st
 const item = { hidden: { opacity: 0, y: 14 }, show: { opacity: 1, y: 0 } };
 
 const STORAGE_KEY = "registrar-marca-checklist";
-const GRAD = "linear-gradient(90deg, #F2FBFF 0%, #9EEBFF 40%, #00EFFF 100%)";
+const GRAD = "var(--brand-highlight)";
 
 const journeySteps = [
   { id: 1, title: "Entender por que registrar", key: "entender" },
@@ -160,7 +160,7 @@ export default function RegistrarMarcaPage() {
               <span className="text-[10px] font-bold text-white/50 w-4 text-center">{idx + 1}</span>
               {arr[idx] ? (
                 <div className="h-5 w-5 rounded-full flex items-center justify-center" style={{ background: GRAD }}>
-                  <CheckCircle2 className="h-3.5 w-3.5 text-[#0A192F]" />
+                  <CheckCircle2 className="h-3.5 w-3.5 text-[#081421]" />
                 </div>
               ) : (
                 <div className="h-5 w-5 rounded-full border-2 group-hover:border-primary/50 transition-colors" style={{ borderColor: 'rgba(255,255,255,0.2)' }}>
@@ -197,14 +197,14 @@ export default function RegistrarMarcaPage() {
         </p>
         <div className="flex flex-wrap gap-2 pt-1">
           {["INPI", "Marca", "Classe NICE", "e-INPI", "GRU", "Protocolo"].map((chip) => (
-            <span key={chip} className="px-3 py-1 rounded-full text-[11px] font-semibold border text-white" style={{ borderColor: 'rgba(0,239,255,0.25)', background: 'rgba(0,239,255,0.08)' }}>{chip}</span>
+            <span key={chip} className="px-3 py-1 rounded-full text-[11px] font-semibold border text-white" style={{ borderColor: 'rgba(212,165,126,0.25)', background: 'rgba(212,165,126,0.08)' }}>{chip}</span>
           ))}
         </div>
       </motion.div>
 
       {/* Soph tip */}
-      <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }} className="rounded-xl p-4 border flex items-start gap-3" style={{ background: 'rgba(0,239,255,0.06)', borderColor: 'rgba(0,239,255,0.15)' }}>
-        <Sparkles className="h-4 w-4 mt-0.5 flex-shrink-0" style={{ color: '#00EFFF' }} />
+      <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }} className="rounded-xl p-4 border flex items-start gap-3" style={{ background: 'rgba(212,165,126,0.06)', borderColor: 'rgba(212,165,126,0.15)' }}>
+        <Sparkles className="h-4 w-4 mt-0.5 flex-shrink-0" style={{ color: '#D4A57E' }} />
         <p className="text-xs text-white/80 leading-relaxed">
           <strong className="text-foreground">Soph diz:</strong> Registrar sua marca é um investimento na proteção do seu negócio. Não espere alguém copiar seu nome para agir — comece agora.
         </p>
@@ -214,18 +214,18 @@ export default function RegistrarMarcaPage() {
         <button onClick={() => scrollTo("etapa-1")} className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-sm text-primary-foreground hover:brightness-110 transition-all" style={{ background: GRAD }}>
           Continuar jornada <ArrowRight className="h-4 w-4" />
         </button>
-        <button onClick={() => scrollTo("ferramentas")} className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-sm border transition-all hover:bg-white/5" style={{ borderColor: 'rgba(0,239,255,0.3)', color: '#9EEBFF' }}>
+        <button onClick={() => scrollTo("ferramentas")} className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-sm border transition-all hover:bg-white/5" style={{ borderColor: 'rgba(212,165,126,0.3)', color: '#F2D9C4' }}>
           <Wrench className="h-4 w-4" /> Ver ferramentas
         </button>
       </motion.div>
 
       {/* PROGRESS */}
-      <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }} className="rounded-2xl border p-5 space-y-4" style={{ background: 'linear-gradient(145deg, #102A43, #0A192F)', borderColor: 'rgba(255,255,255,0.08)' }}>
+      <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }} className="rounded-2xl border p-5 space-y-4" style={{ background: 'var(--brand-navy-finish)', borderColor: 'rgba(255,255,255,0.08)' }}>
         <div className="flex items-center justify-between">
           <h2 className="font-display font-bold text-sm text-foreground">Progresso da Jornada</h2>
-          <span className="text-xs font-bold" style={{ color: '#9EEBFF' }}>{overallPct}%</span>
+          <span className="text-xs font-bold" style={{ color: '#F2D9C4' }}>{overallPct}%</span>
         </div>
-        <div className="h-2 rounded-full overflow-hidden" style={{ background: '#0A192F' }}>
+        <div className="h-2 rounded-full overflow-hidden" style={{ background: '#081421' }}>
           <div className="h-full rounded-full transition-all duration-700" style={{ width: `${overallPct}%`, background: GRAD }} />
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-5 gap-2">
@@ -234,7 +234,7 @@ export default function RegistrarMarcaPage() {
             return (
               <button key={s.id} onClick={() => { setActiveStep(i); scrollTo(`etapa-${s.id}`); }} className={`rounded-xl p-3 text-left border transition-all hover:bg-white/[0.03] ${activeStep === i ? 'border-primary/30 bg-white/[0.03]' : 'border-transparent'}`}>
                 <div className="flex items-center gap-2 mb-1">
-                  <span className="text-[10px] font-bold px-1.5 py-0.5 rounded" style={{ background: p.pct === 100 ? GRAD : 'rgba(255,255,255,0.1)', color: p.pct === 100 ? '#0A192F' : '#9EEBFF' }}>{s.id}</span>
+                  <span className="text-[10px] font-bold px-1.5 py-0.5 rounded" style={{ background: p.pct === 100 ? GRAD : 'rgba(255,255,255,0.1)', color: p.pct === 100 ? '#081421' : '#F2D9C4' }}>{s.id}</span>
                   <span className="text-[10px] font-semibold text-white/50">{p.done}/{p.total}</span>
                 </div>
                 <p className="text-[11px] font-medium text-white/80 leading-tight">{s.title}</p>
@@ -249,17 +249,17 @@ export default function RegistrarMarcaPage() {
         <h2 className="font-display text-lg font-bold text-foreground">Por que registrar sua marca?</h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           {whyCards.map((c) => (
-            <motion.div key={c.title} variants={item} className="rounded-2xl border p-5 space-y-3" style={{ background: 'linear-gradient(145deg, #102A43, #0A192F)', borderColor: 'rgba(0,239,255,0.12)' }}>
-              <div className="h-10 w-10 rounded-xl flex items-center justify-center" style={{ background: 'rgba(0,239,255,0.1)', border: '1px solid rgba(0,239,255,0.2)' }}>
-                <span style={{ color: '#00EFFF' }}>{c.icon}</span>
+            <motion.div key={c.title} variants={item} className="rounded-2xl border p-5 space-y-3" style={{ background: 'var(--brand-navy-finish)', borderColor: 'rgba(212,165,126,0.12)' }}>
+              <div className="h-10 w-10 rounded-xl flex items-center justify-center" style={{ background: 'rgba(212,165,126,0.1)', border: '1px solid rgba(212,165,126,0.2)' }}>
+                <span style={{ color: '#D4A57E' }}>{c.icon}</span>
               </div>
               <h3 className="font-display font-semibold text-sm text-foreground">{c.title}</h3>
               <p className="text-xs text-white/70 leading-relaxed">{c.desc}</p>
             </motion.div>
           ))}
         </div>
-        <div className="rounded-xl p-4 border flex items-start gap-3" style={{ background: 'rgba(0,239,255,0.06)', borderColor: 'rgba(0,239,255,0.15)' }}>
-          <Sparkles className="h-4 w-4 mt-0.5 flex-shrink-0" style={{ color: '#00EFFF' }} />
+        <div className="rounded-xl p-4 border flex items-start gap-3" style={{ background: 'rgba(212,165,126,0.06)', borderColor: 'rgba(212,165,126,0.15)' }}>
+          <Sparkles className="h-4 w-4 mt-0.5 flex-shrink-0" style={{ color: '#D4A57E' }} />
           <p className="text-xs text-white/80 leading-relaxed">
             <strong className="text-foreground">Soph diz:</strong> A marca é o ativo mais valioso de muitos negócios. Protegê-la custa pouco e evita dores de cabeça no futuro.
           </p>
@@ -267,41 +267,41 @@ export default function RegistrarMarcaPage() {
       </motion.div>
 
       {/* ETAPA 1 */}
-      <motion.div id="etapa-1" initial={{ opacity: 0, y: 10 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="rounded-2xl border p-6 space-y-5" style={{ background: 'linear-gradient(145deg, #102A43, #0A192F)', borderColor: 'rgba(0,239,255,0.12)' }}>
+      <motion.div id="etapa-1" initial={{ opacity: 0, y: 10 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="rounded-2xl border p-6 space-y-5" style={{ background: 'var(--brand-navy-finish)', borderColor: 'rgba(212,165,126,0.12)' }}>
         <div className="flex items-center gap-3">
-          <span className="text-xs font-bold px-2.5 py-1 rounded-lg text-[#0A192F]" style={{ background: GRAD }}>Etapa 1</span>
+          <span className="text-xs font-bold px-2.5 py-1 rounded-lg text-[#081421]" style={{ background: GRAD }}>Etapa 1</span>
           <h2 className="font-display font-bold text-base text-foreground">Entender por que registrar</h2>
         </div>
         {renderChecklist("entender")}
       </motion.div>
 
       {/* ETAPA 2 */}
-      <motion.div id="etapa-2" initial={{ opacity: 0, y: 10 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="rounded-2xl border p-6 space-y-5" style={{ background: 'linear-gradient(145deg, #102A43, #0A192F)', borderColor: 'rgba(0,239,255,0.12)' }}>
+      <motion.div id="etapa-2" initial={{ opacity: 0, y: 10 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="rounded-2xl border p-6 space-y-5" style={{ background: 'var(--brand-navy-finish)', borderColor: 'rgba(212,165,126,0.12)' }}>
         <div className="flex items-center gap-3">
-          <span className="text-xs font-bold px-2.5 py-1 rounded-lg text-[#0A192F]" style={{ background: GRAD }}>Etapa 2</span>
+          <span className="text-xs font-bold px-2.5 py-1 rounded-lg text-[#081421]" style={{ background: GRAD }}>Etapa 2</span>
           <h2 className="font-display font-bold text-base text-foreground">Se preparar antes de começar</h2>
         </div>
         {renderChecklist("preparar")}
 
         {/* O que você precisa */}
-        <div className="rounded-xl border p-5 space-y-3" style={{ background: 'rgba(0,239,255,0.04)', borderColor: 'rgba(0,239,255,0.12)' }}>
+        <div className="rounded-xl border p-5 space-y-3" style={{ background: 'rgba(212,165,126,0.04)', borderColor: 'rgba(212,165,126,0.12)' }}>
           <div className="flex items-center gap-2">
-            <ClipboardList className="h-4 w-4" style={{ color: '#00EFFF' }} />
+            <ClipboardList className="h-4 w-4" style={{ color: '#D4A57E' }} />
             <h3 className="font-display font-semibold text-sm text-foreground">O que você precisa antes de começar</h3>
           </div>
           <ul className="space-y-2 text-xs text-white/80">
-            <li className="flex items-start gap-2"><span style={{ color: '#00EFFF' }}>•</span> Nome da marca definido e verificado</li>
-            <li className="flex items-start gap-2"><span style={{ color: '#00EFFF' }}>•</span> Logotipo pronto (se for registro misto)</li>
-            <li className="flex items-start gap-2"><span style={{ color: '#00EFFF' }}>•</span> CNPJ ativo (MEI ou empresa)</li>
-            <li className="flex items-start gap-2"><span style={{ color: '#00EFFF' }}>•</span> E-mail válido e documentos pessoais</li>
-            <li className="flex items-start gap-2"><span style={{ color: '#00EFFF' }}>•</span> Classe NICE identificada para seu segmento</li>
+            <li className="flex items-start gap-2"><span style={{ color: '#D4A57E' }}>•</span> Nome da marca definido e verificado</li>
+            <li className="flex items-start gap-2"><span style={{ color: '#D4A57E' }}>•</span> Logotipo pronto (se for registro misto)</li>
+            <li className="flex items-start gap-2"><span style={{ color: '#D4A57E' }}>•</span> CNPJ ativo (MEI ou empresa)</li>
+            <li className="flex items-start gap-2"><span style={{ color: '#D4A57E' }}>•</span> E-mail válido e documentos pessoais</li>
+            <li className="flex items-start gap-2"><span style={{ color: '#D4A57E' }}>•</span> Classe NICE identificada para seu segmento</li>
           </ul>
         </div>
 
         {/* Classe NICE */}
-        <div className="rounded-xl border p-5 space-y-4" style={{ background: 'rgba(0,239,255,0.04)', borderColor: 'rgba(0,239,255,0.12)' }}>
+        <div className="rounded-xl border p-5 space-y-4" style={{ background: 'rgba(212,165,126,0.04)', borderColor: 'rgba(212,165,126,0.12)' }}>
           <div className="flex items-center gap-2">
-            <BookOpen className="h-4 w-4" style={{ color: '#00EFFF' }} />
+            <BookOpen className="h-4 w-4" style={{ color: '#D4A57E' }} />
             <h3 className="font-display font-semibold text-sm text-foreground">O que é a Classe NICE?</h3>
           </div>
           <p className="text-xs text-white/70 leading-relaxed">
@@ -309,57 +309,57 @@ export default function RegistrarMarcaPage() {
           </p>
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
             {niceExamples.map((ex) => (
-              <div key={ex.segment} className="rounded-lg p-3 border text-center" style={{ background: 'rgba(0,239,255,0.06)', borderColor: 'rgba(0,239,255,0.1)' }}>
+              <div key={ex.segment} className="rounded-lg p-3 border text-center" style={{ background: 'rgba(212,165,126,0.06)', borderColor: 'rgba(212,165,126,0.1)' }}>
                 <p className="text-[11px] font-semibold text-white/90">{ex.segment}</p>
-                <p className="text-[10px] font-bold mt-1" style={{ color: '#00EFFF' }}>{ex.classe}</p>
+                <p className="text-[10px] font-bold mt-1" style={{ color: '#D4A57E' }}>{ex.classe}</p>
               </div>
             ))}
           </div>
-          <a href="https://www.gov.br/inpi/pt-br/servicos/marcas/classificacao-de-produtos-e-servicos/classificacao-nice" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all hover:brightness-110" style={{ background: '#00EFFF', color: '#0A192F' }}>
+          <a href="https://www.gov.br/inpi/pt-br/servicos/marcas/classificacao-de-produtos-e-servicos/classificacao-nice" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all hover:brightness-110" style={{ background: 'var(--brand-action-warm)', color: 'var(--brand-navy)' }}>
             Ver lista completa de classes <ExternalLink className="h-3.5 w-3.5" />
           </a>
         </div>
       </motion.div>
 
       {/* ETAPA 3 */}
-      <motion.div id="etapa-3" initial={{ opacity: 0, y: 10 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="rounded-2xl border p-6 space-y-5" style={{ background: 'linear-gradient(145deg, #102A43, #0A192F)', borderColor: 'rgba(0,239,255,0.12)' }}>
+      <motion.div id="etapa-3" initial={{ opacity: 0, y: 10 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="rounded-2xl border p-6 space-y-5" style={{ background: 'var(--brand-navy-finish)', borderColor: 'rgba(212,165,126,0.12)' }}>
         <div className="flex items-center gap-3">
-          <span className="text-xs font-bold px-2.5 py-1 rounded-lg text-[#0A192F]" style={{ background: GRAD }}>Etapa 3</span>
+          <span className="text-xs font-bold px-2.5 py-1 rounded-lg text-[#081421]" style={{ background: GRAD }}>Etapa 3</span>
           <h2 className="font-display font-bold text-base text-foreground">Registrar sua marca no INPI</h2>
         </div>
         {renderChecklist("registrar")}
 
         {/* Soph tip */}
-        <div className="rounded-xl p-4 border flex items-start gap-3" style={{ background: 'rgba(0,239,255,0.06)', borderColor: 'rgba(0,239,255,0.15)' }}>
-          <Sparkles className="h-4 w-4 mt-0.5 flex-shrink-0" style={{ color: '#00EFFF' }} />
+        <div className="rounded-xl p-4 border flex items-start gap-3" style={{ background: 'rgba(212,165,126,0.06)', borderColor: 'rgba(212,165,126,0.15)' }}>
+          <Sparkles className="h-4 w-4 mt-0.5 flex-shrink-0" style={{ color: '#D4A57E' }} />
           <p className="text-xs text-white/80 leading-relaxed">
             <strong className="text-foreground">Soph diz:</strong> Antes de preencher o formulário, faça a busca de anterioridade. Isso evita que você pague a taxa e tenha o pedido negado por já existir marca semelhante.
           </p>
         </div>
 
         <div className="flex flex-wrap gap-3">
-          <a href="https://www.gov.br/inpi/pt-br" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all hover:brightness-110" style={{ background: '#00EFFF', color: '#0A192F' }}>
+          <a href="https://www.gov.br/inpi/pt-br" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all hover:brightness-110" style={{ background: 'var(--brand-action-warm)', color: 'var(--brand-navy)' }}>
             Acessar INPI <ExternalLink className="h-3.5 w-3.5" />
           </a>
-          <a href="https://www.gov.br/inpi/pt-br/servicos/marcas/e-marcas" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all hover:brightness-110" style={{ background: '#00EFFF', color: '#0A192F' }}>
+          <a href="https://www.gov.br/inpi/pt-br/servicos/marcas/e-marcas" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all hover:brightness-110" style={{ background: 'var(--brand-action-warm)', color: 'var(--brand-navy)' }}>
             Entrar no e-INPI <ExternalLink className="h-3.5 w-3.5" />
           </a>
-          <a href="https://busca.inpi.gov.br/pePI/servlet/MarcasServletController" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold border transition-all hover:bg-white/5" style={{ borderColor: 'rgba(0,239,255,0.3)', color: '#9EEBFF' }}>
+          <a href="https://busca.inpi.gov.br/pePI/servlet/MarcasServletController" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold border transition-all hover:bg-white/5" style={{ borderColor: 'rgba(212,165,126,0.3)', color: '#F2D9C4' }}>
             <Search className="h-3.5 w-3.5" /> Buscar marcas registradas
           </a>
         </div>
       </motion.div>
 
       {/* ETAPA 4 */}
-      <motion.div id="etapa-4" initial={{ opacity: 0, y: 10 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="rounded-2xl border p-6 space-y-5" style={{ background: 'linear-gradient(145deg, #102A43, #0A192F)', borderColor: 'rgba(0,239,255,0.12)' }}>
+      <motion.div id="etapa-4" initial={{ opacity: 0, y: 10 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="rounded-2xl border p-6 space-y-5" style={{ background: 'var(--brand-navy-finish)', borderColor: 'rgba(212,165,126,0.12)' }}>
         <div className="flex items-center gap-3">
-          <span className="text-xs font-bold px-2.5 py-1 rounded-lg text-[#0A192F]" style={{ background: GRAD }}>Etapa 4</span>
+          <span className="text-xs font-bold px-2.5 py-1 rounded-lg text-[#081421]" style={{ background: GRAD }}>Etapa 4</span>
           <h2 className="font-display font-bold text-base text-foreground">Acompanhar com segurança</h2>
         </div>
         {renderChecklist("acompanhar")}
 
         {/* Cuidados */}
-        <div className="rounded-xl border p-5 space-y-3" style={{ background: 'rgba(0,239,255,0.04)', borderColor: 'rgba(0,239,255,0.12)' }}>
+        <div className="rounded-xl border p-5 space-y-3" style={{ background: 'rgba(212,165,126,0.04)', borderColor: 'rgba(212,165,126,0.12)' }}>
           <div className="flex items-center gap-2">
             <AlertTriangle className="h-4 w-4" style={{ color: '#FBBF24' }} />
             <h3 className="font-display font-semibold text-sm text-foreground">Cuidados importantes</h3>
@@ -374,22 +374,22 @@ export default function RegistrarMarcaPage() {
         </div>
 
         {/* Soph tip */}
-        <div className="rounded-xl p-4 border flex items-start gap-3" style={{ background: 'rgba(0,239,255,0.06)', borderColor: 'rgba(0,239,255,0.15)' }}>
-          <Sparkles className="h-4 w-4 mt-0.5 flex-shrink-0" style={{ color: '#00EFFF' }} />
+        <div className="rounded-xl p-4 border flex items-start gap-3" style={{ background: 'rgba(212,165,126,0.06)', borderColor: 'rgba(212,165,126,0.15)' }}>
+          <Sparkles className="h-4 w-4 mt-0.5 flex-shrink-0" style={{ color: '#D4A57E' }} />
           <p className="text-xs text-white/80 leading-relaxed">
             <strong className="text-foreground">Soph diz:</strong> Após protocolar, fique atento aos despachos na RPI. Se houver exigência, você terá prazo limitado para responder.
           </p>
         </div>
 
-        <a href="https://busca.inpi.gov.br/pePI/servlet/MarcasServletController" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all hover:brightness-110" style={{ background: '#00EFFF', color: '#0A192F' }}>
+        <a href="https://busca.inpi.gov.br/pePI/servlet/MarcasServletController" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all hover:brightness-110" style={{ background: 'var(--brand-action-warm)', color: 'var(--brand-navy)' }}>
           Consultar andamento do pedido <ExternalLink className="h-3.5 w-3.5" />
         </a>
       </motion.div>
 
       {/* ETAPA 5 — FAQ + Recursos */}
-      <motion.div id="etapa-5" initial={{ opacity: 0, y: 10 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="rounded-2xl border p-6 space-y-5" style={{ background: 'linear-gradient(145deg, #102A43, #0A192F)', borderColor: 'rgba(0,239,255,0.12)' }}>
+      <motion.div id="etapa-5" initial={{ opacity: 0, y: 10 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="rounded-2xl border p-6 space-y-5" style={{ background: 'var(--brand-navy-finish)', borderColor: 'rgba(212,165,126,0.12)' }}>
         <div className="flex items-center gap-3">
-          <span className="text-xs font-bold px-2.5 py-1 rounded-lg text-[#0A192F]" style={{ background: GRAD }}>Etapa 5</span>
+          <span className="text-xs font-bold px-2.5 py-1 rounded-lg text-[#081421]" style={{ background: GRAD }}>Etapa 5</span>
           <h2 className="font-display font-bold text-base text-foreground">Dúvidas e recursos extras</h2>
         </div>
         {renderChecklist("duvidas")}
@@ -397,12 +397,12 @@ export default function RegistrarMarcaPage() {
         {/* FAQ */}
         <div className="space-y-3">
           <div className="flex items-center gap-2">
-            <HelpCircle className="h-4 w-4" style={{ color: '#00EFFF' }} />
+            <HelpCircle className="h-4 w-4" style={{ color: '#D4A57E' }} />
             <h3 className="font-display font-semibold text-sm text-foreground">Perguntas frequentes</h3>
           </div>
           <Accordion type="single" collapsible className="space-y-2">
             {faqItems.map((faq, i) => (
-              <AccordionItem key={i} value={`faq-${i}`} className="border rounded-xl px-4" style={{ borderColor: 'rgba(0,239,255,0.1)', background: 'rgba(0,239,255,0.03)' }}>
+              <AccordionItem key={i} value={`faq-${i}`} className="border rounded-xl px-4" style={{ borderColor: 'rgba(212,165,126,0.1)', background: 'rgba(212,165,126,0.03)' }}>
                 <AccordionTrigger className="text-xs font-semibold text-white/90 hover:no-underline py-3">{faq.q}</AccordionTrigger>
                 <AccordionContent className="text-xs text-white/70 leading-relaxed pb-3">{faq.a}</AccordionContent>
               </AccordionItem>
@@ -413,7 +413,7 @@ export default function RegistrarMarcaPage() {
         {/* Recursos extras */}
         <div className="space-y-3">
           <div className="flex items-center gap-2">
-            <BookOpen className="h-4 w-4" style={{ color: '#00EFFF' }} />
+            <BookOpen className="h-4 w-4" style={{ color: '#D4A57E' }} />
             <h3 className="font-display font-semibold text-sm text-foreground">Recursos extras</h3>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -423,7 +423,7 @@ export default function RegistrarMarcaPage() {
               { name: "Atendimento Sebrae", desc: "Suporte gratuito para empreendedores", url: "https://www.sebrae.com.br/" },
               { name: "Revista da Propriedade Industrial", desc: "Publicação oficial com despachos", url: "http://revistas.inpi.gov.br/rpi/" },
             ].map((r) => (
-              <a key={r.name} href={r.url} target="_blank" rel="noopener noreferrer" className="rounded-xl border p-4 flex items-center gap-3 hover:bg-white/[0.03] transition-colors group" style={{ borderColor: 'rgba(0,239,255,0.1)', background: 'rgba(0,239,255,0.04)' }}>
+              <a key={r.name} href={r.url} target="_blank" rel="noopener noreferrer" className="rounded-xl border p-4 flex items-center gap-3 hover:bg-white/[0.03] transition-colors group" style={{ borderColor: 'rgba(212,165,126,0.1)', background: 'rgba(212,165,126,0.04)' }}>
                 <div className="flex-1">
                   <p className="text-xs font-semibold text-white/90">{r.name}</p>
                   <p className="text-[10px] text-white/50">{r.desc}</p>
@@ -438,8 +438,8 @@ export default function RegistrarMarcaPage() {
       {/* FERRAMENTAS */}
       <motion.div id="ferramentas" initial={{ opacity: 0, y: 10 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="space-y-6">
         <div className="flex items-center gap-3">
-          <div className="h-10 w-10 rounded-xl flex items-center justify-center" style={{ background: 'rgba(0,239,255,0.1)', border: '1px solid rgba(0,239,255,0.2)' }}>
-            <Wrench className="h-5 w-5" style={{ color: '#00EFFF' }} />
+          <div className="h-10 w-10 rounded-xl flex items-center justify-center" style={{ background: 'rgba(212,165,126,0.1)', border: '1px solid rgba(212,165,126,0.2)' }}>
+            <Wrench className="h-5 w-5" style={{ color: '#D4A57E' }} />
           </div>
           <div>
             <h2 className="font-display text-lg font-bold text-foreground">Ferramentas Úteis</h2>
@@ -449,14 +449,14 @@ export default function RegistrarMarcaPage() {
 
         {toolGroups.map((group) => (
           <div key={group.title} className="space-y-3">
-            <h3 className="text-xs font-bold uppercase tracking-wider" style={{ color: '#9EEBFF' }}>{group.title}</h3>
+            <h3 className="text-xs font-bold uppercase tracking-wider" style={{ color: '#F2D9C4' }}>{group.title}</h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
               {group.items.map((tool) => (
-                <div key={tool.name} className="rounded-xl border p-4 space-y-3" style={{ background: 'linear-gradient(145deg, #102A43, #0A192F)', borderColor: 'rgba(0,239,255,0.1)' }}>
+                <div key={tool.name} className="rounded-xl border p-4 space-y-3" style={{ background: 'var(--brand-navy-finish)', borderColor: 'rgba(212,165,126,0.1)' }}>
                   <h4 className="text-sm font-semibold text-foreground">{tool.name}</h4>
                   <p className="text-[11px] text-white/60 leading-relaxed">{tool.desc}</p>
-                  <p className="text-[10px] font-semibold" style={{ color: '#9EEBFF' }}>{tool.purpose}</p>
-                  <a href={tool.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-bold transition-all hover:brightness-110" style={{ background: '#00EFFF', color: '#0A192F' }}>
+                  <p className="text-[10px] font-semibold" style={{ color: '#F2D9C4' }}>{tool.purpose}</p>
+                  <a href={tool.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-bold transition-all hover:brightness-110" style={{ background: 'var(--brand-action-warm)', color: 'var(--brand-navy)' }}>
                     Acessar <ExternalLink className="h-3 w-3" />
                   </a>
                 </div>
@@ -467,22 +467,22 @@ export default function RegistrarMarcaPage() {
       </motion.div>
 
       {/* BLOCO FINAL */}
-      <motion.div initial={{ opacity: 0, y: 10 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="rounded-2xl border p-6 lg:p-8 space-y-5 text-center" style={{ background: 'linear-gradient(135deg, #102A43 0%, #0A192F 100%)', borderColor: 'rgba(0,239,255,0.2)' }}>
-        <div className="h-px w-full -mt-6 lg:-mt-8" style={{ background: 'linear-gradient(90deg, transparent, #9EEBFF, #00EFFF, transparent)' }} />
+      <motion.div initial={{ opacity: 0, y: 10 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="rounded-2xl border p-6 lg:p-8 space-y-5 text-center" style={{ background: 'var(--brand-navy-finish)', borderColor: 'rgba(212,165,126,0.2)' }}>
+        <div className="h-px w-full -mt-6 lg:-mt-8" style={{ background: 'linear-gradient(90deg, transparent, #F2D9C4, #D4A57E, transparent)' }} />
         <h2 className="font-display text-xl lg:text-2xl font-extrabold text-foreground">Sua marca merece proteção</h2>
         <p className="text-sm text-white/70 max-w-lg mx-auto leading-relaxed">
           Você aprendeu por que registrar, como se preparar, como fazer o pedido no INPI e como acompanhar com segurança. Agora é hora de agir e proteger o que você construiu.
         </p>
 
-        <div className="rounded-xl p-4 border inline-flex items-start gap-3 mx-auto text-left max-w-md" style={{ background: 'rgba(0,239,255,0.06)', borderColor: 'rgba(0,239,255,0.15)' }}>
-          <Sparkles className="h-4 w-4 mt-0.5 flex-shrink-0" style={{ color: '#00EFFF' }} />
+        <div className="rounded-xl p-4 border inline-flex items-start gap-3 mx-auto text-left max-w-md" style={{ background: 'rgba(212,165,126,0.06)', borderColor: 'rgba(212,165,126,0.15)' }}>
+          <Sparkles className="h-4 w-4 mt-0.5 flex-shrink-0" style={{ color: '#D4A57E' }} />
           <p className="text-xs text-white/80 leading-relaxed">
             <strong className="text-foreground">Soph diz:</strong> Sua marca é única. Protegê-la no INPI garante que ninguém mais poderá usá-la. Esse é um passo que todo empreendedor sério precisa dar.
           </p>
         </div>
 
         <div className="flex flex-wrap justify-center gap-3 pt-2">
-          <Link to="/estruture" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-sm border transition-all hover:bg-white/5" style={{ borderColor: 'rgba(0,239,255,0.3)', color: '#9EEBFF' }}>
+          <Link to="/estruture" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-sm border transition-all hover:bg-white/5" style={{ borderColor: 'rgba(212,165,126,0.3)', color: '#F2D9C4' }}>
             <ArrowLeft className="h-4 w-4" /> Voltar para Estruture
           </Link>
           <Link to="/soph" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-sm text-primary-foreground hover:brightness-110 transition-all" style={{ background: GRAD }}>

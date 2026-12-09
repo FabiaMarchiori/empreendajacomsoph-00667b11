@@ -66,7 +66,7 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center px-4 py-8" style={{ background: "linear-gradient(135deg, #0A192F 0%, #102A43 55%, #0A192F 100%)" }}>
+    <div className="min-h-screen flex items-center justify-center px-4 py-8" style={{ background: "var(--brand-navy-finish)" }}>
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
@@ -149,26 +149,26 @@ export default function LoginPage() {
 
             {isSignUp && (
               <fieldset className="space-y-3 rounded-xl border border-white/15 bg-white/5 p-4 text-sm text-white">
-                <legend className="px-1 text-xs font-semibold uppercase tracking-wide text-cyan-200">Cadastro e privacidade</legend>
+                <legend className="px-1 text-xs font-semibold uppercase tracking-wide text-[#F2D9C4]">Cadastro e privacidade</legend>
                 <label className="flex cursor-pointer items-start gap-3">
                   <input type="checkbox" required checked={choices.adultConfirmed}
                     onChange={event=>setChoice("adultConfirmed",event.target.checked)}
-                    className="mt-1 h-4 w-4 shrink-0 accent-cyan-400" />
+                    className="mt-1 h-4 w-4 shrink-0 accent-[#E8899B]" />
                   <span>Declaro que tenho <strong>18 anos ou mais</strong>.</span>
                 </label>
                 <label className="flex cursor-pointer items-start gap-3">
                   <input type="checkbox" required checked={choices.termsAccepted}
                     onChange={event=>setChoice("termsAccepted",event.target.checked)}
-                    className="mt-1 h-4 w-4 shrink-0 accent-cyan-400" />
+                    className="mt-1 h-4 w-4 shrink-0 accent-[#E8899B]" />
                   <span>Li e concordo com os <Link to="/termos" target="_blank" rel="noopener noreferrer"
-                    className="font-semibold text-cyan-200 underline underline-offset-2">Termos de Uso</Link> e estou ciente da
+                    className="font-semibold text-[#F2D9C4] underline underline-offset-2">Termos de Uso</Link> e estou ciente da
                     <Link to="/privacidade" target="_blank" rel="noopener noreferrer"
-                    className="font-semibold text-cyan-200 underline underline-offset-2"> Política de Privacidade</Link>.</span>
+                    className="font-semibold text-[#F2D9C4] underline underline-offset-2"> Política de Privacidade</Link>.</span>
                 </label>
                 <label className="flex cursor-pointer items-start gap-3">
                   <input type="checkbox" checked={choices.marketingOptIn}
                     onChange={event=>setChoice("marketingOptIn",event.target.checked)}
-                    className="mt-1 h-4 w-4 shrink-0 accent-cyan-400" />
+                    className="mt-1 h-4 w-4 shrink-0 accent-[#E8899B]" />
                   <span><strong>Opcional:</strong> quero receber e-mails com novidades, conteúdos e ofertas do EmpreendaJá com Soph.
                     Posso retirar essa autorização a qualquer momento.</span>
                 </label>
@@ -179,7 +179,7 @@ export default function LoginPage() {
               type="submit"
               disabled={loading || (isSignUp && !canCreateAccount(choices))}
               className="w-full py-3 rounded-xl font-bold text-sm flex items-center justify-center gap-2 hover:brightness-110 transition-all disabled:opacity-50"
-              style={{ backgroundImage: "linear-gradient(90deg, #F2FBFF 0%, #9EEBFF 40%, #00EFFF 100%)", color: "#0A192F" }}
+              style={{ backgroundImage: "var(--brand-highlight)", color: "#081421" }}
             >
               {loading ? "Carregando..." : isSignUp ? "Criar conta" : "Entrar"}
               {!loading && <ArrowRight className="h-4 w-4" />}

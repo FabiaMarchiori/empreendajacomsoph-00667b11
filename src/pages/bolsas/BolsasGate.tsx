@@ -11,7 +11,7 @@ export default function BolsasGate() {
   return (
     <div
       className="min-h-[calc(100vh-4rem)] flex items-center justify-center px-4 py-10"
-      style={{ background: "linear-gradient(135deg, #0A192F 0%, #102A43 55%, #0A192F 100%)" }}
+      style={{ background: "var(--brand-navy-finish)" }}
     >
       <div className="w-full max-w-md text-center">
         <div className="mb-6">
@@ -41,8 +41,8 @@ export default function BolsasGate() {
               rel="noopener noreferrer"
               className="w-full py-3 rounded-xl font-bold text-sm flex items-center justify-center gap-2 hover:brightness-110 transition-all"
               style={{
-                backgroundImage: "linear-gradient(90deg, #F2FBFF 0%, #9EEBFF 40%, #00EFFF 100%)",
-                color: "#0A192F",
+                backgroundImage: "var(--brand-highlight)",
+                color: "#081421",
               }}
             >
               Comprar acesso <ExternalLink className="h-4 w-4" />

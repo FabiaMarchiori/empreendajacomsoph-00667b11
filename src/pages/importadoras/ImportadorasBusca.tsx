@@ -77,7 +77,7 @@ export default function ImportadorasBusca({ embedded = false }: { embedded?: boo
               if (onlyNew) next.delete("novos"); else next.set("novos", "1");
               setParams(next, { replace: true });
             }}
-            className={`supplier-directory-filter mt-3 inline-flex items-center gap-2 rounded-full border px-4 py-2 text-xs font-bold transition-colors ${onlyNew ? "border-[#00EFFF] bg-[#00EFFF]/15 text-[#00EFFF]" : "border-border bg-card text-white/80 hover:border-primary/40"}`}
+            className={`supplier-directory-filter mt-3 inline-flex items-center gap-2 rounded-full border px-4 py-2 text-xs font-bold transition-colors ${onlyNew ? "border-[#D4A57E] bg-[#D4A57E]/15 text-[#D4A57E]" : "border-border bg-card text-white/80 hover:border-primary/40"}`}
           >
             <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
             Novos fornecedores

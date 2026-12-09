@@ -9,22 +9,14 @@ import {
   SheetDescription,
 } from "@/components/ui/sheet";
 import { QuickActions } from "@/components/home/QuickActions";
-import { homeAssets } from "@/components/home/assets";
 import "@/components/home/home-premium.css";
 import { Home, Package, TrendingUp, BarChart3, Ellipsis } from "lucide-react";
 
-// Same line icons as the existing sidebar; Home-only identity variant.
-const homeNavigationIcons = [Home, Package, TrendingUp, BarChart3];
-
 const items = [
-  { title: "Início", to: "/", icon: homeAssets.navigation[0] },
-  {
-    title: "Fornecedores",
-    to: "/fornecedores",
-    icon: homeAssets.navigation[1],
-  },
-  { title: "Vendas", to: "/vendas", icon: homeAssets.navigation[4] },
-  { title: "Gestão", to: "/gestao", icon: homeAssets.navigation[2] },
+  { title: "Início", to: "/", icon: Home },
+  { title: "Fornecedores", to: "/fornecedores", icon: Package },
+  { title: "Vendas", to: "/vendas", icon: TrendingUp },
+  { title: "Gestão", to: "/gestao", icon: BarChart3 },
 ];
 const moreItems = [
   { title: "Estruture seu Negócio", to: "/estruture" },
@@ -50,24 +42,16 @@ export function MobileNavigation() {
         className="premium-mobile-nav"
         aria-label="Navegação principal mobile"
       >
-        {items.map((item, index) => {
-          const HomeIcon = homeNavigationIcons[index];
-          return (
+        {items.map(({ title, to, icon: Icon }) => (
           <Link
-            key={item.to}
-            to={item.to}
-            aria-current={!open && active(item.to) ? "page" : undefined}
+            key={to}
+            to={to}
+            aria-current={!open && active(to) ? "page" : undefined}
           >
-            {(pathname === "/" || supplierIdentity) ? <HomeIcon size={26} aria-hidden="true" /> : <img
-              loading="lazy"
-              src={item.icon}
-              alt=""
-              width="1254"
-              height="1254"
-            />}
-            <span>{item.title}</span>
+            <Icon size={26} aria-hidden="true" />
+            <span>{title}</span>
           </Link>
-        ); })}
+        ))}
         <button
           type="button"
           onClick={() => setOpen(true)}
@@ -75,19 +59,13 @@ export function MobileNavigation() {
           aria-haspopup="dialog"
           data-active={moreActive}
         >
-          {(pathname === "/" || supplierIdentity) ? <Ellipsis size={26} aria-hidden="true" /> : <img
-            loading="lazy"
-            src={homeAssets.navigation[3]}
-            alt=""
-            width="1254"
-            height="1254"
-          />}
+          <Ellipsis size={26} aria-hidden="true" />
           <span>Mais</span>
         </button>
       </nav>
       <SheetContent
         side="bottom"
-        className={`rounded-t-3xl max-h-[85dvh] overflow-y-auto pb-[calc(24px+env(safe-area-inset-bottom))]${pathname === "/" ? " home-official-more" : supplierIdentity ? " supplier-official-more" : ""}`}
+        className={`rounded-t-3xl max-h-[85dvh] overflow-y-auto pb-[calc(24px+env(safe-area-inset-bottom))]${pathname === "/" ? " home-official-more" : supplierIdentity ? " supplier-official-more" : " official-more"}`}
       >
         <SheetHeader>
           <SheetTitle>Mais do seu EmpreendaJá</SheetTitle>

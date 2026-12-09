@@ -40,7 +40,7 @@ export default function EcosystemProtected({ children }: Props) {
   return (
     <div
       className="min-h-[calc(100vh-4rem)] flex items-center justify-center px-4 py-10"
-      style={{ background: "linear-gradient(135deg, #0A192F 0%, #102A43 55%, #0A192F 100%)" }}
+      style={{ background: "var(--brand-navy-finish)" }}
     >
       <div className="w-full max-w-lg text-center">
         <div className="mb-6">
@@ -49,7 +49,7 @@ export default function EcosystemProtected({ children }: Props) {
 
         <div className="rounded-2xl border border-primary/30 bg-gradient-card p-8 shadow-glow-sm relative overflow-hidden">
           <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-primary/60 to-transparent" />
-          <div className="absolute -top-20 -right-20 w-48 h-48 rounded-full blur-[80px] opacity-20" style={{ background: "radial-gradient(circle, #00EFFF 0%, transparent 70%)" }} />
+          <div className="absolute -top-20 -right-20 w-48 h-48 rounded-full blur-[80px] opacity-20" style={{ background: "radial-gradient(circle, var(--brand-copper), transparent 70%)" }} />
 
           <div className="relative">
             <div className="flex justify-center mb-4">
@@ -73,7 +73,7 @@ export default function EcosystemProtected({ children }: Props) {
             <ul className="text-left space-y-2.5 mb-7 max-w-sm mx-auto">
               {BENEFITS.map((b) => (
                 <li key={b} className="flex items-start gap-3 text-sm text-white/90">
-                  <span className="mt-0.5 h-5 w-5 rounded-full flex items-center justify-center flex-shrink-0" style={{ background: "linear-gradient(90deg, #F2FBFF 0%, #9EEBFF 40%, #00EFFF 100%)" }}>
+                  <span className="mt-0.5 h-5 w-5 rounded-full flex items-center justify-center flex-shrink-0" style={{ background: "var(--official-badge-background, linear-gradient(90deg, #F2FBFF 0%, #9EEBFF 40%, #00EFFF 100%))" }}>
                     <Check className="h-3 w-3 text-[#0A192F]" strokeWidth={3} />
                   </span>
                   <span>{b}</span>
@@ -86,9 +86,9 @@ export default function EcosystemProtected({ children }: Props) {
                 href={UPGRADE_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full py-3 rounded-xl font-bold text-sm flex items-center justify-center gap-2 hover:brightness-110 transition-all shadow-[0_0_24px_-6px_rgba(0,239,255,0.5)]"
+                className="w-full py-3 rounded-xl font-bold text-sm flex items-center justify-center gap-2 hover:brightness-110 transition-all shadow-[0_0_24px_-6px_rgba(212,165,126,0.5)]"
                 style={{
-                  backgroundImage: "linear-gradient(90deg, #F2FBFF 0%, #9EEBFF 40%, #00EFFF 100%)",
+                  backgroundImage: "var(--official-badge-background, linear-gradient(90deg, #F2FBFF 0%, #9EEBFF 40%, #00EFFF 100%))",
                   color: "#0A192F",
                 }}
               >

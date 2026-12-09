@@ -27,7 +27,7 @@ export function ProtectedRoute({ children }: { children: React.ReactNode }) {
 
   if (!hasActive) {
     return (
-      <div className="min-h-screen flex items-center justify-center px-4" style={{ background: "linear-gradient(135deg, #0A192F 0%, #102A43 55%, #0A192F 100%)" }}>
+      <div className="min-h-screen flex items-center justify-center px-4" style={{ background: "var(--brand-navy-finish)" }}>
         <div className="w-full max-w-md text-center">
           <div className="mb-6">
             <img src={logoOficial} alt="EmpreendaJá com Soph" className="h-16 w-auto max-w-[220px] mx-auto object-contain" />
@@ -59,7 +59,7 @@ export function ProtectedRoute({ children }: { children: React.ReactNode }) {
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-full py-3 rounded-xl font-bold text-sm flex items-center justify-center gap-2 hover:brightness-110 transition-all"
-                style={{ backgroundImage: "linear-gradient(90deg, #F2FBFF 0%, #9EEBFF 40%, #00EFFF 100%)", color: "#0A192F" }}
+                style={{ backgroundImage: "var(--official-badge-background, linear-gradient(90deg, #F2FBFF 0%, #9EEBFF 40%, #00EFFF 100%))", color: "#0A192F" }}
               >
                 Falar com suporte <ExternalLink className="h-4 w-4" />
               </a>
