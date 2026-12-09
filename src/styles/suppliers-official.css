@@ -192,6 +192,23 @@
   [data-supplier-identity="official"] .suppliers-official.importadoras-categories--showcase .importadoras-category-art {
     width:80%; height:156px; right:6px;
   }
+  /* Share the upper area on wide grids. Keep the stacked title and artwork
+     where the sidebar or viewport makes each column too narrow. */
+  @container importadoras-categories (min-width:976px) {
+    [data-supplier-identity="official"] .suppliers-official.importadoras-categories--showcase .importadoras-category-card {
+      min-height:230px;
+    }
+    [data-supplier-identity="official"] .suppliers-official.importadoras-categories--showcase .importadoras-category-title {
+      padding-inline-end:44%;
+    }
+    [data-supplier-identity="official"] .suppliers-official.importadoras-categories--showcase .importadoras-category-art {
+      position:absolute; grid-area:auto; inset-inline-end:0; bottom:48px;
+    }
+    [data-supplier-identity="official"] .suppliers-official.importadoras-categories--showcase .importadoras-category-new {
+      position:absolute; inset-inline-end:0; inset-block-start:-8px; float:none;
+      margin-inline-start:0;
+    }
+  }
 }
 
 /* Unify desktop grids across the three requested surfaces. Keep the same
