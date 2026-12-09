@@ -718,3 +718,14 @@
     height: 38px;
   }
 }
+
+
+/* Keep the approved search-to-content rhythm on the page without a toolbar. */
+.bolsas-busca {
+  --supplier-logo-surface: var(--brand-navy-finish);
+  --supplier-logo-accent: var(--brand-copper);
+}
+
+.bolsas-busca .importadoras-nicho-search + .supplier-pilot-results {
+  margin-block-start: 12px;
+}

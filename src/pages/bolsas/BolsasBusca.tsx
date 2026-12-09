@@ -1,78 +1,68 @@
-import { motion } from "framer-motion";
 import { Loader2 } from "lucide-react";
 import { useState } from "react";
 import { useBolsasSuppliers } from "@/hooks/useBolsasSuppliers";
 import { matchesSupplier } from "@/lib/supplierSearch";
-import { SupplierCircle } from "@/components/SupplierCircle";
 import { useSupabaseFavorites } from "@/hooks/useSupabaseFavorites";
-import { BolsasListingLayout } from "@/components/bolsas/BolsasListingLayout";
+import { SupplierCategoryGrid, SupplierCategoryLayout } from "@/components/suppliers/SupplierCategoryLayout";
+import "./bolsas-premium.css";
+
+const slug = "bolsas-mochilas-e-malas";
+const title = "Bolsas, Mochilas e Malas";
+const basePath = "/fornecedores/bolsas-mochilas-malas";
 
 export default function BolsasBusca() {
   const [search, setSearch] = useState("");
   const { toggle, isFavorite } = useSupabaseFavorites();
   const { data: allSuppliers, isLoading, error } = useBolsasSuppliers();
 
+  const query = search.trim();
+  const suppliers = allSuppliers ?? [];
   const filtered =
-    search.trim().length >= 2 || /^f?\d+$/i.test(search.trim())
-      ? (allSuppliers || []).filter((s) => matchesSupplier(s, search))
-      : allSuppliers || [];
+    query.length >= 2 || /^f?\d+$/i.test(query)
+      ? suppliers.filter((supplier) => matchesSupplier(supplier, search))
+      : suppliers;
 
   return (
-    <BolsasListingLayout
-      title="Buscar Fornecedor"
-      subtitle="Digite pelo menos 2 letras para filtrar"
-      search={
-        <input
-          type="text"
-          aria-label="Nome da loja ou código"
-          placeholder="Nome da loja ou código (ex.: F012)..."
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-          autoFocus
-        />
-      }
+    <SupplierCategoryLayout
+      className="bolsas-busca"
+      slug={slug}
+      title={title}
+      eyebrow="Buscar fornecedor"
+      countLabel={`${filtered.length} ${filtered.length === 1 ? "fornecedor encontrado" : "fornecedores encontrados"}`}
+      backTo={basePath}
+      backLabel="Voltar para Bolsas, Mochilas e Malas"
+      search={search}
+      onSearchChange={setSearch}
+      searchLabel="Nome da loja ou código"
+      searchPlaceholder="Nome da loja ou código (ex.: F012)..."
     >
       {isLoading && (
-        <div className="bolsas-listing-state" role="status">
+        <div className="importadoras-nicho-state" role="status">
           <Loader2 className="h-6 w-6 text-primary animate-spin" />
           <span>Carregando fornecedores...</span>
         </div>
       )}
-
       {!isLoading && error && (
-        <p className="bolsas-listing-state" role="alert">
+        <p className="importadoras-nicho-state" role="alert">
           Erro ao carregar fornecedores. Tente novamente.
         </p>
       )}
       {!isLoading && !error && filtered.length === 0 && (
-        <div className="bolsas-listing-state">
-          <p className="text-white/70 text-sm">
-            Nenhum fornecedor encontrado para "{search}".
-          </p>
-        </div>
+        <p className="importadoras-nicho-state" role="status">
+          Nenhum fornecedor encontrado{query ? ` para "${search}"` : ""}.
+        </p>
       )}
-
       {filtered.length > 0 && (
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          className="bolsas-listing-grid"
-        >
-          {filtered.map((s) => (
-            <div className="bolsas-listing-supplier" key={s.allIds.join("-")}>
-              <SupplierCircle
-                id={String(s.id)}
-                name={s.nome_loja}
-                code={s.codigo_fornecedor || undefined}
-                logo={s.logo_url || undefined}
-                isFavorite={s.allIds.some((id) => isFavorite(id))}
-                onToggleFavorite={() => toggle(s.id)}
-                basePath="/fornecedores/bolsas-mochilas-malas"
-              />
-            </div>
-          ))}
-        </motion.div>
+        <SupplierCategoryGrid
+          slug={slug}
+          title={title}
+          catalog={allSuppliers}
+          suppliers={filtered}
+          isFavorite={(supplier) => supplier.allIds.some(isFavorite)}
+          onToggleFavorite={toggle}
+          profileBasePath={basePath}
+        />
       )}
-    </BolsasListingLayout>
+    </SupplierCategoryLayout>
   );
 }

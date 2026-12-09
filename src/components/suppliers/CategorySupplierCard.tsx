@@ -11,9 +11,13 @@ import "./category-supplier-card.css";
 import "./supplier-studio-finish.css";
 import "./supplier-identity-refinement.css";
 
+export type CategoryCardSupplier = Pick<SupabaseSupplier,
+  "id" | "nome_loja" | "codigo_fornecedor" | "logo_url" | "Whatsapp" | "Instagram_url" | "Endereco"
+>;
+
 interface CategorySupplierCardProps {
   officialIndex?: number;
-  supplier: SupabaseSupplier;
+  supplier: CategoryCardSupplier;
   category: string;
   tone: SupplierCardTone;
   illustration: SupplierIllustration;
