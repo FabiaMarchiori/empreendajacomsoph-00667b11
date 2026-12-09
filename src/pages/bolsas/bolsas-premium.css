@@ -4,7 +4,7 @@
   margin: 0 auto;
   padding: 20px 24px 36px;
   color: #fff;
-  background: radial-gradient(ellipse at 90% 0%, #003e6020, transparent 45%);
+  background: radial-gradient(ellipse at 90% 0%, #26384E20, transparent 45%);
 }
 .bolsas-hub-header {
   display: grid;
@@ -24,21 +24,23 @@
 }
 .bolsas-hub-eyebrow {
   margin-bottom: 8px;
-  color: #00efff;
+  color: var(--brand-copper);
   font-size: 13px;
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.6px;
 }
 .bolsas-hub-heading h1 {
-  font-family: "Space Grotesk", Inter, sans-serif;
+  font-family: var(--brand-font);
   font-size: clamp(28px, 3.3cqw, 40px);
   font-weight: 800;
   letter-spacing: -0.7px;
   line-height: 1.12;
 }
 .bolsas-hub-heading h1 span {
-  color: #00efff;
+  background: var(--brand-highlight);
+  background-clip: text;
+  color: transparent;
 }
 .bolsas-hub-description {
   grid-column: 1;
@@ -66,20 +68,20 @@
   min-width: 0;
   min-height: 110px;
   padding: 16px 22px;
-  border: 1px solid #32e9f6;
+  border: 1px solid #AD8875;
   border-radius: 20px;
-  background: linear-gradient(135deg, #00b6c5, #006079);
+  background: linear-gradient(135deg, #80665D, #36485A);
   box-shadow:
-    inset 0 1px 2px #b9ffff80,
+    inset 0 1px 2px #F2D9C480,
     0 5px 14px #0002;
 }
 .bolsas-hub-stat[data-tone="1"] {
-  background: linear-gradient(135deg, #2c8bfb, #0732cb);
-  border-color: #5bafff;
+  background: linear-gradient(135deg, #AD8875, #80665D);
+  border-color: #D4A57E;
 }
 .bolsas-hub-stat[data-tone="2"] {
-  background: linear-gradient(135deg, #b126dd, #6700b5);
-  border-color: #d15eff;
+  background: linear-gradient(135deg, #8C3057, #563247);
+  border-color: #E8899B;
 }
 .bolsas-hub-stat-art {
   width: 76px;
@@ -106,26 +108,26 @@
 }
 .bolsas-hub-count-note {
   margin: 9px 2px 0;
-  color: #bed4e7;
+  color: #F2D9C4;
   font-size: 11px;
   line-height: 1.4;
 }
 .bolsas-hub-start {
   padding: 20px 24px;
   margin-top: 24px;
-  border: 1px solid #00b5c9;
+  border: 1px solid #80665D;
   border-radius: 19px;
-  background: linear-gradient(115deg, #07273c, #02314970);
+  background: linear-gradient(115deg, #172233, #17223370);
   box-shadow:
-    inset 0 0 18px #00dbea12,
-    0 0 12px #00def01c;
+    inset 0 0 18px #80665D12,
+    0 0 12px #80665D1c;
 }
 .bolsas-hub-start h2 {
   font-size: 18px;
   line-height: 1.25;
   font-weight: 800;
   text-transform: uppercase;
-  color: #00efff;
+  color: var(--brand-copper);
 }
 .bolsas-hub-start ol {
   display: grid;
@@ -139,7 +141,7 @@
   gap: 12px;
   min-width: 0;
   padding-right: 18px;
-  border-right: 1px solid #00bed1;
+  border-right: 1px solid #80665D;
   font-size: 14px;
   line-height: 1.4;
 }
@@ -154,13 +156,13 @@
   width: 34px;
   height: 34px;
   border-radius: 50%;
-  background: linear-gradient(150deg, #00bbcb, #00687f);
+  background: linear-gradient(150deg, #80665D, #36485A);
   font-size: 20px;
   font-weight: 800;
 }
 .bolsas-hub-step-icon {
   flex-shrink: 0;
-  color: #bce9f9;
+  color: #F2D9C4;
 }
 .bolsas-hub-step-icon svg {
   width: 24px;
@@ -180,25 +182,25 @@
   min-width: 0;
   min-height: 156px;
   padding: 18px;
-  border: 1px solid #21f1e9;
+  border: 1px solid #AD8875;
   border-radius: 20px;
   color: #fff;
-  background: linear-gradient(125deg, #00d4cb, #007885);
+  background: linear-gradient(125deg, #80665D, #36485A);
   text-align: left;
   box-shadow:
-    inset 0 1px 2px #e3ffff60,
+    inset 0 1px 2px #FAF7F360,
     0 6px 14px #0002;
   transition:
     transform 0.18s,
     box-shadow 0.18s;
 }
 .bolsas-hub-card[data-tone="1"] {
-  background: linear-gradient(125deg, #278cff, #0046ec);
-  border-color: #60b4ff;
+  background: linear-gradient(125deg, #AD8875, #80665D);
+  border-color: #D4A57E;
 }
 .bolsas-hub-card[data-tone="2"] {
-  background: linear-gradient(125deg, #c536f2, #7100c7);
-  border-color: #e97bff;
+  background: linear-gradient(125deg, #B67A94, #8C3057);
+  border-color: #E8899B;
 }
 .bolsas-hub-card[data-tone="3"] {
   background: linear-gradient(125deg, #ff4e98, #cd176a);
@@ -208,7 +210,7 @@
   transform: translateY(-3px);
 }
 .bolsas-hub-card:focus-visible {
-  outline: 2px solid #b2ffff;
+  outline: 2px solid #F2D9C4;
   outline-offset: 4px;
 }
 .bolsas-hub-card-copy {
@@ -216,11 +218,11 @@
 }
 .bolsas-hub-card-title {
   display: block;
-  font-family: "Space Grotesk", Inter, sans-serif;
+  font-family: var(--brand-font);
   font-size: clamp(20px, 2cqw, 24px);
   font-weight: 800;
   line-height: 1.15;
-  text-shadow: 0 1px 2px #00223e40;
+  text-shadow: 0 1px 2px #17223340;
 }
 .bolsas-hub-card-description {
   display: block;
@@ -233,10 +235,10 @@
   height: 32px;
   display: grid;
   place-items: center;
-  border: 1px solid #d4ffff60;
+  border: 1px solid #F2D9C460;
   border-radius: 50%;
-  background: #00233b55;
-  box-shadow: inset 0 1px 2px #d2ffff40;
+  background: #17223355;
+  box-shadow: inset 0 1px 2px #F2D9C440;
 }
 @container bolsas-hub (max-width: 1000px) {
   .bolsas-hub-header {
@@ -474,7 +476,7 @@
   margin: 0 auto;
   padding: 16px 24px 48px;
   color: #fff;
-  background: radial-gradient(ellipse at 90% 0%, #003e6020, transparent 45%);
+  background: radial-gradient(ellipse at 90% 0%, #26384E20, transparent 45%);
 }
 .bolsas-listing-header {
   display: grid;
@@ -489,17 +491,17 @@
   place-items: center;
   width: 50px;
   height: 50px;
-  border: 1px solid #00d6ed40;
+  border: 1px solid #80665D40;
   border-radius: 16px;
-  background: #07334e;
+  background: #26384E;
   color: #fff;
   transition: background 180ms;
 }
 .bolsas-listing-back:hover {
-  background: #07516a;
+  background: #36485A;
 }
 .bolsas-listing-back:focus-visible {
-  outline: 2px solid #00efff;
+  outline: 2px solid #80665D;
   outline-offset: 4px;
 }
 .bolsas-listing-heading {
@@ -507,21 +509,23 @@
 }
 .bolsas-listing-eyebrow {
   margin-bottom: 8px;
-  color: #00efff;
+  color: var(--brand-copper);
   font-size: 15px;
   font-weight: 800;
   text-transform: uppercase;
   line-height: 1.35;
 }
 .bolsas-listing-heading h1 {
-  font-family: "Space Grotesk", Inter, sans-serif;
+  font-family: var(--brand-font);
   font-size: clamp(30px, 3.6cqw, 46px);
   font-weight: 800;
   letter-spacing: -0.8px;
   line-height: 1.12;
 }
 .bolsas-listing-heading h1 span {
-  color: #00efff;
+  background: var(--brand-highlight);
+  background-clip: text;
+  color: transparent;
 }
 .bolsas-listing-count {
   margin-top: 9px;
@@ -540,13 +544,13 @@
   gap: 14px;
   min-height: 50px;
   padding: 0 18px;
-  border: 1px solid #00dcec;
+  border: 1px solid #80665D;
   border-radius: 20px;
-  background: linear-gradient(100deg, #073049, #022238);
+  background: linear-gradient(100deg, #26384E, #172233);
 }
 .bolsas-listing-search > svg {
   flex-shrink: 0;
-  color: #d6fbff;
+  color: #F2D9C4;
 }
 .bolsas-listing-search input {
   width: 100%;
@@ -560,11 +564,11 @@
   line-height: 1.4;
 }
 .bolsas-listing-search input::placeholder {
-  color: #d7eaf4;
+  color: #F2D9C4;
   opacity: 1;
 }
 .bolsas-listing-search:focus-within {
-  box-shadow: 0 0 0 2px #00efff40;
+  box-shadow: 0 0 0 2px #80665D40;
 }
 .bolsas-listing-grid {
   display: grid;
@@ -586,7 +590,7 @@
   gap: 10px;
   padding: 64px 12px;
   text-align: center;
-  color: #d6e6f1;
+  color: #F2D9C4;
 }
 @container bolsas-listing (max-width: 850px) {
   .bolsas-listing-header {
@@ -693,7 +697,7 @@
   flex-direction: column;
 }
 .bolsas-listing-empty > svg {
-  color: #628d9e;
+  color: var(--brand-copper);
 }
 @container bolsas-listing (max-width: 560px) {
   .bolsas-listing-heading p {

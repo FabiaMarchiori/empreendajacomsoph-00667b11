@@ -27,11 +27,11 @@ export default function PrecificacaoHub() {
     <div className="p-6 lg:p-8 max-w-4xl mx-auto space-y-8">
       {/* Header */}
       <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="space-y-2 pt-4">
-        <h1 className="text-3xl lg:text-4xl font-black tracking-tight leading-tight" style={{ fontFamily: "Manrope, sans-serif" }}>
+        <h1 className="text-3xl lg:text-4xl font-black tracking-tight leading-tight">
           <span className="text-white">Central de </span>
           <span
             className="bg-clip-text text-transparent"
-            style={{ backgroundImage: "linear-gradient(90deg, #FFFFFF 0%, #F2FBFF 30%, #00FFFF 100%)" }}
+            style={{ backgroundImage: "var(--brand-highlight)" }}
           >
             Precificação
           </span>
@@ -46,22 +46,22 @@ export default function PrecificacaoHub() {
         initial={{ opacity: 0, y: 14 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.05 }}
-        className="rounded-2xl border border-[#00EFFF]/25 p-6 lg:p-8 relative overflow-hidden"
-        style={{ background: "linear-gradient(135deg, #102A43 0%, #0A192F 100%)" }}
+        className="rounded-2xl border border-[#D4A57E]/25 p-6 lg:p-8 relative overflow-hidden"
+        style={{ background: "var(--brand-navy-finish)" }}
       >
-        <div className="absolute top-0 left-0 right-0 h-px" style={{ background: "linear-gradient(90deg, transparent, rgba(0,239,255,0.4), transparent)" }} />
+        <div className="absolute top-0 left-0 right-0 h-px" style={{ background: "linear-gradient(90deg, transparent, rgba(212,165,126,0.4), transparent)" }} />
         <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
-          <div className="h-14 w-14 rounded-2xl flex items-center justify-center shrink-0 border border-[#00EFFF]/20" style={{ background: "rgba(0,239,255,0.08)" }}>
-            <Zap className="h-7 w-7 text-[#00EFFF]" />
+          <div className="h-14 w-14 rounded-2xl flex items-center justify-center shrink-0 border border-[#D4A57E]/20" style={{ background: "rgba(212,165,126,0.08)" }}>
+            <Zap className="h-7 w-7 text-[#D4A57E]" />
           </div>
           <div className="flex-1">
-            <h2 className="text-xl font-bold text-white" style={{ fontFamily: "Manrope, sans-serif" }}>Simulador Inteligente</h2>
+            <h2 className="text-xl font-bold text-white">Simulador Inteligente</h2>
             <p className="text-sm text-white/70 mt-1">Informe o custo, escolha o canal e veja instantaneamente o preço ideal de venda com lucro real.</p>
           </div>
           <Button
             onClick={() => navigate("/gestao/precificacao/simulador")}
-            className="text-[#062638] font-bold text-sm hover:shadow-[0_0_24px_rgba(0,239,255,0.3)] transition-shadow shrink-0"
-            style={{ background: "linear-gradient(90deg, #F2FBFF 0%, #9EEBFF 50%, #00EFFF 100%)" }}
+            className="text-[#081421] font-bold text-sm hover:shadow-[0_0_24px_rgba(212,165,126,0.3)] transition-shadow shrink-0"
+            style={{ background: "var(--brand-action-warm)" }}
           >
             Abrir Simulação
           </Button>
@@ -78,16 +78,16 @@ export default function PrecificacaoHub() {
           <button
             key={i}
             onClick={() => navigate(card.path)}
-            className="rounded-2xl border border-white/10 hover:border-[#00EFFF]/30 p-5 text-left transition-all group"
-            style={{ background: "#102A43" }}
+            className="rounded-2xl border border-white/10 hover:border-[#D4A57E]/30 p-5 text-left transition-all group"
+            style={{ background: "var(--brand-navy-finish)" }}
           >
             <div
-              className="h-10 w-10 rounded-xl border border-[#00EFFF]/20 flex items-center justify-center mb-3 group-hover:border-[#00EFFF]/40 transition-colors"
-              style={{ background: "rgba(0,239,255,0.08)" }}
+              className="h-10 w-10 rounded-xl border border-[#D4A57E]/20 flex items-center justify-center mb-3 group-hover:border-[#D4A57E]/40 transition-colors"
+              style={{ background: "rgba(212,165,126,0.08)" }}
             >
-              <card.icon className="h-5 w-5 text-[#00EFFF]" />
+              <card.icon className="h-5 w-5 text-[#D4A57E]" />
             </div>
-            <h3 className="font-bold text-sm text-white" style={{ fontFamily: "Manrope, sans-serif" }}>{card.title}</h3>
+            <h3 className="font-bold text-sm text-white">{card.title}</h3>
             <p className="text-xs text-white/60 mt-1 leading-relaxed">{card.desc}</p>
           </button>
         ))}
@@ -99,9 +99,9 @@ export default function PrecificacaoHub() {
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.15 }}
         className="rounded-2xl border border-white/10 p-5 space-y-3"
-        style={{ background: "#102A43" }}
+        style={{ background: "var(--brand-navy-finish)" }}
       >
-        <h3 className="text-xs font-bold uppercase tracking-wider text-white/60" style={{ fontFamily: "Manrope, sans-serif" }}>Resumo do Módulo</h3>
+        <h3 className="text-xs font-bold uppercase tracking-wider text-white/60">Resumo do Módulo</h3>
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
           <StatusItem label="Canais pré-configurados" value={String(defaultChannels.length)} ok />
           <StatusItem label="Canais personalizados" value={String(activeCustomChannels)} ok={activeCustomChannels > 0} />
@@ -112,11 +112,11 @@ export default function PrecificacaoHub() {
 
       {/* Soph tips */}
       <motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }} className="space-y-3">
-        <h3 className="text-xs font-bold uppercase tracking-wider text-white/60" style={{ fontFamily: "Manrope, sans-serif" }}>Dicas da Soph</h3>
+        <h3 className="text-xs font-bold uppercase tracking-wider text-white/60">Dicas da Soph</h3>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           {tips.map((tip, i) => (
-            <div key={i} className="rounded-xl border border-white/10 p-4 flex items-start gap-3" style={{ background: "#0A192F" }}>
-              <tip.icon className="h-4 w-4 text-[#00EFFF] shrink-0 mt-0.5" />
+            <div key={i} className="rounded-xl border border-white/10 p-4 flex items-start gap-3" style={{ background: "#081421" }}>
+              <tip.icon className="h-4 w-4 text-[#D4A57E] shrink-0 mt-0.5" />
               <p className="text-xs text-white/80 leading-relaxed">{tip.text}</p>
             </div>
           ))}

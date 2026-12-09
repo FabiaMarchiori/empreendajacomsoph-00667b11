@@ -118,3 +118,9 @@ O degradê framboesa/champagne/marfim limita-se aos destaques de texto, item ati
 ### Etapa 2 — fornecedores, Preview39
 
 Materiais compartilhados em `src/styles/suppliers-official.css`; escopo explícito em `official-identity.ts`. Desktop e mobile têm sequências independentes, com alternância por linha e coluna. Botões rosa/champagne e etiquetas champagne claro/pérola/off-white preservam contraste. WhatsApp e Instagram mantêm suas cores originais; produtos, logos e mockups não são recoloridos. As 18 Heroes fornecidas estão mapeadas em `docs/design-system/stage2/assets.json`. Ver [relatório e capturas](docs/design-system/STAGE2.md).
+
+### Marca oficial V2
+
+O Kit EmpreendaJá com Soph V2 Corrigido é a referência vigente da marca. Use os WebP transparentes de `src/assets/brand/` sobre fundos escuros e o símbolo S fornecido nas aplicações compactas. Preserve a proporção, a transparência e o acabamento do arquivo original. A marca anterior fica como histórico. As marcas, produtos e mockups dos fornecedores continuam com seus próprios arquivos.
+
+O login usa os fundos desktop e mobile do kit, a logo centralizada, campos marfim e o degradê oficial de ação. O manifest preserva `id`, `start_url` e `scope`. O [relatório da marca V2](docs/design-system/MARCA_V2.md) registra as aplicações e as evidências.

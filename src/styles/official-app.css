@@ -1,0 +1,218 @@
+:root {
+  --brand-navy: #081421;
+  --brand-satin: #26384E;
+  --brand-raspberry: #ED527F;
+  --brand-blackberry: #8C3057;
+  --brand-rose: #E8899B;
+  --brand-copper: #D4A57E;
+  --brand-ivory: #FAF7F3;
+  --brand-champagne: #F2D9C4;
+  --brand-pearl: #F7E4EA;
+  --brand-font: "DM Sans", Arial, sans-serif;
+  --brand-highlight: linear-gradient(110deg, var(--brand-raspberry), var(--brand-copper) 52%, var(--brand-ivory));
+  --brand-action: linear-gradient(145deg, var(--brand-rose), var(--brand-raspberry));
+  --brand-action-warm: linear-gradient(145deg, var(--brand-champagne), var(--brand-copper));
+  --brand-edge: color-mix(in srgb, var(--brand-copper) 46%, var(--brand-satin));
+  --brand-field: linear-gradient(155deg, var(--brand-satin), var(--brand-navy));
+  --brand-reflections: radial-gradient(ellipse 90% 25% at 35% 0%, #FAF7F315, transparent 78%),
+    radial-gradient(ellipse 75% 25% at 60% 100%, #D4A57E23, transparent 88%);
+  --brand-navy-finish: var(--brand-reflections), linear-gradient(145deg, var(--brand-satin), var(--brand-navy) 88%);
+  --brand-berry-finish: var(--brand-reflections), linear-gradient(145deg, #71384F, #4B293D 55%, var(--brand-navy));
+  --brand-warm-finish: var(--brand-reflections), linear-gradient(145deg, #564339, #332F39 60%, var(--brand-navy));
+  --brand-depth: inset 0 1px 2px #FAF7F321, inset 0 -3px 8px #D4A57E18, 0 8px 20px #0005;
+  --brand-focus: 2px solid var(--brand-copper);
+}
+
+/* Existing page themes own Home and the catalog geometry. Other routes use
+   the official Tailwind tokens via inheritance, including portaled controls. */
+body:not(:has([data-app-layout]:is([data-home-identity="official"], [data-supplier-identity="official"]))) {
+  --official-badge-background: var(--brand-highlight);
+  --premium-body-font: var(--brand-font);
+  --premium-heading-font: var(--brand-font);
+  --supplier-favorite-accent: var(--brand-rose);
+  --supplier-logo-surface: var(--brand-navy-finish);
+  --supplier-logo-accent: var(--brand-copper);
+  --background: 211.2 60.98% 8.04%;
+  --foreground: 34.29 41.18% 96.67%;
+  --card: 213 34.48% 22.75%;
+  --card-foreground: var(--foreground);
+  --popover: var(--card);
+  --popover-foreground: var(--foreground);
+  --primary: 347.87 68.13% 73.53%;
+  --primary-foreground: var(--background);
+  --secondary: var(--card);
+  --secondary-foreground: var(--foreground);
+  --muted: 213 36% 14%;
+  --muted-foreground: 19 28% 83%;
+  --accent: 333 38% 29%;
+  --accent-foreground: var(--foreground);
+  --border: 27 21% 38%;
+  --input: 27 21% 38%;
+  --ring: 27.21 50% 66.27%;
+  --sidebar-background: var(--background);
+  --sidebar-foreground: var(--foreground);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: var(--card);
+  --sidebar-accent-foreground: var(--foreground);
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--ring);
+  --surface-deep: var(--background);
+  --surface-elevated: var(--card);
+  --glow-primary: var(--ring);
+  --gradient-primary-start: 342.58 81.15% 62.55%;
+  --gradient-primary-mid: 27.21 50% 66.27%;
+  --gradient-primary-end: var(--foreground);
+  background: var(--brand-navy);
+  color: var(--brand-ivory);
+  font-family: var(--brand-font);
+}
+
+:where(body:not(:has([data-app-layout]:is([data-home-identity="official"], [data-supplier-identity="official"]))))
+  :is(h1, h2, h3, h4, h5, h6, .font-display, .font-sans, input, textarea, select, button) {
+  font-family: var(--brand-font);
+}
+:where(body:not(:has([data-app-layout]:is([data-home-identity="official"], [data-supplier-identity="official"]))))
+  :is(.bg-gradient-card, .bg-gradient-surface, .bg-gradient-hero) {
+  background-image: var(--brand-navy-finish);
+}
+:where(body:not(:has([data-app-layout]:is([data-home-identity="official"], [data-supplier-identity="official"]))))
+  .bg-gradient-highlight {
+  background-image: var(--brand-berry-finish);
+}
+:where(body:not(:has([data-app-layout]:is([data-home-identity="official"], [data-supplier-identity="official"]))))
+  .text-gradient-primary {
+  background-image: var(--brand-highlight);
+}
+:where(body:not(:has([data-app-layout]:is([data-home-identity="official"], [data-supplier-identity="official"]))))
+  :is(.shadow-glow, .shadow-glow-sm) {
+  box-shadow: var(--brand-depth);
+}
+:where(body:not(:has([data-app-layout]:is([data-home-identity="official"], [data-supplier-identity="official"]))))
+  :is(button, a, input, textarea, select, [role="button"]):focus-visible {
+  outline: var(--brand-focus);
+  outline-offset: 3px;
+}
+
+:where([data-app-layout]) [data-sidebar="content"],
+.official-sidebar-drawer [data-sidebar="content"],
+.home-official-mobile-sidebar [data-sidebar="content"],
+.supplier-official-mobile-sidebar [data-sidebar="content"] {
+  scrollbar-width: thin;
+  scrollbar-color: #D4A57E60 transparent;
+}
+
+[data-app-layout]:not([data-home-identity], [data-supplier-identity]) > div > header,
+[data-app-layout]:not([data-home-identity], [data-supplier-identity]) [data-sidebar="sidebar"],
+.official-sidebar-drawer,
+.official-more {
+  background: var(--brand-navy) !important;
+  color: var(--brand-ivory);
+  border-color: var(--brand-edge);
+  font-family: var(--brand-font);
+}
+[data-app-layout]:not([data-home-identity], [data-supplier-identity]) > div > footer {
+  background-color: var(--brand-navy);
+  border-color: var(--brand-edge);
+}
+[data-app-layout]:not([data-home-identity], [data-supplier-identity]) > div > footer > div {
+  color: var(--brand-ivory);
+}
+:is([data-app-layout]:not([data-home-identity], [data-supplier-identity]), .official-sidebar-drawer)
+  [data-sidebar="menu-button"]:not([data-active="true"]):hover {
+  background: #26384E;
+  color: var(--brand-ivory);
+}
+:is([data-app-layout]:not([data-home-identity], [data-supplier-identity]), .official-sidebar-drawer)
+  [data-sidebar="menu-button"][data-active="true"],
+[data-app-layout]:not([data-home-identity], [data-supplier-identity]) .premium-mobile-nav :is([aria-current="page"], [data-active="true"]),
+.official-more .premium-more-links [aria-current="page"] {
+  --sidebar-active-background: var(--brand-highlight);
+  background: var(--brand-highlight);
+  color: var(--brand-navy);
+  border-color: var(--brand-edge);
+  box-shadow: inset 0 1px 1px #FAF7F36B, 0 2px 8px #ED527F33;
+}
+:is([data-app-layout]:not([data-home-identity], [data-supplier-identity]), .official-sidebar-drawer)
+  [data-sidebar="menu-button"][data-active="true"] :is(svg, span) {
+  color: var(--brand-navy) !important;
+}
+:is([data-app-layout]:not([data-home-identity], [data-supplier-identity]), .official-sidebar-drawer)
+  [data-sidebar="footer"] .bg-gradient-primary-btn {
+  background: var(--brand-highlight);
+  color: var(--brand-navy);
+  border-radius: 50%;
+}
+[data-app-layout]:not([data-home-identity], [data-supplier-identity]) .premium-mobile-nav,
+.official-more .premium-more-links a {
+  background: var(--brand-navy);
+  border-color: var(--brand-edge);
+  color: var(--brand-ivory);
+}
+[data-app-layout]:not([data-home-identity], [data-supplier-identity]) .premium-mobile-nav :is([aria-current="page"], [data-active="true"]) {
+  outline-color: var(--brand-edge);
+}
+[data-app-layout]:not([data-home-identity], [data-supplier-identity]) .premium-mobile-nav :is(a, button):focus-visible {
+  outline: var(--brand-focus);
+}
+[data-app-layout]:not([data-home-identity], [data-supplier-identity]) .premium-mobile-nav :is(a, button) > svg {
+  color: inherit;
+}
+.official-more .premium-more-links a:hover {
+  border-color: var(--brand-copper);
+}
+.official-more :is(a, button):focus-visible,
+.official-sidebar-drawer :is(a, button):focus-visible {
+  outline: var(--brand-focus);
+  outline-offset: 3px;
+}
+
+/* Search/favorites and the remaining supplier pages share the finish while
+   retaining their existing card templates and social contact assets. */
+:where([data-app-layout]:not([data-home-identity], [data-supplier-identity]))
+  :is(.supplier-directory, .bolsas-listing, .bolsas-hub, .supplier-profile) {
+  color: var(--brand-ivory);
+  font-family: var(--brand-font);
+}
+:where([data-app-layout]:not([data-home-identity], [data-supplier-identity]))
+  :is(.importadoras-nicho-search, .bolsas-listing-search, .bolsas-listing-back, .supplier-profile-back, .supplier-directory-back) {
+  border-color: var(--brand-edge);
+  background: var(--brand-field);
+}
+:where([data-app-layout]:not([data-home-identity], [data-supplier-identity]))
+  :is(.bolsas-hub-card, .bolsas-hub-stat, .supplier-directory .category-supplier-card) {
+  --supplier-ring: var(--brand-copper);
+  --supplier-edge: var(--brand-edge);
+  --supplier-glow: #D4A57E38;
+  --studio-surface: #D4A57E42;
+  background: var(--brand-navy-finish);
+  box-shadow: var(--brand-depth);
+  border-color: var(--brand-edge);
+}
+:where([data-app-layout]:not([data-home-identity], [data-supplier-identity]))
+  :is(.bolsas-hub-card:nth-child(2), .supplier-directory-item:nth-child(3n + 2) .category-supplier-card) {
+  background: var(--brand-berry-finish);
+}
+:where([data-app-layout]:not([data-home-identity], [data-supplier-identity]))
+  .supplier-directory .category-supplier-card .category-supplier-card-action {
+  color: var(--brand-navy);
+}
+:where([data-app-layout]:not([data-home-identity], [data-supplier-identity]))
+  .supplier-directory .category-supplier-card .category-supplier-card-action::before {
+  background: var(--brand-action-warm);
+  border-color: var(--brand-edge);
+}
+:where([data-app-layout]:not([data-home-identity], [data-supplier-identity]))
+  .supplier-directory-item:nth-child(2n) .category-supplier-card .category-supplier-card-action::before {
+  background: var(--brand-action);
+}
+:where([data-app-layout]:not([data-home-identity], [data-supplier-identity]))
+  .supplier-directory .category-supplier-card-favorite[aria-pressed="true"] {
+  color: var(--brand-rose);
+}
+:where([data-app-layout]:not([data-home-identity], [data-supplier-identity]))
+  :is(.supplier-new-badge[data-supplier-new], .bolsas-hub-step-number, .bolsas-hub-card-arrow) {
+  background: var(--brand-action-warm);
+  color: var(--brand-navy);
+  border-color: var(--brand-copper);
+}

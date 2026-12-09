@@ -1,3 +1,4 @@
+import marcaCompacta from "@/assets/brand/icone-s-1024.png";
 import { useState, type CSSProperties } from "react";
 import { Link, useLocation } from "react-router-dom";
 import {
@@ -66,7 +67,7 @@ const receivables = [
 ];
 
 function Brand() {
-  return <div className="sg-brand"><ChartNoAxesColumnIncreasing aria-hidden="true" /><div>
+  return <div className="sg-brand"><img src={marcaCompacta} alt="" width={1024} height={1024} /><div>
     <strong><span>Soph</span> Gestão <b>2.0</b></strong><small>EmpreendaJá</small>
   </div></div>;
 }

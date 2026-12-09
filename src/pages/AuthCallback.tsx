@@ -22,13 +22,13 @@ export default function AuthCallback() {
   }, [navigate]);
 
   return (
-    <main className="min-h-screen flex items-center justify-center p-6" style={{ background: "#0A192F" }}>
+    <main className="min-h-screen flex items-center justify-center p-6" style={{ background: "#081421" }}>
       <div className="flex flex-col items-center gap-3 text-center">
         {!failed && <div className="h-8 w-8 rounded-full border-2 border-primary border-t-transparent animate-spin" />}
         <p role="status" className="text-sm text-white/80">
           {failed ? "Não foi possível confirmar sua sessão." : "Autenticando…"}
         </p>
-        <Link to="/login" className="text-sm text-cyan-200 underline">Voltar ao login</Link>
+        <Link to="/login" className="text-sm text-[#F2D9C4] underline">Voltar ao login</Link>
       </div>
     </main>
   );

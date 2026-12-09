@@ -1,0 +1,221 @@
+rota,largura_css_px,sidebar_desktop,título_ou_estado,família_tipográfica,transbordamento_horizontal_css_px
+/,1366,aberta,"Olá, Avaliação!Olá, Avaliação!","""DM Sans"", Arial, sans-serif",0
+/estruture,1366,aberta,"Formalize, Proteja e Fortaleça sua Marca","""DM Sans"", Arial, sans-serif",0
+/vendas,1366,aberta,Vendas e Presença Digital,"""DM Sans"", Arial, sans-serif",0
+/gestao,1366,aberta,Gestão do Negócio,"""DM Sans"", Arial, sans-serif",0
+/soph,1366,aberta,Soph — Sua Sócia Digital,"""DM Sans"", Arial, sans-serif",0
+/acessos,1366,aberta,Central de Acessos,"""DM Sans"", Arial, sans-serif",0
+/conta,1366,aberta,Conta / Plano,"""DM Sans"", Arial, sans-serif",0
+/estrutura/abrir-mei,1366,aberta,Como Abrir seu MEIcom a Soph,"""DM Sans"", Arial, sans-serif",0
+/estrutura/logo-marca,1366,aberta,Como Criar sua Logo Marcacom a Soph,"""DM Sans"", Arial, sans-serif",0
+/estrutura/registrar-marca,1366,aberta,Como Registrar Sua Marca com a Soph,"""DM Sans"", Arial, sans-serif",0
+/vendas/marketplaces,1366,aberta,Como vender em Marketplaces com a Soph,"""DM Sans"", Arial, sans-serif",0
+/vendas/dominio-site,1366,aberta,Como Criar seu Domínio e Sitecom a Soph,"""DM Sans"", Arial, sans-serif",0
+/gestao/precificacao,1366,aberta,Central de Precificação,"""DM Sans"", Arial, sans-serif",0
+/gestao/precificacao/simulador,1366,aberta,Simulador Inteligente,"""DM Sans"", Arial, sans-serif",0
+/gestao/precificacao/canais,1366,aberta,Canais e Taxas,"""DM Sans"", Arial, sans-serif",0
+/gestao/precificacao/configuracoes,1366,aberta,Configurações do Cálculo,"""DM Sans"", Arial, sans-serif",0
+/fornecedores,1366,aberta,Central de Fornecedores,"""DM Sans"", Arial, sans-serif",0
+/fornecedores/importadoras-25,1366,aberta,Importadoras 25 de Março,"""DM Sans"", Arial, sans-serif",0
+/fornecedores/importadoras-25/categorias,1366,aberta,Categorias,"""DM Sans"", Arial, sans-serif",0
+/fornecedores/importadoras-25/categoria/bijouterias-e-semijoias,1366,aberta,Bijouterias e Semijoias,"""DM Sans"", Arial, sans-serif",0
+/fornecedores/importadoras-25/busca,1366,aberta,Buscar Importadoras,"""DM Sans"", Arial, sans-serif",0
+/fornecedores/importadoras-25/favoritos,1366,aberta,Meus Favoritos,"""DM Sans"", Arial, sans-serif",0
+/fornecedores/importadoras-25/fornecedor/203,1366,aberta,João & Maria Folheados,"""DM Sans"", Arial, sans-serif",0
+/fornecedores/bolsas-mochilas-malas,1366,aberta,"Bolsas, Mochilas e Malas","""DM Sans"", Arial, sans-serif",0
+/fornecedores/bolsas-mochilas-malas/lista,1366,aberta,"Bolsas, Mochilas e Malas","""DM Sans"", Arial, sans-serif",0
+/fornecedores/bolsas-mochilas-malas/busca,1366,aberta,Buscar Fornecedor,"""DM Sans"", Arial, sans-serif",0
+/fornecedores/bolsas-mochilas-malas/favoritos,1366,aberta,Meus Favoritos,"""DM Sans"", Arial, sans-serif",0
+/fornecedores/bolsas-mochilas-malas/fornecedor/303,1366,aberta,João & Maria Folheados,"""DM Sans"", Arial, sans-serif",0
+/gestao/soph-gestao,1366,aberta,"Olá, empreendedora!","""DM Sans"", Arial, sans-serif",0
+/gestao/soph-gestao/vendas,1366,aberta,Vendas,"""DM Sans"", Arial, sans-serif",0
+/gestao/soph-gestao/produtos-estoque,1366,aberta,Produtos e Estoque,"""DM Sans"", Arial, sans-serif",0
+/gestao/soph-gestao/financeiro,1366,aberta,Financeiro,"""DM Sans"", Arial, sans-serif",0
+/gestao/soph-gestao/contatos,1366,aberta,Contatos,"""DM Sans"", Arial, sans-serif",0
+/login,1366,aberta,Acesse sua conta,"""DM Sans"", Arial, sans-serif",0
+/forgot-password,1366,aberta,Recupere sua senha,"""DM Sans"", Arial, sans-serif",0
+/reset-password,1366,aberta,Redefinir senha,"""DM Sans"", Arial, sans-serif",0
+/auth/callback,1366,aberta,Autenticando…,"""DM Sans"", Arial, sans-serif",0
+/cadastro/confirmacao,1366,aberta,Concluir cadastro,"""DM Sans"", Arial, sans-serif",0
+/obrigado,1366,aberta,Pagamento confirmado!,"""DM Sans"", Arial, sans-serif",0
+/termos,1366,aberta,Termos de Uso,"""DM Sans"", Arial, sans-serif",0
+/privacidade,1366,aberta,Política de Privacidade e LGPD,"""DM Sans"", Arial, sans-serif",0
+/cookies,1366,aberta,Política de Cookies e Armazenamento Local,"""DM Sans"", Arial, sans-serif",0
+/cancelamento-reembolso,1366,aberta,"Cancelamento, Reembolso e Renovação","""DM Sans"", Arial, sans-serif",0
+/aviso-soph-ia,1366,aberta,Aviso de Uso da Soph IA,"""DM Sans"", Arial, sans-serif",0
+/,1366,recolhida,"Olá, Avaliação!Olá, Avaliação!","""DM Sans"", Arial, sans-serif",0
+/estruture,1366,recolhida,"Formalize, Proteja e Fortaleça sua Marca","""DM Sans"", Arial, sans-serif",0
+/vendas,1366,recolhida,Vendas e Presença Digital,"""DM Sans"", Arial, sans-serif",0
+/gestao,1366,recolhida,Gestão do Negócio,"""DM Sans"", Arial, sans-serif",0
+/soph,1366,recolhida,Soph — Sua Sócia Digital,"""DM Sans"", Arial, sans-serif",0
+/acessos,1366,recolhida,Central de Acessos,"""DM Sans"", Arial, sans-serif",0
+/conta,1366,recolhida,Conta / Plano,"""DM Sans"", Arial, sans-serif",0
+/estrutura/abrir-mei,1366,recolhida,Como Abrir seu MEIcom a Soph,"""DM Sans"", Arial, sans-serif",0
+/estrutura/logo-marca,1366,recolhida,Como Criar sua Logo Marcacom a Soph,"""DM Sans"", Arial, sans-serif",0
+/estrutura/registrar-marca,1366,recolhida,Como Registrar Sua Marca com a Soph,"""DM Sans"", Arial, sans-serif",0
+/vendas/marketplaces,1366,recolhida,Como vender em Marketplaces com a Soph,"""DM Sans"", Arial, sans-serif",0
+/vendas/dominio-site,1366,recolhida,Como Criar seu Domínio e Sitecom a Soph,"""DM Sans"", Arial, sans-serif",0
+/gestao/precificacao,1366,recolhida,Central de Precificação,"""DM Sans"", Arial, sans-serif",0
+/gestao/precificacao/simulador,1366,recolhida,Simulador Inteligente,"""DM Sans"", Arial, sans-serif",0
+/gestao/precificacao/canais,1366,recolhida,Canais e Taxas,"""DM Sans"", Arial, sans-serif",0
+/gestao/precificacao/configuracoes,1366,recolhida,Configurações do Cálculo,"""DM Sans"", Arial, sans-serif",0
+/fornecedores,1366,recolhida,Central de Fornecedores,"""DM Sans"", Arial, sans-serif",0
+/fornecedores/importadoras-25,1366,recolhida,Importadoras 25 de Março,"""DM Sans"", Arial, sans-serif",0
+/fornecedores/importadoras-25/categorias,1366,recolhida,Categorias,"""DM Sans"", Arial, sans-serif",0
+/fornecedores/importadoras-25/categoria/bijouterias-e-semijoias,1366,recolhida,Bijouterias e Semijoias,"""DM Sans"", Arial, sans-serif",0
+/fornecedores/importadoras-25/busca,1366,recolhida,Buscar Importadoras,"""DM Sans"", Arial, sans-serif",0
+/fornecedores/importadoras-25/favoritos,1366,recolhida,Meus Favoritos,"""DM Sans"", Arial, sans-serif",0
+/fornecedores/importadoras-25/fornecedor/203,1366,recolhida,João & Maria Folheados,"""DM Sans"", Arial, sans-serif",0
+/fornecedores/bolsas-mochilas-malas,1366,recolhida,"Bolsas, Mochilas e Malas","""DM Sans"", Arial, sans-serif",0
+/fornecedores/bolsas-mochilas-malas/lista,1366,recolhida,"Bolsas, Mochilas e Malas","""DM Sans"", Arial, sans-serif",0
+/fornecedores/bolsas-mochilas-malas/busca,1366,recolhida,Buscar Fornecedor,"""DM Sans"", Arial, sans-serif",0
+/fornecedores/bolsas-mochilas-malas/favoritos,1366,recolhida,Meus Favoritos,"""DM Sans"", Arial, sans-serif",0
+/fornecedores/bolsas-mochilas-malas/fornecedor/303,1366,recolhida,João & Maria Folheados,"""DM Sans"", Arial, sans-serif",0
+/gestao/soph-gestao,1366,recolhida,"Olá, empreendedora!","""DM Sans"", Arial, sans-serif",0
+/gestao/soph-gestao/vendas,1366,recolhida,Vendas,"""DM Sans"", Arial, sans-serif",0
+/gestao/soph-gestao/produtos-estoque,1366,recolhida,Produtos e Estoque,"""DM Sans"", Arial, sans-serif",0
+/gestao/soph-gestao/financeiro,1366,recolhida,Financeiro,"""DM Sans"", Arial, sans-serif",0
+/gestao/soph-gestao/contatos,1366,recolhida,Contatos,"""DM Sans"", Arial, sans-serif",0
+/login,1366,recolhida,Acesse sua conta,"""DM Sans"", Arial, sans-serif",0
+/forgot-password,1366,recolhida,Recupere sua senha,"""DM Sans"", Arial, sans-serif",0
+/reset-password,1366,recolhida,Redefinir senha,"""DM Sans"", Arial, sans-serif",0
+/auth/callback,1366,recolhida,Autenticando…,"""DM Sans"", Arial, sans-serif",0
+/cadastro/confirmacao,1366,recolhida,Concluir cadastro,"""DM Sans"", Arial, sans-serif",0
+/obrigado,1366,recolhida,Pagamento confirmado!,"""DM Sans"", Arial, sans-serif",0
+/termos,1366,recolhida,Termos de Uso,"""DM Sans"", Arial, sans-serif",0
+/privacidade,1366,recolhida,Política de Privacidade e LGPD,"""DM Sans"", Arial, sans-serif",0
+/cookies,1366,recolhida,Política de Cookies e Armazenamento Local,"""DM Sans"", Arial, sans-serif",0
+/cancelamento-reembolso,1366,recolhida,"Cancelamento, Reembolso e Renovação","""DM Sans"", Arial, sans-serif",0
+/aviso-soph-ia,1366,recolhida,Aviso de Uso da Soph IA,"""DM Sans"", Arial, sans-serif",0
+/,375,,"Olá, Avaliação!Olá, Avaliação!","""DM Sans"", Arial, sans-serif",0
+/estruture,375,,"Formalize, Proteja e Fortaleça sua Marca","""DM Sans"", Arial, sans-serif",0
+/vendas,375,,Vendas e Presença Digital,"""DM Sans"", Arial, sans-serif",0
+/gestao,375,,Gestão do Negócio,"""DM Sans"", Arial, sans-serif",0
+/soph,375,,Soph — Sua Sócia Digital,"""DM Sans"", Arial, sans-serif",0
+/acessos,375,,Central de Acessos,"""DM Sans"", Arial, sans-serif",0
+/conta,375,,Conta / Plano,"""DM Sans"", Arial, sans-serif",0
+/estrutura/abrir-mei,375,,Como Abrir seu MEIcom a Soph,"""DM Sans"", Arial, sans-serif",0
+/estrutura/logo-marca,375,,Como Criar sua Logo Marcacom a Soph,"""DM Sans"", Arial, sans-serif",0
+/estrutura/registrar-marca,375,,Como Registrar Sua Marca com a Soph,"""DM Sans"", Arial, sans-serif",0
+/vendas/marketplaces,375,,Como vender em Marketplaces com a Soph,"""DM Sans"", Arial, sans-serif",0
+/vendas/dominio-site,375,,Como Criar seu Domínio e Sitecom a Soph,"""DM Sans"", Arial, sans-serif",0
+/gestao/precificacao,375,,Central de Precificação,"""DM Sans"", Arial, sans-serif",0
+/gestao/precificacao/simulador,375,,Simulador Inteligente,"""DM Sans"", Arial, sans-serif",0
+/gestao/precificacao/canais,375,,Canais e Taxas,"""DM Sans"", Arial, sans-serif",0
+/gestao/precificacao/configuracoes,375,,Configurações do Cálculo,"""DM Sans"", Arial, sans-serif",0
+/fornecedores,375,,Central de Fornecedores,"""DM Sans"", Arial, sans-serif",0
+/fornecedores/importadoras-25,375,,Importadoras 25 de Março,"""DM Sans"", Arial, sans-serif",0
+/fornecedores/importadoras-25/categorias,375,,Categorias,"""DM Sans"", Arial, sans-serif",0
+/fornecedores/importadoras-25/categoria/bijouterias-e-semijoias,375,,Bijouterias e Semijoias,"""DM Sans"", Arial, sans-serif",0
+/fornecedores/importadoras-25/busca,375,,Buscar Importadoras,"""DM Sans"", Arial, sans-serif",0
+/fornecedores/importadoras-25/favoritos,375,,Meus Favoritos,"""DM Sans"", Arial, sans-serif",0
+/fornecedores/importadoras-25/fornecedor/203,375,,João & Maria Folheados,"""DM Sans"", Arial, sans-serif",0
+/fornecedores/bolsas-mochilas-malas,375,,"Bolsas, Mochilas e Malas","""DM Sans"", Arial, sans-serif",0
+/fornecedores/bolsas-mochilas-malas/lista,375,,"Bolsas, Mochilas e Malas","""DM Sans"", Arial, sans-serif",0
+/fornecedores/bolsas-mochilas-malas/busca,375,,Buscar Fornecedor,"""DM Sans"", Arial, sans-serif",0
+/fornecedores/bolsas-mochilas-malas/favoritos,375,,Meus Favoritos,"""DM Sans"", Arial, sans-serif",0
+/fornecedores/bolsas-mochilas-malas/fornecedor/303,375,,João & Maria Folheados,"""DM Sans"", Arial, sans-serif",0
+/gestao/soph-gestao,375,,"Olá, empreendedora!","""DM Sans"", Arial, sans-serif",0
+/gestao/soph-gestao/vendas,375,,Vendas,"""DM Sans"", Arial, sans-serif",0
+/gestao/soph-gestao/produtos-estoque,375,,Produtos e Estoque,"""DM Sans"", Arial, sans-serif",0
+/gestao/soph-gestao/financeiro,375,,Financeiro,"""DM Sans"", Arial, sans-serif",0
+/gestao/soph-gestao/contatos,375,,Contatos,"""DM Sans"", Arial, sans-serif",0
+/login,375,,Acesse sua conta,"""DM Sans"", Arial, sans-serif",0
+/forgot-password,375,,Recupere sua senha,"""DM Sans"", Arial, sans-serif",0
+/reset-password,375,,Redefinir senha,"""DM Sans"", Arial, sans-serif",0
+/auth/callback,375,,Autenticando…,"""DM Sans"", Arial, sans-serif",0
+/cadastro/confirmacao,375,,Concluir cadastro,"""DM Sans"", Arial, sans-serif",0
+/obrigado,375,,Pagamento confirmado!,"""DM Sans"", Arial, sans-serif",0
+/termos,375,,Termos de Uso,"""DM Sans"", Arial, sans-serif",0
+/privacidade,375,,Política de Privacidade e LGPD,"""DM Sans"", Arial, sans-serif",0
+/cookies,375,,Política de Cookies e Armazenamento Local,"""DM Sans"", Arial, sans-serif",0
+/cancelamento-reembolso,375,,"Cancelamento, Reembolso e Renovação","""DM Sans"", Arial, sans-serif",0
+/aviso-soph-ia,375,,Aviso de Uso da Soph IA,"""DM Sans"", Arial, sans-serif",0
+/,402,,"Olá, Avaliação!Olá, Avaliação!","""DM Sans"", Arial, sans-serif",0
+/estruture,402,,"Formalize, Proteja e Fortaleça sua Marca","""DM Sans"", Arial, sans-serif",0
+/vendas,402,,Vendas e Presença Digital,"""DM Sans"", Arial, sans-serif",0
+/gestao,402,,Gestão do Negócio,"""DM Sans"", Arial, sans-serif",0
+/soph,402,,Soph — Sua Sócia Digital,"""DM Sans"", Arial, sans-serif",0
+/acessos,402,,Central de Acessos,"""DM Sans"", Arial, sans-serif",0
+/conta,402,,Conta / Plano,"""DM Sans"", Arial, sans-serif",0
+/estrutura/abrir-mei,402,,Como Abrir seu MEIcom a Soph,"""DM Sans"", Arial, sans-serif",0
+/estrutura/logo-marca,402,,Como Criar sua Logo Marcacom a Soph,"""DM Sans"", Arial, sans-serif",0
+/estrutura/registrar-marca,402,,Como Registrar Sua Marca com a Soph,"""DM Sans"", Arial, sans-serif",0
+/vendas/marketplaces,402,,Como vender em Marketplaces com a Soph,"""DM Sans"", Arial, sans-serif",0
+/vendas/dominio-site,402,,Como Criar seu Domínio e Sitecom a Soph,"""DM Sans"", Arial, sans-serif",0
+/gestao/precificacao,402,,Central de Precificação,"""DM Sans"", Arial, sans-serif",0
+/gestao/precificacao/simulador,402,,Simulador Inteligente,"""DM Sans"", Arial, sans-serif",0
+/gestao/precificacao/canais,402,,Canais e Taxas,"""DM Sans"", Arial, sans-serif",0
+/gestao/precificacao/configuracoes,402,,Configurações do Cálculo,"""DM Sans"", Arial, sans-serif",0
+/fornecedores,402,,Central de Fornecedores,"""DM Sans"", Arial, sans-serif",0
+/fornecedores/importadoras-25,402,,Importadoras 25 de Março,"""DM Sans"", Arial, sans-serif",0
+/fornecedores/importadoras-25/categorias,402,,Categorias,"""DM Sans"", Arial, sans-serif",0
+/fornecedores/importadoras-25/categoria/bijouterias-e-semijoias,402,,Bijouterias e Semijoias,"""DM Sans"", Arial, sans-serif",0
+/fornecedores/importadoras-25/busca,402,,Buscar Importadoras,"""DM Sans"", Arial, sans-serif",0
+/fornecedores/importadoras-25/favoritos,402,,Meus Favoritos,"""DM Sans"", Arial, sans-serif",0
+/fornecedores/importadoras-25/fornecedor/203,402,,João & Maria Folheados,"""DM Sans"", Arial, sans-serif",0
+/fornecedores/bolsas-mochilas-malas,402,,"Bolsas, Mochilas e Malas","""DM Sans"", Arial, sans-serif",0
+/fornecedores/bolsas-mochilas-malas/lista,402,,"Bolsas, Mochilas e Malas","""DM Sans"", Arial, sans-serif",0
+/fornecedores/bolsas-mochilas-malas/busca,402,,Buscar Fornecedor,"""DM Sans"", Arial, sans-serif",0
+/fornecedores/bolsas-mochilas-malas/favoritos,402,,Meus Favoritos,"""DM Sans"", Arial, sans-serif",0
+/fornecedores/bolsas-mochilas-malas/fornecedor/303,402,,João & Maria Folheados,"""DM Sans"", Arial, sans-serif",0
+/gestao/soph-gestao,402,,"Olá, empreendedora!","""DM Sans"", Arial, sans-serif",0
+/gestao/soph-gestao/vendas,402,,Vendas,"""DM Sans"", Arial, sans-serif",0
+/gestao/soph-gestao/produtos-estoque,402,,Produtos e Estoque,"""DM Sans"", Arial, sans-serif",0
+/gestao/soph-gestao/financeiro,402,,Financeiro,"""DM Sans"", Arial, sans-serif",0
+/gestao/soph-gestao/contatos,402,,Contatos,"""DM Sans"", Arial, sans-serif",0
+/login,402,,Acesse sua conta,"""DM Sans"", Arial, sans-serif",0
+/forgot-password,402,,Recupere sua senha,"""DM Sans"", Arial, sans-serif",0
+/reset-password,402,,Redefinir senha,"""DM Sans"", Arial, sans-serif",0
+/auth/callback,402,,Autenticando…,"""DM Sans"", Arial, sans-serif",0
+/cadastro/confirmacao,402,,Concluir cadastro,"""DM Sans"", Arial, sans-serif",0
+/obrigado,402,,Pagamento confirmado!,"""DM Sans"", Arial, sans-serif",0
+/termos,402,,Termos de Uso,"""DM Sans"", Arial, sans-serif",0
+/privacidade,402,,Política de Privacidade e LGPD,"""DM Sans"", Arial, sans-serif",0
+/cookies,402,,Política de Cookies e Armazenamento Local,"""DM Sans"", Arial, sans-serif",0
+/cancelamento-reembolso,402,,"Cancelamento, Reembolso e Renovação","""DM Sans"", Arial, sans-serif",0
+/aviso-soph-ia,402,,Aviso de Uso da Soph IA,"""DM Sans"", Arial, sans-serif",0
+/,430,,"Olá, Avaliação!Olá, Avaliação!","""DM Sans"", Arial, sans-serif",0
+/estruture,430,,"Formalize, Proteja e Fortaleça sua Marca","""DM Sans"", Arial, sans-serif",0
+/vendas,430,,Vendas e Presença Digital,"""DM Sans"", Arial, sans-serif",0
+/gestao,430,,Gestão do Negócio,"""DM Sans"", Arial, sans-serif",0
+/soph,430,,Soph — Sua Sócia Digital,"""DM Sans"", Arial, sans-serif",0
+/acessos,430,,Central de Acessos,"""DM Sans"", Arial, sans-serif",0
+/conta,430,,Conta / Plano,"""DM Sans"", Arial, sans-serif",0
+/estrutura/abrir-mei,430,,Como Abrir seu MEIcom a Soph,"""DM Sans"", Arial, sans-serif",0
+/estrutura/logo-marca,430,,Como Criar sua Logo Marcacom a Soph,"""DM Sans"", Arial, sans-serif",0
+/estrutura/registrar-marca,430,,Como Registrar Sua Marca com a Soph,"""DM Sans"", Arial, sans-serif",0
+/vendas/marketplaces,430,,Como vender em Marketplaces com a Soph,"""DM Sans"", Arial, sans-serif",0
+/vendas/dominio-site,430,,Como Criar seu Domínio e Sitecom a Soph,"""DM Sans"", Arial, sans-serif",0
+/gestao/precificacao,430,,Central de Precificação,"""DM Sans"", Arial, sans-serif",0
+/gestao/precificacao/simulador,430,,Simulador Inteligente,"""DM Sans"", Arial, sans-serif",0
+/gestao/precificacao/canais,430,,Canais e Taxas,"""DM Sans"", Arial, sans-serif",0
+/gestao/precificacao/configuracoes,430,,Configurações do Cálculo,"""DM Sans"", Arial, sans-serif",0
+/fornecedores,430,,Central de Fornecedores,"""DM Sans"", Arial, sans-serif",0
+/fornecedores/importadoras-25,430,,Importadoras 25 de Março,"""DM Sans"", Arial, sans-serif",0
+/fornecedores/importadoras-25/categorias,430,,Categorias,"""DM Sans"", Arial, sans-serif",0
+/fornecedores/importadoras-25/categoria/bijouterias-e-semijoias,430,,Bijouterias e Semijoias,"""DM Sans"", Arial, sans-serif",0
+/fornecedores/importadoras-25/busca,430,,Buscar Importadoras,"""DM Sans"", Arial, sans-serif",0
+/fornecedores/importadoras-25/favoritos,430,,Meus Favoritos,"""DM Sans"", Arial, sans-serif",0
+/fornecedores/importadoras-25/fornecedor/203,430,,João & Maria Folheados,"""DM Sans"", Arial, sans-serif",0
+/fornecedores/bolsas-mochilas-malas,430,,"Bolsas, Mochilas e Malas","""DM Sans"", Arial, sans-serif",0
+/fornecedores/bolsas-mochilas-malas/lista,430,,"Bolsas, Mochilas e Malas","""DM Sans"", Arial, sans-serif",0
+/fornecedores/bolsas-mochilas-malas/busca,430,,Buscar Fornecedor,"""DM Sans"", Arial, sans-serif",0
+/fornecedores/bolsas-mochilas-malas/favoritos,430,,Meus Favoritos,"""DM Sans"", Arial, sans-serif",0
+/fornecedores/bolsas-mochilas-malas/fornecedor/303,430,,João & Maria Folheados,"""DM Sans"", Arial, sans-serif",0
+/gestao/soph-gestao,430,,"Olá, empreendedora!","""DM Sans"", Arial, sans-serif",0
+/gestao/soph-gestao/vendas,430,,Vendas,"""DM Sans"", Arial, sans-serif",0
+/gestao/soph-gestao/produtos-estoque,430,,Produtos e Estoque,"""DM Sans"", Arial, sans-serif",0
+/gestao/soph-gestao/financeiro,430,,Financeiro,"""DM Sans"", Arial, sans-serif",0
+/gestao/soph-gestao/contatos,430,,Contatos,"""DM Sans"", Arial, sans-serif",0
+/login,430,,Acesse sua conta,"""DM Sans"", Arial, sans-serif",0
+/forgot-password,430,,Recupere sua senha,"""DM Sans"", Arial, sans-serif",0
+/reset-password,430,,Redefinir senha,"""DM Sans"", Arial, sans-serif",0
+/auth/callback,430,,Autenticando…,"""DM Sans"", Arial, sans-serif",0
+/cadastro/confirmacao,430,,Concluir cadastro,"""DM Sans"", Arial, sans-serif",0
+/obrigado,430,,Pagamento confirmado!,"""DM Sans"", Arial, sans-serif",0
+/termos,430,,Termos de Uso,"""DM Sans"", Arial, sans-serif",0
+/privacidade,430,,Política de Privacidade e LGPD,"""DM Sans"", Arial, sans-serif",0
+/cookies,430,,Política de Cookies e Armazenamento Local,"""DM Sans"", Arial, sans-serif",0
+/cancelamento-reembolso,430,,"Cancelamento, Reembolso e Renovação","""DM Sans"", Arial, sans-serif",0
+/aviso-soph-ia,430,,Aviso de Uso da Soph IA,"""DM Sans"", Arial, sans-serif",0

@@ -90,8 +90,8 @@ function GridCard({ item: a, isPrimary }: { item: AccessItem; isPrimary?: boolea
         </button>
       ) : (
         <button
-          className="w-full px-3 py-2 rounded-xl text-xs font-bold text-[#0A192F] flex items-center justify-center gap-1.5 hover:brightness-110 transition-all"
-          style={{ backgroundImage: "linear-gradient(90deg, #F2FBFF 0%, #9EEBFF 40%, #00EFFF 100%)" }}
+          className="w-full px-3 py-2 rounded-xl text-xs font-bold text-[#081421] flex items-center justify-center gap-1.5 hover:brightness-110 transition-all"
+          style={{ backgroundImage: "var(--brand-highlight)" }}
         >
           Acessar <ArrowRight className="h-3.5 w-3.5" />
         </button>
@@ -109,14 +109,14 @@ export default function AcessosPage() {
       <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="space-y-3">
         <h1 className="font-display text-3xl lg:text-4xl font-extrabold tracking-tight leading-tight">
           <span className="text-white">Central de </span>
-          <span className="bg-clip-text text-transparent" style={{ backgroundImage: "linear-gradient(90deg, #F2FBFF 0%, #9EEBFF 40%, #00EFFF 100%)" }}>Acessos</span>
+          <span className="bg-clip-text text-transparent" style={{ backgroundImage: "var(--brand-highlight)" }}>Acessos</span>
         </h1>
         <p className="text-sm lg:text-base text-white max-w-2xl leading-relaxed">
           Tudo o que está incluído no seu acesso, brindes exclusivos e os próximos módulos do ecossistema.
         </p>
         <div className="flex flex-wrap gap-2 pt-1">
           {["Produto Principal", `${brindes.length + (erpDemoAvailable ? 1 : 0)} Brindes`, "Novos Módulos em Breve"].map(t => (
-            <span key={t} className="px-3 py-1 rounded-full text-[11px] font-semibold border text-white" style={{ borderColor: "rgba(0,239,255,0.25)", background: "rgba(0,239,255,0.08)" }}>{t}</span>
+            <span key={t} className="px-3 py-1 rounded-full text-[11px] font-semibold border text-white" style={{ borderColor: "rgba(212,165,126,0.25)", background: "rgba(212,165,126,0.08)" }}>{t}</span>
           ))}
         </div>
       </motion.div>
@@ -180,8 +180,8 @@ export default function AcessosPage() {
             href="https://wa.me/5511983348749?text=Empreendaja%20"
             target="_blank"
             rel="noopener noreferrer"
-            className="px-5 py-2.5 rounded-xl text-xs font-bold text-[#0A192F] flex items-center justify-center gap-2 hover:brightness-110 transition-all"
-            style={{ backgroundImage: "linear-gradient(90deg, #F2FBFF 0%, #9EEBFF 40%, #00EFFF 100%)" }}
+            className="px-5 py-2.5 rounded-xl text-xs font-bold text-[#081421] flex items-center justify-center gap-2 hover:brightness-110 transition-all"
+            style={{ backgroundImage: "var(--brand-highlight)" }}
           >
             Falar no WhatsApp <ArrowRight className="h-3.5 w-3.5" />
           </a>
@@ -201,8 +201,8 @@ export default function AcessosPage() {
           </p>
           <button
             onClick={() => {}}
-            className="px-5 py-2.5 rounded-xl text-xs font-bold text-[#0A192F] flex items-center justify-center gap-2 hover:brightness-110 transition-all"
-            style={{ backgroundImage: "linear-gradient(90deg, #F2FBFF 0%, #9EEBFF 40%, #00EFFF 100%)" }}
+            className="px-5 py-2.5 rounded-xl text-xs font-bold text-[#081421] flex items-center justify-center gap-2 hover:brightness-110 transition-all"
+            style={{ backgroundImage: "var(--brand-highlight)" }}
           >
             Ver recomendação <ArrowRight className="h-3.5 w-3.5" />
           </button>

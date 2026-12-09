@@ -21,11 +21,11 @@ export default function PrecificacaoSimulador() {
     <div className="p-6 lg:p-8 max-w-4xl mx-auto space-y-6">
       {/* Header */}
       <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="space-y-2 pt-4">
-        <h1 className="text-2xl lg:text-3xl font-black tracking-tight text-white" style={{ fontFamily: "Manrope, sans-serif" }}>
+        <h1 className="text-2xl lg:text-3xl font-black tracking-tight text-white">
           <span>Simulador </span>
           <span
             className="bg-clip-text text-transparent"
-            style={{ backgroundImage: "linear-gradient(90deg, #FFFFFF 0%, #F2FBFF 30%, #00FFFF 100%)" }}
+            style={{ backgroundImage: "var(--brand-highlight)" }}
           >
             Inteligente
           </span>

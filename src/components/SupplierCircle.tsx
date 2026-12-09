@@ -27,7 +27,7 @@ export function SupplierCircle({ id, name, logo, isFavorite, onToggleFavorite, c
           onClick={(e) => { e.stopPropagation(); onToggleFavorite(id); }}
           className="absolute -top-1 -right-1 z-10 p-1.5 rounded-full bg-card/80 backdrop-blur-sm border border-border/40 hover:border-primary/40 transition-colors"
         >
-          <Heart className={cn("h-3.5 w-3.5 transition-colors", isFavorite ? "fill-[#00EFFF] text-[#00EFFF]" : "text-white/40 hover:text-white/70")} />
+          <Heart className={cn("h-3.5 w-3.5 transition-colors", isFavorite ? "fill-current text-[color:var(--supplier-favorite-accent,#00EFFF)]" : "text-white/40 hover:text-white/70")} />
         </button>
       )}
       <button

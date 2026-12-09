@@ -89,10 +89,10 @@ export default function ChannelModal({ open, onOpenChange, channel, onSave, isSa
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent
         className="sm:max-w-lg border-white/10"
-        style={{ background: "#0A192F" }}
+        style={{ background: "var(--brand-navy-finish)" }}
       >
         <DialogHeader>
-          <DialogTitle className="text-white font-bold text-lg" style={{ fontFamily: "Manrope, sans-serif" }}>
+          <DialogTitle className="text-white font-bold text-lg">
             {isEditing ? "Editar Taxas do Canal" : "Novo Canal"}
           </DialogTitle>
           <DialogDescription className="text-white/60 text-sm">
@@ -112,14 +112,14 @@ export default function ChannelModal({ open, onOpenChange, channel, onSave, isSa
                 onChange={(e) => update("canal_nome", e.target.value)}
                 placeholder="Ex: Shopee Premium"
                 className="border-white/10 text-white placeholder:text-white/30"
-                style={{ background: "#102A43" }}
+                style={{ background: "var(--brand-navy-finish)" }}
                 disabled={isEditing}
               />
             </div>
             <div className="space-y-1.5">
               <Label className="text-white text-xs font-semibold">Tipo</Label>
               <Select value={form.tipo_canal} onValueChange={(v) => update("tipo_canal", v)} disabled={isEditing}>
-                <SelectTrigger className="border-white/10 text-white" style={{ background: "#102A43" }}>
+                <SelectTrigger className="border-white/10 text-white" style={{ background: "var(--brand-navy-finish)" }}>
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -140,7 +140,7 @@ export default function ChannelModal({ open, onOpenChange, channel, onSave, isSa
                 value={form.comissao_pct || ""}
                 onChange={(e) => update("comissao_pct", Number(e.target.value))}
                 className="border-white/10 text-white"
-                style={{ background: "#102A43" }}
+                style={{ background: "var(--brand-navy-finish)" }}
                 placeholder="0"
               />
             </div>
@@ -151,7 +151,7 @@ export default function ChannelModal({ open, onOpenChange, channel, onSave, isSa
                 value={form.taxa_cartao_pct || ""}
                 onChange={(e) => update("taxa_cartao_pct", Number(e.target.value))}
                 className="border-white/10 text-white"
-                style={{ background: "#102A43" }}
+                style={{ background: "var(--brand-navy-finish)" }}
                 placeholder="0"
               />
             </div>
@@ -162,7 +162,7 @@ export default function ChannelModal({ open, onOpenChange, channel, onSave, isSa
                 value={form.taxa_fixa || ""}
                 onChange={(e) => update("taxa_fixa", Number(e.target.value))}
                 className="border-white/10 text-white"
-                style={{ background: "#102A43" }}
+                style={{ background: "var(--brand-navy-finish)" }}
                 placeholder="0,00"
               />
             </div>
@@ -173,7 +173,7 @@ export default function ChannelModal({ open, onOpenChange, channel, onSave, isSa
                 value={form.imposto_pct || ""}
                 onChange={(e) => update("imposto_pct", Number(e.target.value))}
                 className="border-white/10 text-white"
-                style={{ background: "#102A43" }}
+                style={{ background: "var(--brand-navy-finish)" }}
                 placeholder="0"
               />
             </div>
@@ -188,12 +188,12 @@ export default function ChannelModal({ open, onOpenChange, channel, onSave, isSa
               placeholder="Anotações sobre este canal..."
               rows={2}
               className="border-white/10 text-white placeholder:text-white/30 resize-none"
-              style={{ background: "#102A43" }}
+              style={{ background: "var(--brand-navy-finish)" }}
             />
           </div>
 
           {/* Ativo */}
-          <div className="flex items-center justify-between rounded-xl p-3 border border-white/10" style={{ background: "#102A43" }}>
+          <div className="flex items-center justify-between rounded-xl p-3 border border-white/10" style={{ background: "var(--brand-navy-finish)" }}>
             <div>
               <p className="text-sm font-semibold text-white">Canal Ativo</p>
               <p className="text-[11px] text-white/50">Canais inativos não aparecem no simulador</p>
@@ -214,8 +214,8 @@ export default function ChannelModal({ open, onOpenChange, channel, onSave, isSa
             <Button
               type="submit"
               disabled={isSaving || !form.canal_nome.trim()}
-              className="flex-1 font-bold text-[#062638]"
-              style={{ background: "linear-gradient(90deg, #F2FBFF 0%, #9EEBFF 50%, #00EFFF 100%)" }}
+              className="flex-1 font-bold text-[#081421]"
+              style={{ background: "var(--brand-highlight)" }}
             >
               {isSaving ? "Salvando..." : isEditing ? "Salvar Alterações" : "Criar Canal"}
             </Button>

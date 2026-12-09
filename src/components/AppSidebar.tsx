@@ -24,8 +24,8 @@ import {
   useSidebar,
 } from "@/components/ui/sidebar";
 import { SidebarAccountBlock } from "@/components/SidebarAccountBlock";
-import logoOficialCropped from "@/assets/logo-oficial-cropped.png";
-import iconeOficial from "@/assets/icone-oficial.png";
+import logoOficial from "@/assets/brand/logo-desktop.webp";
+import iconeOficial from "@/assets/brand/icone-s-1024.png";
 
 const mainItems = [
   { title: "Home", url: "/", icon: Home },
@@ -69,7 +69,7 @@ export function AppSidebar() {
                 ? "text-[#062638] font-bold border border-[#00EFFF]/40 shadow-[0_0_20px_-4px_rgba(0,239,255,0.35)]"
                 : "text-white font-semibold hover:bg-white/5"
             }`}
-            style={active ? { background: 'linear-gradient(90deg, #F2FBFF 0%, #9EEBFF 40%, #00EFFF 100%)' } : undefined}
+            style={active ? { background: 'var(--sidebar-active-background, linear-gradient(90deg, #F2FBFF 0%, #9EEBFF 40%, #00EFFF 100%))' } : undefined}
             activeClassName=""
           >
             <item.icon className={`h-12 w-12 flex-shrink-0 ${active ? "text-[#062638]" : "text-white"}`} strokeWidth={2.2} />
@@ -84,14 +84,14 @@ export function AppSidebar() {
     <Sidebar
       collapsible="icon"
       mobileIconStrip={false}
-      mobileClassName={location.pathname === "/" ? "home-official-mobile-sidebar" : isOfficialSupplierRoute(location.pathname) ? "supplier-official-mobile-sidebar" : undefined}
+      mobileClassName={location.pathname === "/" ? "home-official-mobile-sidebar" : isOfficialSupplierRoute(location.pathname) ? "supplier-official-mobile-sidebar" : "official-sidebar-drawer"}
       className="border-r border-border/40"
       style={{
         background: 'linear-gradient(180deg, #041329 0%, #030E1F 100%)',
       }}
     >
       <SidebarHeader className={`flex items-center justify-center overflow-hidden ${collapsed ? "p-2" : "p-5"}`}>
-        {collapsed ? (
+        {collapsed && !isMobile ? (
           <img
             src={iconeOficial}
             alt="EmpreendaJá"
@@ -99,7 +99,7 @@ export function AppSidebar() {
           />
         ) : (
           <img
-            src={logoOficialCropped}
+            src={logoOficial}
             alt="EmpreendaJá com Soph"
             className={`h-16 w-auto max-w-full object-contain flex-shrink-0${location.pathname === "/" ? " home-official-logo" : ""}`}
           />

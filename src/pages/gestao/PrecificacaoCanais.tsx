@@ -23,7 +23,7 @@ const channelIconMap: Record<string, { icon: React.ElementType; color: string; b
   "Amazon Brasil — Profissional": { icon: Globe, color: "#FF9900", bg: "rgba(255,153,0,0.12)" },
   "Magalu Marketplace": { icon: Store, color: "#0086FF", bg: "rgba(0,134,255,0.12)" },
   "Americanas Marketplace": { icon: Store, color: "#E60014", bg: "rgba(230,0,20,0.12)" },
-  "Loja Própria — Cartão": { icon: CreditCard, color: "#00EFFF", bg: "rgba(0,239,255,0.12)" },
+  "Loja Própria — Cartão": { icon: CreditCard, color: "#D4A57E", bg: "rgba(212,165,126,0.12)" },
   "Loja Própria — Pix": { icon: Wallet, color: "#32BCAD", bg: "rgba(50,188,173,0.12)" },
   "WhatsApp / Instagram + Link": { icon: Smartphone, color: "#25D366", bg: "rgba(37,211,102,0.12)" },
   "Maquininha / PDV": { icon: CardIcon, color: "#A78BFA", bg: "rgba(167,139,250,0.12)" },
@@ -35,7 +35,7 @@ function getChannelVisual(name: string) {
       return channelIconMap[key];
     }
   }
-  return { icon: Store, color: "#00EFFF", bg: "rgba(0,239,255,0.12)" };
+  return { icon: Store, color: "#D4A57E", bg: "rgba(212,165,126,0.12)" };
 }
 
 const badgeMap: Record<string, { label: string; color: string }> = {
@@ -133,11 +133,11 @@ export default function PrecificacaoCanais() {
       <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="space-y-2 pt-4">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div>
-            <h1 className="text-2xl lg:text-3xl font-black tracking-tight text-white" style={{ fontFamily: "Manrope, sans-serif" }}>
+            <h1 className="text-2xl lg:text-3xl font-black tracking-tight text-white">
               <span>Canais e </span>
               <span
                 className="bg-clip-text text-transparent"
-                style={{ backgroundImage: "linear-gradient(90deg, #FFFFFF 0%, #F2FBFF 30%, #00FFFF 100%)" }}
+                style={{ backgroundImage: "var(--brand-highlight)" }}
               >
                 Taxas
               </span>
@@ -148,8 +148,8 @@ export default function PrecificacaoCanais() {
           </div>
           <Button
             onClick={handleNewChannel}
-            className="font-bold text-sm text-[#062638] shrink-0 shadow-[0_0_20px_rgba(0,239,255,0.2)] hover:shadow-[0_0_28px_rgba(0,239,255,0.35)] transition-shadow"
-            style={{ background: "linear-gradient(90deg, #F2FBFF 0%, #9EEBFF 50%, #00EFFF 100%)" }}
+            className="font-bold text-sm text-[#081421] shrink-0 shadow-[0_0_20px_rgba(212,165,126,0.2)] hover:shadow-[0_0_28px_rgba(212,165,126,0.35)] transition-shadow"
+            style={{ background: "var(--brand-action-warm)" }}
           >
             <Plus className="h-4 w-4 mr-1.5" /> Novo Canal
           </Button>
@@ -165,14 +165,14 @@ export default function PrecificacaoCanais() {
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Buscar canal..."
             className="pl-10 border-border/50 text-white placeholder:text-white/40"
-            style={{ background: "#102A43" }}
+            style={{ background: "var(--brand-navy-finish)" }}
           />
         </div>
       </motion.div>
 
       {/* Channels grid */}
       <motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}>
-        <h3 className="text-xs font-bold uppercase tracking-wider text-white/60 mb-3" style={{ fontFamily: "Manrope, sans-serif" }}>
+        <h3 className="text-xs font-bold uppercase tracking-wider text-white/60 mb-3">
           Canais Pré-configurados ({filtered.length})
         </h3>
 
@@ -196,7 +196,7 @@ export default function PrecificacaoCanais() {
       {/* User custom channels */}
       {(customUserChannels.length > 0 || loadingUser) && (
         <motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.15 }}>
-          <h3 className="text-xs font-bold uppercase tracking-wider text-white/60 mb-3" style={{ fontFamily: "Manrope, sans-serif" }}>
+          <h3 className="text-xs font-bold uppercase tracking-wider text-white/60 mb-3">
             Meus Canais Personalizados ({customUserChannels.length})
           </h3>
           {loadingUser ? (
@@ -211,8 +211,8 @@ export default function PrecificacaoCanais() {
                 return (
                   <div
                     key={uc.id}
-                    className="rounded-2xl border border-white/10 p-5 space-y-3.5 hover:border-[#00EFFF]/30 transition-all"
-                    style={{ background: "#102A43" }}
+                    className="rounded-2xl border border-white/10 p-5 space-y-3.5 hover:border-[#D4A57E]/30 transition-all"
+                    style={{ background: "var(--brand-navy-finish)" }}
                   >
                     <div className="flex items-start gap-3">
                       <div
@@ -222,7 +222,7 @@ export default function PrecificacaoCanais() {
                         <Icon className="h-5 w-5" style={{ color: visual.color }} />
                       </div>
                       <div className="flex-1 min-w-0">
-                        <h4 className="font-bold text-sm text-white leading-tight" style={{ fontFamily: "Manrope, sans-serif" }}>{uc.canal_nome}</h4>
+                        <h4 className="font-bold text-sm text-white leading-tight">{uc.canal_nome}</h4>
                         <p className="text-[10px] text-white/50 uppercase tracking-wide font-semibold mt-0.5">personalizado</p>
                       </div>
                     </div>
@@ -272,8 +272,8 @@ function ChannelCard({ channel, onEdit }: { channel: DefaultChannel; onEdit: () 
 
   return (
     <div
-      className="rounded-2xl border border-white/10 p-5 space-y-3.5 hover:border-[#00EFFF]/30 transition-all group"
-      style={{ background: "#102A43" }}
+      className="rounded-2xl border border-white/10 p-5 space-y-3.5 hover:border-[#D4A57E]/30 transition-all group"
+      style={{ background: "var(--brand-navy-finish)" }}
     >
       <div className="flex items-start gap-3">
         <div
@@ -283,7 +283,7 @@ function ChannelCard({ channel, onEdit }: { channel: DefaultChannel; onEdit: () 
           <Icon className="h-5.5 w-5.5" style={{ color: visual.color }} />
         </div>
         <div className="flex-1 min-w-0">
-          <h4 className="font-bold text-sm text-white leading-tight" style={{ fontFamily: "Manrope, sans-serif" }}>{channel.canal_nome}</h4>
+          <h4 className="font-bold text-sm text-white leading-tight">{channel.canal_nome}</h4>
           <p className="text-[10px] text-white/50 uppercase tracking-wide font-semibold mt-0.5">{channel.tipo_canal}</p>
         </div>
       </div>
@@ -316,7 +316,7 @@ function ChannelCard({ channel, onEdit }: { channel: DefaultChannel; onEdit: () 
         variant="outline"
         size="sm"
         onClick={onEdit}
-        className="w-full border-white/10 text-white hover:border-[#00EFFF]/40 hover:text-[#00EFFF] hover:bg-[#00EFFF]/5 text-xs font-semibold transition-all"
+        className="w-full border-white/10 text-white hover:border-[#D4A57E]/40 hover:text-[#D4A57E] hover:bg-[#D4A57E]/5 text-xs font-semibold transition-all"
       >
         <Pencil className="h-3.5 w-3.5 mr-1.5" /> Editar Taxas
       </Button>

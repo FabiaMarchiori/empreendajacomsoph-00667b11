@@ -1,7 +1,7 @@
 .legal-layout {
   min-height: 100vh;
-  background: #0a192f;
-  color: #e2ecf7;
+  background: var(--brand-navy);
+  color: var(--brand-ivory);
 }
 .legal-header,
 .legal-main,
@@ -32,7 +32,7 @@
 }
 .legal-eyebrow {
   margin-top: 2rem;
-  color: #9eebff;
+  color: var(--brand-champagne);
   font-weight: 700;
   font-size: 0.85rem;
   letter-spacing: 0.08em;
@@ -60,25 +60,25 @@
   line-height: 1.5;
 }
 .legal-links a:hover {
-  color: #9eebff;
+  color: var(--brand-champagne);
 }
 .legal-layout .legal-links a {
   padding: 0.65rem 0.9rem;
-  border: 1px solid #47637f;
+  border: 1px solid var(--brand-edge);
   border-radius: 0.65rem;
-  color: #e2ecf7;
+  color: var(--brand-ivory);
 }
 .legal-layout .legal-links a[aria-current="page"] {
-  color: #0a192f;
-  background: #9eebff;
-  border-color: #9eebff;
+  color: var(--brand-navy);
+  background: var(--brand-highlight);
+  border-color: var(--brand-champagne);
   font-weight: 700;
 }
 .legal-layout a {
   overflow-wrap: anywhere;
 }
 .legal-layout a:not(.legal-links a) {
-  color: #9eebff;
+  color: var(--brand-champagne);
   text-decoration: underline;
   text-underline-offset: 0.22em;
 }
@@ -87,13 +87,13 @@
 }
 .legal-layout a:focus-visible,
 .legal-links a:focus-visible {
-  outline: 3px solid #9eebff;
+  outline: 3px solid var(--brand-champagne);
   outline-offset: 4px;
   border-radius: 0.25rem;
 }
 .legal-main {
-  background: #102a43;
-  border: 1px solid #47637f;
+  background: var(--brand-navy-finish);
+  border: 1px solid var(--brand-edge);
   border-radius: 1.25rem;
   padding: clamp(1.25rem, 4vw, 3.5rem);
 }
@@ -101,7 +101,7 @@
   outline: none;
 }
 .legal-main:focus-visible {
-  outline: 2px solid #9eebff;
+  outline: 2px solid var(--brand-champagne);
   outline-offset: 4px;
 }
 .legal-document {
@@ -129,10 +129,10 @@
   margin-block: 0.85rem;
 }
 .legal-document h1 + p {
-  color: #c0d5e9;
+  color: var(--brand-pearl);
   font-size: 0.9rem;
   padding-bottom: 1rem;
-  border-bottom: 1px solid #47637f;
+  border-bottom: 1px solid var(--brand-edge);
 }
 .legal-document ul {
   padding-left: 1.4rem;
@@ -173,8 +173,8 @@
   left: 0.75rem;
   z-index: 100;
   padding: 0.75rem 1rem;
-  background: #0a192f;
-  border: 2px solid #9eebff;
+  background: var(--brand-navy);
+  border: 2px solid var(--brand-champagne);
   border-radius: 0.5rem;
   transform: translateY(-200%);
 }

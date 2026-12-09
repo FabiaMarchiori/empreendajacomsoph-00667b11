@@ -30,8 +30,8 @@
   margin: 0;
   padding: 0 12px 8px;
   color: #fff;
-  font-family: Inter, system-ui, sans-serif;
-  background: #071c2c;
+  font-family: var(--brand-font);
+  background: radial-gradient(ellipse at 70% 0%, #8C305722, transparent 60%), var(--brand-navy);
 }
 .soph-panel {
   display: flex;
@@ -42,7 +42,7 @@
   overflow: hidden;
 }
 .soph-page :is(h1, button, .soph-message-author) {
-  font-family: "Plus Jakarta Sans", Inter, sans-serif;
+  font-family: var(--brand-font);
   font-synthesis: none;
 }
 .soph-header {
@@ -50,8 +50,8 @@
   align-items: center;
   gap: 12px;
   padding: 6px 16px;
-  border-bottom: 1px solid #6d4c65;
-  background: linear-gradient(110deg, #123b46, #2e3a4b 55%, #633953);
+  border-bottom: 1px solid var(--brand-edge);
+  background: var(--brand-reflections), linear-gradient(110deg, var(--brand-navy), var(--brand-satin) 60%, #573047);
 }
 
 .soph-header-mark,
@@ -87,7 +87,9 @@
   letter-spacing: -0.025em;
 }
 .soph-header h1 span {
-  color: #f7e6ef;
+  background: var(--brand-highlight);
+  background-clip: text;
+  color: transparent;
 }
 .soph-availability {
   display: inline-flex;
@@ -101,7 +103,7 @@
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: #20c9c7;
+  background: #56D98B;
 }
 .soph-header,
 .soph-composer {
@@ -115,7 +117,7 @@
   overflow-x: hidden;
   overscroll-behavior: contain;
   scrollbar-width: thin;
-  scrollbar-color: #59717d transparent;
+  scrollbar-color: #D4A57E60 transparent;
 }
 .soph-message-list {
   display: grid;
@@ -157,8 +159,8 @@
   max-width: 100%;
   padding: 12px 18px;
   border-radius: 20px;
-  border: 1px solid #30556e;
-  background: #102d49;
+  border: 1px solid var(--brand-edge);
+  background: var(--brand-navy-finish);
   color: #fff;
   font-size: 15px;
   line-height: 1.55;
@@ -172,9 +174,9 @@
   max-width: min(76%, 700px);
 }
 .soph-message[data-role="user"] .soph-bubble {
-  border-color: #a95783;
-  background: #873c70;
-  color: #fff;
+  border-color: var(--brand-rose);
+  background: var(--brand-berry-finish);
+  color: var(--brand-ivory);
 }
 .soph-message[data-role="user"] .soph-message-avatar {
   border: 1px solid #91657e;
@@ -212,10 +214,10 @@
   margin-bottom: 4px;
 }
 .soph-markdown li::marker {
-  color: #20c9c7;
+  color: var(--brand-copper);
 }
 .soph-markdown a {
-  color: #b9e7e3;
+  color: var(--brand-champagne);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -224,14 +226,14 @@
   padding: 10px;
   border-radius: 8px;
   overflow-x: auto;
-  background: #0a2339;
+  background: var(--brand-navy);
 }
 .soph-markdown code {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
 .soph-markdown blockquote {
-  border-left: 2px solid #648894;
+  border-left: 2px solid var(--brand-copper);
   padding-left: 12px;
 }
 .soph-markdown :is(h1, h2, h3) {
@@ -250,7 +252,7 @@
   padding: 2px 2px 8px;
   overscroll-behavior-x: contain;
   scrollbar-width: thin;
-  scrollbar-color: #59717d transparent;
+  scrollbar-color: #D4A57E60 transparent;
 }
 .soph-suggestions button {
   display: inline-flex;
@@ -260,9 +262,9 @@
   gap: 9px;
   min-height: 44px;
   padding: 9px 18px;
-  border: 1px solid #466574;
+  border: 1px solid var(--brand-edge);
   border-radius: 999px;
-  background: #123b46;
+  background: var(--brand-field);
   color: #f2f7f8;
   font-size: 12px;
   font-weight: 600;
@@ -271,7 +273,7 @@
 .soph-suggestions svg {
   width: 18px;
   height: 18px;
-  color: #20c9c7;
+  color: var(--brand-copper);
   flex-shrink: 0;
 }
 .soph-input-row {
@@ -279,22 +281,22 @@
   align-items: stretch;
   gap: 10px;
   padding-top: 8px;
-  border-top: 1px solid #344b60;
+  border-top: 1px solid var(--brand-edge);
 }
 .soph-input-row input {
   flex: 1;
   min-width: 0;
   min-height: 64px;
   padding: 14px 18px;
-  border: 1px solid #537183;
+  border: 1px solid var(--brand-edge);
   border-radius: 18px;
-  background: #102d49;
+  background: var(--brand-navy-finish);
   color: #fff;
   font-size: 16px;
   line-height: 1.5;
 }
 .soph-input-row input::placeholder {
-  color: #d1dfe9;
+  color: var(--brand-pearl);
   opacity: 1;
 }
 .soph-send {
@@ -302,17 +304,17 @@
   place-items: center;
   width: 56px;
   flex-shrink: 0;
-  border: 1px solid #a95783;
+  border: 1px solid var(--brand-rose);
   border-radius: 18px;
-  background: #873c70;
-  color: #fff;
+  background: var(--brand-action);
+  color: var(--brand-navy);
 }
 .soph-send svg {
   width: 24px;
   height: 24px;
 }
 .soph-page :is(button, input):focus-visible {
-  outline: 2px solid #e5b9d2;
+  outline: 2px solid var(--brand-copper);
   outline-offset: 3px;
 }
 .soph-page button:disabled,
@@ -320,17 +322,17 @@
   cursor: not-allowed;
 }
 .soph-send:disabled {
-  background: #873c70;
-  border-color: #873c70;
-  color: #fff;
+  background: var(--brand-field);
+  border-color: var(--brand-edge);
+  color: var(--brand-pearl);
 }
 @media (hover: hover) {
   .soph-suggestions button:not(:disabled):hover {
-    border-color: #a95783;
-    background: #244451;
+    border-color: var(--brand-rose);
+    background: var(--brand-satin);
   }
   .soph-send:not(:disabled):hover {
-    background: #76325f;
+    background: var(--brand-action-warm);
   }
 }
 .soph-page button:not(:disabled):active {

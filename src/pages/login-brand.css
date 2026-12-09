@@ -1,0 +1,74 @@
+.login-brand {
+  background: var(--brand-navy) url("../assets/brand/login-fundo-desktop.webp") center / cover no-repeat;
+  font-family: var(--brand-font);
+}
+
+.login-brand-logo {
+  display: block;
+  width: min(100%, 330px);
+  margin: 0 auto 1rem;
+}
+
+.login-brand-logo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+.login-brand-panel {
+  background: var(--brand-navy-finish);
+  border-color: var(--brand-edge);
+  box-shadow: var(--brand-depth);
+}
+
+.login-brand-field {
+  width: 100%;
+  min-width: 0;
+  padding-block: .75rem;
+  border: 1px solid var(--brand-copper);
+  border-radius: .75rem;
+  background: var(--brand-ivory);
+  color: var(--brand-navy);
+  font-size: 1rem;
+  line-height: 1.25rem;
+}
+
+.login-brand-field::placeholder {
+  color: var(--brand-satin);
+}
+
+.login-brand-field:focus {
+  outline: 2px solid var(--brand-rose);
+  outline-offset: 2px;
+}
+
+.login-brand-field-icon,
+.login-brand-password-toggle {
+  color: var(--brand-satin);
+}
+
+.login-brand-password-toggle {
+  position: absolute;
+  inset-block: 5px;
+  right: 5px;
+  display: grid;
+  width: 36px;
+  place-items: center;
+  border-radius: 8px;
+}
+
+.login-brand-password-toggle:focus-visible {
+  outline-color: var(--brand-blackberry);
+  outline-offset: 0;
+}
+
+@media (max-width: 767px) {
+  .login-brand {
+    background-image: url("../assets/brand/login-fundo-mobile.webp");
+  }
+
+  .login-brand-logo {
+    width: min(80%, 272px);
+  }
+}

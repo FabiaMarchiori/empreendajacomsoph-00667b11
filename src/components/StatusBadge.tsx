@@ -22,7 +22,7 @@ export function StatusBadge({ status }: { status: AccessStatus }) {
         "inline-flex items-center px-2.5 py-1 rounded-lg text-[10px] font-semibold uppercase tracking-wider border",
         config.classes
       )}
-      style={isAdquirido || isUpgrade ? { backgroundImage: "linear-gradient(90deg, #F2FBFF 0%, #9EEBFF 40%, #00EFFF 100%)" } : undefined}
+      style={isAdquirido || isUpgrade ? { backgroundImage: "var(--official-badge-background, linear-gradient(90deg, #F2FBFF 0%, #9EEBFF 40%, #00EFFF 100%))" } : undefined}
     >
       {config.label}
     </span>
