@@ -128,12 +128,12 @@ describe("Bolsas premium — preservação funcional", () => {
   it("mantém a busca da lista por nome e código e os arquivos originais das logos", () => {
     fixture.suppliers = rows();
     setup(<BolsasLista />);
-    const input = screen.getByRole("textbox", { name: "Buscar fornecedor" });
+    const input = screen.getByRole("searchbox", { name: "Buscar fornecedor" });
     expect(screen.getByRole("img", { name: "Loja Alfa" })).toHaveAttribute(
       "src",
       rows()[0].logo_url,
     );
-    fireEvent.change(input, { target: { value: "beta" } });
+    fireEvent.change(input, { target: { value: "b" } });
     expect(screen.getByAltText("Loja Beta")).toBeInTheDocument();
     expect(screen.queryByAltText("Loja Alfa")).not.toBeInTheDocument();
     fireEvent.change(input, { target: { value: "f1" } });
@@ -156,7 +156,10 @@ describe("Bolsas premium — preservação funcional", () => {
       screen.getByText(/Nenhum fornecedor encontrado para/),
     ).toBeInTheDocument();
   });
-  it("reutiliza a arte aprovada e mantém contatos e ações nos dados autorizados da busca", () => {
+  it.each([
+    ["lista", BolsasLista],
+    ["busca", BolsasBusca],
+  ])("reutiliza a arte aprovada e mantém contatos e ações nos dados autorizados da %s", (_mode, Page) => {
     fixture.suppliers = [{
       ...rows()[0],
       id: 55,
@@ -166,7 +169,7 @@ describe("Bolsas premium — preservação funcional", () => {
       Endereco: "Rua de teste, 1",
     }, rows()[1]];
     fixture.favorites = [102];
-    const { container } = setup(<BolsasBusca />);
+    const { container } = setup(<Page />);
     const card = screen.getByRole("article", { name: "Loja Alfa" });
     const approvedArt = card.querySelector("figure img")?.getAttribute("src");
     expect(approvedArt).toContain("23-conjunto-tres-malas-rose");

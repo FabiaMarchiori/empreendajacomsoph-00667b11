@@ -7,7 +7,13 @@ export const officialSupplierSlugs = [
 ] as const;
 export function isOfficialSupplierRoute(pathname: string) {
   const path = pathname.replace(/\/+$/, "") || "/";
-  return ["/fornecedores", "/fornecedores/importadoras-25", "/fornecedores/importadoras-25/categorias", "/fornecedores/bolsas-mochilas-malas/busca"].includes(path)
+  return [
+    "/fornecedores",
+    "/fornecedores/importadoras-25",
+    "/fornecedores/importadoras-25/categorias",
+    "/fornecedores/bolsas-mochilas-malas/busca",
+    "/fornecedores/bolsas-mochilas-malas/lista",
+  ].includes(path)
     || officialSupplierSlugs.some(slug => path === `/fornecedores/importadoras-25/categoria/${slug}`);
 }
 const materials = ["navy", "raspberry", "champagne", "blackberry"] as const;
