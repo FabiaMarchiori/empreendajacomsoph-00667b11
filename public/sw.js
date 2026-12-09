@@ -1,19 +1,25 @@
-const SHELL_CACHE = "empreendaja-shell-v1";
+const SHELL_CACHE_PREFIX = "empreendaja-shell-";
+const SHELL_CACHE = `${SHELL_CACHE_PREFIX}v2`;
+const MANIFEST = "/manifest.webmanifest";
 const APP_SHELL = [
   "/",
-  "/manifest.webmanifest",
-  "/favicon-16x16.png",
-  "/favicon-32x32.png",
-  "/apple-touch-icon.png",
-  "/pwa-icon-192.png",
-  "/pwa-icon-512.png",
+  MANIFEST,
+  "/favicon.ico",
+  "/favicon-16.png",
+  "/favicon-32.png",
+  "/favicon-48.png",
+  "/favicon-64.png",
+  "/apple-touch-icon.png?v=2",
+  "/pwa-192.png",
+  "/pwa-512.png",
+  "/pwa-maskable-512.png",
 ];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
     caches
       .open(SHELL_CACHE)
-      .then((cache) => cache.addAll(APP_SHELL))
+      .then((cache) => cache.addAll(APP_SHELL.map((url) => new Request(url, { cache: "reload" }))))
       .then(() => self.skipWaiting())
   );
 });
@@ -23,49 +29,49 @@ self.addEventListener("activate", (event) => {
     caches
       .keys()
       .then((keys) =>
-        Promise.all(keys.filter((key) => key !== SHELL_CACHE).map((key) => caches.delete(key)))
+        Promise.all(
+          keys
+            .filter((key) => key.startsWith(SHELL_CACHE_PREFIX) && key !== SHELL_CACHE)
+            .map((key) => caches.delete(key))
+        )
       )
       .then(() => self.clients.claim())
   );
 });
 
 self.addEventListener("fetch", (event) => {
-  if (event.request.method !== "GET") {
+  const { request } = event;
+  if (request.method !== "GET") return;
+
+  const url = new URL(request.url);
+  if (url.origin !== self.location.origin) return;
+
+  if (request.mode === "navigate") {
+    event.respondWith(fetch(request).catch(() => caches.match("/", { cacheName: SHELL_CACHE })));
     return;
   }
 
-  const requestUrl = new URL(event.request.url);
-
-  if (requestUrl.origin !== self.location.origin) {
+  if (url.pathname === MANIFEST) {
+    event.respondWith(
+      caches.open(SHELL_CACHE).then(async (cache) => {
+        try {
+          const response = await fetch(request, { cache: "no-cache" });
+          if (response.ok) {
+            await cache.put(MANIFEST, response.clone()).catch(() => {});
+            return response;
+          }
+          return (await cache.match(MANIFEST)) ?? response;
+        } catch {
+          return (await cache.match(MANIFEST)) ?? Response.error();
+        }
+      })
+    );
     return;
   }
 
-  if (event.request.mode === "navigate") {
-    event.respondWith(fetch(event.request).catch(() => caches.match("/")));
-    return;
+  if (APP_SHELL.includes(url.pathname + url.search)) {
+    event.respondWith(
+      caches.match(request, { cacheName: SHELL_CACHE }).then((cached) => cached ?? fetch(request))
+    );
   }
-
-  const isAppShellAsset = APP_SHELL.includes(requestUrl.pathname);
-
-  if (!isAppShellAsset) {
-    return;
-  }
-
-  event.respondWith(
-    caches.match(event.request).then((cachedResponse) => {
-      if (cachedResponse) {
-        return cachedResponse;
-      }
-
-      return fetch(event.request).then((networkResponse) => {
-        const clonedResponse = networkResponse.clone();
-
-        caches.open(SHELL_CACHE).then((cache) => {
-          cache.put(event.request, clonedResponse);
-        });
-
-        return networkResponse;
-      });
-    })
-  );
 });

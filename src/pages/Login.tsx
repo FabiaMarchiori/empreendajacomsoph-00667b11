@@ -8,7 +8,9 @@ import { supabase } from "@/integrations/supabase/client";
 import { LegalLinks } from "@/legal/LegalLinks";
 import { canCreateAccount, type RegistrationChoices } from "@/legal/registrationPolicy";
 import { Link } from "react-router-dom";
-import logoOficial from "@/assets/logo-oficial-cropped.png";
+import logoOficial from "@/assets/brand/logo-desktop.webp";
+import logoMobile from "@/assets/brand/logo-mobile.webp";
+import "./login-brand.css";
 
 export default function LoginPage() {
   const { signIn, signUp } = useAuth();
@@ -66,17 +68,18 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center px-4 py-8" style={{ background: "var(--brand-navy-finish)" }}>
+    <div className="login-brand min-h-screen flex items-center justify-center px-4 py-6 sm:py-10">
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         className="w-full max-w-md"
       >
         {/* Logo / Brand */}
-        <div className="text-center mb-8">
-          <div className="mb-4">
-            <img src={logoOficial} alt="EmpreendaJá com Soph" className="h-20 w-auto max-w-[300px] mx-auto object-contain" />
-          </div>
+        <div className="text-center mb-6">
+          <picture className="login-brand-logo">
+            <source media="(max-width: 767px)" srcSet={logoMobile} />
+            <img src={logoOficial} alt="EmpreendaJá com Soph" width={960} height={401} />
+          </picture>
           <h1 className="font-display text-2xl font-extrabold text-white">
             {isSignUp ? "Crie sua conta" : "Acesse sua conta"}
           </h1>
@@ -86,27 +89,29 @@ export default function LoginPage() {
         </div>
 
         {/* Form Card */}
-        <div className="rounded-2xl border border-border/60 bg-gradient-card p-6 shadow-glow-sm">
+        <div className="login-brand-panel rounded-2xl border p-5 sm:p-6">
           <form onSubmit={handleSubmit} className="space-y-4">
             {isSignUp && (
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="text-xs text-white/60 mb-1 block">Nome</label>
+                  <label htmlFor="login-first-name" className="text-xs font-semibold text-white/85 mb-1 block">Nome</label>
                   <input
                     type="text"
+                    id="login-first-name"
                     value={firstName}
                     onChange={(e) => setFirstName(e.target.value)}
-                    className="w-full rounded-xl border border-border bg-background/50 px-4 py-3 text-sm text-foreground placeholder:text-white/30 focus:outline-none focus:ring-1 focus:ring-primary/50 focus:border-primary/50"
+                    className="login-brand-field px-4"
                     placeholder="Maria"
                   />
                 </div>
                 <div>
-                  <label className="text-xs text-white/60 mb-1 block">Sobrenome</label>
+                  <label htmlFor="login-last-name" className="text-xs font-semibold text-white/85 mb-1 block">Sobrenome</label>
                   <input
                     type="text"
+                    id="login-last-name"
                     value={lastName}
                     onChange={(e) => setLastName(e.target.value)}
-                    className="w-full rounded-xl border border-border bg-background/50 px-4 py-3 text-sm text-foreground placeholder:text-white/30 focus:outline-none focus:ring-1 focus:ring-primary/50 focus:border-primary/50"
+                    className="login-brand-field px-4"
                     placeholder="Silva"
                   />
                 </div>
@@ -114,34 +119,36 @@ export default function LoginPage() {
             )}
 
             <div>
-              <label className="text-xs text-white/60 mb-1 block">E-mail</label>
+              <label htmlFor="login-email" className="text-xs font-semibold text-white/85 mb-1 block">E-mail</label>
               <div className="relative">
-                <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-white/40" />
+                <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 login-brand-field-icon" aria-hidden="true" />
                 <input
                   type="email"
                   required
+                  id="login-email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="w-full rounded-xl border border-border bg-background/50 pl-11 pr-4 py-3 text-sm text-foreground placeholder:text-white/30 focus:outline-none focus:ring-1 focus:ring-primary/50 focus:border-primary/50"
+                  className="login-brand-field pl-11 pr-4"
                   placeholder="seu@email.com"
                 />
               </div>
             </div>
 
             <div>
-              <label className="text-xs text-white/60 mb-1 block">Senha</label>
+              <label htmlFor="login-password" className="text-xs font-semibold text-white/85 mb-1 block">Senha</label>
               <div className="relative">
-                <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-white/40" />
+                <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 login-brand-field-icon" aria-hidden="true" />
                 <input
                   type={showPassword ? "text" : "password"}
                   required
+                  id="login-password"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  className="w-full rounded-xl border border-border bg-background/50 pl-11 pr-11 py-3 text-sm text-foreground placeholder:text-white/30 focus:outline-none focus:ring-1 focus:ring-primary/50 focus:border-primary/50"
+                  className="login-brand-field px-11"
                   placeholder="••••••••"
                   minLength={6}
                 />
-                <button type="button" onClick={() => setShowPassword(!showPassword)} className="absolute right-3.5 top-1/2 -translate-y-1/2 text-white/40 hover:text-white/70">
+                <button type="button" onClick={() => setShowPassword(!showPassword)} aria-label={showPassword ? "Ocultar senha" : "Mostrar senha"} className="login-brand-password-toggle">
                   {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                 </button>
               </div>

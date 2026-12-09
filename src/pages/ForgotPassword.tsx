@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 import { Mail, ArrowRight, ArrowLeft, CheckCircle2 } from "lucide-react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
-import logoOficial from "@/assets/logo-oficial-cropped.png";
+import logoOficial from "@/assets/brand/logo-desktop.webp";
 
 const RESET_REDIRECT_URL = "https://app.empreendajacomsoph.com.br/reset-password";
 

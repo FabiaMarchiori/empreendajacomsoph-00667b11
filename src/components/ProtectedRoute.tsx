@@ -2,7 +2,7 @@ import { useAuth } from "@/contexts/AuthContext";
 import { useSubscription } from "@/hooks/useSubscription";
 import { Navigate, useNavigate } from "react-router-dom";
 import { LogOut, ShieldX, Mail, ExternalLink } from "lucide-react";
-import logoOficial from "@/assets/logo-oficial-cropped.png";
+import logoOficial from "@/assets/brand/logo-desktop.webp";
 import { LegalRegistrationGate } from "@/legal/LegalRegistrationGate";
 
 export function ProtectedRoute({ children }: { children: React.ReactNode }) {

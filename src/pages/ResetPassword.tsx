@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 import { Lock, Eye, EyeOff, ArrowRight, CheckCircle2, AlertCircle } from "lucide-react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
-import logoOficial from "@/assets/logo-oficial-cropped.png";
+import logoOficial from "@/assets/brand/logo-desktop.webp";
 
 export default function ResetPasswordPage() {
   const navigate = useNavigate();

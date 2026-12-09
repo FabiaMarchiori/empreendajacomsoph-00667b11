@@ -50,7 +50,7 @@
 }
 .sg-brand { display: flex; gap: 10px; align-items: center; color: white; }
 .sg-sidebar .sg-brand { padding: 0 7% 0 8%; }
-.sg-brand > svg { color: var(--cyan); flex: none; width: 3.1em; height: 3.1em; stroke-width: 3.8; }
+.sg-brand > img { flex: none; width: 3.1em; height: 3.1em; object-fit: contain; }
 .sg-brand strong { display: block; font-size: 1.55em; font-weight: 850; line-height: .97; letter-spacing: -.055em; white-space: nowrap; }
 .sg-sidebar .sg-brand strong span { display: block; font-size: 1.5em; margin-bottom: .1em; }
 .sg-brand b { display: inline-block; padding: .1em .27em; border-radius: .55em; background: var(--brand-action-warm); color: var(--brand-navy); }
@@ -230,7 +230,7 @@
   .sg-overview { grid-template-columns: 165px minmax(0, 1fr); }
   .sg-sidebar { padding-inline: 9px; }
   .sg-sidebar .sg-brand { padding: 0; gap: .5em; }
-  .sg-brand > svg { width: 2.5em; height: 2.5em; }
+  .sg-brand > img { width: 2.5em; height: 2.5em; }
   .sg-brand strong { font-size: 1.3em; }
   .sg-desktop-nav > * { gap: .4em; padding-inline: .55em; }
   .sg-desktop-nav svg { width: 1.35em; height: 1.35em; }
@@ -256,7 +256,7 @@
   .sg-header { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; row-gap: .8em; padding: 0; margin-bottom: .95em; }
   .sg-mobile-brand { display: block; }
   .sg-brand { gap: .45em; }
-  .sg-brand > svg { width: 2.8em; height: 2.8em; }
+  .sg-brand > img { width: 2.8em; height: 2.8em; }
   .sg-brand small { margin-top: .22em; }
   .sg-tools { gap: .5em; }
   .sg-period { padding: .35em .52em; gap: .35em; min-width: 0; }
@@ -293,7 +293,7 @@
 }
 @media (max-width: 530px) {
   .sg-brand strong { font-size: 1.12em; }
-  .sg-brand > svg { width: 2em; height: 2em; }
+  .sg-brand > img { width: 2em; height: 2em; }
   .sg-brand small { font-size: .82em; }
   .sg-tools { gap: .28em; }
   .sg-round { width: 2.15em; }
@@ -311,7 +311,7 @@
 }
 @media (max-width: 360px) {
   .sg-header { column-gap: 4px; }
-  .sg-brand > svg { width: 1.5em; height: 1.5em; }
+  .sg-brand > img { width: 1.5em; height: 1.5em; }
   .sg-brand strong { font-size: 1em; }
   .sg-action { font-size: .89em; }
   .sg-mobile-nav > * { font-size: .77em; }

@@ -1,6 +1,6 @@
 import { Sparkles, ArrowRight, ArrowLeft } from "lucide-react";
 import { useNavigate } from "react-router-dom";
-import logoOficial from "@/assets/logo-oficial-cropped.png";
+import logoOficial from "@/assets/brand/logo-desktop.webp";
 
 /**
  * Tela exibida para assinantes do Ecossistema Completo que tentam

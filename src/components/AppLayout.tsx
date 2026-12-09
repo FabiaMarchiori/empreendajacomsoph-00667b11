@@ -3,7 +3,7 @@ import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
 import { AppSidebar } from "@/components/AppSidebar";
 import { Footer } from "@/components/Footer";
 import { MobileNavigation } from "@/components/MobileNavigation";
-import logoOficial from "@/assets/logo-oficial-cropped.png";
+import logoOficial from "@/assets/brand/logo-mobile.webp";
 import { useEffect, useRef } from "react";
 import { Outlet, useLocation } from "react-router-dom";
 import { ProtectedRoute } from "@/components/ProtectedRoute";
@@ -12,7 +12,7 @@ function LayoutHeader({ homeIdentity = false }: { homeIdentity?: boolean }) {
   return (
     <header className="h-14 flex items-center border-b border-border px-4 sticky top-0 z-20" style={{ background: '#041329' }}>
       <SidebarTrigger className="text-muted-foreground hover:text-foreground" />
-      <img src={logoOficial} alt="EmpreendaJá com Soph" className={`absolute left-1/2 -translate-x-1/2 h-10 w-auto md:hidden${homeIdentity ? " home-official-logo" : ""}`} />
+      <img src={logoOficial} alt="EmpreendaJá com Soph" className={`absolute left-1/2 -translate-x-1/2 h-10 w-auto object-contain md:hidden${homeIdentity ? " home-official-logo" : ""}`} />
     </header>
   );
 }

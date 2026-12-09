@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 import { Link, Outlet, useLocation } from "react-router-dom";
-import logo from "@/assets/logo-oficial-cropped.png";
+import logo from "@/assets/brand/logo-mobile.webp";
 import { LegalLinks } from "./LegalLinks";
 
 export function LegalLayout() {
@@ -23,7 +23,7 @@ export function LegalLayout() {
               src={logo}
               alt="EmpreendaJá com Soph"
               width="220"
-              height="60"
+              height="92"
             />
           </Link>
           <div className="legal-return">

@@ -2,7 +2,7 @@ import { Lock, ExternalLink, ArrowLeft, Check } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { Loader2 } from "lucide-react";
 import { usePlanAccess } from "@/hooks/usePlanAccess";
-import logoOficial from "@/assets/logo-oficial-cropped.png";
+import logoOficial from "@/assets/brand/logo-desktop.webp";
 
 const UPGRADE_URL = "https://empreendajacomsoph.com.br/";
 
