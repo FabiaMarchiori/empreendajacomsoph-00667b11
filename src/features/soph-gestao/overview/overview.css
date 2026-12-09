@@ -1,6 +1,8 @@
 .sg-overview {
   overflow: clip;
   --cyan: var(--brand-copper);
+  --sg-income-series: linear-gradient(#00fcff, #05bcca);
+  --sg-expense-series: linear-gradient(#dc6ff8, #842cf2);
   --panel: #172233;
   --line: #36485A;
   display: grid;
@@ -169,14 +171,15 @@
 .sg-chart-header { display: flex; justify-content: space-between; align-items: center; gap: 7px; padding-bottom: .55em; border-bottom: 1px solid #36485A; }
 .sg-chart-key { display: flex; gap: .72em; font-size: .75em; white-space: nowrap; }
 .sg-chart-key span { display: flex; align-items: center; gap: .28em; }
-.sg-chart-key i, .sg-category-body li i { width: .85em; aspect-ratio: 1; border-radius: 3px; background: var(--cyan); flex: none; }
-.sg-chart-key span:last-child i { background: linear-gradient(#dd70fb, #8429e9); }
+.sg-chart-key i, .sg-category-body li i { width: .85em; aspect-ratio: 1; border-radius: 3px; flex: none; }
+.sg-chart-key i { background: var(--sg-income-series); }
+.sg-chart-key span:last-child i { background: var(--sg-expense-series); }
 .sg-bars { display: grid; grid-template-columns: 2.8em 1fr; height: clamp(132px, 12.1vw, 208px); margin: 1.4em 0 1.9em; }
 .sg-axis { display: flex; flex-direction: column; align-items: flex-end; justify-content: space-between; padding-right: .6em; margin: -.67em 0; font-size: .92em; }
 .sg-plot { display: flex; justify-content: space-evenly; position: relative; border-left: 1px solid #a6b5c0; border-bottom: 1px solid #a6b5c0; background: repeating-linear-gradient(to bottom, #527080a1 0 1px, transparent 1px calc(100% / 7)); }
 .sg-month { display: flex; justify-content: center; gap: 5%; align-items: flex-end; width: 15%; position: relative; }
-.sg-month i { width: 41%; border-radius: 5px 5px 0 0; background: linear-gradient(#00fcff, #05bcca); box-shadow: 0 0 8px #00eaff24; }
-.sg-month i:nth-child(2) { background: linear-gradient(#dc6ff8, #842cf2); box-shadow: 0 0 8px #b34dfa25; }
+.sg-month i { width: 41%; border-radius: 5px 5px 0 0; background: var(--sg-income-series); box-shadow: 0 0 8px #00eaff24; }
+.sg-month i:nth-child(2) { background: var(--sg-expense-series); box-shadow: 0 0 8px #b34dfa25; }
 .sg-month > span { position: absolute; top: 100%; margin-top: .45em; font-size: .92em; }
 .sg-category-body { display: grid; grid-template-columns: 56% minmax(0, 1fr); align-items: center; gap: .55em; margin-top: 1em; }
 .sg-donut {
