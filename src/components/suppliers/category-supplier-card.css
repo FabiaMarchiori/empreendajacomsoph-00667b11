@@ -4,8 +4,12 @@
   display: grid; grid-template-columns: minmax(0, 1fr) 36%;
   grid-template-rows: minmax(0, 1fr) var(--card-action-height, 36px);
   grid-template-areas: "identity product" "actions actions";
-  gap: 5px 4px; width: 100%; height: var(--card-height, 168px); min-width: 0;
-  padding: 14px 10px 7px; border: 1px solid var(--supplier-edge);
+  --supplier-action-clearance: 12px;
+  --supplier-art-top-clearance: 4px;
+  --supplier-art-overhang: 10.8cqw;
+  gap: calc(5px + var(--supplier-action-clearance)) 4px;
+  width: 100%; height: calc(var(--card-height, 168px) + var(--supplier-action-clearance) + var(--supplier-art-top-clearance)); min-width: 0;
+  padding: calc(14px + var(--supplier-art-top-clearance)) 10px 7px; border: 1px solid var(--supplier-edge);
   border-radius: 16px; color: #fff;
 }
 .category-supplier-card:focus-within { outline: 2px solid #79f2ed; outline-offset: 3px; }
@@ -14,6 +18,7 @@
   grid-area: identity; display: grid; grid-template-columns: 60px minmax(0, 1fr);
   align-content: start; align-items: start; column-gap: 6px; min-width: 0; min-height: 0;
   position: relative; z-index: 2; pointer-events: none;
+  padding-inline-end: var(--supplier-art-overhang);
 }
 .category-supplier-card-logo {
   width: 66px; height: 66px; margin-left: -6px; box-sizing: border-box; overflow: hidden;
@@ -48,9 +53,10 @@
   object-position: center bottom; filter: none;
 }
 .category-supplier-card-product figcaption {
-  position: absolute; z-index: 2; right: calc(100% + var(--supplier-caption-gap, 8px)); bottom: -10px;
-  max-width: none; font-size: 8px; line-height: 1.15; color: #ffffffd9;
-  white-space: nowrap; text-align: right; text-shadow: 0 1px 2px #0008;
+  position: absolute; z-index: 2; right: calc(100% + var(--supplier-art-overhang) + 4px); bottom: -10px;
+  max-width: none; font-size: 10px; line-height: 1.2; color: #FAF7F3;
+  background: transparent; border: 0;
+  white-space: nowrap; text-align: right;
 }
 .category-supplier-card-footer {
   grid-area: actions; position: relative; z-index: 2;
@@ -87,7 +93,7 @@
 .category-supplier-card-action:active { --action-fill: #21d2c8; }
 .category-supplier-card-action:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 .supplier-pilot-results { container: supplier-pilot-results / inline-size; }
-.supplier-pilot-grid { display: grid; grid-template-columns: minmax(0, 1fr); column-gap: 20px; row-gap: 24px; }
+.supplier-pilot-grid { container-name: supplier-card-layout; display: grid; grid-template-columns: minmax(0, 1fr); column-gap: 20px; row-gap: 24px; }
 @media (min-width: 768px) { .supplier-pilot-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 1024px), (min-width: 900px) and (hover: hover) and (pointer: fine) { .supplier-pilot-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @container supplier-card (max-width: 250px) {
@@ -211,4 +217,31 @@
 .supplier-pilot.supplier-pilot-mobile-pair-test .category-supplier-card-favorite[aria-pressed="true"],
 .supplier-pilot.supplier-pilot-mobile-pair-test .supplier-pilot-empty-action {
   color: #E0F2F9;
+}
+
+/* Wide names in narrow tablet/notebook columns need their own header row.
+   Its growth is independent of the original product track. */
+@media (min-width: 768px) and (max-width: 1023px) {
+  @container supplier-pilot-results (max-width: 520px) {
+    .supplier-pilot-grid { --supplier-full-identity: 1; }
+  }
+}
+@media (min-width: 1024px), (min-width: 900px) and (hover: hover) and (pointer: fine) {
+  @container supplier-pilot-results (max-width: 790px) {
+    .supplier-pilot-grid { --supplier-full-identity: 1; }
+  }
+}
+@container supplier-card-layout style(--supplier-full-identity: 1) {
+    .category-supplier-card {
+      --supplier-art-overhang: 0px;
+      grid-template-areas: "identity identity" ". product" "actions actions";
+      grid-template-rows: minmax(min-content, 1fr)
+        calc(var(--card-height, 168px) - var(--card-action-height, 36px) - 28px)
+        var(--card-action-height, 36px);
+      height: auto;
+      row-gap: 12px;
+    }
+  .category-supplier-card-product figcaption {
+    right: calc(130% + 4px);
+  }
 }

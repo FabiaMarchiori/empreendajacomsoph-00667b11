@@ -41,13 +41,14 @@
     row-gap: 14px;
   }
   .supplier-directory .supplier-pilot-mobile-pair-test .category-supplier-card {
-    height: 280px;
+    --supplier-art-overhang: 0px;
+    height: 292px;
     padding: 8px;
     grid-template-columns: minmax(0, 1fr);
     /* Let identity occupy only its actual height; give the remaining space to artwork. */
     grid-template-rows: minmax(42px, max-content) minmax(0, 1fr) 90px;
     grid-template-areas: "identity" "product" "actions";
-    gap: 4px;
+    gap: 10px 4px;
   }
   .supplier-directory .supplier-pilot-mobile-pair-test .category-supplier-card-main {
     grid-template-columns: 42px minmax(0, 1fr);
@@ -73,7 +74,7 @@
   }
   .supplier-directory .supplier-pilot-mobile-pair-test .category-supplier-card-product figcaption {
     left: 0; right: 0; bottom: 0;
-    font-size: 9px; text-align: center;
+    font-size: 10px; text-align: center;
   }
   .supplier-directory .supplier-pilot-mobile-pair-test .category-supplier-card-product::before {
     left: 12%; right: 8%; bottom: 10px;

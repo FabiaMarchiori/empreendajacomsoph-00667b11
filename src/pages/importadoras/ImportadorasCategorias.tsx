@@ -86,15 +86,15 @@ export default function ImportadorasCategorias() {
                 data-category-slug={cat.slug}
                 aria-label={`${title}, ${cat.count} ${cat.count === 1 ? "Importadora" : "Importadoras"}${cat.isNew ? ", Nova categoria" : ""}`}
               >
-                {cat.isNew && (
-                  <NewBadge label="NOVA" className="importadoras-category-new" />
-                )}
                 {imgSrc && (
                   <span className="importadoras-category-art" aria-hidden="true">
                     <img src={imgSrc} srcSet={`${imgSrc} 320w, ${visual?.retina ?? imgSrc} 640w`} sizes="(max-width: 767px) 170px, 250px" width={320} height={240} alt="" loading="lazy" decoding="async" draggable={false} />
                   </span>
                 )}
-                <span className="importadoras-category-title">{title}</span>
+                <span className="importadoras-category-title">
+                  {cat.isNew && <NewBadge label="NOVA" className="importadoras-category-new" />}
+                  {title}
+                </span>
                 <span className="importadoras-category-count">
                   <Store size={19} aria-hidden="true" />
                   <span>
