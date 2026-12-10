@@ -1,0 +1,227 @@
+import { useState } from "react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { Link } from "react-router-dom";
+import { ArrowLeft, ArrowRight, CheckCircle2, Image, Images, Instagram, Search, ShieldCheck, Smartphone, Store } from "lucide-react";
+import "./supplier-media-workspace.css";
+import { supabase } from "@/integrations/supabase/client";
+import { useAuth } from "@/contexts/AuthContext";
+import { toast } from "sonner";
+import { SupplierImageEditor } from "@/components/admin/SupplierImageEditor";
+import { exportImage, newDraft } from "@/components/admin/supplier-image-crop";
+import type { ImageDraft, ImageKind } from "@/components/admin/supplier-image-crop";
+import type { Database } from "@/integrations/supabase/types";
+
+type Supplier = Database["public"]["Tables"]["fornecedores"]["Row"];
+type ImagePatch = { logo_url?: string; mockup_url?: string };
+// Real catalog writes authorized for Preview 37 only; server-side RLS remains authoritative.
+const WRITE_ENABLED = typeof window !== "undefined" && window.location.origin === "https://deploy-preview-37--appempreendajacomsoph.netlify.app";
+const normalize = (value: string | null) => (value ?? "").trim().toLowerCase();
+const searchText = (value: string | null) => normalize(value).normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+export function categoryKey(value: string | null) {
+  return searchText(value).replace(/\s+/g, " ").trim();
+}
+export function categoryOptions(rows: Supplier[]) {
+  const options = new Map<string, string>();
+  for (const row of rows) {
+    const key = categoryKey(row.categoria);
+    if (!key) continue;
+    const label = (row.categoria ?? "").trim().replace(/\s+/g, " ").toLocaleUpperCase("pt-BR");
+    const previous = options.get(key);
+    // Prefer the accented spelling when otherwise equivalent.
+    if (!previous || label.normalize("NFD").length - label.length > previous.normalize("NFD").length - previous.length) options.set(key, label);
+  }
+  return [...options].map(([value,label]) => ({value,label})).sort((a,b)=>a.label.localeCompare(b.label,"pt-BR"));
+}
+function profile(value: string | null) {
+  try {
+    const url = new URL(value ?? "");
+    if (url.protocol === "https:" && ["instagram.com", "www.instagram.com"].includes(url.hostname)) return url;
+  } catch { /* Invalid links are not rendered. */ }
+  return null;
+}
+export function linkedSuppliers(rows: Supplier[], selected: Supplier): Supplier[] {
+  const code = normalize(selected.codigo_fornecedor);
+  const name = normalize(selected.nome_loja);
+  if (!code || !name) return [selected];
+  const matches = rows.filter(row => normalize(row.codigo_fornecedor) === code);
+  const names = new Set(matches.map(row => normalize(row.nome_loja)));
+  const profiles = new Set(matches.map(row => normalize(row.Instagram_url).replace(/\/$/, "")).filter(Boolean));
+  return names.size === 1 && names.has(name) && profiles.size <= 1 ? matches : [selected];
+}
+const missing = (url: string | null) => !url?.trim();
+const fields = "id,nome_loja,codigo_fornecedor,categoria,Instagram_url,logo_url,mockup_url,created_at,Endereco,Whatsapp";
+async function getSuppliers(): Promise<Supplier[]> {
+  const rows: Supplier[] = [];
+  for (let start = 0; ; start += 500) {
+    const { data, error } = await supabase.from("fornecedores").select(fields).order("id").range(start, start + 499);
+    if (error) throw error;
+    rows.push(...data);
+    if (data.length < 500) return rows;
+  }
+}
+function exportBackup(rows: Supplier[]) {
+  const blob = new Blob([JSON.stringify({ date: new Date().toISOString(), rows: rows.map(({ id, codigo_fornecedor, nome_loja, logo_url, mockup_url }) => ({ id, codigo_fornecedor, nome_loja, logo_url, mockup_url })) }, null, 2)], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const anchor = document.createElement("a");
+  anchor.href = url; anchor.download = "backup-imagens-fornecedores.json"; anchor.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+export default function SupplierMediaAdmin() {
+  const { user } = useAuth();
+  const client = useQueryClient();
+  const query = useQuery({ queryKey: ["admin-supplier-media", user?.id], queryFn: getSuppliers, gcTime: 0, staleTime: 0 });
+  const rows = query.data ?? [];
+  const [search, setSearch] = useState("");
+  const [category, setCategory] = useState("");
+  const [filter, setFilter] = useState("all");
+  const [selectedId, setSelectedId] = useState<number | null>(null);
+  const [allLinked, setAllLinked] = useState(true);
+  const [logo, setLogo] = useState<ImageDraft | null>(null);
+  const [mockup, setMockup] = useState<ImageDraft | null>(null);
+  const [saving, setSaving] = useState(false);
+  const [backup, setBackup] = useState<Supplier[]>([]);
+  const selected = rows.find(row => row.id === selectedId);
+  const linked = selected ? linkedSuppliers(rows, selected) : [];
+  const targets = selected ? (allLinked ? linked : [selected]) : [];
+  const categories = categoryOptions(rows);
+  const needle = searchText(search);
+  const visible = rows.filter(row => (!category || categoryKey(row.categoria) === category) && (!needle || [row.nome_loja, row.codigo_fornecedor].some(value => searchText(value).includes(needle))) && (filter === "all" || (filter === "logo" && missing(row.logo_url)) || (filter === "mockup" && missing(row.mockup_url)) || (filter === "complete" && !missing(row.logo_url) && !missing(row.mockup_url)))).sort((a,b) => (a.nome_loja ?? "").localeCompare(b.nome_loja ?? "", "pt-BR") || a.id-b.id);
+  function choose(id: number | null) {
+    if (saving || (logo || mockup) && !window.confirm("Descartar os recortes ainda não salvos?")) return;
+    setSelectedId(id); setLogo(null); setMockup(null); setAllLinked(true);
+  }
+  async function save(kind: ImageKind | "both", next = false) {
+    if (saving || !WRITE_ENABLED || !selected || !targets.length) return;
+    const requested: { kind: ImageKind; draft: ImageDraft }[] = [];
+    if ((kind === "logo" || kind === "both") && logo) requested.push({ kind: "logo", draft: logo });
+    if ((kind === "mockup" || kind === "both") && mockup) requested.push({ kind: "mockup", draft: mockup });
+    if (!requested.length) return;
+    if (next && ((logo && !requested.some(x => x.kind === "logo")) || (mockup && !requested.some(x => x.kind === "mockup")))) return;
+    if (!window.confirm("Salvar " + requested.map(x => x.kind === "logo" ? "logotipo" : "mockup").join(" e ") + " de " + (selected.nome_loja ?? "fornecedor") + " em " + targets.length + " registro(s) reais?")) return;
+    setSaving(true);
+    const ids = targets.map(row => row.id);
+    try {
+      const permission = await supabase.rpc("is_admin");
+      if (permission.error || permission.data !== true) throw new Error("Operação não autorizada.");
+      const current = await supabase.from("fornecedores").select(fields).in("id", ids);
+      if (current.error) throw current.error;
+      if (current.data.length !== ids.length || current.data.some(row => {
+        const previous = targets.find(t => t.id === row.id);
+        return !previous || row.codigo_fornecedor !== previous.codigo_fornecedor || row.nome_loja !== previous.nome_loja || row.Instagram_url !== previous.Instagram_url || row.logo_url !== previous.logo_url || row.mockup_url !== previous.mockup_url;
+      })) throw new Error("O cadastro mudou. Atualize a lista antes de salvar.");
+      setBackup(previous => [...previous, ...current.data]);
+      const encoded = await Promise.all(requested.map(async item => ({ kind: item.kind, blob: await exportImage(item.draft, item.kind) })));
+      const patch: ImagePatch = {};
+      for (const item of encoded) {
+        const path = "managed/" + selected.id + "/" + item.kind + "-" + crypto.randomUUID() + ".webp";
+        const uploaded = await supabase.storage.from("supplier-images").upload(path, item.blob, { contentType: "image/webp", cacheControl: "31536000", upsert: false });
+        if (uploaded.error) throw uploaded.error;
+        const url = supabase.storage.from("supplier-images").getPublicUrl(path).data.publicUrl;
+        if (item.kind === "logo") patch.logo_url = url; else patch.mockup_url = url;
+      }
+      const updated = await supabase.from("fornecedores").update(patch).in("id", ids).select("id,logo_url,mockup_url");
+      if (updated.error) throw updated.error;
+      if (updated.data.length !== ids.length || updated.data.some(row => Object.entries(patch).some(([field, value]) => row[field as keyof ImagePatch] !== value))) throw new Error("Não foi possível confirmar todos os registros. Confira a lista; os arquivos anteriores foram preservados.");
+      await Promise.all([client.invalidateQueries({ queryKey: ["admin-supplier-media"] }), client.invalidateQueries({ queryKey: ["supabase-suppliers"] }), client.invalidateQueries({ queryKey: ["supabase-supplier"] })]);
+      if (patch.logo_url) setLogo(null);
+      if (patch.mockup_url) setMockup(null);
+      toast.success("Imagens atualizadas em " + ids.length + " registro(s).");
+      if (next) {
+        const position = visible.findIndex(row => row.id === selected.id);
+        const candidates = [...visible.slice(position + 1), ...visible.slice(0, Math.max(0, position))];
+        setSelectedId(candidates.find(row => !ids.includes(row.id))?.id ?? null);
+        setAllLinked(true);
+      }
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : "Não foi possível confirmar o salvamento. Atualize a lista antes de tentar novamente.");
+      await client.invalidateQueries({ queryKey: ["admin-supplier-media"] });
+    } finally { setSaving(false); }
+  }
+  async function removeImage(kind: ImageKind) {
+    if (!WRITE_ENABLED || saving || !selected) return;
+    const field = kind === "logo" ? "logo_url" : "mockup_url";
+    const original = selected[field];
+    if (!original) return;
+    const label = kind === "logo" ? "logo" : "mockup";
+    if (!window.confirm("Remover o " + label + " cadastrado de " + selected.nome_loja + " (registro #" + selected.id + ")? Apenas este registro será alterado no catálogo real. O arquivo anterior será preservado.")) return;
+    setSaving(true);
+    try {
+      const permission = await supabase.rpc("is_admin");
+      if (permission.error || permission.data !== true) throw new Error("Operação não autorizada.");
+      const fresh = await supabase.from("fornecedores").select(fields).eq("id", selected.id).single();
+      if (fresh.error) throw fresh.error;
+      if (fresh.data[field] !== original || fresh.data.nome_loja !== selected.nome_loja || fresh.data.codigo_fornecedor !== selected.codigo_fornecedor) throw new Error("O cadastro mudou. Atualize a lista antes de remover.");
+      setBackup(previous => [...previous, fresh.data]);
+      const patch = kind === "logo" ? { logo_url: null } : { mockup_url: null };
+      const result = await supabase.from("fornecedores").update(patch).eq("id", selected.id).eq(field, original).select("id,logo_url,mockup_url");
+      if (result.error) throw result.error;
+      if (result.data.length !== 1 || result.data[0][field] !== null) throw new Error("Não foi possível confirmar a remoção. Atualize a lista.");
+      if (kind === "logo") setLogo(null); else setMockup(null);
+      toast.success("Imagem removida do cadastro. O arquivo anterior foi preservado.");
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : "Não foi possível confirmar a remoção.");
+    } finally {
+      await Promise.all([client.invalidateQueries({queryKey:["admin-supplier-media"]}),client.invalidateQueries({queryKey:["supabase-suppliers"]}),client.invalidateQueries({queryKey:["supabase-supplier"]})]);
+      setSaving(false);
+    }
+  }
+  const instagram = selected && profile(selected.Instagram_url);
+  const complete = rows.filter(row => !missing(row.logo_url) && !missing(row.mockup_url)).length;
+  return <main className="supplier-media-workspace min-h-screen text-white">
+    <div className="smw-shell">
+      <header className="smw-header">
+        <div>
+          <Link to="/conta" className="smw-back"><ArrowLeft size={15}/> Conta / Plano</Link>
+          <p className="smw-eyebrow"><ShieldCheck size={15}/> ÁREA ADMINISTRATIVA</p>
+          <h1>Gerenciador de Imagens</h1>
+          <p className="smw-subtitle">Cadastre e substitua logos e mockups dos fornecedores.</p>
+        </div>
+      </header>
+      <p role="status" className="smw-notice">{WRITE_ENABLED ? "Catálogo real conectado. Confira os registros antes de salvar." : "Modo de validação · Teste os recortes e as prévias. Salvamento real desativado."}</p>
+      <div className="smw-stats">
+        {([{label:"Registros",value:rows.length,icon:Store,tone:"blue"},{label:"Sem logo",value:rows.filter(r=>missing(r.logo_url)).length,icon:Image,tone:"pink"},{label:"Sem mockup",value:rows.filter(r=>missing(r.mockup_url)).length,icon:Smartphone,tone:"violet"},{label:"Completos",value:complete,icon:CheckCircle2,tone:"green"}] as const).map(s=><div key={s.label} className="smw-stat" data-tone={s.tone}><span className="smw-stat-icon"><s.icon size={22}/></span><div><strong>{s.value}</strong><span>{s.label}</span></div></div>)}
+      </div>
+      <div className="smw-filters">
+        <label>Buscar fornecedor<span className="smw-search"><Search size={17}/><input value={search} onChange={event=>setSearch(event.target.value)} placeholder="Nome ou código" /></span></label>
+        <label>Categoria<select value={category} onChange={event=>setCategory(event.target.value)}><option value="">Todas</option>{categories.map(c=><option key={c.value} value={c.value}>{c.label}</option>)}</select></label>
+        <label>Situação<select value={filter} onChange={event=>setFilter(event.target.value)}><option value="all">Todos</option><option value="logo">Sem logotipo</option><option value="mockup">Sem mockup</option><option value="complete">Cadastro completo</option></select></label>
+      </div>
+      {query.isPending && <p role="status">Carregando fornecedores…</p>}
+      {query.isError && <p role="alert">Não foi possível carregar o catálogo. <button className="underline" onClick={()=>void query.refetch()}>Tentar novamente</button></p>}
+      <div className="smw-workbench">
+        <aside className="smw-list">
+          <div className="smw-list-heading"><h2>Fornecedores</h2><span>{visible.length}</span></div>
+          <div className="smw-list-scroll">
+            {!visible.length && <p className="smw-muted p-3 text-sm">Nenhum registro encontrado.</p>}
+            {visible.map(row=><button type="button" disabled={saving} aria-pressed={row.id===selectedId} key={row.id} onClick={()=>choose(row.id)} className="smw-supplier">
+              <strong>{row.nome_loja || "Sem nome"}</strong>
+              <span className="smw-supplier-category">{row.codigo_fornecedor ?? "Sem código"} · {categories.find(c=>c.value===categoryKey(row.categoria))?.label ?? "Sem categoria"}</span>
+              <span className="smw-statuses"><span data-ok={!missing(row.logo_url)}>Logo {missing(row.logo_url)?"pendente":"OK"}</span><span data-ok={!missing(row.mockup_url)}>Mockup {missing(row.mockup_url)?"pendente":"OK"}</span></span>
+            </button>)}
+          </div>
+        </aside>
+        {selected ? <section className="smw-detail">
+          <div className="smw-identity">
+            <div className="smw-identity-top"><div><p className="smw-eyebrow">FORNECEDOR SELECIONADO</p><h2>{selected.nome_loja}</h2><p className="smw-muted text-sm">{selected.codigo_fornecedor ?? "Sem código"} · {selected.categoria?.trim()}</p></div>
+              {instagram && <a className="smw-instagram" href={instagram.href} target="_blank" rel="noopener noreferrer"><Instagram size={17}/> Abrir Instagram <ArrowRight size={14}/></a>}
+            </div>
+            {linked.length>1 ? <label className="smw-linked"><input type="checkbox" className="accent-cyan-400" checked={allLinked} disabled={saving} onChange={event=>setAllLinked(event.target.checked)} /> Atualizar todos os {linked.length} registros vinculados</label> : <p className="smw-muted text-xs mt-2">Atualização individual · registro #{selected.id}</p>}
+            {linked.length>1 && <p className="smw-muted text-xs mt-2">Registros selecionados: {targets.map(t=>t.categoria+" (#"+t.id+")").join(", ")}.</p>}
+          </div>
+          <div className="smw-editors">
+            <SupplierImageEditor key={selected.id+"logo"} supplierId={selected.id} kind="logo" current={selected.logo_url} draft={logo} onChange={setLogo} disabled={saving} onRemove={WRITE_ENABLED ? ()=>void removeImage("logo") : undefined}/>
+            <SupplierImageEditor key={selected.id+"mockup"} supplierId={selected.id} kind="mockup" current={selected.mockup_url} draft={mockup} onChange={setMockup} disabled={saving} onRemove={WRITE_ENABLED ? ()=>void removeImage("mockup") : undefined}/>
+          </div>
+          {(logo || mockup) && <div className="smw-reuse">
+            {mockup && <button className="underline text-cyan-200" disabled={saving} onClick={()=>setLogo(newDraft(mockup.image))}>Usar print do mockup para a logo</button>}
+            {logo && <button className="underline text-cyan-200" disabled={saving} onClick={()=>setMockup(newDraft(logo.image,"mockup"))}>Usar print da logo para o mockup</button>}
+          </div>}
+          <div className="smw-actions">{([{kind:"logo",label:"Salvar logo",disabled:!logo},{kind:"mockup",label:"Salvar mockup",disabled:!mockup},{kind:"both",label:"Salvar imagens",disabled:!logo&&!mockup}] as const).map(b=><button key={b.kind} disabled={!WRITE_ENABLED||saving||b.disabled} onClick={()=>void save(b.kind)}>{b.label}</button>)}<button className="smw-next" disabled={!WRITE_ENABLED||saving||(!logo&&!mockup)} onClick={()=>void save("both",true)}>Salvar e próximo <ArrowRight size={15}/></button></div>
+          {saving && <p role="status">Salvando…</p>}
+        </section> : <section className="smw-empty"><Images size={48} strokeWidth={1.4}/><h2>Selecione um fornecedor</h2><p>Escolha um registro da lista para visualizar, cadastrar ou substituir suas imagens.</p></section>}
+      </div>
+      {backup.length>0 && <button className="text-cyan-200 underline text-sm" onClick={()=>exportBackup(backup)}>Baixar backup dos endereços anteriores desta sessão</button>}
+      <p className="smw-footer">Apenas a área recortada é enviada em WebP. As imagens antigas são preservadas. Use somente conteúdo público do perfil.</p>
+    </div>
+  </main>;
+}
