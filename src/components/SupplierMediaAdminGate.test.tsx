@@ -6,7 +6,7 @@ import { SupplierMediaAdminGate } from "./SupplierMediaAdminGate";
 
 const fixture = vi.hoisted(() => ({ user: null as {id: string} | null, loading: false, rpc: vi.fn() }));
 vi.mock("@/contexts/AuthContext", () => ({ useAuth: () => ({user: fixture.user, loading: fixture.loading}) }));
-vi.mock("@/integrations/supabase/client", () => ({supabase: {rpc: fixture.rpc}}));
+vi.mock("@/components/admin/supplier-image-source", () => ({verifySupplierMediaPermission: fixture.rpc}));
 function setup() {
   const client = new QueryClient({defaultOptions:{queries:{retry:false}}});
   return render(<MemoryRouter><QueryClientProvider client={client}><SupplierMediaAdminGate><p>Editor de imagens privado</p></SupplierMediaAdminGate></QueryClientProvider></MemoryRouter>);
@@ -17,27 +17,27 @@ describe("SupplierMediaAdminGate", () => {
     setup();
     expect(screen.queryByText("Editor de imagens privado")).not.toBeInTheDocument();
     expect(fixture.rpc).not.toHaveBeenCalled();
-    expect(screen.getByRole("link", { name: "Entrar" })).toHaveAttribute("href", "/login");
+    expect(screen.getByText("404")).toBeInTheDocument();
   });
   it("denies authenticated non-admins", async () => {
     fixture.user={id:"member"};
-    fixture.rpc.mockResolvedValue({data:false,error:null});
+    fixture.rpc.mockResolvedValue(false);
     setup();
-    expect(await screen.findByText("Acesso restrito a administradores.")).toBeInTheDocument();
+    expect(await screen.findByText("404")).toBeInTheDocument();
     expect(screen.queryByText("Editor de imagens privado")).not.toBeInTheDocument();
   });
   it("denies on permission request error", async () => {
     fixture.user={id:"member"};
-    fixture.rpc.mockResolvedValue({data:null,error:new Error("offline")});
+    fixture.rpc.mockRejectedValue(new Error("offline"));
     setup();
     expect(await screen.findByRole("button", { name: "Tentar novamente" })).toBeInTheDocument();
     expect(screen.queryByText("Editor de imagens privado")).not.toBeInTheDocument();
   });
   it("renders only after server confirms administrator", async () => {
     fixture.user={id:"admin"};
-    fixture.rpc.mockResolvedValue({data:true,error:null});
+    fixture.rpc.mockResolvedValue(true);
     setup();
     expect(await screen.findByText("Editor de imagens privado")).toBeInTheDocument();
-    expect(fixture.rpc).toHaveBeenCalledWith("is_admin");
+    expect(fixture.rpc).toHaveBeenCalledTimes(1);
   });
 });

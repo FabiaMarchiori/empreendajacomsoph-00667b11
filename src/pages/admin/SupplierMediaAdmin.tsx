@@ -6,6 +6,7 @@ import "./supplier-media-workspace.css";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/AuthContext";
 import { toast } from "sonner";
+import { verifySupplierMediaPermission } from "@/components/admin/supplier-image-source";
 import { SupplierImageEditor } from "@/components/admin/SupplierImageEditor";
 import { exportImage, newDraft } from "@/components/admin/supplier-image-crop";
 import type { ImageDraft, ImageKind } from "@/components/admin/supplier-image-crop";
@@ -76,8 +77,7 @@ export default function SupplierMediaAdmin() {
     setSaving(true);
     const ids = targets.map(row => row.id);
     try {
-      const permission = await supabase.rpc("is_admin");
-      if (permission.error || permission.data !== true) throw new Error("Operação não autorizada.");
+      if (!await verifySupplierMediaPermission()) throw new Error("Operação não autorizada.");
       const current = await supabase.from("fornecedores").select(fields).in("id", ids);
       if (current.error) throw current.error;
       if (current.data.length !== ids.length || current.data.some(row => {
@@ -121,8 +121,7 @@ export default function SupplierMediaAdmin() {
     if (!window.confirm("Remover o " + label + " cadastrado de " + selected.nome_loja + " (registro #" + selected.id + ")? Apenas este registro será alterado no catálogo real. O arquivo anterior será preservado.")) return;
     setSaving(true);
     try {
-      const permission = await supabase.rpc("is_admin");
-      if (permission.error || permission.data !== true) throw new Error("Operação não autorizada.");
+      if (!await verifySupplierMediaPermission()) throw new Error("Operação não autorizada.");
       const fresh = await supabase.from("fornecedores").select(fields).eq("id", selected.id).single();
       if (fresh.error) throw fresh.error;
       if (fresh.data[field] !== original || fresh.data.nome_loja !== selected.nome_loja || fresh.data.codigo_fornecedor !== selected.codigo_fornecedor) throw new Error("O cadastro mudou. Atualize a lista antes de remover.");

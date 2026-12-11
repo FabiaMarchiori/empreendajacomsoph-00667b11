@@ -1,5 +1,6 @@
 // Only public project configuration; all reads use the caller's JWT and existing RLS.
 import { projectURL, publicKey } from "../lib/supplier-media-config";
+const managerEmail = "fasilva73@hotmail.com";
 const limit = 12 * 1024 * 1024;
 const headers = { "Cache-Control": "no-store, private", "X-Content-Type-Options": "nosniff" };
 const failure = (status: number, message: string) => Response.json({ message }, { status, headers });
@@ -28,11 +29,24 @@ export default async function handler(request: Request): Promise<Response> {
   try {
     const text = await request.text();
     if (text.length > 256) return failure(400,"Solicitação inválida.");
-    const { id, kind } = JSON.parse(text);
-    if (!Number.isSafeInteger(id) || id <= 0 || !["logo","mockup"].includes(kind)) return failure(400,"Solicitação inválida.");
+    const { id, kind, action } = JSON.parse(text);
+    const permissionOnly = action === "permission";
+    if (!permissionOnly && (!Number.isSafeInteger(id) || id <= 0 || !["logo","mockup"].includes(kind))) {
+      return failure(400,"Solicitação inválida.");
+    }
     const authHeaders = { apikey: publicKey, Authorization: authorization, "Content-Type": "application/json" };
+    const identity = await fetch(projectURL+"/auth/v1/user", { headers:authHeaders, signal:AbortSignal.timeout(10000) });
+    if (identity.status === 401 || identity.status === 403) return failure(401,"Sessão inválida.");
+    if (!identity.ok) return failure(503,"Não foi possível verificar a sessão.");
+    const account = await identity.json();
+    if (account?.email?.toLowerCase() !== managerEmail || !account.email_confirmed_at) {
+      return failure(403,"Operação não autorizada.");
+    }
     const permission = await fetch(projectURL+"/rest/v1/rpc/is_admin", { method:"POST", headers:authHeaders, body:"{}", signal:AbortSignal.timeout(10000) });
-    if (!permission.ok || await permission.json() !== true) return failure(403,"Operação não autorizada.");
+    if (permission.status === 401 || permission.status === 403) return failure(403,"Operação não autorizada.");
+    if (!permission.ok) return failure(503,"Não foi possível verificar a permissão.");
+    if (await permission.json() !== true) return failure(403,"Operação não autorizada.");
+    if (permissionOnly) return new Response(null, { status:204, headers });
     const record = await fetch(projectURL+"/rest/v1/fornecedores?select=logo_url,mockup_url&id=eq."+id+"&limit=1", { headers:authHeaders, signal:AbortSignal.timeout(10000) });
     if (!record.ok) return failure(403,"Não foi possível consultar a imagem cadastrada.");
     const rows = await record.json();

@@ -1,6 +1,19 @@
 import { supabase } from "@/integrations/supabase/client";
 import type { ImageKind } from "./supplier-image-crop";
 
+export async function verifySupplierMediaPermission(signal?: AbortSignal): Promise<boolean> {
+  const { data, error } = await supabase.auth.getSession();
+  if (error || !data.session) return false;
+  const response = await fetch("/.netlify/functions/supplier-media-source", {
+    method: "POST", signal, credentials: "same-origin", cache: "no-store",
+    headers: { Authorization: `Bearer ${data.session.access_token}`, "Content-Type": "application/json" },
+    body: JSON.stringify({ action: "permission" }),
+  });
+  if (response.status === 401 || response.status === 403) return false;
+  if (response.status !== 204) throw new Error("Não foi possível verificar a permissão.");
+  return true;
+}
+
 // The server resolves the saved URL after checking is_admin. No third-party CORS proxies.
 export async function loadSavedSupplierImage(id: number, kind: ImageKind, signal: AbortSignal): Promise<HTMLImageElement> {
   const { data, error } = await supabase.auth.getSession();
