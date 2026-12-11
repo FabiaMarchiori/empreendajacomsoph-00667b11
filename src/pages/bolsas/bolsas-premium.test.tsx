@@ -15,6 +15,9 @@ const fixture = vi.hoisted(() => ({
         allIds: number[];
         codigo_fornecedor: string;
         logo_url: string;
+        Whatsapp?: string;
+        Instagram_url?: string;
+        Endereco?: string;
       }>
     | undefined,
   favorites: [] as number[],
@@ -125,12 +128,12 @@ describe("Bolsas premium — preservação funcional", () => {
   it("mantém a busca da lista por nome e código e os arquivos originais das logos", () => {
     fixture.suppliers = rows();
     setup(<BolsasLista />);
-    const input = screen.getByRole("textbox", { name: "Buscar fornecedor" });
+    const input = screen.getByRole("searchbox", { name: "Buscar fornecedor" });
     expect(screen.getByRole("img", { name: "Loja Alfa" })).toHaveAttribute(
       "src",
       rows()[0].logo_url,
     );
-    fireEvent.change(input, { target: { value: "beta" } });
+    fireEvent.change(input, { target: { value: "b" } });
     expect(screen.getByAltText("Loja Beta")).toBeInTheDocument();
     expect(screen.queryByAltText("Loja Alfa")).not.toBeInTheDocument();
     fireEvent.change(input, { target: { value: "f1" } });
@@ -140,7 +143,7 @@ describe("Bolsas premium — preservação funcional", () => {
   it("mantém duas letras para busca textual e permite código numérico de um dígito", () => {
     fixture.suppliers = rows();
     setup(<BolsasBusca />);
-    const input = screen.getByRole("textbox", {
+    const input = screen.getByRole("searchbox", {
       name: "Nome da loja ou código",
     });
     fireEvent.change(input, { target: { value: "a" } });
@@ -152,6 +155,36 @@ describe("Bolsas premium — preservação funcional", () => {
     expect(
       screen.getByText(/Nenhum fornecedor encontrado para/),
     ).toBeInTheDocument();
+  });
+  it.each([
+    ["lista", BolsasLista],
+    ["busca", BolsasBusca],
+  ])("reutiliza a arte aprovada e mantém contatos e ações nos dados autorizados da %s", (_mode, Page) => {
+    fixture.suppliers = [{
+      ...rows()[0],
+      id: 55,
+      allIds: [55, 102],
+      Whatsapp: "5511999999999",
+      Instagram_url: "https://www.instagram.com/loja",
+      Endereco: "Rua de teste, 1",
+    }, rows()[1]];
+    fixture.favorites = [102];
+    const { container } = setup(<Page />);
+    const card = screen.getByRole("article", { name: "Loja Alfa" });
+    const approvedArt = card.querySelector("figure img")?.getAttribute("src");
+    expect(approvedArt).toContain("23-conjunto-tres-malas-rose");
+    expect(screen.getByRole("link", { name: "WhatsApp de Loja Alfa" })).toHaveAttribute("href", "https://wa.me/5511999999999");
+    expect(screen.getByRole("link", { name: "Instagram de Loja Alfa" })).toHaveAttribute("href", "https://www.instagram.com/loja");
+    expect(screen.getByRole("link", { name: "Localização de Loja Alfa" })).toHaveAttribute("href", expect.stringContaining("maps.google.com"));
+    const favorite = screen.getByRole("button", { name: "Remover Loja Alfa dos favoritos" });
+    expect(favorite).toHaveAttribute("aria-pressed", "true");
+    fireEvent.click(favorite);
+    expect(fixture.toggle).toHaveBeenCalledExactlyOnceWith(55);
+    fireEvent.change(screen.getByRole("searchbox"), { target: { value: "f1" } });
+    expect(container.querySelectorAll(".category-supplier-card")).toHaveLength(1);
+    expect(screen.getByRole("article", { name: "Loja Alfa" }).querySelector("figure img")?.getAttribute("src")).toBe(approvedArt);
+    fireEvent.click(screen.getByRole("link", { name: "Ver fornecedor Loja Alfa" }));
+    expect(screen.getByLabelText("Rota atual")).toHaveTextContent("/fornecedores/bolsas-mochilas-malas/fornecedor/55");
   });
   it("mantém favoritos agrupados, callback canônico e rota do perfil de Bolsas", () => {
     fixture.suppliers = rows();
