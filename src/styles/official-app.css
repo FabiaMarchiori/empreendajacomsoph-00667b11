@@ -167,8 +167,7 @@ body:not(:has([data-app-layout]:is([data-home-identity="official"], [data-suppli
   outline-offset: 3px;
 }
 
-/* Search/favorites and the remaining supplier pages share the finish while
-   retaining their existing card templates and social contact assets. */
+/* Shared finish for remaining supplier surfaces outside the category theme. */
 :where([data-app-layout]:not([data-home-identity], [data-supplier-identity]))
   :is(.supplier-directory, .bolsas-listing, .bolsas-hub, .supplier-profile) {
   color: var(--brand-ivory);
@@ -180,7 +179,7 @@ body:not(:has([data-app-layout]:is([data-home-identity="official"], [data-suppli
   background: var(--brand-field);
 }
 :where([data-app-layout]:not([data-home-identity], [data-supplier-identity]))
-  :is(.bolsas-hub-card, .bolsas-hub-stat, .supplier-directory .category-supplier-card) {
+  :is(.bolsas-hub-card, .bolsas-hub-stat) {
   --supplier-ring: var(--brand-copper);
   --supplier-edge: var(--brand-edge);
   --supplier-glow: #D4A57E38;
@@ -190,25 +189,8 @@ body:not(:has([data-app-layout]:is([data-home-identity="official"], [data-suppli
   border-color: var(--brand-edge);
 }
 :where([data-app-layout]:not([data-home-identity], [data-supplier-identity]))
-  :is(.bolsas-hub-card:nth-child(2), .supplier-directory-item:nth-child(3n + 2) .category-supplier-card) {
+  .bolsas-hub-card:nth-child(2) {
   background: var(--brand-berry-finish);
-}
-:where([data-app-layout]:not([data-home-identity], [data-supplier-identity]))
-  .supplier-directory .category-supplier-card .category-supplier-card-action {
-  color: var(--brand-navy);
-}
-:where([data-app-layout]:not([data-home-identity], [data-supplier-identity]))
-  .supplier-directory .category-supplier-card .category-supplier-card-action::before {
-  background: var(--brand-action-warm);
-  border-color: var(--brand-edge);
-}
-:where([data-app-layout]:not([data-home-identity], [data-supplier-identity]))
-  .supplier-directory-item:nth-child(2n) .category-supplier-card .category-supplier-card-action::before {
-  background: var(--brand-action);
-}
-:where([data-app-layout]:not([data-home-identity], [data-supplier-identity]))
-  .supplier-directory .category-supplier-card-favorite[aria-pressed="true"] {
-  color: var(--brand-rose);
 }
 :where([data-app-layout]:not([data-home-identity], [data-supplier-identity]))
   :is(.supplier-new-badge[data-supplier-new], .bolsas-hub-step-number, .bolsas-hub-card-arrow) {
