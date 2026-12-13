@@ -35,7 +35,7 @@ describe('shared directory cards',()=>{
  it('uses the shared card without inventing artwork when no category association exists',()=>{
   const s=supplier(999,'Sem associação','categoria-sem-redesign');
   const {container}=render(<MemoryRouter><SupplierDirectoryGrid catalog={[s]} suppliers={[s]} isFavorite={()=>false} onToggleFavorite={()=>{}}/></MemoryRouter>);
-  expect(screen.getByText('Sem associação')).toBeVisible();
+  expect(screen.getByRole('heading',{name:'Sem associação'})).toBeVisible();
   expect(container.querySelector('article.category-supplier-card')).not.toBeNull();
   expect(container.querySelector('figure')).toBeNull();
  });
