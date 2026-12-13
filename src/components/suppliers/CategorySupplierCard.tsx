@@ -16,7 +16,7 @@ interface CategorySupplierCardProps {
   supplier: SupabaseSupplier;
   category: string;
   tone: SupplierCardTone;
-  illustration: SupplierIllustration;
+  illustration?: SupplierIllustration;
   isFavorite: boolean;
   isNew: boolean;
   onToggleFavorite: (id: number) => void;
@@ -48,10 +48,12 @@ export function CategorySupplierCard({ officialIndex, supplier, category, tone, 
         </div>
         {description?.trim() && <p className="category-supplier-card-description">{description}</p>}
       </div>
-      <figure className="category-supplier-card-product" data-illustration-kind={illustration.kind} data-illustration-label={illustration.label}>
-        <img src={illustration.src} srcSet={`${illustration.src} 320w, ${illustration.retina} 640w`} sizes="(min-width: 1024px) 145px, (min-width: 768px) 22vw, 44vw" alt="" aria-hidden="true" loading="lazy" decoding="async" width="320" height="320" />
-        <figcaption title={`Imagem ilustrativa de ${category}; não representa o estoque do fornecedor`}>Imagem ilustrativa</figcaption>
-      </figure>
+      {illustration && (
+        <figure className="category-supplier-card-product" data-illustration-kind={illustration.kind} data-illustration-label={illustration.label}>
+          <img src={illustration.src} srcSet={`${illustration.src} 320w, ${illustration.retina} 640w`} sizes="(min-width: 1024px) 145px, (min-width: 768px) 22vw, 44vw" alt="" aria-hidden="true" loading="lazy" decoding="async" width="320" height="320" />
+          <figcaption title={`Imagem ilustrativa de ${category}; não representa o estoque do fornecedor`}>Imagem ilustrativa</figcaption>
+        </figure>
+      )}
       <footer className="category-supplier-card-footer">
         <div className="category-supplier-card-contacts" aria-label={`Contatos de ${name}`}>
           {contactItems.map(item => item.href ? (

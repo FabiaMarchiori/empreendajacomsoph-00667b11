@@ -23,10 +23,20 @@ describe('shared directory cards',()=>{
   expect(toggle).toHaveBeenCalledWith(67);
   expect(screen.getByRole('link',{name:'Ver fornecedor ALVARO ATACADÃO'})).toHaveAttribute('href','/fornecedores/importadoras-25/fornecedor/67');
  });
- it('retains the existing fallback for categories with no approved product association',()=>{
+ it('applies the category material sequence to the visible result order',()=>{
+  const {container}=render(<MemoryRouter><SupplierDirectoryGrid catalog={catalog} suppliers={[catalog[2],catalog[0],catalog[1]]} isFavorite={()=>false} onToggleFavorite={()=>{}}/></MemoryRouter>);
+  const grid=container.querySelector('[data-supplier-identity="official"] .suppliers-official.supplier-pilot-mobile-pair-test .supplier-pilot-grid');
+  expect(grid).not.toBeNull();
+  const cards=Array.from(grid!.querySelectorAll('article'));
+  expect(cards.map(card=>card.dataset.supplierId)).toEqual(['56','244','67']);
+  expect(cards.map(card=>card.dataset.materialDesktop)).toEqual(['navy','raspberry','champagne']);
+  expect(cards.map(card=>card.dataset.materialMobile)).toEqual(['navy','raspberry','blackberry']);
+ });
+ it('uses the shared card without inventing artwork when no category association exists',()=>{
   const s=supplier(999,'Sem associação','categoria-sem-redesign');
   const {container}=render(<MemoryRouter><SupplierDirectoryGrid catalog={[s]} suppliers={[s]} isFavorite={()=>false} onToggleFavorite={()=>{}}/></MemoryRouter>);
   expect(screen.getByText('Sem associação')).toBeVisible();
+  expect(container.querySelector('article.category-supplier-card')).not.toBeNull();
   expect(container.querySelector('figure')).toBeNull();
  });
 });

@@ -1,6 +1,5 @@
 import { useMemo, useEffect, useRef, useState, type ReactNode, type CSSProperties } from "react";
 import type { SupabaseSupplier } from "@/hooks/useSupabaseSuppliers";
-import { SupplierCircle } from "@/components/SupplierCircle";
 import { CategorySupplierCard } from "./CategorySupplierCard";
 import { getSupplierCategoryPresentation } from "./category-presentation";
 import "./supplier-mobile-pair-test.css";
@@ -26,19 +25,40 @@ export function SupplierDirectoryGrid<T extends SupabaseSupplier>({ catalog, sup
   isFavorite: (supplier: T) => boolean; onToggleFavorite: (id: number) => void;
 }) {
   const presentations = useMemo(() => createDirectoryPresentations(catalog), [catalog]);
-  return <div className="supplier-pilot-results"><div className="supplier-pilot-grid">
-    {suppliers.map((supplier, index) => {
-      const presentation = presentations.get(supplier.id);
-      const fit = getSupplierCategoryPresentation(supplier.categorySlug)?.productFit;
-      const style = fit ? {
-        "--supplier-product-height-extra": `${fit.extraHeight}px`,
-        "--supplier-product-bottom": `${fit.bottom}px`,
-        "--supplier-caption-gap": `${fit.captionGap}px`,
-      } as CSSProperties : undefined;
-      return <div key={supplier.id} className="supplier-pilot supplier-pilot-mobile-pair-test supplier-directory-item" data-category={supplier.categorySlug} style={style}>
-        <DeferredDirectoryCard eager={suppliers.length <= 24 || index < 12}>{presentation?.illustration ? <CategorySupplierCard supplier={supplier} category={supplier.categoria} tone={presentation.tone} illustration={presentation.illustration} isFavorite={isFavorite(supplier)} isNew={supplier.isNew} onToggleFavorite={onToggleFavorite} /> :
-          <SupplierCircle id={String(supplier.id)} name={supplier.nome_loja} code={supplier.codigo_fornecedor || undefined} logo={supplier.logo_url || undefined} isNew={supplier.isNew} isFavorite={isFavorite(supplier)} onToggleFavorite={() => onToggleFavorite(supplier.id)} />}</DeferredDirectoryCard>
-      </div>;
-    })}
-  </div></div>;
+  return (
+    <div className="supplier-directory-card-area" data-supplier-identity="official">
+      <div className="importadoras-nicho supplier-pilot supplier-pilot-mobile-pair-test suppliers-official">
+        <div className="supplier-pilot-results">
+          <div className="supplier-pilot-grid">
+            {suppliers.map((supplier, index) => {
+              const presentation = presentations.get(supplier.id);
+              const fit = getSupplierCategoryPresentation(supplier.categorySlug)?.productFit;
+              const style = fit ? {
+                "--supplier-product-height-extra": `${fit.extraHeight}px`,
+                "--supplier-product-bottom": `${fit.bottom}px`,
+                "--supplier-caption-gap": `${fit.captionGap}px`,
+              } as CSSProperties : undefined;
+
+              return (
+                <div key={supplier.id} className="supplier-pilot supplier-directory-item" data-category={supplier.categorySlug} style={style}>
+                  <DeferredDirectoryCard eager={suppliers.length <= 24 || index < 12}>
+                    <CategorySupplierCard
+                      officialIndex={index}
+                      supplier={supplier}
+                      category={supplier.categoria}
+                      tone={presentation?.tone ?? "blue"}
+                      illustration={presentation?.illustration}
+                      isFavorite={isFavorite(supplier)}
+                      isNew={supplier.isNew}
+                      onToggleFavorite={onToggleFavorite}
+                    />
+                  </DeferredDirectoryCard>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
 }
