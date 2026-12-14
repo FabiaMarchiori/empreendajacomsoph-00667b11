@@ -29,7 +29,7 @@ create table supplier_admin.drafts (
 );
 create table supplier_admin.events (
   id bigint generated always as identity primary key,
-  draft_id uuid not null references supplier_admin.drafts(id),
+  draft_id uuid references supplier_admin.drafts(id),
   actor uuid not null,
   action text not null,
   detail jsonb not null,
@@ -115,7 +115,38 @@ begin
     raise exception 'Acesso restrito ao gerenciador.' using errcode='42501';
   end if;
   if octet_length(payload::text)>3000000 then raise exception 'Operação excede o tamanho permitido.'; end if;
-  if action='load' then
+  if action='edit_catalog' then
+    lock table public.fornecedores in share row exclusive mode;
+    catalog_id:=(payload->>'id')::bigint;
+    select jsonb_build_object('nome_loja',f.nome_loja,'Whatsapp',f."Whatsapp",'Endereco',f."Endereco",
+      'Instagram_url',f."Instagram_url",'categoria',f.categoria) into strict before_row
+      from public.fornecedores f where f.id=catalog_id;
+    if before_row is distinct from payload->'expected' then
+      raise exception 'O fornecedor mudou após abrir a edição.' using errcode='40001';
+    end if;
+    item:=before_row || (payload->'fields');
+    if coalesce(trim(item->>'nome_loja'),'')='' then raise exception 'Informe o nome da loja.'; end if;
+    if item->>'categoria' is distinct from before_row->>'categoria'
+      and not exists(select 1 from public.categorias c where trim(c.categoria)=item->>'categoria') then
+      raise exception 'Selecione uma categoria ativa.';
+    end if;
+    if item->>'Instagram_url' is distinct from before_row->>'Instagram_url' and coalesce(item->>'Instagram_url','')<>'' then
+      if supplier_admin.instagram(item->>'Instagram_url') is null or item->>'Instagram_url'<>'https://www.instagram.com/'||supplier_admin.instagram(item->>'Instagram_url')||'/' then
+        raise exception 'Informe um perfil válido do Instagram.';
+      end if;
+      if exists(select 1 from public.fornecedores f where f.id<>catalog_id and
+        supplier_admin.instagram(f."Instagram_url")=supplier_admin.instagram(item->>'Instagram_url')) then
+        raise exception 'Este Instagram já está associado a outro registro. Revise em Duplicados.';
+      end if;
+    end if;
+    update public.fornecedores f set nome_loja=left(trim(item->>'nome_loja'),240), "Whatsapp"=left(nullif(trim(item->>'Whatsapp'),''),40),
+      "Endereco"=left(nullif(trim(item->>'Endereco'),''),600), "Instagram_url"=left(nullif(trim(item->>'Instagram_url'),''),150),
+      categoria=left(item->>'categoria',150)
+      where f.id=catalog_id returning to_jsonb(f) into after_row;
+    insert into supplier_admin.events(draft_id,actor,action,detail) values(null,auth.uid(),action,
+      jsonb_build_object('catalog_id',catalog_id,'before',before_row,'after',after_row));
+    return after_row;
+  elsif action='load' then
     return jsonb_build_object(
       'drafts',(select coalesce(jsonb_agg(to_jsonb(x) order by created_at desc,id),'[]') from supplier_admin.drafts x),
       'settings',(select settings from supplier_admin.preferences where user_id=auth.uid()),

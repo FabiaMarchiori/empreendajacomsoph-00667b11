@@ -13,7 +13,7 @@
 .sw-filters, .sw-form, .sw-compare { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
 .sw-filters { grid-template-columns: 1.4fr repeat(3,minmax(0,1fr)); }
 .sw-filters label, .sw-form label, .sw-import label { display: grid; gap: 4px; font-size: 13px; color: #d7e3eb; }
-.sw-filters :is(input,select), .sw-form input, .sw-import :is(input:not([type=checkbox]),textarea) {
+.sw-filters :is(input,select), .sw-form :is(input,select), .sw-import :is(input:not([type=checkbox]),textarea) {
   width: 100%; min-width: 0; color: #faf7f3; background: #081b2d; border: 1px solid #426171; border-radius: 8px; padding: 7px 9px; color-scheme: dark;
 }
 .sw-sticky { position: sticky; top: 0; z-index: 4; padding: 8px; background: #0d2438; border: 1px solid #426171; border-radius: 9px; }
@@ -42,3 +42,5 @@
   .sw-sticky .sw-line { gap: 4px; }
   .sw-sticky button { min-height: 34px; padding-inline: 6px; }
 }
+
+.sw-catalog-editor { display: grid; gap: 8px; }

@@ -12,6 +12,7 @@ import { exportImage, newDraft } from "@/components/admin/supplier-image-crop";
 import type { ImageDraft, ImageKind } from "@/components/admin/supplier-image-crop";
 import { categoryKey, categoryOptions, linkedSuppliers, searchText, supplierMediaWritesEnabled } from "./supplier-media";
 import type { Supplier } from "./supplier-media";
+import { CatalogDetailsEditor } from "@/features/supplier-workspace/CatalogDetailsEditor";
 import { SupplierWorkspace } from "@/features/supplier-workspace/SupplierWorkspace";
 
 type ImagePatch = { logo_url?: string; mockup_url?: string };
@@ -192,6 +193,7 @@ export default function SupplierMediaAdmin() {
             {linked.length>1 ? <label className="smw-linked"><input type="checkbox" className="accent-cyan-400" checked={allLinked} disabled={saving} onChange={event=>setAllLinked(event.target.checked)} /> Atualizar todos os {linked.length} registros vinculados</label> : <p className="smw-muted text-xs mt-2">Atualização individual · registro #{selected.id}</p>}
             {linked.length>1 && <p className="smw-muted text-xs mt-2">Registros selecionados: {targets.map(t=>t.categoria+" (#"+t.id+")").join(", ")}.</p>}
           </div>
+          <CatalogDetailsEditor key={selected.id} supplier={{ ...selected, Whatsapp: selected.Whatsapp ?? null, Endereco: selected.Endereco ?? null }}/>
           <div className="smw-editors">
             <SupplierImageEditor key={selected.id+"logo"} supplierId={selected.id} kind="logo" current={selected.logo_url} draft={logo} onChange={setLogo} disabled={saving} onRemove={WRITE_ENABLED ? ()=>void removeImage("logo") : undefined}/>
             <SupplierImageEditor key={selected.id+"mockup"} supplierId={selected.id} kind="mockup" current={selected.mockup_url} draft={mockup} onChange={setMockup} disabled={saving} onRemove={WRITE_ENABLED ? ()=>void removeImage("mockup") : undefined}/>

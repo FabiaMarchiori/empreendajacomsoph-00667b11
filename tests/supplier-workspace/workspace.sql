@@ -58,6 +58,17 @@ begin
   published:=public.supplier_workspace('publish',jsonb_build_object('ids',array[first_id,second_id],'versions',jsonb_build_object(first_id,2,second_id,2)));
   retry:=public.supplier_workspace('publish',jsonb_build_object('ids',array[first_id,second_id],'versions',jsonb_build_object(first_id,2,second_id,2)));
   if published<>retry or published->0->>'code'<>'F1000' or published->1->>'code'<>'F1001' then raise exception 'Unexpected code or repeated insert: %',published; end if;
+  saved:=public.supplier_workspace('edit_catalog',jsonb_build_object(
+    'id',1,'expected',jsonb_build_object('nome_loja','Histórica','Whatsapp',null,'Endereco',null,
+      'Instagram_url','https://www.instagram.com/historica/','categoria',null),
+    'fields',jsonb_build_object('Whatsapp','001122334455')));
+  if saved->>'Whatsapp'<>'001122334455' or saved->>'codigo_fornecedor'<>'F999' then raise exception 'Explicit catalog edit failed'; end if;
+  begin
+    perform public.supplier_workspace('edit_catalog',jsonb_build_object(
+      'id',1,'expected',jsonb_build_object('nome_loja','Histórica','Whatsapp',null,'Endereco',null,
+      'Instagram_url','https://www.instagram.com/historica/','categoria',null),'fields','{}'::jsonb));
+    raise exception 'Stale catalog edit was allowed';
+  exception when serialization_failure then null; end;
   reset role;
   if (select count(*) from public.fornecedores)<>4 or (select count(*) from public.fornecedores where codigo_fornecedor='F999')<>2 then raise exception 'Existing records changed'; end if;
 end $$;
