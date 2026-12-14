@@ -1,0 +1,6 @@
+{
+  "name": "netlify-plugin-supplier-demo-isolation",
+  "version": "1.0.0",
+  "private": true,
+  "main": "index.cjs"
+}

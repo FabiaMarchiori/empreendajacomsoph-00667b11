@@ -1,3 +1,6 @@
 # Enable supplier image saves only in the production deploy.
 [context.production.environment]
   VITE_SUPPLIER_MEDIA_WRITES = "true"
+
+[[plugins]]
+  package = "./netlify/plugins/supplier-demo-isolation"
