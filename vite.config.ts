@@ -1,10 +1,51 @@
-import { defineConfig } from "vite";
+import { defineConfig, type Plugin } from "vite";
+import { readFile, writeFile } from "node:fs/promises";
 import react from "@vitejs/plugin-react-swc";
 import path from "path";
 import { componentTagger } from "lovable-tagger";
 
 const previewOrigin = process.env.CONTEXT === "deploy-preview" ? process.env.DEPLOY_PRIME_URL : undefined;
 const shareImagePath = "/social-empreendaja-v2.png";
+
+const supplierDemo = process.env.CONTEXT === "deploy-preview" && process.env.REVIEW_ID === "44"
+  && previewOrigin === "https://deploy-preview-44--appempreendajacomsoph.netlify.app";
+
+function supplierDemoPlugin(): Plugin {
+  let output: string;
+  return {
+    name: "supplier-demo-pr-44",
+    apply: "build",
+    enforce: "pre",
+    configResolved(config) {
+      output = path.resolve(config.root, config.build.outDir);
+    },
+    transformIndexHtml: {
+      order: "pre",
+      handler: (html) => html.replace("/src/main.tsx", "/src/preview/suppliers/main.tsx"),
+    },
+    resolveId(id) {
+      if (id === "@/integrations/supabase/client" || id === path.resolve(__dirname, "src/integrations/supabase/client")) return path.resolve(__dirname, "src/preview/suppliers/client.ts");
+      if (id === "@/components/admin/supplier-image-source" || id === "./supplier-image-source" || id === path.resolve(__dirname, "src/components/admin/supplier-image-source")) {
+        return path.resolve(__dirname, "src/preview/suppliers/permission.ts");
+      }
+    },
+    async closeBundle() {
+      const headers = path.join(output, "_headers");
+      const current = await readFile(headers, "utf8");
+      const demoHeaders = [
+        "  Content-Security-Policy: default-src 'self'; connect-src 'self' blob:; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; font-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'",
+        "  X-Robots-Tag: noindex, nofollow",
+      ];
+      if (!current.startsWith("/*\n")) throw new Error("The demo requires the default headers rule.");
+      await writeFile(headers, ["/*", ...demoHeaders, current.slice(3)].join("\n"));
+      await writeFile(path.join(output, "_redirects"), "/.netlify/functions/* /demo-unavailable.html 404!\n/* /index.html 200\n");
+      await writeFile(path.join(output, "demo-unavailable.html"), "<!doctype html><title>Demonstração isolada</title><p>Endpoint indisponível na demonstração.</p>");
+      // A previously cached PWA on the preview host must stop serving old builds.
+      await writeFile(path.join(output, "sw.js"), "self.addEventListener('install', () => self.skipWaiting()); self.addEventListener('activate', event => event.waitUntil(self.registration.unregister()));");
+    },
+  };
+}
+
 
 // https://vitejs.dev/config/
 export default defineConfig(({ mode }) => ({
@@ -15,7 +56,9 @@ export default defineConfig(({ mode }) => ({
       overlay: false,
     },
   },
+  define: supplierDemo ? { "import.meta.env.VITE_SUPPLIER_WORKSPACE_PUBLISH": JSON.stringify("true") } : {},
   plugins: [
+    supplierDemo && supplierDemoPlugin(),
     react(),
     mode === "development" && componentTagger(),
     typeof previewOrigin === "string" && /^https:\/\/deploy-preview-\d+--appempreendajacomsoph\.netlify\.app$/.test(previewOrigin) && {

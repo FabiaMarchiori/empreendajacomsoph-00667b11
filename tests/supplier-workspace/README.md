@@ -23,3 +23,7 @@ Os PDFs textuais e anotações embutidas são lidos localmente. PDFs sem texto o
 Antes de qualquer mudança em produção, confirme o backup manual restaurável da estrutura, dos dados e das permissões, além da preservação das referências de mídia. Valide em um projeto Supabase isolado com Storage e PostgREST reais. Aplique a migração somente após autorização. A flag `VITE_SUPPLIER_WORKSPACE_PUBLISH=true` habilita as ações explícitas de publicação e atualização de campos do catálogo no frontend. Ative-a somente no ambiente aprovado e mantenha-a desligada em previews ligados ao catálogo real.
 
 Para reversão imediata, desative essa flag e restaure o deploy frontend anterior. Examine o histórico para qualquer reversão autorizada de registros publicados. Retenha tabelas administrativas e arquivos até concluir a conciliação.
+
+## Deploy Preview da PR #44
+
+O Netlify gera uma página demonstrativa quando o contexto é `deploy-preview`, o número da PR é 44 e a origem é a esperada para essa PR. O Vite usa uma entrada separada, um cliente local sem credenciais e mídias e PDFs sintéticos. Rascunhos e preferências ficam no armazenamento do navegador, e as imagens ficam no IndexedDB do preview. A página inclui links para baixar as amostras. A regra de build não se aplica à produção nem aos outros previews.

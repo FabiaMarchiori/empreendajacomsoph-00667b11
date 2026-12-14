@@ -1,0 +1,200 @@
+import { catalogColumns, commercialFields, instagramHandle, normalize, requiredFields } from "@/features/supplier-workspace/records";
+import type { Candidate, CatalogField, CatalogRecord, Draft } from "@/features/supplier-workspace/records";
+import type { Inspection, Preferences } from "@/features/supplier-workspace/api";
+import { imageBlob } from "./media";
+import sampleImage from "./imagem-teste.png?url";
+
+type CatalogRow = CatalogRecord & { id: number; created_at: string };
+type DemoDraft = Draft & { reviewed?: string[] };
+type State = {
+  catalog: CatalogRow[];
+  drafts: DemoDraft[];
+  settings: Preferences | null;
+  history: Record<string, Inspection["history"]>;
+};
+type Payload = {
+  id?: string | number;
+  catalog_id?: number;
+  version?: number;
+  ids?: string[];
+  versions?: Record<string, number>;
+  fields?: Partial<DemoDraft> | string[];
+  expected?: Partial<CatalogRecord>;
+  decision?: string;
+  matches?: Candidate[];
+};
+const key = "supplier-preview-44-data-v1";
+const categories = ["BOLSAS, MOCHILAS E MALAS", "Moda Fitness"];
+const blank = Object.fromEntries(catalogColumns.map(field => [field, ""])) as CatalogRecord;
+const date = () => new Date().toISOString();
+
+function draft(fields: Partial<Draft> = {}): DemoDraft {
+  return {
+    ...blank, ...fields, id: crypto.randomUUID(), version: 0, status: "pending",
+    source: fields.source ?? "Cadastro manual", source_location: fields.source_location ?? "",
+    source_notes: "", website: "", exception_reason: "", published_id: null,
+    created_at: date(), approved_at: null, published_at: null,
+  };
+}
+
+export function read(): State {
+  const saved = localStorage.getItem(key);
+  if (saved) return JSON.parse(saved) as State;
+  const state: State = {
+    catalog: [{
+      ...blank, id: 1, created_at: date(), nome_loja: "Ateliê de Exemplo",
+      categoria: categories[0], codigo_fornecedor: "F001", Instagram_url: "https://www.instagram.com/atelie_exemplo/",
+      Whatsapp: "00000000000", Endereco: "Rua de Exemplo · endereço fictício",
+      logo_url: sampleImage, mockup_url: sampleImage,
+    }],
+    drafts: [
+      draft({ nome_loja: "Bolsas de Exemplo", categoria: categories[0], Instagram_url: "https://www.instagram.com/bolsas_demo_01/" }),
+      draft({ nome_loja: "Fitness de Exemplo", categoria: categories[1], Instagram_url: "https://www.instagram.com/fitness_demo_02/" }),
+    ],
+    settings: null,
+    history: {},
+  };
+  save(state);
+  return state;
+}
+
+function save(state: State) { localStorage.setItem(key, JSON.stringify(state)); }
+
+function candidates(state: State, row: DemoDraft): Candidate[] {
+  const catalog = state.catalog.filter(item => item.id !== row.published_id).map(record => ({ key: `catalog:${record.id}`, source: "Catálogo demonstrativo", record }));
+  const queue = state.drafts.filter(item => item.id !== row.id && !["published", "discarded", "confirmed"].includes(item.status))
+    .map(record => ({ key: `draft:${record.id}`, source: record.source, record }));
+  return [...catalog, ...queue].flatMap(item => {
+    const fields = (["Instagram_url", "codigo_fornecedor", "nome_loja", "Whatsapp", "Endereco"] as const).filter(field => {
+      const match = field === "Instagram_url" ? instagramHandle : field === "Whatsapp"
+        ? (value: string) => value.replace(/\D/g, "") : normalize;
+      const value = match(row[field]);
+      return Boolean(value && value === match(item.record[field]));
+    });
+    return fields.length ? [{ ...item, fields, exact: fields.includes("Instagram_url") || fields.includes("codigo_fornecedor") }] : [];
+  });
+}
+
+function ready(row: DemoDraft) {
+  return requiredFields.every(field => Boolean(row[field]) ||
+    (["Whatsapp", "Endereco"].includes(field) && Boolean(row.exception_reason)));
+}
+
+function event(state: State, id: string, action: string) {
+  const list = state.history[id] ?? [];
+  state.history[id] = [{ id: (list[0]?.id ?? 0) + 1, action, created_at: date() }, ...list];
+}
+
+function verifyPublish(state: State, row: DemoDraft, versions?: Record<string, number>) {
+  if (row.status === "published") return;
+  if (row.status !== "approved" || versions?.[row.id] !== row.version || !ready(row)) {
+    throw new Error("Revise a versão e os campos obrigatórios do cadastro.");
+  }
+  if (!categories.includes(row.categoria)) throw new Error("Selecione uma categoria ativa de teste.");
+  if (candidates(state, row).some(item => !row.reviewed?.includes(item.key) || (item.key.startsWith("catalog:") && item.fields.includes("Instagram_url")))) {
+    throw new Error("Revise as duplicidades antes de publicar.");
+  }
+}
+
+export async function demoWorkspace(action: string, value: unknown) {
+  const state = read();
+  const payload = value as Payload;
+  switch (action) {
+    case "load": return { drafts: state.drafts, settings: state.settings, categories };
+    case "preferences":
+      state.settings = value as Preferences;
+      save(state);
+      return {};
+    case "import": {
+      const input = value as Partial<Draft>[];
+      if (input.length > 2000) throw new Error("Importe até 2.000 registros por vez.");
+      const drafts = input.map(item => draft(item));
+      state.drafts.unshift(...drafts);
+      for (const row of drafts) {
+        if (candidates(state, row).length) row.status = "duplicate";
+        event(state, row.id, "import");
+      }
+      save(state);
+      return drafts.map(row => row.id);
+    }
+    case "publication_check":
+    case "publish": {
+      const selection = (payload.ids ?? []).map(id => {
+        const row = state.drafts.find(item => item.id === id);
+        if (!row) throw new Error("Rascunho indisponível.");
+        verifyPublish(state, row, payload.versions);
+        return row;
+      });
+      if (action === "publication_check") return [];
+      for (const row of selection) {
+        if (row.status === "published") continue;
+        verifyPublish(state, row, payload.versions);
+        const id = Math.max(0, ...state.catalog.map(item => item.id)) + 1;
+        const paths = { logo_url: `supplier-images/workspace/${row.logo_url}`, mockup_url: `supplier-images/workspace/${row.mockup_url}` };
+        if (!(await imageBlob(paths.logo_url)) || !(await imageBlob(paths.mockup_url))) throw new Error("Salve as imagens antes de publicar.");
+        const code = `F${String(id).padStart(3, "0")}`;
+        const fields = Object.fromEntries(catalogColumns.map(field => [field, row[field]])) as CatalogRecord;
+        state.catalog.push({ ...fields, ...paths, id, codigo_fornecedor: code, created_at: date() });
+        Object.assign(row, { status: "published", published_id: id, published_at: date(), codigo_fornecedor: code, version: row.version + 1 });
+        event(state, row.id, "publish");
+      }
+      save(state);
+      return selection.map(row => ({ id: row.published_id, code: row.codigo_fornecedor }));
+    }
+    case "edit_catalog": {
+      const row = state.catalog.find(item => item.id === payload.id);
+      if (!row || commercialFields.some(field => row[field] !== payload.expected?.[field])) {
+        throw new Error("Fornecedor alterado. Atualize a lista antes de editar.");
+      }
+      const fields = payload.fields as Partial<CatalogRecord>;
+      for (const field of commercialFields) if (field in fields) row[field] = fields[field] ?? "";
+      save(state);
+      return row;
+    }
+  }
+
+  const row = state.drafts.find(item => item.id === payload.id);
+  if (!row) throw new Error("Rascunho indisponível.");
+  if (action === "inspect") return { matches: candidates(state, row), history: state.history[row.id] ?? [] };
+  if (payload.version !== row.version || ["published", "discarded"].includes(row.status)) throw new Error("O rascunho mudou. Atualize a lista.");
+
+  if (action === "save") {
+    const fields = payload.fields as Partial<DemoDraft>;
+    const allowed = [...catalogColumns, "website", "source_notes", "exception_reason"] as const;
+    const edited = Object.fromEntries(allowed.map(field => [field, fields[field] ?? ""]));
+    if (commercialFields.some(field => row[field] !== edited[field])) row.reviewed = [];
+    Object.assign(row, edited);
+    row.approved_at = null;
+    row.status = candidates(state, row).some(item => !row.reviewed?.includes(item.key)) ? "duplicate" : ready(row) ? "preparing" : "incomplete";
+  } else if (action === "approve") {
+    if (!ready(row) || candidates(state, row).some(item => !row.reviewed?.includes(item.key))) {
+      throw new Error("Revise as duplicidades e os dados pendentes antes de aprovar.");
+    }
+    row.status = "approved";
+    row.approved_at = date();
+  } else if (action === "review") {
+    if (payload.decision === "distinct") {
+      row.reviewed = candidates(state, row).map(item => item.key);
+      row.status = ready(row) ? "preparing" : "incomplete";
+    } else row.status = payload.decision === "later" ? "duplicate" : "confirmed";
+  } else if (action === "discard") {
+    row.status = "discarded";
+  } else if (action === "update_catalog") {
+    const target = state.catalog.find(item => item.id === payload.catalog_id);
+    if (!target || !Array.isArray(payload.fields)) throw new Error("Registro indisponível.");
+    for (const field of payload.fields) {
+      if (["nome_loja", "Whatsapp", "Endereco"].includes(field)) target[field as CatalogField] = row[field as CatalogField];
+    }
+    row.status = "confirmed";
+  } else throw new Error("Operação indisponível na demonstração.");
+
+  row.version++;
+  event(state, row.id, action);
+  save(state);
+  return row;
+}
+
+export function getCatalogImage(id: number, kind: "logo" | "mockup") {
+  const supplier = read().catalog.find(row => row.id === id);
+  return kind === "logo" ? supplier?.logo_url : supplier?.mockup_url;
+}

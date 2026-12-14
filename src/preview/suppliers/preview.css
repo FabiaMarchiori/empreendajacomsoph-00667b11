@@ -1,0 +1,23 @@
+.supplier-demo-banner {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem 1rem;
+  align-items: center;
+  background: #26384e;
+  color: #faf7f3;
+  padding: .75rem clamp(.875rem, 2vw, 2rem);
+  font: 500 .875rem/1.5 "DM Sans", Arial, sans-serif;
+}
+.supplier-demo-banner a {
+  color: #f7e4ea;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+.sw-import > .smw-drop { position: relative; }
+.sw-import > .smw-drop input[type="file"] {
+  inset: .5rem auto auto .5rem;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  border: 0;
+}
