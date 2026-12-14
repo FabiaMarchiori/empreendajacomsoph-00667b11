@@ -30,7 +30,7 @@ describe("ImportSuppliers", () => {
     fireEvent.click(screen.getByRole("button", { name: "Selecionar todos" }));
     fireEvent.click(confirm);
     await waitFor(() => expect(onImport).toHaveBeenCalledWith([first, second].map(contact => ({
-      ...contact, categoria: "Moda Infantil", source: file.name, source_location: contact.location,
+      ...contact, categoria: "Moda Infantil", source: file.name, source_location: contact.location, source_batch: expect.any(String),
     }))));
     await waitFor(() => expect(screen.queryByRole("heading", { name: file.name })).not.toBeInTheDocument());
   });

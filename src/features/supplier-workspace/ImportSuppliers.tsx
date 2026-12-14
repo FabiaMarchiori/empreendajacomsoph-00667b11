@@ -7,7 +7,7 @@ import type { Draft, ImportedContact } from "./records";
 
 const IMPORT_LIMIT = 2000;
 
-type Batch = { id: string; name: string; category: string; contacts: ImportedContact[]; excluded: string[]; pages: number; progress: string; note: string };
+type Batch = { id: string; fromFile: boolean; name: string; category: string; contacts: ImportedContact[]; excluded: string[]; pages: number; progress: string; note: string };
 
 const contactKey = (contact: ImportedContact) => contact.Instagram_url || contact.location;
 
@@ -29,13 +29,13 @@ export function ImportSuppliers({ categories, catalog, drafts, onImport, busy, s
   function patch(id: string, update: Partial<Batch>) {
     setBatches(current => current.map(batch => batch.id === id ? { ...batch, ...update } : batch));
   }
-  function empty(name: string): Batch {
-    return { id: crypto.randomUUID(), name, category: "", contacts: [], excluded: [], pages: 0, progress: "", note: "" };
+  function empty(name: string, fromFile = false): Batch {
+    return { id: crypto.randomUUID(), name, fromFile, category: "", contacts: [], excluded: [], pages: 0, progress: "", note: "" };
   }
   async function files(input: File[]) {
     if (reading || busy || !input.length) return;
     setReading(true);
-    const next = input.map(file => ({ ...empty(file.name), progress: "Aguardando leitura" }));
+    const next = input.map(file => ({ ...empty(file.name, true), progress: "Aguardando leitura" }));
     setBatches(current => [...current, ...next]);
     try {
       for (const [index, file] of input.entries()) {
@@ -77,7 +77,7 @@ export function ImportSuppliers({ categories, catalog, drafts, onImport, busy, s
 
   async function confirm() {
     const rows = reviewed.flatMap(({ batch, selected }) => selected.map(([, contact]) => ({
-      ...contact, categoria: batch.category, source: batch.name, source_location: contact.location,
+      ...contact, categoria: batch.category, source: batch.name, source_location: contact.location, source_batch: batch.fromFile ? batch.id : null,
     })));
     if (await onImport(rows)) setBatches([]);
   }
@@ -94,6 +94,7 @@ export function ImportSuppliers({ categories, catalog, drafts, onImport, busy, s
         void files(Array.from(event.target.files ?? [])); event.target.value = "";
       }}/>
     </div>
+    {samples && <p className="smw-muted">A comparação de duplicidades usa apenas o catálogo demonstrativo.</p>}
     {samples && <details className="sw-export-menu">
       <summary>Arquivos de exemplo</summary>
       {samples}

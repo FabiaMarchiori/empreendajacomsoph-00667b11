@@ -4,7 +4,7 @@ import { ArrowLeft, ArrowRight, BadgeCheck, ClipboardList, Copy, ExternalLink, F
 import { SupplierImageEditor } from "@/components/admin/SupplierImageEditor";
 import type { ImageDraft, ImageKind } from "@/components/admin/supplier-image-crop";
 import { commercialFields, fieldLabels, instagramURL, normalize, requiredFields, statuses, urlForResearch } from "./records";
-import type { Candidate, CatalogField, CatalogRecord, Draft } from "./records";
+import type { Candidate, CatalogField, CatalogRecord, Draft, ImportResult, ImportTotals } from "./records";
 import { emptyPreferences, privatePreview, publishDrafts, readWorkspace, uploadDraftImage, workspace } from "./api";
 import type { Inspection, Preferences } from "./api";
 import { exportSuppliers } from "./files";
@@ -69,6 +69,7 @@ export function SupplierWorkspace({ catalog, catalogSelection, importSamples, ca
   const [ready, setReady] = useState(false);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
+  const [importTotals, setImportTotals] = useState<ImportTotals | null>(null);
   const [loadError, setLoadError] = useState("");
   const [current, setCurrent] = useState<Draft | null>(null);
   const [images, setImages] = useState<Record<ImageKind, ImageDraft | null>>({ logo: null, mockup: null });
@@ -174,6 +175,9 @@ export function SupplierWorkspace({ catalog, catalogSelection, importSamples, ca
         const saved = await workspace<Draft>("save", { id: row.id, version: base.version, fields });
         persisted.current = saved;
         setRows(previous => previous.map(item => item.id === saved.id ? saved : item));
+        if (group(saved) === "duplicate") {
+          setPrefs(previous => previous.tab === "queue" && previous.selected === saved.id ? { ...previous, tab: "duplicate" } : previous);
+        }
 
         const remaining = { ...imageRef.current };
         const newerFields = stamp !== revision.current;
@@ -241,7 +245,8 @@ export function SupplierWorkspace({ catalog, catalogSelection, importSamples, ca
     if (busy) return false;
     setBusy(true); setMessage("");
     try {
-      const ids = await workspace<string[]>("import", items);
+      const { ids, totals } = await workspace<ImportResult>("import", { items });
+      setImportTotals(totals);
       const updated = await load();
       if (!updated) {
         setMessage("Os cadastros foram importados. Atualize a fila para visualizá-los.");
@@ -337,6 +342,18 @@ Serão criados ${items.length} registros com códigos próprios.`)) return;
     {loadError && <p role="status" className="sw-feedback">{loadError} <button type="button" onClick={() => void load(!ready)}>Tentar novamente</button></p>}
     {settingsError && <p role="status">Não foi possível salvar as preferências desta sessão.</p>}
     {message && <p role="status" className="sw-feedback">{message}</p>}
+    {importTotals && <details className="sw-export-menu" open>
+      <summary>Resumo da última importação</summary>
+      <ul>
+        <li>Contatos importados · {importTotals.imported}</li>
+        <li>Novos, sem correspondências · {importTotals.new}</li>
+        <li>Duplicados com o {importSamples ? "catálogo demonstrativo" : "catálogo oficial"} · {importTotals.catalog}</li>
+        <li>Duplicados entre arquivos · {importTotals.between_files}</li>
+        <li>Duplicados com rascunhos · {importTotals.drafts}</li>
+        <li>Possíveis duplicidades, sem correspondência exata · {importTotals.possible}</li>
+      </ul>
+      <p>As contagens de duplicados podem se sobrepor quando um contato coincide com mais de uma origem.</p>
+    </details>}
     {(ready || prefs.tab === "catalog") && <details className="sw-export-menu">
       <summary>Exportar planilhas</summary>
       <div className="sw-line">
@@ -415,7 +432,7 @@ Serão criados ${items.length} registros com códigos próprios.`)) return;
               update={fields => {
                 if (window.confirm("Atualizar os campos selecionados no catálogo oficial?")) void run("update_catalog", { catalog_id: Number(candidate.key.split(":")[1]), expected: candidate.record, fields });
               }}/>)}
-            <div className="sw-line">{[["existing","Manter cadastro existente"],["confirmed","Confirmar duplicidade"],["distinct","Não é duplicado"],["later","Analisar depois"]].map(([decision,label]) => <button type="button" disabled={locked} key={decision}
+            <div className="sw-line">{[["existing","Manter cadastro existente"],["confirmed","Confirmar duplicidade"],["distinct","Não é duplicado"],["later","Analisar depois"]].map(([decision,label]) => <button type="button" disabled={locked || (decision === "distinct" && inspection.matches.some(candidate => candidate.exact))} key={decision}
               onClick={() => void run("review",{ decision, matches: inspection.matches })}>{label}</button>)}</div>
           </section>}
           <details><summary>Histórico de alterações</summary><ul>{inspection?.history.map(event => <li key={event.id}>{labels[event.action] ?? event.action} · {new Date(event.created_at).toLocaleString("pt-BR")}</li>)}</ul></details>
@@ -445,10 +462,10 @@ function Compare({ row, candidate, disabled, update }: { row: Draft; candidate: 
   const [fields, setFields] = useState<string[]>([]);
   return <article className="sw-batch">
     <strong>{candidate.exact ? "Correspondência exata" : "Possível duplicidade"} · {candidate.source}</strong>
-    <p>{candidate.fields.map(field => fieldLabels[field as CatalogField]).join(", ")}</p>
+    <p>Motivo · {candidate.fields.map(field => fieldLabels[field as CatalogField]).join(", ")}</p>
     <div className="sw-compare">
       <div><strong>Novo cadastro</strong>{commercialFields.map(field => <p key={field}>{fieldLabels[field]} · {row[field] || "—"}</p>)}</div>
-      <div><strong>Registro encontrado</strong>{commercialFields.map(field => <p key={field}>{fieldLabels[field]} · {candidate.record[field] || "—"}</p>)}</div>
+      <div><strong>Registro encontrado</strong>{[...commercialFields, "codigo_fornecedor" as const].map(field => <p key={field}>{fieldLabels[field]} · {candidate.record[field] || "—"}</p>)}</div>
     </div>
     {candidate.key.startsWith("catalog:") && !disabled && <div className="sw-line">
       {(["nome_loja","Whatsapp","Endereco"] as const).map(field => <label key={field}><input type="checkbox" checked={fields.includes(field)} disabled={!row[field] || row[field] === candidate.record[field]} onChange={event => setFields(current => event.target.checked ? [...current,field] : current.filter(item => item !== field))}/> {fieldLabels[field]}</label>)}

@@ -21,7 +21,7 @@ create table supplier_admin.drafts (
   nome_loja text not null default '', "Whatsapp" text not null default '', "Endereco" text not null default '',
   "Instagram_url" text not null default '', categoria text not null default '',
   logo_url text not null default '', mockup_url text not null default '', codigo_fornecedor text not null default '',
-  website text not null default '', source text not null default '', source_location text not null default '',
+  website text not null default '', source text not null default '', source_location text not null default '', source_batch uuid,
   source_notes text not null default '', exception_reason text not null default '',
   reviewed jsonb not null default '[]',
   created_at timestamptz not null default now(), approved_at timestamptz, published_at timestamptz,
@@ -57,7 +57,16 @@ for insert to authenticated with check (
 
 create function supplier_admin.instagram(value text) returns text language sql immutable
 set search_path = '' as $$
-  select lower((regexp_match(trim(value),'^(?:https?://)?(?:(?:www|m)\.)?instagram\.com/([a-z0-9_](?:[a-z0-9_.]{0,28}[a-z0-9_])?)/?(?:[?#].*)?$','i'))[1]);
+  with normalized as (
+    select coalesce(
+      (regexp_match(lower(trim(value)), '^(?:https?://)?(?:(?:www|m)\.)?instagram\.com/([a-z0-9_.]+)/*(?:[?#].*)?$'))[1],
+      regexp_replace(lower(trim(value)), '^@', '')
+    ) as handle
+  )
+  select handle from normalized
+  where handle ~ '^[a-z0-9_](?:[a-z0-9_.]{0,28}[a-z0-9_])?$'
+    and position('..' in handle)=0
+    and handle not in ('accounts','about','api','challenge','developer','direct','directory','explore','legal','p','reel','reels','share','stories','tv','web');
 $$;
 create function supplier_admin.phone(value text) returns text language sql immutable
 set search_path = '' as $$
@@ -75,11 +84,11 @@ $$;
 create function supplier_admin.matches(d supplier_admin.drafts) returns jsonb language sql stable
 set search_path = '' as $$
   with candidates as (
-    select 'catalog:'||id as key, 'Catálogo oficial'::text as source,
+    select 'catalog:'||id as key, 'Catálogo oficial'::text as source, null::uuid as source_batch,
       jsonb_build_object('nome_loja',nome_loja,'Whatsapp',"Whatsapp",'Endereco',"Endereco",'Instagram_url',"Instagram_url",'categoria',categoria,'codigo_fornecedor',codigo_fornecedor) as record
     from public.fornecedores where id is distinct from d.published_id
     union all
-    select 'draft:'||id, source, jsonb_build_object('nome_loja',nome_loja,'Whatsapp',"Whatsapp",'Endereco',"Endereco",'Instagram_url',"Instagram_url",'categoria',categoria,'codigo_fornecedor',codigo_fornecedor)
+    select 'draft:'||id, source, source_batch, jsonb_build_object('nome_loja',nome_loja,'Whatsapp',"Whatsapp",'Endereco',"Endereco",'Instagram_url',"Instagram_url",'categoria',categoria,'codigo_fornecedor',codigo_fornecedor)
     from supplier_admin.drafts where id<>d.id and status not in ('discarded','confirmed','published')
   ), hits as (
     select *, array_remove(array[
@@ -90,7 +99,7 @@ set search_path = '' as $$
       case when upper(trim(d.codigo_fornecedor))=upper(trim(record->>'codigo_fornecedor')) and trim(d.codigo_fornecedor)<>'' then 'codigo_fornecedor' end
     ],null) as fields from candidates
   )
-  select coalesce(jsonb_agg(jsonb_build_object('key',key,'exact',fields && array['Instagram_url','codigo_fornecedor'],'fields',fields,'record',record,'source',source) order by key),'[]')
+  select coalesce(jsonb_agg(jsonb_build_object('key',key,'exact',fields && array['Instagram_url','codigo_fornecedor'],'fields',fields,'record',record,'source',source,'source_batch',source_batch) order by key),'[]')
   from hits where cardinality(fields)>0;
 $$;
 
@@ -109,6 +118,8 @@ declare
   code_num bigint;
   generated_code text;
   next_status text;
+  import_items jsonb;
+  import_totals jsonb;
   catalog_base constant text := 'https://ospnuclymrxjoqwyolfn.supabase.co/storage/v1/object/public/supplier-images/';
 begin
   if not supplier_admin.can_manage() or auth.uid() is null then
@@ -158,18 +169,20 @@ begin
       on conflict(user_id) do update set settings=excluded.settings;
     return '{}'::jsonb;
   elsif action='import' then
-    if jsonb_array_length(payload)>2000 then raise exception 'Importe até 2.000 cadastros por vez.'; end if;
+    import_items:=case when jsonb_typeof(payload)='object' then payload->'items' else payload end;
+    if jsonb_typeof(import_items) is distinct from 'array' then raise exception 'Lista de importação inválida.'; end if;
+    if jsonb_array_length(import_items)>2000 then raise exception 'Importe até 2.000 cadastros por vez.'; end if;
     perform pg_advisory_xact_lock(14743, 1);
-    for item in select value from jsonb_array_elements(payload) loop
+    for item in select value from jsonb_array_elements(import_items) loop
       if coalesce(item->>'Instagram_url','')<>'' and (
         supplier_admin.instagram(item->>'Instagram_url') is null or
         item->>'Instagram_url' <> 'https://www.instagram.com/'||supplier_admin.instagram(item->>'Instagram_url')||'/'
       ) then raise exception 'Instagram inválido.'; end if;
-      insert into supplier_admin.drafts (nome_loja,"Whatsapp","Endereco","Instagram_url",categoria,codigo_fornecedor,source,source_location)
+      insert into supplier_admin.drafts (nome_loja,"Whatsapp","Endereco","Instagram_url",categoria,codigo_fornecedor,source,source_location,source_batch)
       values (left(trim(coalesce(item->>'nome_loja','')),240),left(trim(coalesce(item->>'Whatsapp','')),40),
         left(trim(coalesce(item->>'Endereco','')),600),coalesce(item->>'Instagram_url',''),
         left(trim(coalesce(item->>'categoria','')),150),left(coalesce(item->>'codigo_fornecedor',''),40),
-        left(coalesce(item->>'source','Manual'),300),left(coalesce(item->>'source_location',''),150)) returning * into d;
+        left(coalesce(item->>'source','Manual'),300),left(coalesce(item->>'source_location',''),150),nullif(item->>'source_batch','')::uuid) returning * into d;
       result := result || to_jsonb(d.id);
     end loop;
     foreach draft_id in array array(select jsonb_array_elements_text(result)::uuid) loop
@@ -178,6 +191,28 @@ begin
       if candidate_list<>'[]' then update supplier_admin.drafts set status='duplicate' where id=d.id; end if;
       insert into supplier_admin.events(draft_id,actor,action,detail) values(d.id,auth.uid(),'import',jsonb_build_object('source',d.source,'location',d.source_location,'matches',candidate_list));
     end loop;
+    if jsonb_typeof(payload)='object' then
+      with per_draft as (
+        select imported.id, e.detail->'matches' as matches,
+          exists(select 1 from jsonb_array_elements(e.detail->'matches') m
+            where (m->>'exact')::boolean and m->>'key' like 'catalog:%') as catalog,
+          exists(select 1 from jsonb_array_elements(e.detail->'matches') m
+            where (m->>'exact')::boolean and m->>'key' like 'draft:%') as drafts,
+          exists(select 1 from jsonb_array_elements(e.detail->'matches') m
+            where (m->>'exact')::boolean and m->>'key' like 'draft:%'
+              and imported.source_batch::text<>m->>'source_batch') as between_files
+        from supplier_admin.drafts imported
+        join supplier_admin.events e on e.draft_id=imported.id and e.action='import'
+        where imported.id in (select value::uuid from jsonb_array_elements_text(result))
+      )
+      select jsonb_build_object(
+        'imported',count(*),'new',count(*) filter (where matches='[]'),
+        'catalog',count(*) filter (where catalog),'drafts',count(*) filter (where drafts),
+        'between_files',count(*) filter (where between_files),
+        'possible',count(*) filter (where matches<>'[]' and not (catalog or drafts))
+      ) into import_totals from per_draft;
+      return jsonb_build_object('ids',result,'totals',import_totals);
+    end if;
     return result;
   elsif action in ('publish','publication_check') then
     ids := array(select value::uuid from jsonb_array_elements_text(payload->'ids') with ordinality group by value order by min(ordinality));
@@ -200,8 +235,8 @@ begin
       end if;
       candidate_list:=supplier_admin.matches(d);
       if exists(select 1 from jsonb_array_elements(candidate_list) m
-        where not (d.reviewed @> jsonb_build_array(m)) or (m->>'key' like 'catalog:%' and m->'fields' ? 'Instagram_url'))
-      then raise exception 'Há duplicidades novas ou um Instagram já publicado. Revise a fila.'; end if;
+        where not (d.reviewed @> jsonb_build_array(m)) or (m->>'exact')::boolean)
+      then raise exception 'Há duplicidades exatas ou não revisadas. Confira a aba Duplicados.'; end if;
       if d.nome_loja='' or d."Instagram_url"='' or d.logo_url='' or d.mockup_url=''
         or ((d."Whatsapp"='' or d."Endereco"='') and d.exception_reason='')
       then raise exception 'Há campos obrigatórios pendentes.'; end if;
@@ -270,13 +305,13 @@ begin
     candidate_list:=supplier_admin.matches(d);
     d.approved_at:=null;
     next_status:=case
-      when not (d.reviewed @> candidate_list) then 'duplicate'
+      when not (d.reviewed @> candidate_list) or exists(select 1 from jsonb_array_elements(candidate_list) m where (m->>'exact')::boolean) then 'duplicate'
       when d.nome_loja='' or d."Instagram_url"='' or d.categoria='' or d.logo_url='' or d.mockup_url=''
         or ((d."Whatsapp"='' or d."Endereco"='') and d.exception_reason='') then 'incomplete'
       else 'preparing' end;
   elsif action='approve' then
     if not (d.reviewed @> candidate_list) or exists(select 1 from jsonb_array_elements(candidate_list) m
-      where m->>'key' like 'catalog:%' and m->'fields' ? 'Instagram_url')
+      where (m->>'exact')::boolean)
       or d.nome_loja='' or d."Instagram_url"='' or d.categoria='' or d.logo_url='' or d.mockup_url=''
       or ((d."Whatsapp"='' or d."Endereco"='') and d.exception_reason='') then
       raise exception 'Revise as duplicidades e os dados pendentes antes de aprovar.';
@@ -285,6 +320,8 @@ begin
   elsif action='review' then
     case payload->>'decision'
       when 'distinct' then
+        if exists(select 1 from jsonb_array_elements(candidate_list) m where (m->>'exact')::boolean)
+        then raise exception 'Instagram ou código idêntico. Corrija o dado ou confirme a duplicidade.'; end if;
         if payload->'matches' is distinct from candidate_list then raise exception 'As correspondências mudaram. Revise as novas informações.'; end if;
         d.reviewed:=candidate_list; next_status:='preparing';
       when 'confirmed' then next_status:='confirmed';

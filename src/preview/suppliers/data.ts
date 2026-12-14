@@ -1,5 +1,5 @@
 import { catalogColumns, commercialFields, instagramHandle, normalize, requiredFields } from "@/features/supplier-workspace/records";
-import type { Candidate, CatalogField, CatalogRecord, Draft } from "@/features/supplier-workspace/records";
+import type { Candidate, CatalogField, CatalogRecord, Draft, ImportTotals } from "@/features/supplier-workspace/records";
 import type { Inspection, Preferences } from "@/features/supplier-workspace/api";
 import { imageBlob } from "./media";
 import sampleImage from "./imagem-teste.png?url";
@@ -23,6 +23,7 @@ type Payload = {
   expected?: Partial<CatalogRecord>;
   decision?: string;
   matches?: Candidate[];
+  items?: Partial<Draft>[];
 };
 const key = "supplier-preview-44-data-v1";
 const categories = ["BOLSAS, MOCHILAS E MALAS", "Moda Fitness", "Papelaria criativa", "Decoração", "Acessórios"];
@@ -94,18 +95,31 @@ export function read(): State {
 export function save(state: State) { localStorage.setItem(key, JSON.stringify(state)); }
 
 function candidates(state: State, row: DemoDraft): Candidate[] {
-  const catalog = state.catalog.filter(item => item.id !== row.published_id).map(record => ({ key: `catalog:${record.id}`, source: "Catálogo demonstrativo", record }));
+  const catalog = state.catalog.filter(item => item.id !== row.published_id).map(record => ({ key: `catalog:${record.id}`, source: "Catálogo demonstrativo", source_batch: null, record }));
   const queue = state.drafts.filter(item => item.id !== row.id && !["published", "discarded", "confirmed"].includes(item.status))
-    .map(record => ({ key: `draft:${record.id}`, source: record.source, record }));
+    .map(record => ({ key: `draft:${record.id}`, source: record.source, source_batch: record.source_batch, record }));
   return [...catalog, ...queue].flatMap(item => {
     const fields = (["Instagram_url", "codigo_fornecedor", "nome_loja", "Whatsapp", "Endereco"] as const).filter(field => {
-      const match = field === "Instagram_url" ? instagramHandle : field === "Whatsapp"
-        ? (value: string) => value.replace(/\D/g, "") : normalize;
-      const value = match(row[field]);
-      return Boolean(value && value === match(item.record[field]));
+      if (field === "Instagram_url") {
+        const handle = instagramHandle(row[field]);
+        return Boolean(handle && handle === instagramHandle(item.record[field]));
+      }
+      if (field === "Whatsapp") {
+        const phone = (value: string) => value.replace(/\D/g, "").replace(/^55([0-9]{10,11})$/, "$1");
+        const number = phone(row[field]);
+        return number.length >= 10 && number === phone(item.record[field]);
+      }
+      if (field === "codigo_fornecedor") return Boolean(row[field].trim() && row[field].trim().toUpperCase() === item.record[field].trim().toUpperCase());
+      const name = (value: string) => normalize(value).replace(/[^a-z0-9]/g, "");
+      const a = name(row[field]), b = name(item.record[field]);
+      return a === b && a.length > 1 || Math.min(a.length, b.length) >= 7 && (a.startsWith(b) || b.startsWith(a));
     });
     return fields.length ? [{ ...item, fields, exact: fields.includes("Instagram_url") || fields.includes("codigo_fornecedor") }] : [];
   });
+}
+
+function needsReview(state: State, row: DemoDraft) {
+  return candidates(state, row).some(item => item.exact || !row.reviewed?.includes(item.key));
 }
 
 function ready(row: DemoDraft) {
@@ -124,7 +138,7 @@ function verifyPublish(state: State, row: DemoDraft, versions?: Record<string, n
     throw new Error("Revise a versão e os campos obrigatórios do cadastro.");
   }
   if (!categories.includes(row.categoria)) throw new Error("Selecione uma categoria ativa de teste.");
-  if (candidates(state, row).some(item => !row.reviewed?.includes(item.key) || (item.key.startsWith("catalog:") && item.fields.includes("Instagram_url")))) {
+  if (needsReview(state, row)) {
     throw new Error("Revise as duplicidades antes de publicar.");
   }
 }
@@ -139,16 +153,27 @@ export async function demoWorkspace(action: string, value: unknown) {
       save(state);
       return {};
     case "import": {
-      const input = value as Partial<Draft>[];
+      const input = Array.isArray(value) ? value as Partial<Draft>[] : payload.items;
+      if (!Array.isArray(input)) throw new Error("Lista de importação inválida.");
       if (input.length > 2000) throw new Error("Importe até 2.000 registros por vez.");
       const drafts = input.map(item => draft(item));
       state.drafts.unshift(...drafts);
+      const totals: ImportTotals = { imported: drafts.length, new: 0, catalog: 0, drafts: 0, between_files: 0, possible: 0 };
       for (const row of drafts) {
-        if (candidates(state, row).length) row.status = "duplicate";
+        const matches = candidates(state, row);
+        const catalogMatches = matches.some(item => item.exact && item.key.startsWith("catalog:"));
+        const draftMatches = matches.filter(item => item.exact && item.key.startsWith("draft:"));
+        if (matches.length) row.status = "duplicate";
+        else totals.new++;
+        if (catalogMatches) totals.catalog++;
+        if (draftMatches.length) totals.drafts++;
+        if (row.source_batch && draftMatches.some(item => item.source_batch && item.source_batch !== row.source_batch)) totals.between_files++;
+        if (matches.length && !catalogMatches && !draftMatches.length) totals.possible++;
         event(state, row.id, "import");
       }
       save(state);
-      return drafts.map(row => row.id);
+      const ids = drafts.map(row => row.id);
+      return Array.isArray(value) ? ids : { ids, totals };
     }
     case "publication_check":
     case "publish": {
@@ -198,19 +223,21 @@ export async function demoWorkspace(action: string, value: unknown) {
     const fields = payload.fields as Partial<DemoDraft>;
     const allowed = [...catalogColumns, "website", "source_notes", "exception_reason"] as const;
     const edited = Object.fromEntries(allowed.map(field => [field, fields[field] ?? ""]));
-    if (commercialFields.some(field => row[field] !== edited[field])) row.reviewed = [];
+    if ([...commercialFields, "codigo_fornecedor"].some(field => row[field] !== edited[field])) row.reviewed = [];
     Object.assign(row, edited);
     row.approved_at = null;
-    row.status = candidates(state, row).some(item => !row.reviewed?.includes(item.key)) ? "duplicate" : ready(row) ? "preparing" : "incomplete";
+    row.status = needsReview(state, row) ? "duplicate" : ready(row) ? "preparing" : "incomplete";
   } else if (action === "approve") {
-    if (!ready(row) || candidates(state, row).some(item => !row.reviewed?.includes(item.key))) {
+    if (!ready(row) || needsReview(state, row)) {
       throw new Error("Revise as duplicidades e os dados pendentes antes de aprovar.");
     }
     row.status = "approved";
     row.approved_at = date();
   } else if (action === "review") {
     if (payload.decision === "distinct") {
-      row.reviewed = candidates(state, row).map(item => item.key);
+      const matches = candidates(state, row);
+      if (matches.some(item => item.exact)) throw new Error("Instagram ou código idêntico. Corrija o dado ou confirme a duplicidade.");
+      row.reviewed = matches.map(item => item.key);
       row.status = ready(row) ? "preparing" : "incomplete";
     } else row.status = payload.decision === "later" ? "duplicate" : "confirmed";
   } else if (action === "discard") {
