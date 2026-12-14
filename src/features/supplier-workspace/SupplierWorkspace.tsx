@@ -78,7 +78,7 @@ export function SupplierWorkspace({ catalog, catalogSelection, importSamples, ch
   const persisted = useRef<Draft | null>(null);
   const imageRef = useRef(images);
   const revision = useRef(0);
-  const pending = useRef(false);
+  const fieldsPending = useRef(false);
   const inFlight = useRef<Promise<boolean> | null>(null);
   const preferencesQueue = useRef(Promise.resolve());
   const categoryNames = new Map<string, string>();
@@ -120,7 +120,7 @@ export function SupplierWorkspace({ catalog, catalogSelection, importSamples, ch
   }, [prefs, ready]);
 
   function select(row: Draft | null) {
-    persisted.current = row; latest.current = row; pending.current = false;
+    persisted.current = row; latest.current = row; fieldsPending.current = false;
     imageRef.current = { logo: null, mockup: null };
     setImages(imageRef.current); setCurrent(row); setPhase("saved"); setInspection(null);
   }
@@ -133,29 +133,28 @@ export function SupplierWorkspace({ catalog, catalogSelection, importSamples, ch
     return () => { active = false; };
   }, [current?.id, current?.version]);
   useEffect(() => {
-    const warn = (event: BeforeUnloadEvent) => { if (pending.current || inFlight.current) { event.preventDefault(); event.returnValue = ""; } };
+    const warn = (event: BeforeUnloadEvent) => { if (fieldsPending.current || imageRef.current.logo || imageRef.current.mockup || inFlight.current) { event.preventDefault(); event.returnValue = ""; } };
     window.addEventListener("beforeunload", warn);
     return () => window.removeEventListener("beforeunload", warn);
   }, []);
   function edit(row: Draft) {
-    revision.current++; pending.current = true; latest.current = row; setCurrent(row); setPhase("pending");
+    revision.current++; fieldsPending.current = true; latest.current = row; setCurrent(row); setPhase("pending");
   }
   function editImage(kind: ImageKind, image: ImageDraft | null) {
     if (!latest.current) return;
     imageRef.current = { ...imageRef.current, [kind]: image };
     setImages(imageRef.current);
-    edit(latest.current);
   }
 
-  const save = useCallback(async (onlyImage?: ImageKind): Promise<boolean> => {
-    if (inFlight.current && !await inFlight.current) return false;
-    if (!pending.current || !latest.current || !persisted.current) return true;
-    if (inFlight.current) return inFlight.current;
+  const save = useCallback(async (mode: ImageKind | "fields" | "all" = "all"): Promise<boolean> => {
+    while (inFlight.current) if (!await inFlight.current) return false;
     const row = latest.current;
-    const version = persisted.current.version;
-    const stamp = revision.current;
+    const base = persisted.current;
+    if (!row || !base) return true;
     const media = imageRef.current;
-    const savingKinds = onlyImage ? [onlyImage] : imageTypes;
+    const savingKinds = mode === "all" ? imageTypes : mode === "fields" ? [] : [mode];
+    if (!fieldsPending.current && !savingKinds.some(kind => media[kind])) return true;
+    const stamp = revision.current;
     setPhase("saving"); setMessage("");
     const request = (async () => {
       try {
@@ -165,17 +164,27 @@ export function SupplierWorkspace({ catalog, catalogSelection, importSamples, ch
         for (const kind of savingKinds) {
           if (media[kind]) fields = changeImage(fields, kind, await uploadDraftImage(row.id, kind, media[kind]));
         }
-        const saved = await workspace<Draft>("save", { id: row.id, version, fields });
+        const saved = await workspace<Draft>("save", { id: row.id, version: base.version, fields });
         persisted.current = saved;
         setRows(previous => previous.map(item => item.id === saved.id ? saved : item));
-        if (stamp === revision.current && latest.current?.id === saved.id) {
-          const remaining = { ...media };
-          for (const kind of savingKinds) remaining[kind] = null;
-          latest.current = saved;
-          pending.current = Boolean(remaining.logo || remaining.mockup);
-          imageRef.current = remaining;
-          setImages(remaining); setCurrent(saved); setPhase(pending.current ? "pending" : "saved");
-        } else setPhase("pending");
+
+        const remaining = { ...imageRef.current };
+        const newerFields = stamp !== revision.current;
+        let next = newerFields && latest.current ? { ...latest.current, version: saved.version } : saved;
+        const savedImages = savingKinds.filter(kind => media[kind]);
+        for (const kind of savedImages) {
+          const field = kind === "logo" ? "logo_url" : "mockup_url";
+          if (next[field] === row[field] || !newerFields) next = changeImage(next, kind, saved[field]);
+          if (remaining[kind] === media[kind]) remaining[kind] = null;
+        }
+        latest.current = next;
+        imageRef.current = remaining;
+        fieldsPending.current = newerFields;
+        setImages(remaining); setCurrent(next); setPhase(newerFields ? "pending" : "saved");
+        if (savedImages.length === 2) setMessage("Logotipo e mockup salvos no rascunho.");
+        if (savedImages.length === 1) {
+          setMessage(savedImages[0] === "logo" ? "Logotipo salvo no rascunho." : "Mockup salvo no rascunho.");
+        }
         return true;
       } catch (error) {
         setMessage(error instanceof Error ? error.message : "Falha ao salvar. Tente novamente.");
@@ -187,11 +196,13 @@ export function SupplierWorkspace({ catalog, catalogSelection, importSamples, ch
   }, []);
   useEffect(() => {
     if (phase !== "pending") return;
-    const timer = window.setTimeout(() => void save(), 900);
+    const timer = window.setTimeout(() => void save("fields"), 900);
     return () => window.clearTimeout(timer);
-  }, [phase, current, images, save]);
+  }, [phase, current, save]);
   async function flush() {
-    while (pending.current || inFlight.current) { if (!await save()) return false; }
+    while (fieldsPending.current || imageRef.current.logo || imageRef.current.mockup || inFlight.current) {
+      if (!await save()) return false;
+    }
     return true;
   }
 
@@ -370,7 +381,7 @@ Serão criados ${items.length} registros com códigos próprios.`)) return;
               <button type="button" className="sw-action" data-tone="emerald" disabled={locked || current.status === "approved"} onClick={() => void run("approve")}>Aprovar cadastro</button>
               {current.status === "approved" && <button type="button" disabled={busy || !publishAllowed} onClick={() => void publish([current])}>Publicar fornecedor</button>}
             </div>
-            <p role="status">{index >= 0 ? `${index + 1} de ${visible.length} · ` : ""}{statuses[current.status]} · {{ pending: "Alterações pendentes", saving: "Salvando…", saved: "Salvo", error: "Erro ao salvar" }[phase]}</p>
+            <p role="status">{index >= 0 ? `${index + 1} de ${visible.length} · ` : ""}{statuses[current.status]} · {{ pending: "Alterações pendentes", saving: "Salvando…", saved: "Dados salvos", error: "Erro ao salvar" }[phase]}{(images.logo || images.mockup) && " · Recortes confirmados aguardando salvamento"}</p>
           </div>
           <p className="smw-muted">Origem {current.source} {current.source_location && `· ${current.source_location}`}</p>
           <div className="sw-form">
@@ -384,7 +395,7 @@ Serão criados ${items.length} registros com códigos próprios.`)) return;
           <datalist id="sw-edit-categories">{lookup.map(category => <option key={category} value={category}/>)}</datalist>
           <Research row={current} onMessage={setMessage}/>
           <div className="smw-editors">{imageTypes.map(kind => <div key={`${current.id}-${kind}`} className="smw-image-panel">
-            <DraftImage kind={kind} row={current} draft={images[kind]} disabled={locked}
+            <DraftImage kind={kind} row={current} draft={images[kind]} disabled={locked || phase === "saving"}
               change={image => editImage(kind,image)} remove={() => { editImage(kind,null); edit(changeImage(latest.current ?? current,kind,"")); }}/>
             <div className="sw-line smw-image-action"><button type="button" className="sw-action" data-tone="emerald" disabled={locked || phase === "saving" || !images[kind]}
               onClick={() => void save(kind)}>{kind === "logo" ? "Salvar logo" : "Salvar mockup"}</button></div>

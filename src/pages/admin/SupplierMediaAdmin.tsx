@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import type { ReactNode } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
@@ -8,12 +8,12 @@ import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/AuthContext";
 import { toast } from "sonner";
 import { verifySupplierMediaPermission } from "@/components/admin/supplier-image-source";
-import { SupplierImageEditor } from "@/components/admin/SupplierImageEditor";
+import { SupplierImageEditor, type SupplierImageEditorHandle } from "@/components/admin/SupplierImageEditor";
 import { exportImage, newDraft } from "@/components/admin/supplier-image-crop";
 import type { ImageDraft, ImageKind } from "@/components/admin/supplier-image-crop";
 import { categoryKey, categoryOptions, linkedSuppliers, searchText, supplierMediaWritesEnabled } from "./supplier-media";
 import type { Supplier } from "./supplier-media";
-import { CatalogDetailsEditor } from "@/features/supplier-workspace/CatalogDetailsEditor";
+import { CatalogDetailsEditor, type CatalogDetailsHandle } from "@/features/supplier-workspace/CatalogDetailsEditor";
 import { SupplierWorkspace } from "@/features/supplier-workspace/SupplierWorkspace";
 
 type ImagePatch = { logo_url?: string; mockup_url?: string };
@@ -68,6 +68,11 @@ export default function SupplierMediaAdmin({ importSamples }: { importSamples?: 
   const [logo, setLogo] = useState<ImageDraft | null>(null);
   const [mockup, setMockup] = useState<ImageDraft | null>(null);
   const [saving, setSaving] = useState(false);
+  const [commercialPending, setCommercialPending] = useState(false);
+  const [commercialBusy, setCommercialBusy] = useState(false);
+  const commercialEditor = useRef<CatalogDetailsHandle>(null);
+  const logoEditor = useRef<SupplierImageEditorHandle>(null);
+  const mockupEditor = useRef<SupplierImageEditorHandle>(null);
   const [backup, setBackup] = useState<Supplier[]>([]);
   const selected = rows.find(row => row.id === selectedId);
   const linked = selected ? linkedSuppliers(rows, selected) : [];
@@ -84,44 +89,51 @@ export default function SupplierMediaAdmin({ importSamples }: { importSamples?: 
   const pendingImages = Boolean(logo || mockup);
 
   function choose(id: number | null) {
-    if (saving || (logo || mockup) && !window.confirm("Descartar os recortes ainda não salvos?")) return;
+    if (saving || commercialBusy || ((pendingImages || commercialPending)
+      && !window.confirm("Descartar as alterações ainda não salvas?"))) return;
     setSelectedId(id); setLogo(null); setMockup(null); setAllLinked(true);
   }
   async function save(kind: ImageKind | "both", next = false) {
-    if (saving || !WRITE_ENABLED || !selected || !targets.length || (next && !nextAfterSave)) return;
+    if (saving || commercialBusy || !selected || !targets.length || (next && !nextAfterSave)) return;
+    const includeCommercial = kind === "both" && commercialPending;
     const requested: { kind: ImageKind; draft: ImageDraft }[] = [];
     if ((kind === "logo" || kind === "both") && logo) requested.push({ kind: "logo", draft: logo });
     if ((kind === "mockup" || kind === "both") && mockup) requested.push({ kind: "mockup", draft: mockup });
-    if (!requested.length) return;
-    if (next && ((logo && !requested.some(x => x.kind === "logo")) || (mockup && !requested.some(x => x.kind === "mockup")))) return;
-    if (!window.confirm("Salvar " + requested.map(x => x.kind === "logo" ? "logotipo" : "mockup").join(" e ") + " de " + (selected.nome_loja ?? "fornecedor") + " em " + targets.length + (DEMO_WRITES ? " registro(s) fictício(s) neste navegador?" : " registro(s) reais?"))) return;
+    if ((!includeCommercial && !requested.length) || (requested.length && !WRITE_ENABLED)) return;
+    const edits = requested.map(item => item.kind === "logo" ? "logotipo" : "mockup").join(" e ");
+    const images = edits && `${edits} em ${targets.length} registro(s)`;
+    const details = includeCommercial ? "dados comerciais apenas neste cadastro" : "";
+    if (!window.confirm(`Salvar ${[images, details].filter(Boolean).join(" e ")} de ${selected.nome_loja ?? "fornecedor"} ${DEMO_WRITES ? "neste navegador" : "no catálogo oficial"}?`)) return;
     setSaving(true);
     const ids = targets.map(row => row.id);
     try {
-      if (!await verifySupplierMediaPermission()) throw new Error("Operação não autorizada.");
-      const current = await supabase.from("fornecedores").select(fields).in("id", ids);
-      if (current.error) throw current.error;
-      if (current.data.length !== ids.length || current.data.some(row => {
-        const previous = targets.find(t => t.id === row.id);
-        return !previous || row.codigo_fornecedor !== previous.codigo_fornecedor || row.nome_loja !== previous.nome_loja || row.Instagram_url !== previous.Instagram_url || row.logo_url !== previous.logo_url || row.mockup_url !== previous.mockup_url;
-      })) throw new Error("O cadastro mudou. Atualize a lista antes de salvar.");
-      setBackup(previous => [...previous, ...current.data]);
-      const encoded = await Promise.all(requested.map(async item => ({ kind: item.kind, blob: await exportImage(item.draft, item.kind) })));
-      const patch: ImagePatch = {};
-      for (const item of encoded) {
-        const path = "managed/" + selected.id + "/" + item.kind + "-" + crypto.randomUUID() + ".webp";
-        const uploaded = await supabase.storage.from("supplier-images").upload(path, item.blob, { contentType: "image/webp", cacheControl: "31536000", upsert: false });
-        if (uploaded.error) throw uploaded.error;
-        const url = supabase.storage.from("supplier-images").getPublicUrl(path).data.publicUrl;
-        if (item.kind === "logo") patch.logo_url = url; else patch.mockup_url = url;
+      if (requested.length) {
+        if (!await verifySupplierMediaPermission()) throw new Error("Operação não autorizada.");
+        const current = await supabase.from("fornecedores").select(fields).in("id", ids);
+        if (current.error) throw current.error;
+        if (current.data.length !== ids.length || current.data.some(row => {
+          const previous = targets.find(t => t.id === row.id);
+          return !previous || row.codigo_fornecedor !== previous.codigo_fornecedor || row.nome_loja !== previous.nome_loja || row.Instagram_url !== previous.Instagram_url || row.logo_url !== previous.logo_url || row.mockup_url !== previous.mockup_url;
+        })) throw new Error("O cadastro mudou. Atualize a lista antes de salvar.");
+        setBackup(previous => [...previous, ...current.data]);
+        const encoded = await Promise.all(requested.map(async item => ({ kind: item.kind, blob: await exportImage(item.draft, item.kind) })));
+        const patch: ImagePatch = {};
+        for (const item of encoded) {
+          const path = "managed/" + selected.id + "/" + item.kind + "-" + crypto.randomUUID() + ".webp";
+          const uploaded = await supabase.storage.from("supplier-images").upload(path, item.blob, { contentType: "image/webp", cacheControl: "31536000", upsert: false });
+          if (uploaded.error) throw uploaded.error;
+          const url = supabase.storage.from("supplier-images").getPublicUrl(path).data.publicUrl;
+          if (item.kind === "logo") patch.logo_url = url; else patch.mockup_url = url;
+        }
+        const updated = await supabase.from("fornecedores").update(patch).in("id", ids).select("id,logo_url,mockup_url");
+        if (updated.error) throw updated.error;
+        if (updated.data.length !== ids.length || updated.data.some(row => Object.entries(patch).some(([field, value]) => row[field as keyof ImagePatch] !== value))) throw new Error("Não foi possível confirmar todos os registros. Confira a lista; os arquivos anteriores foram preservados.");
+        await Promise.all([client.invalidateQueries({ queryKey: ["admin-supplier-media"] }), client.invalidateQueries({ queryKey: ["supabase-suppliers"] }), client.invalidateQueries({ queryKey: ["supabase-supplier"] })]);
+        if (patch.logo_url) setLogo(null);
+        if (patch.mockup_url) setMockup(null);
+        toast.success("Imagens atualizadas em " + ids.length + " registro(s).");
       }
-      const updated = await supabase.from("fornecedores").update(patch).in("id", ids).select("id,logo_url,mockup_url");
-      if (updated.error) throw updated.error;
-      if (updated.data.length !== ids.length || updated.data.some(row => Object.entries(patch).some(([field, value]) => row[field as keyof ImagePatch] !== value))) throw new Error("Não foi possível confirmar todos os registros. Confira a lista; os arquivos anteriores foram preservados.");
-      await Promise.all([client.invalidateQueries({ queryKey: ["admin-supplier-media"] }), client.invalidateQueries({ queryKey: ["supabase-suppliers"] }), client.invalidateQueries({ queryKey: ["supabase-supplier"] })]);
-      if (patch.logo_url) setLogo(null);
-      if (patch.mockup_url) setMockup(null);
-      toast.success("Imagens atualizadas em " + ids.length + " registro(s).");
+      if (includeCommercial && !await commercialEditor.current?.save()) return;
       if (next) {
         setSelectedId(nextAfterSave?.id ?? null);
         setAllLinked(true);
@@ -159,6 +171,7 @@ export default function SupplierMediaAdmin({ importSamples }: { importSamples?: 
     }
   }
   const instagram = selected && profile(selected.Instagram_url);
+  const canSave = (!pendingImages || WRITE_ENABLED) && (pendingImages || commercialPending);
   const complete = rows.filter(row => !missing(row.logo_url) && !missing(row.mockup_url)).length;
   return <main className="supplier-media-workspace min-h-screen text-white">
     <div className="smw-shell">
@@ -197,12 +210,12 @@ export default function SupplierMediaAdmin({ importSamples }: { importSamples?: 
         {selected ? <section className="smw-detail">
           <div className="sw-sticky" role="group" aria-label="Ações do catálogo">
             <div className="sw-line">
-              <button type="button" className="sw-action" data-tone="slate" disabled={saving || !previous} onClick={() => previous && choose(previous.id)}><ArrowLeft size={15}/> Anterior</button>
-              <button type="button" className="sw-action" data-tone="turquoise" disabled={!WRITE_ENABLED || saving || !pendingImages} onClick={() => void save("both")}>Salvar</button>
-              <button type="button" className="sw-primary" disabled={!WRITE_ENABLED || saving || !pendingImages || !nextAfterSave} onClick={() => void save("both", true)}>Salvar e próximo <ArrowRight size={15}/></button>
-              <button type="button" className="sw-action" data-tone="blue" disabled={saving || !following} onClick={() => following && choose(following.id)}>{pendingImages ? "Pular fornecedor" : "Próximo"}</button>
+              <button type="button" className="sw-action" data-tone="slate" disabled={saving || commercialBusy || !previous} onClick={() => previous && choose(previous.id)}><ArrowLeft size={15}/> Anterior</button>
+              <button type="button" className="sw-action" data-tone="turquoise" disabled={saving || commercialBusy || !canSave} onClick={() => void save("both")}>Salvar</button>
+              <button type="button" className="sw-primary" disabled={saving || commercialBusy || !canSave || !nextAfterSave} onClick={() => void save("both", true)}>Salvar e próximo <ArrowRight size={15}/></button>
+              <button type="button" className="sw-action" data-tone="blue" disabled={saving || commercialBusy || !following} onClick={() => following && choose(following.id)}>{pendingImages || commercialPending ? "Pular fornecedor" : "Próximo"}</button>
             </div>
-            <p role="status">{saving ? "Salvando…" : pendingImages ? "Recortes pendentes" : position >= 0 ? `${position + 1} de ${visible.length}` : "Fornecedor fora do filtro"}</p>
+            <p role="status">{saving || commercialBusy ? "Salvando…" : pendingImages ? "Recortes confirmados aguardando salvamento" : commercialPending ? "Dados comerciais aguardando salvamento" : position >= 0 ? `${position + 1} de ${visible.length}` : "Fornecedor fora do filtro"}</p>
           </div>
           <div className="smw-identity">
             <div className="smw-identity-top"><div><p className="smw-eyebrow">FORNECEDOR SELECIONADO</p><h2>{selected.nome_loja}</h2><p className="smw-muted text-sm">{selected.codigo_fornecedor ?? "Sem código"} · {selected.categoria?.trim()}</p></div>
@@ -211,18 +224,20 @@ export default function SupplierMediaAdmin({ importSamples }: { importSamples?: 
             {linked.length>1 ? <label className="smw-linked"><input type="checkbox" className="accent-cyan-400" checked={allLinked} disabled={saving} onChange={event=>setAllLinked(event.target.checked)} /> Atualizar todos os {linked.length} registros vinculados</label> : <p className="smw-muted text-xs mt-2">Atualização individual · registro #{selected.id}</p>}
             {linked.length>1 && <p className="smw-muted text-xs mt-2">Registros selecionados: {targets.map(t=>t.categoria+" (#"+t.id+")").join(", ")}.</p>}
           </div>
-          <CatalogDetailsEditor key={selected.id} supplier={{ ...selected, Whatsapp: selected.Whatsapp ?? null, Endereco: selected.Endereco ?? null }}/>
+          <CatalogDetailsEditor key={selected.id} ref={commercialEditor} disabled={saving}
+            onPending={setCommercialPending} onBusy={setCommercialBusy}
+            supplier={{ ...selected, Whatsapp: selected.Whatsapp ?? null, Endereco: selected.Endereco ?? null }}/>
           <div className="smw-editors">
             {([{ kind: "logo", image: logo, change: setLogo, label: "Salvar logo" }, { kind: "mockup", image: mockup, change: setMockup, label: "Salvar mockup" }] as const).map(item => <div key={selected.id + item.kind} className="smw-image-panel">
-              <SupplierImageEditor supplierId={selected.id} kind={item.kind} current={selected[item.kind === "logo" ? "logo_url" : "mockup_url"]}
-                draft={item.image} onChange={item.change} disabled={saving} onRemove={WRITE_ENABLED ? () => void removeImage(item.kind) : undefined}/>
-              <div className="sw-line smw-image-action"><button type="button" className="sw-action" data-tone="emerald" disabled={!WRITE_ENABLED || saving || !item.image}
+              <SupplierImageEditor ref={item.kind === "logo" ? logoEditor : mockupEditor} supplierId={selected.id} kind={item.kind} current={selected[item.kind === "logo" ? "logo_url" : "mockup_url"]}
+                draft={item.image} onChange={item.change} disabled={saving || commercialBusy} onRemove={WRITE_ENABLED ? () => void removeImage(item.kind) : undefined}/>
+              <div className="sw-line smw-image-action"><button type="button" className="sw-action" data-tone="emerald" disabled={!WRITE_ENABLED || saving || commercialBusy || !item.image}
                 onClick={() => void save(item.kind)}>{item.label}</button></div>
             </div>)}
           </div>
           {(logo || mockup) && <div className="smw-reuse">
-            {mockup && <button className="underline text-cyan-200" disabled={saving} onClick={()=>setLogo(newDraft(mockup.image))}>Usar print do mockup para a logo</button>}
-            {logo && <button className="underline text-cyan-200" disabled={saving} onClick={()=>setMockup(newDraft(logo.image,"mockup"))}>Usar print da logo para o mockup</button>}
+            {mockup && <button className="underline text-cyan-200" disabled={saving || commercialBusy} onClick={() => logoEditor.current?.openCrop(newDraft(mockup.image))}>Usar print do mockup para a logo</button>}
+            {logo && <button className="underline text-cyan-200" disabled={saving || commercialBusy} onClick={() => mockupEditor.current?.openCrop(newDraft(logo.image,"mockup"))}>Usar print da logo para o mockup</button>}
           </div>}
 
         </section> : <section className="smw-empty"><Images size={48} strokeWidth={1.4}/><h2>Selecione um fornecedor</h2><p>Escolha um registro da lista para visualizar, cadastrar ou substituir suas imagens.</p></section>}
