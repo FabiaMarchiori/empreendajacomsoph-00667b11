@@ -197,16 +197,16 @@ export default function SupplierMediaAdmin({ importSamples }: { importSamples?: 
         {selected ? <section className="smw-detail">
           <div className="sw-sticky" role="group" aria-label="Ações do catálogo">
             <div className="sw-line">
-              <button type="button" disabled={saving || !previous} onClick={() => previous && choose(previous.id)}><ArrowLeft size={15}/> Anterior</button>
-              <button type="button" disabled={!WRITE_ENABLED || saving || !pendingImages} onClick={() => void save("both")}>Salvar</button>
+              <button type="button" className="sw-action" data-tone="slate" disabled={saving || !previous} onClick={() => previous && choose(previous.id)}><ArrowLeft size={15}/> Anterior</button>
+              <button type="button" className="sw-action" data-tone="turquoise" disabled={!WRITE_ENABLED || saving || !pendingImages} onClick={() => void save("both")}>Salvar</button>
               <button type="button" className="sw-primary" disabled={!WRITE_ENABLED || saving || !pendingImages || !nextAfterSave} onClick={() => void save("both", true)}>Salvar e próximo <ArrowRight size={15}/></button>
-              <button type="button" disabled={saving || !following} onClick={() => following && choose(following.id)}>{pendingImages ? "Pular fornecedor" : "Próximo"}</button>
+              <button type="button" className="sw-action" data-tone="blue" disabled={saving || !following} onClick={() => following && choose(following.id)}>{pendingImages ? "Pular fornecedor" : "Próximo"}</button>
             </div>
             <p role="status">{saving ? "Salvando…" : pendingImages ? "Recortes pendentes" : position >= 0 ? `${position + 1} de ${visible.length}` : "Fornecedor fora do filtro"}</p>
           </div>
           <div className="smw-identity">
             <div className="smw-identity-top"><div><p className="smw-eyebrow">FORNECEDOR SELECIONADO</p><h2>{selected.nome_loja}</h2><p className="smw-muted text-sm">{selected.codigo_fornecedor ?? "Sem código"} · {selected.categoria?.trim()}</p></div>
-              {instagram && <a className="smw-instagram" href={instagram.href} target="_blank" rel="noopener noreferrer"><Instagram size={17}/> Abrir Instagram <ArrowRight size={14}/></a>}
+              {instagram && <a className="smw-instagram sw-action" data-tone="magenta" href={instagram.href} target="_blank" rel="noopener noreferrer"><Instagram size={17}/> Abrir Instagram <ArrowRight size={14}/></a>}
             </div>
             {linked.length>1 ? <label className="smw-linked"><input type="checkbox" className="accent-cyan-400" checked={allLinked} disabled={saving} onChange={event=>setAllLinked(event.target.checked)} /> Atualizar todos os {linked.length} registros vinculados</label> : <p className="smw-muted text-xs mt-2">Atualização individual · registro #{selected.id}</p>}
             {linked.length>1 && <p className="smw-muted text-xs mt-2">Registros selecionados: {targets.map(t=>t.categoria+" (#"+t.id+")").join(", ")}.</p>}
@@ -216,7 +216,7 @@ export default function SupplierMediaAdmin({ importSamples }: { importSamples?: 
             {([{ kind: "logo", image: logo, change: setLogo, label: "Salvar logo" }, { kind: "mockup", image: mockup, change: setMockup, label: "Salvar mockup" }] as const).map(item => <div key={selected.id + item.kind} className="smw-image-panel">
               <SupplierImageEditor supplierId={selected.id} kind={item.kind} current={selected[item.kind === "logo" ? "logo_url" : "mockup_url"]}
                 draft={item.image} onChange={item.change} disabled={saving} onRemove={WRITE_ENABLED ? () => void removeImage(item.kind) : undefined}/>
-              <div className="sw-line smw-image-action"><button type="button" disabled={!WRITE_ENABLED || saving || !item.image}
+              <div className="sw-line smw-image-action"><button type="button" className="sw-action" data-tone="emerald" disabled={!WRITE_ENABLED || saving || !item.image}
                 onClick={() => void save(item.kind)}>{item.label}</button></div>
             </div>)}
           </div>

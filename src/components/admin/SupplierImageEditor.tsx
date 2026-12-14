@@ -188,7 +188,8 @@ export function SupplierImageEditor({ kind, draft, current, onChange, disabled, 
   }
   const PreviewIcon = kind === "logo" ? ImageIcon : Smartphone;
   const previewClass = kind === "logo" ? "smw-logo" : "smw-phone";
-  return <section className="smw-editor" onPaste={paste}>
+  const tone = kind === "logo" ? "turquoise" : "violet";
+  return <section className="smw-editor" data-kind={kind} onPaste={paste}>
     <div className="smw-editor-heading"><span><PreviewIcon size={20}/></span><div><h2>{title}</h2><p>{current ? "Cadastrado" : "Pendente"} · {kind === "logo" ? "400 × 400 px" : "720 × 1280 px"}</p></div></div>
     <div className="smw-preview" data-editing={!!draft}>
       {current && <figure><img src={current} alt={title + " atual"} referrerPolicy="no-referrer" className={previewClass}/><figcaption>Imagem atual</figcaption></figure>}
@@ -216,8 +217,8 @@ export function SupplierImageEditor({ kind, draft, current, onChange, disabled, 
       <ClipboardPaste size={24} strokeWidth={1.6}/>
       <p>{reading ? "Carregando imagem…" : "Cole o print ou selecione um arquivo"}</p>
       <small>{kind === "mockup" ? "Prefira um print vertical do perfil, sem as bordas do navegador." : "Ctrl + V também funciona nesta área"}</small>
-      <button type="button" className="smw-paste-button inline-flex items-center gap-2 rounded-lg bg-[#E0F2F9] px-3 py-2 text-[#0B3045] text-xs font-semibold mr-2 mb-2 disabled:opacity-50" onClick={event => { event.stopPropagation(); void pasteFromClipboard(); }} disabled={disabled || reading}><ClipboardPaste size={15}/> Colar imagem</button>
-      <label onClick={event=>event.stopPropagation()}><Upload size={13}/> Selecionar arquivo<input aria-label={"Selecionar arquivo de " + title} type="file" accept="image/png,image/jpeg,image/webp" onChange={fileChange} disabled={disabled || reading}/></label>
+      <button type="button" className="sw-action smw-paste-button inline-flex items-center gap-2 rounded-lg px-3 py-2 text-xs font-semibold mr-2 mb-2" data-tone={tone} onClick={event => { event.stopPropagation(); void pasteFromClipboard(); }} disabled={disabled || reading}><ClipboardPaste size={15}/> Colar imagem</button>
+      <label className="sw-action smw-upload" data-tone={tone} onClick={event=>event.stopPropagation()}><Upload size={13}/> Selecionar arquivo<input aria-label={"Selecionar arquivo de " + title} type="file" accept="image/png,image/jpeg,image/webp" onChange={fileChange} disabled={disabled || reading}/></label>
     </div>
 
   </section>;

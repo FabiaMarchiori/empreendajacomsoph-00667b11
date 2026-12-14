@@ -319,12 +319,12 @@ Serão criados ${items.length} registros com códigos próprios.`)) return;
       <summary>Exportar planilhas</summary>
       <div className="sw-line">
         {prefs.tab === "catalog" && <>
-          <button type="button" onClick={() => exports("xlsx")}>Excel do catálogo filtrado</button>
-          <button type="button" onClick={() => exports("csv")}>CSV do catálogo filtrado</button>
+          <button type="button" className="sw-action" data-tone="emerald" onClick={() => exports("xlsx")}>Excel do catálogo filtrado</button>
+          <button type="button" className="sw-action" data-tone="blue" onClick={() => exports("csv")}>CSV do catálogo filtrado</button>
         </>}
         {ready && <>
-          <button type="button" onClick={() => exports("xlsx",false,"all")}>Exportar todos em Excel</button>
-          <button type="button" onClick={() => exports("csv",false,"all")}>Exportar todos em CSV</button>
+          <button type="button" className="sw-action" data-tone="emerald" onClick={() => exports("xlsx",false,"all")}>Exportar todos em Excel</button>
+          <button type="button" className="sw-action" data-tone="blue" onClick={() => exports("csv",false,"all")}>Exportar todos em CSV</button>
         </>}
       </div>
     </details>}
@@ -338,10 +338,10 @@ Serão criados ${items.length} registros com códigos próprios.`)) return;
         <label>Campo pendente<select value={prefs.missing} onChange={event => filters({ missing: event.target.value })}><option value="">Todos</option>{requiredFields.map(field => <option key={field} value={field}>{fieldLabels[field]}</option>)}</select></label>
       </div>
       <div className="sw-line">
-        <button type="button" disabled={busy} onClick={async () => { if (await flush()) await importRows([{ source: "Manual" }]); }}><Plus size={16}/> Cadastro manual</button>
-        <button type="button" onClick={() => exports("xlsx")}>Excel da seleção</button>
-        <button type="button" onClick={() => exports("csv")}>CSV da seleção</button>
-        <button type="button" onClick={() => exports("xlsx",true)}>Relatório administrativo</button>
+        <button type="button" className="sw-action" data-tone="turquoise" disabled={busy} onClick={async () => { if (await flush()) await importRows([{ source: "Manual" }]); }}><Plus size={16}/> Cadastro manual</button>
+        <button type="button" className="sw-action" data-tone="emerald" onClick={() => exports("xlsx")}>Excel da seleção</button>
+        <button type="button" className="sw-action" data-tone="blue" onClick={() => exports("csv")}>CSV da seleção</button>
+        <button type="button" className="sw-action" data-tone="violet" onClick={() => exports("xlsx",true)}>Relatório administrativo</button>
         {prefs.tab === "approved" && <button className="sw-primary" type="button" disabled={busy || !publishAllowed || !selectedBatch.length} onClick={() => void publish(selectedBatch)}>Publicar fornecedores aprovados ({selectedBatch.length})</button>}
       </div>
       {!publishAllowed && prefs.tab === "approved" && <p>Publicação indisponível neste ambiente.</p>}
@@ -363,11 +363,11 @@ Serão criados ${items.length} registros com códigos próprios.`)) return;
         {!current ? <section className="smw-empty"><h2>Selecione um fornecedor da fila</h2></section> : <section className="smw-detail sw-detail">
           <div className="sw-sticky" role="group" aria-label="Ações da preparação">
             <div className="sw-line">
-              <button aria-label="Anterior" type="button" disabled={busy || !previous} onClick={() => void open(previous)}><ArrowLeft size={15}/> Anterior</button>
-              <button type="button" disabled={locked || phase === "saving"} onClick={() => void flush()}>Salvar</button>
+              <button aria-label="Anterior" type="button" className="sw-action" data-tone="slate" disabled={busy || !previous} onClick={() => void open(previous)}><ArrowLeft size={15}/> Anterior</button>
+              <button type="button" className="sw-action" data-tone="turquoise" disabled={locked || phase === "saving"} onClick={() => void flush()}>Salvar</button>
               <button className="sw-primary" type="button" disabled={locked || !next} onClick={() => void open(next)}>Salvar e próximo <ArrowRight size={15}/></button>
-              <button type="button" disabled={busy || !next} onClick={() => void open(next)}>{phase === "saved" ? "Próximo" : "Pular fornecedor"}</button>
-              <button type="button" disabled={locked || current.status === "approved"} onClick={() => void run("approve")}>Aprovar cadastro</button>
+              <button type="button" className="sw-action" data-tone="blue" disabled={busy || !next} onClick={() => void open(next)}>{phase === "saved" ? "Próximo" : "Pular fornecedor"}</button>
+              <button type="button" className="sw-action" data-tone="emerald" disabled={locked || current.status === "approved"} onClick={() => void run("approve")}>Aprovar cadastro</button>
               {current.status === "approved" && <button type="button" disabled={busy || !publishAllowed} onClick={() => void publish([current])}>Publicar fornecedor</button>}
             </div>
             <p role="status">{index >= 0 ? `${index + 1} de ${visible.length} · ` : ""}{statuses[current.status]} · {{ pending: "Alterações pendentes", saving: "Salvando…", saved: "Salvo", error: "Erro ao salvar" }[phase]}</p>
@@ -386,7 +386,7 @@ Serão criados ${items.length} registros com códigos próprios.`)) return;
           <div className="smw-editors">{imageTypes.map(kind => <div key={`${current.id}-${kind}`} className="smw-image-panel">
             <DraftImage kind={kind} row={current} draft={images[kind]} disabled={locked}
               change={image => editImage(kind,image)} remove={() => { editImage(kind,null); edit(changeImage(latest.current ?? current,kind,"")); }}/>
-            <div className="sw-line smw-image-action"><button type="button" disabled={locked || phase === "saving" || !images[kind]}
+            <div className="sw-line smw-image-action"><button type="button" className="sw-action" data-tone="emerald" disabled={locked || phase === "saving" || !images[kind]}
               onClick={() => void save(kind)}>{kind === "logo" ? "Salvar logo" : "Salvar mockup"}</button></div>
           </div>)}</div>
           {inspection && inspection.matches.length > 0 && <section className="sw-duplicates"><h2>Possíveis duplicidades</h2>
@@ -398,7 +398,7 @@ Serão criados ${items.length} registros com códigos próprios.`)) return;
               onClick={() => void run("review",{ decision, matches: inspection.matches })}>{label}</button>)}</div>
           </section>}
           <details><summary>Histórico de alterações</summary><ul>{inspection?.history.map(event => <li key={event.id}>{labels[event.action] ?? event.action} · {new Date(event.created_at).toLocaleString("pt-BR")}</li>)}</ul></details>
-          <button type="button" className="sw-danger" disabled={locked} onClick={() => { if (window.confirm("Descartar este rascunho e manter seu histórico?")) void run("discard"); }}>Descartar novo registro</button>
+          <button type="button" className="sw-danger sw-action" data-tone="coral" disabled={locked} onClick={() => { if (window.confirm("Descartar este rascunho e manter seu histórico?")) void run("discard"); }}>Descartar novo registro</button>
         </section>}
       </div>
     </>}
@@ -409,10 +409,14 @@ function Research({ row, onMessage }: { row: Draft; onMessage: (message: string)
   const instagram = instagramURL(row.Instagram_url);
   const query = encodeURIComponent(row.nome_loja || row.Instagram_url);
   const website = urlForResearch(row.website);
-  const links = [["Abrir Instagram", instagram], ["Pesquisar no Google", query && `https://www.google.com/search?q=${query}`],
-    ["Consultar Google Maps", query && `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(row.Endereco || row.nome_loja || row.Instagram_url)}`], ["Abrir site comercial", website]];
-  return <div className="sw-line sw-research">{links.map(([text,url]) => url && <a key={text} href={url} target="_blank" rel="noopener noreferrer">{text} <ExternalLink size={12}/></a>)}
-    {(["Instagram_url","Whatsapp","Endereco"] as const).map(field => row[field] && <button type="button" key={field} onClick={() => void navigator.clipboard.writeText(row[field]).then(
+  const links = [
+    { text: "Abrir Instagram", url: instagram, tone: "magenta" },
+    { text: "Pesquisar no Google", url: query && `https://www.google.com/search?q=${query}`, tone: "blue" },
+    { text: "Consultar Google Maps", url: query && `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(row.Endereco || row.nome_loja || row.Instagram_url)}`, tone: "emerald" },
+    { text: "Abrir site comercial", url: website },
+  ];
+  return <div className="sw-line sw-research">{links.map(({ text, url, tone }) => url && <a className={tone && "sw-action"} data-tone={tone} key={text} href={url} target="_blank" rel="noopener noreferrer">{text} <ExternalLink size={12}/></a>)}
+    {(["Instagram_url","Whatsapp","Endereco"] as const).map(field => row[field] && <button type="button" className={field === "Instagram_url" ? "sw-action" : undefined} data-tone={field === "Instagram_url" ? "violet" : undefined} key={field} onClick={() => void navigator.clipboard.writeText(row[field]).then(
       () => onMessage(`${fieldLabels[field]} copiado.`), () => onMessage("Não foi possível copiar."),
     )}>Copiar {fieldLabels[field]}</button>)}</div>;
 }
