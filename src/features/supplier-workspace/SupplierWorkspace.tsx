@@ -81,7 +81,13 @@ export function SupplierWorkspace({ catalog, catalogSelection, importSamples, ch
   const pending = useRef(false);
   const inFlight = useRef<Promise<boolean> | null>(null);
   const preferencesQueue = useRef(Promise.resolve());
-  const lookup = [...new Set([...categories, ...planned, ...catalog.map(row => row.categoria?.trim()).filter((value): value is string => !!value)])].sort((a,b) => a.localeCompare(b, "pt-BR"));
+  const categoryNames = new Map<string, string>();
+  for (const name of [...categories, ...catalog.map(row => row.categoria ?? ""), ...planned]) {
+    const label = name.trim();
+    const key = normalize(label);
+    if (key && !categoryNames.has(key)) categoryNames.set(key, label);
+  }
+  const lookup = [...categoryNames.values()].sort((a, b) => a.localeCompare(b, "pt-BR"));
 
   const load = useCallback(async (restore = false) => {
     try {
@@ -215,12 +221,23 @@ export function SupplierWorkspace({ catalog, catalogSelection, importSamples, ch
     try {
       const ids = await workspace<string[]>("import", items);
       const updated = await load();
-      const first = updated?.find(row => row.id === ids[0]);
+      if (!updated) {
+        setMessage("Os cadastros foram importados. Atualize a fila para visualizá-los.");
+        return true;
+      }
+      const addedIds = new Set(ids);
+      const added = updated.filter(row => addedIds.has(row.id));
+      const queued = added.filter(row => group(row) === "queue");
+      const first = queued[0] ?? added[0];
       if (first) {
         select(first);
         setPrefs({ ...emptyPreferences, selected: first.id, tab: group(first) });
       }
-      setMessage(`${ids.length} cadastro(s) enviado(s) para preparação.`);
+      const duplicates = added.length - queued.length;
+      setMessage([
+        queued.length && `${queued.length} cadastro(s) enviado(s) para preparação.`,
+        duplicates && `${duplicates} cadastro(s) enviado(s) para revisar em Duplicados.`,
+      ].filter(Boolean).join(" "));
       return true;
     } catch (error) {
       setMessage(error instanceof Error ? error.message : "Falha ao importar os cadastros."); return false;
@@ -312,14 +329,11 @@ Serão criados ${items.length} registros com códigos próprios.`)) return;
       </div>
     </details>}
     {prefs.tab === "catalog" && children}
-    {prefs.tab === "import" && <>
-      {importSamples}
-      <ImportSuppliers categories={lookup} catalog={catalogProfiles} drafts={rows} busy={busy} onImport={importRows}/>
-    </>}
+    {prefs.tab === "import" && <ImportSuppliers categories={lookup} catalog={catalogProfiles} drafts={rows} busy={busy} onImport={importRows} samples={importSamples}/>}
     {prefs.tab !== "catalog" && prefs.tab !== "import" && ready && <>
       <div className="sw-filters">
         <label>Buscar<input value={prefs.search} placeholder="Nome, Instagram, código ou origem" onChange={event => filters({ search: event.target.value })}/></label>
-        <label>Categoria<select value={prefs.category} onChange={event => filters({ category: event.target.value })}><option value="">Todas</option>{lookup.map(category => <option key={category}>{category}</option>)}</select></label>
+        <label>Categoria<select value={categoryNames.get(normalize(prefs.category)) ?? prefs.category} onChange={event => filters({ category: event.target.value })}><option value="">Todas</option>{lookup.map(category => <option key={category}>{category}</option>)}</select></label>
         <label>Situação<select value={prefs.status} onChange={event => filters({ status: event.target.value })}><option value="">Todas</option>{Object.entries(statuses).map(([value,label]) => <option key={value} value={value}>{label}</option>)}</select></label>
         <label>Campo pendente<select value={prefs.missing} onChange={event => filters({ missing: event.target.value })}><option value="">Todos</option>{requiredFields.map(field => <option key={field} value={field}>{fieldLabels[field]}</option>)}</select></label>
       </div>

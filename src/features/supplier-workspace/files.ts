@@ -80,30 +80,50 @@ export async function readSupplierFile(file: File, progress: (done: number, tota
     progress(sheets.length, sheets.length);
     return { contacts: sheets.flatMap(sheet => contactsFromRows(sheet.data, sheet.sheet)), pages: sheets.length, note: "" };
   }
-  if (extension !== "pdf" || new TextDecoder().decode(signature) !== "%PDF-") throw new Error("Use PDF, Excel .xlsx ou CSV.");
-  const [{ getDocument, GlobalWorkerOptions }, { default: worker }] = await Promise.all([
-    import("pdfjs-dist"), import("pdfjs-dist/build/pdf.worker.min.mjs?url"),
-  ]);
+  if (extension !== "pdf") throw new Error("Selecione um PDF, Excel .xlsx ou CSV.");
+  const header = new TextDecoder().decode(await file.slice(0, 1024).arrayBuffer());
+  if (!header.includes("%PDF-")) throw new Error("O arquivo selecionado não é um PDF válido.");
+
+  const [{ getDocument, GlobalWorkerOptions, InvalidPDFException, PasswordException }, { default: worker }] =
+    await Promise.all([
+      import("pdfjs-dist/legacy/build/pdf.mjs"),
+      import("pdfjs-dist/legacy/build/pdf.worker.min.mjs?url"),
+    ]).catch(() => { throw new Error("O leitor de PDF não carregou. Atualize o preview e tente novamente."); });
   GlobalWorkerOptions.workerSrc = worker;
-  const task = getDocument({ data: await file.arrayBuffer(), useSystemFonts: false });
+  const task = getDocument({ data: await file.arrayBuffer(), useSystemFonts: false, useWasm: false });
   try {
     const pdf = await task.promise;
     if (pdf.numPages > 300) throw new Error("Divida o PDF em arquivos de até 300 páginas.");
     let hasText = false;
     const contacts: ImportedContact[] = [];
+    progress(0, pdf.numPages);
     for (let number = 1; number <= pdf.numPages; number++) {
-      const page = await pdf.getPage(number);
-      const [text, annotations] = await Promise.all([page.getTextContent(), page.getAnnotations()]);
-      const content = text.items.map(item => "str" in item ? item.str : "").join(" ");
-      hasText ||= !!content.trim();
-      const links = annotations.map(item => typeof item.url === "string" ? item.url : "").join(" ");
-      for (const Instagram_url of extractedProfiles(`${content}\n${links}`)) contacts.push({ Instagram_url, location: `Página ${number}` });
-      page.cleanup();
+      const page = await pdf.getPage(number).catch(() => {
+        throw new Error(`Não foi possível abrir a página ${number} de ${pdf.numPages}. Exporte o PDF novamente e tente importar.`);
+      });
+      try {
+        const [text, annotations] = await Promise.all([page.getTextContent(), page.getAnnotations()]);
+        const content = text.items.map(item => "str" in item ? item.str : "").join(" ");
+        hasText ||= Boolean(content.trim());
+        const links = annotations.flatMap(item => typeof item.url === "string" ? [item.url] : []);
+        const profiles = new Set([...extractedProfiles(content), ...links.flatMap(extractedProfiles)]);
+        for (const Instagram_url of profiles) contacts.push({ Instagram_url, location: `Página ${number}` });
+      } catch {
+        throw new Error(`Não foi possível ler a página ${number} de ${pdf.numPages}. Exporte o PDF novamente e tente importar.`);
+      } finally { page.cleanup(); }
       progress(number, pdf.numPages);
     }
-    return { contacts, pages: pdf.numPages, note: hasText ? "" : "Este PDF não tem texto extraível. A leitura usou apenas links clicáveis. OCR indisponível." };
+    const note = hasText
+      ? contacts.length ? "" : "Nenhum perfil do Instagram foi encontrado no texto ou nos links do PDF."
+      : "Este PDF não tem texto extraível. Foram verificados os links clicáveis. Para páginas digitalizadas, use um PDF com texto pesquisável.";
+    return { contacts, pages: pdf.numPages, note };
+  } catch (error) {
+    if (error instanceof PasswordException) throw new Error("O PDF está protegido por senha. Abra o arquivo e exporte uma cópia sem senha para importar.");
+    if (error instanceof InvalidPDFException) throw new Error("O PDF está incompleto ou corrompido. Baixe ou exporte o arquivo novamente.");
+    throw error;
   } finally { await task.destroy(); }
 }
+
 const spreadsheetText = (value: string) => /^[\s\uFEFF]*[=+\-@]|^[\t\r\n]/.test(value) ? `'${value}` : value;
 export function makeSupplierCsv(rows: string[][]) {
   return "\uFEFF" + rows.map(row => row.map(value => `"${spreadsheetText(value).replace(/"/g, '""')}"`).join(",")).join("\r\n");

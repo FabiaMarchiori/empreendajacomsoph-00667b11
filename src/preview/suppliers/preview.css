@@ -2,11 +2,3 @@
 body > div[data-netlify-deploy-id][data-netlify-site-id] {
   display: none !important;
 }
-.sw-import > .smw-drop { position: relative; }
-.sw-import > .smw-drop input[type="file"] {
-  inset: .5rem auto auto .5rem;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  border: 0;
-}

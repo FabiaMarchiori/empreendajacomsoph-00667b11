@@ -37,11 +37,19 @@ function supplierDemoPlugin(): Plugin {
         "  X-Robots-Tag: noindex, nofollow",
       ];
       if (!current.startsWith("/*\n")) throw new Error("The demo requires the default headers rule.");
-      await writeFile(headers, ["/*", ...demoHeaders, current.slice(3)].join("\n"));
+      await writeFile(headers, ["/*", ...demoHeaders, current.slice(3), "/admin/imagens-fornecedores", "  Cache-Control: no-store", ""].join("\n"));
       await writeFile(path.join(output, "_redirects"), "/.netlify/functions/* /demo-unavailable.html 404!\n/* /index.html 200\n");
       await writeFile(path.join(output, "demo-unavailable.html"), "<!doctype html><title>Demonstração isolada</title><p>Endpoint indisponível na demonstração.</p>");
       // A previously cached PWA on the preview host must stop serving old builds.
-      await writeFile(path.join(output, "sw.js"), "self.addEventListener('install', () => self.skipWaiting()); self.addEventListener('activate', event => event.waitUntil(self.registration.unregister()));");
+      await writeFile(path.join(output, "sw.js"), `self.addEventListener("install", event => event.waitUntil(self.skipWaiting()));
+self.addEventListener("activate", event => event.waitUntil((async () => {
+  for (const key of await caches.keys()) {
+    if (key.startsWith("empreendaja-shell-")) await caches.delete(key);
+  }
+  await self.clients.claim();
+  await self.registration.unregister();
+})()));
+`);
     },
   };
 }

@@ -1,0 +1,37 @@
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { describe, expect, it, vi } from "vitest";
+import { ImportSuppliers } from "./ImportSuppliers";
+import { readSupplierFile } from "./files";
+
+vi.mock("./files", () => ({ readSupplierFile: vi.fn() }));
+
+describe("ImportSuppliers", () => {
+  it("keeps the selected filename and counts separate from category readiness", async () => {
+    const first = { Instagram_url: "https://www.instagram.com/loja_um/", location: "Página 1" };
+    const second = { Instagram_url: "https://www.instagram.com/loja_dois/", location: "Página 2" };
+    vi.mocked(readSupplierFile).mockResolvedValue({
+      contacts: [first, second, { ...first, location: "Página 3" }], pages: 3, note: "",
+    });
+    const onImport = vi.fn().mockResolvedValue(true);
+    render(<ImportSuppliers categories={["Bolsas", "Moda Infantil"]} catalog={new Set()} drafts={[]} onImport={onImport} busy={false}/>);
+    const file = new File(["%PDF-"], "Arquivo escolhido.pdf", { type: "application/pdf" });
+    fireEvent.change(screen.getByLabelText("Arquivos para importar"), { target: { files: [file] } });
+
+    expect(await screen.findByText("2 encontrados · 2 selecionados")).toBeVisible();
+    expect(screen.getByRole("heading", { name: file.name })).toBeVisible();
+    expect(readSupplierFile).toHaveBeenCalledWith(file, expect.any(Function));
+    const confirm = screen.getByRole("button", { name: "Confirmar importação" });
+    expect(confirm).toBeDisabled();
+    fireEvent.change(screen.getByRole("combobox", { name: "Categoria do arquivo" }), { target: { value: "Moda Infantil" } });
+    expect(confirm).toBeEnabled();
+    fireEvent.click(screen.getByRole("button", { name: "Desmarcar todos" }));
+    expect(screen.getByText("2 encontrados · 0 selecionados")).toBeVisible();
+    expect(confirm).toBeDisabled();
+    fireEvent.click(screen.getByRole("button", { name: "Selecionar todos" }));
+    fireEvent.click(confirm);
+    await waitFor(() => expect(onImport).toHaveBeenCalledWith([first, second].map(contact => ({
+      ...contact, categoria: "Moda Infantil", source: file.name, source_location: contact.location,
+    }))));
+    await waitFor(() => expect(screen.queryByRole("heading", { name: file.name })).not.toBeInTheDocument());
+  });
+});
