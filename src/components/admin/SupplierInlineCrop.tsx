@@ -15,13 +15,15 @@ export function SupplierInlineCrop({ kind, draft, loading, disabled, error, onCa
   const canvas = useRef<HTMLCanvasElement>(null);
   const overview = useRef<HTMLCanvasElement>(null);
   const drag = useRef<{ id: number; x: number; y: number } | null>(null);
-  const version = useRef(0);
+  const validation = useRef<{ active: boolean } | null>(null);
   useEffect(() => {
+    const session = { active: true };
+    validation.current = session;
     setValue(draft ? { ...draft } : null);
     setSaveError("");
     setProcessing(false);
     drag.current = null;
-    return () => { version.current++; };
+    return () => { session.active = false; };
   }, [draft]);
   useEffect(()=>{if(value && canvas.current) drawCrop(canvas.current,value,kind);},[value,kind]);
   useEffect(() => {
@@ -54,19 +56,19 @@ export function SupplierInlineCrop({ kind, draft, loading, disabled, error, onCa
     setValue(current=>current ? panDraft(current,event.clientX-previous.x,event.clientY-previous.y,rect.width,rect.height,kind) : null);
   }
   async function apply() {
-    if (!value || locked) return;
-    const confirmedVersion = version.current;
+    const session = validation.current;
+    if (!value || locked || !session?.active) return;
     setProcessing(true);
     setSaveError("");
     try {
       await exportImage(value, kind);
-      if (version.current === confirmedVersion) onConfirm(value);
+      if (session.active) onConfirm(value);
     } catch (error) {
-      if (version.current === confirmedVersion) {
+      if (session.active) {
         setSaveError(error instanceof Error ? error.message : "Não foi possível processar a imagem.");
       }
     } finally {
-      if (version.current === confirmedVersion) setProcessing(false);
+      if (session.active) setProcessing(false);
     }
   }
   function update(key: "zoom"|"x"|"y", number: number) {
