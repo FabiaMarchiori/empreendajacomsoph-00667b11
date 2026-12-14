@@ -47,8 +47,8 @@
 .sw-tabs {
   display: grid;
   grid-template-columns: repeat(7, minmax(0, 1fr));
-  gap: 8px;
-  padding-bottom: 10px;
+  gap: 6px;
+  padding-bottom: 6px;
   border-bottom: 1px solid #2d4159;
 }
 .sw-tabs button {
@@ -58,9 +58,9 @@
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
-  gap: 7px;
-  min-height: 44px;
-  padding: 7px 9px;
+  gap: 5px;
+  min-height: 36px;
+  padding: 4px 8px;
   text-align: left;
   color: #fff9f5;
   font-size: .79rem;
@@ -89,7 +89,7 @@
 .sw-export-menu summary:focus-visible { outline: 2px solid #f2d9c4; outline-offset: 2px; }
 .sw-tab-count {
   min-width: 1.3rem;
-  padding: .21rem .28rem;
+  padding: .14rem .24rem;
   border-radius: 7px;
   background: #07162f73;
   text-align: center;
@@ -107,9 +107,10 @@
 }
 @media (max-width: 650px) {
   .sw-tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .sw-tabs button { padding-inline: 7px; gap: 4px; }
+  .sw-tabs button { min-height: 44px; padding-inline: 7px; gap: 4px; }
 }
 @media (max-width: 560px) {
   .sw-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sw-tabs button:last-child { grid-column: 1 / -1; }
   .sw-sticky button { min-height: 40px; }
 }

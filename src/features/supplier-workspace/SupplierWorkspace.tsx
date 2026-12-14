@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import type { ReactNode } from "react";
 import { ArrowLeft, ArrowRight, BadgeCheck, ClipboardList, Copy, ExternalLink, FileUp, Plus, Send, Store, Trash2 } from "lucide-react";
 import { SupplierImageEditor } from "@/components/admin/SupplierImageEditor";
 import type { ImageDraft, ImageKind } from "@/components/admin/supplier-image-crop";
@@ -54,7 +55,12 @@ function DraftImage({ row, kind, draft, disabled, change, remove }: {
   </div>;
 }
 
-export function SupplierWorkspace({ catalog, catalogSelection, children }: { catalog: Partial<CatalogRecord>[]; catalogSelection: Partial<CatalogRecord>[]; children: React.ReactNode }) {
+export function SupplierWorkspace({ catalog, catalogSelection, importSamples, children }: {
+  catalog: Partial<CatalogRecord>[];
+  catalogSelection: Partial<CatalogRecord>[];
+  importSamples?: ReactNode;
+  children: ReactNode;
+}) {
   const [rows, setRows] = useState<Draft[]>([]);
   const [categories, setCategories] = useState<string[]>([]);
   const [prefs, setPrefs] = useState(emptyPreferences);
@@ -283,7 +289,7 @@ Serão criados ${items.length} registros com códigos próprios.`)) return;
     <nav aria-label="Área do gerenciador" className="sw-tabs">{tabs.map(([tab, title, Icon]) => <button type="button" key={tab} data-section={tab}
       aria-current={prefs.tab === tab ? "page" : undefined} disabled={busy || (!ready && tab !== "catalog")}
       onClick={() => { if (prefs.tab !== tab) void open(rows.find(row => row.id === prefs.selected && group(row) === tab) ?? null, tab); }}>
-      <Icon size={17} aria-hidden="true" />
+      <Icon size={16} aria-hidden="true" />
       <span>{title}</span>
       <span className="sw-tab-count" aria-hidden="true" title={tab === "import" ? "Origens distintas importadas" : undefined}>
         {tab === "catalog" ? catalog.length : !ready ? "–" : tab === "import" ? importCount : rows.filter(row => group(row) === tab).length}
@@ -306,7 +312,10 @@ Serão criados ${items.length} registros com códigos próprios.`)) return;
       </div>
     </details>}
     {prefs.tab === "catalog" && children}
-    {prefs.tab === "import" && <ImportSuppliers categories={lookup} catalog={catalogProfiles} drafts={rows} busy={busy} onImport={importRows}/>}
+    {prefs.tab === "import" && <>
+      {importSamples}
+      <ImportSuppliers categories={lookup} catalog={catalogProfiles} drafts={rows} busy={busy} onImport={importRows}/>
+    </>}
     {prefs.tab !== "catalog" && prefs.tab !== "import" && ready && <>
       <div className="sw-filters">
         <label>Buscar<input value={prefs.search} placeholder="Nome, Instagram, código ou origem" onChange={event => filters({ search: event.target.value })}/></label>

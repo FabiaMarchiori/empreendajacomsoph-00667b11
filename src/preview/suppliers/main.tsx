@@ -18,15 +18,14 @@ const root = createRoot(document.getElementById("root")!);
 if (location.hostname === previewHost) {
   root.render(<QueryClientProvider client={new QueryClient()}>
     <AuthProvider><BrowserRouter><Toaster/>
-      <aside className="supplier-demo-banner" aria-label="Amostras da demonstração">
-        <strong>Demonstração com dados fictícios</strong>
-        <span>As alterações ficam neste navegador.</span>
-        <a href={bolsas} download="lista-bolsas-teste.pdf">PDF de teste · Bolsas</a>
-        <a href={fitness} download="lista-fitness-teste.pdf">PDF de teste · Fitness</a>
-        <a href={imagem} download="imagem-teste.png">Imagem de teste</a>
-      </aside>
       <Routes>
-        <Route path={manager} element={<SupplierMediaAdmin/>}/>
+        <Route path={manager} element={<SupplierMediaAdmin importSamples={
+          <div className="sw-line" role="group" aria-label="Arquivos de teste">
+            <a href={bolsas} download="lista-bolsas-teste.pdf">PDF de teste · Bolsas</a>
+            <a href={fitness} download="lista-fitness-teste.pdf">PDF de teste · Fitness</a>
+            <a href={imagem} download="imagem-teste.png">Imagem de teste</a>
+          </div>
+        }/>}/>
         <Route path="*" element={<Navigate replace to={manager}/>}/>
       </Routes>
     </BrowserRouter></AuthProvider>
