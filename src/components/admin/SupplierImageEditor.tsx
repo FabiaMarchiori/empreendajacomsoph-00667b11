@@ -5,7 +5,7 @@ import { Image as ImageIcon, Smartphone, ClipboardPaste, Upload, Trash2 } from "
 
 import { drawCrop, newDraft, dimensions } from "./supplier-image-crop";
 import type { ImageDraft, ImageKind } from "./supplier-image-crop";
-import { SupplierCropModal } from "./SupplierCropModal";
+import { SupplierInlineCrop } from "./SupplierInlineCrop";
 import { loadSavedSupplierImage } from "./supplier-image-source";
 
 export type SupplierImageEditorHandle = { openCrop: (draft: ImageDraft) => void };
@@ -16,10 +16,13 @@ export const SupplierImageEditor = forwardRef<SupplierImageEditorHandle, {
   draft: ImageDraft | null;
   current: string | null;
   onChange: (draft: ImageDraft | null) => void;
+  onCropActivity: (kind: ImageKind, active: boolean) => void;
   disabled: boolean;
   onRemove?: () => void;
+  onSave: () => void;
+  saveDisabled?: boolean;
   loadCurrent?: (signal: AbortSignal) => Promise<HTMLImageElement>;
-}>(function SupplierImageEditor({ kind, draft, current, onChange, disabled, supplierId, onRemove, loadCurrent }, ref) {
+}>(function SupplierImageEditor({ kind, draft, current, onChange, onCropActivity, disabled, supplierId, onRemove, onSave, saveDisabled, loadCurrent }, ref) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const pasteZone = useRef<HTMLDivElement>(null);
   const sequence = useRef(0);
@@ -34,6 +37,11 @@ export const SupplierImageEditor = forwardRef<SupplierImageEditorHandle, {
     setEditing(true);
   }
   useImperativeHandle(ref, () => ({ openCrop }));
+  const cropActive = editing || reading;
+  useEffect(() => {
+    onCropActivity(kind, cropActive);
+    return () => onCropActivity(kind, false);
+  }, [cropActive, kind, onCropActivity]);
 
   async function editExisting() {
     if (disabled || reading) return;
@@ -122,25 +130,25 @@ export const SupplierImageEditor = forwardRef<SupplierImageEditorHandle, {
   const previewClass = kind === "logo" ? "smw-logo" : "smw-phone";
   const tone = kind === "logo" ? "turquoise" : "violet";
   const [width, height] = dimensions[kind];
-  const status = draft ? "Recorte confirmado · falta salvar" : current ? "Imagem cadastrada" : "Pendente";
+  const status = editing ? "Ajuste o recorte no card" : draft ? "Recorte confirmado · falta salvar" : current ? "Imagem cadastrada" : "Pendente";
   return <section className="smw-editor" data-kind={kind} onPaste={paste}>
     <div className="smw-editor-heading">
       <span><PreviewIcon size={20}/></span>
       <div><h2>{title}</h2><p role="status">{status} · {width} × {height} px</p></div>
     </div>
-    <div className="smw-preview" data-editing={Boolean(draft)}>
+    {editing ? <SupplierInlineCrop kind={kind} draft={editDraft} loading={reading} disabled={disabled} error={editError}
+      onCancel={closeEditor} onRetry={() => void editExisting()} onConfirm={value => {
+        onChange(value); closeEditor();
+      }}/> : <div className="smw-preview" data-editing={Boolean(draft)}>
       {current && <figure><img src={current} alt={title + " atual"} referrerPolicy="no-referrer" className={previewClass}/><figcaption>Imagem atual</figcaption></figure>}
       {draft && <figure><canvas ref={canvas} aria-label={"Recorte confirmado de " + title} className={previewClass}/><figcaption>Prévia a salvar</figcaption></figure>}
       {!current && !draft && <div className="smw-placeholder"><div className="smw-placeholder-shape" data-kind={kind}><PreviewIcon size={30} strokeWidth={1.4}/></div><span>Nenhuma imagem cadastrada</span></div>}
-    </div>
-    {(current || draft) && <div className="flex flex-wrap items-center justify-center gap-2">
+    </div>}
+    {!editing && (current || draft) && <div className="flex flex-wrap items-center justify-center gap-2">
       <button type="button" className="smw-edit-existing sw-action" data-tone="blue" disabled={disabled || reading} onClick={() => void editExisting()}>{kind === "logo" ? "Editar logo" : "Editar mockup"}</button>
       {draft && <button type="button" className="smw-image-remove sw-action" data-tone="coral" disabled={disabled || reading} onClick={() => onChange(null)}><Trash2 size={15}/> Descartar prévia</button>}
       {current && !draft && <button type="button" className="smw-image-remove sw-action" data-tone="coral" disabled={disabled || reading || !onRemove} onClick={onRemove}><Trash2 size={15}/> {kind === "logo" ? "Remover logo" : "Remover mockup"}</button>}
     </div>}
-    <SupplierCropModal kind={kind} open={editing} draft={editDraft} loading={reading} error={editError} onCancel={closeEditor} onRetry={() => void editExisting()} onConfirm={value => {
-      onChange(value); closeEditor();
-    }} />
     <div ref={pasteZone} tabIndex={disabled ? -1 : 0} onClick={event => event.currentTarget.focus()} onDragOver={event => event.preventDefault()} onDrop={event => { event.preventDefault(); if (event.dataTransfer.files[0]) void load(event.dataTransfer.files[0]); }} className="smw-drop" aria-label={"Colar print de " + title}>
       <ClipboardPaste size={24} strokeWidth={1.6}/>
       <p>{reading ? "Carregando imagem…" : "Cole o print ou selecione um arquivo"}</p>
@@ -148,6 +156,11 @@ export const SupplierImageEditor = forwardRef<SupplierImageEditorHandle, {
       <button type="button" className="sw-action smw-paste-button inline-flex items-center gap-2 rounded-lg px-3 py-2 text-xs font-semibold mr-2 mb-2" data-tone={tone} onClick={event => { event.stopPropagation(); void pasteFromClipboard(); }} disabled={disabled || reading}><ClipboardPaste size={15}/> Colar imagem</button>
       <label className="sw-action smw-upload" data-tone={tone} onClick={event=>event.stopPropagation()}><Upload size={13}/> Selecionar arquivo<input aria-label={"Selecionar arquivo de " + title} type="file" accept="image/png,image/jpeg,image/webp" onChange={fileChange} disabled={disabled || reading}/></label>
     </div>
-
+    <div className="sw-line smw-image-action">
+      <button type="button" className="sw-action" data-tone="emerald"
+        disabled={!draft || cropActive || disabled || saveDisabled} onClick={onSave}>
+        {kind === "logo" ? "Salvar logo" : "Salvar mockup"}
+      </button>
+    </div>
   </section>;
 });

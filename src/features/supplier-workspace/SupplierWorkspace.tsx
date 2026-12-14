@@ -26,9 +26,10 @@ function changeImage(draft: Draft, kind: ImageKind, path: string) {
   return { ...draft, [kind === "logo" ? "logo_url" : "mockup_url"]: path };
 }
 
-function DraftImage({ row, kind, draft, disabled, change, remove }: {
+function DraftImage({ row, kind, draft, disabled, change, remove, save, onCropActivity }: {
   row: Draft; kind: ImageKind; draft: ImageDraft | null; disabled: boolean;
   change: (image: ImageDraft | null) => void; remove: () => void;
+  save: () => void; onCropActivity: (kind: ImageKind, active: boolean) => void;
 }) {
   const path = kind === "logo" ? row.logo_url : row.mockup_url;
   const [preview, setPreview] = useState<{ path: string; url: string } | null>(null);
@@ -41,7 +42,7 @@ function DraftImage({ row, kind, draft, disabled, change, remove }: {
   }, [path]);
   return <div>
     <SupplierImageEditor supplierId={0} kind={kind} current={preview?.path === path ? preview.url : null}
-      draft={draft} onChange={change} disabled={disabled} onRemove={remove} loadCurrent={async signal => {
+      draft={draft} onChange={change} onCropActivity={onCropActivity} disabled={disabled} onRemove={remove} onSave={save} loadCurrent={async signal => {
         const url = await privatePreview(path);
         const response = await fetch(url, { signal });
         if (!response.ok) throw new Error("Não foi possível carregar a imagem privada.");
@@ -55,10 +56,11 @@ function DraftImage({ row, kind, draft, disabled, change, remove }: {
   </div>;
 }
 
-export function SupplierWorkspace({ catalog, catalogSelection, importSamples, children }: {
+export function SupplierWorkspace({ catalog, catalogSelection, importSamples, catalogCropActive, children }: {
   catalog: Partial<CatalogRecord>[];
   catalogSelection: Partial<CatalogRecord>[];
   importSamples?: ReactNode;
+  catalogCropActive: boolean;
   children: ReactNode;
 }) {
   const [rows, setRows] = useState<Draft[]>([]);
@@ -70,6 +72,11 @@ export function SupplierWorkspace({ catalog, catalogSelection, importSamples, ch
   const [loadError, setLoadError] = useState("");
   const [current, setCurrent] = useState<Draft | null>(null);
   const [images, setImages] = useState<Record<ImageKind, ImageDraft | null>>({ logo: null, mockup: null });
+  const [cropActivity, setCropActivity] = useState({ logo: false, mockup: false });
+  const onCropActivity = useCallback((kind: ImageKind, active: boolean) => {
+    setCropActivity(previous => previous[kind] === active ? previous : { ...previous, [kind]: active });
+  }, []);
+  const cropActive = cropActivity.logo || cropActivity.mockup;
   const [phase, setPhase] = useState<"pending" | "saving" | "saved" | "error">("saved");
   const [inspection, setInspection] = useState<Inspection | null>(null);
   const [batch, setBatch] = useState<string[]>([]);
@@ -133,10 +140,10 @@ export function SupplierWorkspace({ catalog, catalogSelection, importSamples, ch
     return () => { active = false; };
   }, [current?.id, current?.version]);
   useEffect(() => {
-    const warn = (event: BeforeUnloadEvent) => { if (fieldsPending.current || imageRef.current.logo || imageRef.current.mockup || inFlight.current) { event.preventDefault(); event.returnValue = ""; } };
+    const warn = (event: BeforeUnloadEvent) => { if (cropActive || catalogCropActive || fieldsPending.current || imageRef.current.logo || imageRef.current.mockup || inFlight.current) { event.preventDefault(); event.returnValue = ""; } };
     window.addEventListener("beforeunload", warn);
     return () => window.removeEventListener("beforeunload", warn);
-  }, []);
+  }, [cropActive, catalogCropActive]);
   function edit(row: Draft) {
     revision.current++; fieldsPending.current = true; latest.current = row; setCurrent(row); setPhase("pending");
   }
@@ -200,6 +207,10 @@ export function SupplierWorkspace({ catalog, catalogSelection, importSamples, ch
     return () => window.clearTimeout(timer);
   }, [phase, current, save]);
   async function flush() {
+    if (cropActive || catalogCropActive) {
+      setMessage("Confirme ou cancele o recorte no card antes de continuar.");
+      return false;
+    }
     while (fieldsPending.current || imageRef.current.logo || imageRef.current.mockup || inFlight.current) {
       if (!await save()) return false;
     }
@@ -315,7 +326,7 @@ Serão criados ${items.length} registros com códigos próprios.`)) return;
   const importCount = new Set(rows.map(row => row.source).filter(source => source && source !== "Manual" && source !== "Cadastro manual")).size;
   return <>
     <nav aria-label="Área do gerenciador" className="sw-tabs">{tabs.map(([tab, title, Icon]) => <button type="button" key={tab} data-section={tab}
-      aria-current={prefs.tab === tab ? "page" : undefined} disabled={busy || (!ready && tab !== "catalog")}
+      aria-current={prefs.tab === tab ? "page" : undefined} disabled={busy || cropActive || catalogCropActive || (!ready && tab !== "catalog")}
       onClick={() => { if (prefs.tab !== tab) void open(rows.find(row => row.id === prefs.selected && group(row) === tab) ?? null, tab); }}>
       <Icon size={16} aria-hidden="true" />
       <span>{title}</span>
@@ -374,14 +385,14 @@ Serão criados ${items.length} registros com códigos próprios.`)) return;
         {!current ? <section className="smw-empty"><h2>Selecione um fornecedor da fila</h2></section> : <section className="smw-detail sw-detail">
           <div className="sw-sticky" role="group" aria-label="Ações da preparação">
             <div className="sw-line">
-              <button aria-label="Anterior" type="button" className="sw-action" data-tone="slate" disabled={busy || !previous} onClick={() => void open(previous)}><ArrowLeft size={15}/> Anterior</button>
-              <button type="button" className="sw-action" data-tone="turquoise" disabled={locked || phase === "saving"} onClick={() => void flush()}>Salvar</button>
-              <button className="sw-primary" type="button" disabled={locked || !next} onClick={() => void open(next)}>Salvar e próximo <ArrowRight size={15}/></button>
-              <button type="button" className="sw-action" data-tone="blue" disabled={busy || !next} onClick={() => void open(next)}>{phase === "saved" ? "Próximo" : "Pular fornecedor"}</button>
+              <button aria-label="Anterior" type="button" className="sw-action" data-tone="slate" disabled={busy || cropActive || !previous} onClick={() => void open(previous)}><ArrowLeft size={15}/> Anterior</button>
+              <button type="button" className="sw-action" data-tone="turquoise" disabled={locked || cropActive || phase === "saving"} onClick={() => void flush()}>Salvar</button>
+              <button className="sw-primary" type="button" disabled={locked || cropActive || !next} onClick={() => void open(next)}>Salvar e próximo <ArrowRight size={15}/></button>
+              <button type="button" className="sw-action" data-tone="blue" disabled={busy || cropActive || !next} onClick={() => void open(next)}>{phase === "saved" ? "Próximo" : "Pular fornecedor"}</button>
               <button type="button" className="sw-action" data-tone="emerald" disabled={locked || current.status === "approved"} onClick={() => void run("approve")}>Aprovar cadastro</button>
               {current.status === "approved" && <button type="button" disabled={busy || !publishAllowed} onClick={() => void publish([current])}>Publicar fornecedor</button>}
             </div>
-            <p role="status">{index >= 0 ? `${index + 1} de ${visible.length} · ` : ""}{statuses[current.status]} · {{ pending: "Alterações pendentes", saving: "Salvando…", saved: "Dados salvos", error: "Erro ao salvar" }[phase]}{(images.logo || images.mockup) && " · Recortes confirmados aguardando salvamento"}</p>
+            <p role="status">{index >= 0 ? `${index + 1} de ${visible.length} · ` : ""}{statuses[current.status]} · {{ pending: "Alterações pendentes", saving: "Salvando…", saved: "Dados salvos", error: "Erro ao salvar" }[phase]}{cropActive ? " · Recorte em edição no card" : (images.logo || images.mockup) && " · Recortes confirmados aguardando salvamento"}</p>
           </div>
           <p className="smw-muted">Origem {current.source} {current.source_location && `· ${current.source_location}`}</p>
           <div className="sw-form">
@@ -396,9 +407,8 @@ Serão criados ${items.length} registros com códigos próprios.`)) return;
           <Research row={current} onMessage={setMessage}/>
           <div className="smw-editors">{imageTypes.map(kind => <div key={`${current.id}-${kind}`} className="smw-image-panel">
             <DraftImage kind={kind} row={current} draft={images[kind]} disabled={locked || phase === "saving"}
+              onCropActivity={onCropActivity} save={() => void save(kind)}
               change={image => editImage(kind,image)} remove={() => { editImage(kind,null); edit(changeImage(latest.current ?? current,kind,"")); }}/>
-            <div className="sw-line smw-image-action"><button type="button" className="sw-action" data-tone="emerald" disabled={locked || phase === "saving" || !images[kind]}
-              onClick={() => void save(kind)}>{kind === "logo" ? "Salvar logo" : "Salvar mockup"}</button></div>
           </div>)}</div>
           {inspection && inspection.matches.length > 0 && <section className="sw-duplicates"><h2>Possíveis duplicidades</h2>
             {inspection.matches.map(candidate => <Compare key={candidate.key} row={current} candidate={candidate} disabled={locked || !publishAllowed}

@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useCallback, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
@@ -67,6 +67,11 @@ export default function SupplierMediaAdmin({ importSamples }: { importSamples?: 
   const [allLinked, setAllLinked] = useState(true);
   const [logo, setLogo] = useState<ImageDraft | null>(null);
   const [mockup, setMockup] = useState<ImageDraft | null>(null);
+  const [cropActivity, setCropActivity] = useState({ logo: false, mockup: false });
+  const onCropActivity = useCallback((kind: ImageKind, active: boolean) => {
+    setCropActivity(previous => previous[kind] === active ? previous : { ...previous, [kind]: active });
+  }, []);
+  const cropActive = cropActivity.logo || cropActivity.mockup;
   const [saving, setSaving] = useState(false);
   const [commercialPending, setCommercialPending] = useState(false);
   const [commercialBusy, setCommercialBusy] = useState(false);
@@ -89,12 +94,13 @@ export default function SupplierMediaAdmin({ importSamples }: { importSamples?: 
   const pendingImages = Boolean(logo || mockup);
 
   function choose(id: number | null) {
-    if (saving || commercialBusy || ((pendingImages || commercialPending)
+    if (saving || commercialBusy || cropActive || ((pendingImages || commercialPending)
       && !window.confirm("Descartar as alterações ainda não salvas?"))) return;
     setSelectedId(id); setLogo(null); setMockup(null); setAllLinked(true);
   }
   async function save(kind: ImageKind | "both", next = false) {
     if (saving || commercialBusy || !selected || !targets.length || (next && !nextAfterSave)) return;
+    if (kind === "both" ? cropActive : cropActivity[kind]) return;
     const includeCommercial = kind === "both" && commercialPending;
     const requested: { kind: ImageKind; draft: ImageDraft }[] = [];
     if ((kind === "logo" || kind === "both") && logo) requested.push({ kind: "logo", draft: logo });
@@ -103,7 +109,7 @@ export default function SupplierMediaAdmin({ importSamples }: { importSamples?: 
     const edits = requested.map(item => item.kind === "logo" ? "logotipo" : "mockup").join(" e ");
     const images = edits && `${edits} em ${targets.length} registro(s)`;
     const details = includeCommercial ? "dados comerciais apenas neste cadastro" : "";
-    if (!window.confirm(`Salvar ${[images, details].filter(Boolean).join(" e ")} de ${selected.nome_loja ?? "fornecedor"} ${DEMO_WRITES ? "neste navegador" : "no catálogo oficial"}?`)) return;
+    if (!DEMO_WRITES && !window.confirm(`Salvar ${[images, details].filter(Boolean).join(" e ")} de ${selected.nome_loja ?? "fornecedor"} no catálogo oficial?`)) return;
     setSaving(true);
     const ids = targets.map(row => row.id);
     try {
@@ -183,7 +189,7 @@ export default function SupplierMediaAdmin({ importSamples }: { importSamples?: 
           {DEMO_WRITES && <p className="smw-demo-label">Ambiente demonstrativo</p>}
         </div>
       </header>
-      <SupplierWorkspace catalog={rows.map(exportRow)} catalogSelection={visible.map(exportRow)} importSamples={importSamples}>
+      <SupplierWorkspace catalogCropActive={cropActive} catalog={rows.map(exportRow)} catalogSelection={visible.map(exportRow)} importSamples={importSamples}>
       {!DEMO_WRITES && <p role="status" className="smw-notice">{WRITE_ENABLED ? "Catálogo oficial · Confira os registros antes de salvar." : "Modo de validação · Recortes e prévias disponíveis."}</p>}
       <div className="smw-stats">
         {([{label:"Sem logo",value:rows.filter(r=>missing(r.logo_url)).length,icon:Image,tone:"pink"},{label:"Sem mockup",value:rows.filter(r=>missing(r.mockup_url)).length,icon:Smartphone,tone:"violet"},{label:"Completos",value:complete,icon:CheckCircle2,tone:"green"}] as const).map(s=><div key={s.label} className="smw-stat" data-tone={s.tone}><span className="smw-stat-icon"><s.icon size={22}/></span><div><strong>{s.value}</strong><span>{s.label}</span></div></div>)}
@@ -200,7 +206,7 @@ export default function SupplierMediaAdmin({ importSamples }: { importSamples?: 
           <div className="smw-list-heading"><h2>Fornecedores</h2><span>{visible.length}</span></div>
           <div className="smw-list-scroll">
             {!visible.length && <p className="smw-muted p-3 text-sm">Nenhum registro encontrado.</p>}
-            {visible.map(row=><button type="button" disabled={saving} aria-pressed={row.id===selectedId} key={row.id} onClick={()=>choose(row.id)} className="smw-supplier">
+            {visible.map(row=><button type="button" disabled={saving || cropActive} aria-pressed={row.id===selectedId} key={row.id} onClick={()=>choose(row.id)} className="smw-supplier">
               <strong>{row.nome_loja || "Sem nome"}</strong>
               <span className="smw-supplier-category">{row.codigo_fornecedor ?? "Sem código"} · {categories.find(c=>c.value===categoryKey(row.categoria))?.label ?? "Sem categoria"}</span>
               <span className="smw-statuses"><span data-ok={!missing(row.logo_url)}>Logo {missing(row.logo_url)?"pendente":"OK"}</span><span data-ok={!missing(row.mockup_url)}>Mockup {missing(row.mockup_url)?"pendente":"OK"}</span></span>
@@ -210,12 +216,12 @@ export default function SupplierMediaAdmin({ importSamples }: { importSamples?: 
         {selected ? <section className="smw-detail">
           <div className="sw-sticky" role="group" aria-label="Ações do catálogo">
             <div className="sw-line">
-              <button type="button" className="sw-action" data-tone="slate" disabled={saving || commercialBusy || !previous} onClick={() => previous && choose(previous.id)}><ArrowLeft size={15}/> Anterior</button>
-              <button type="button" className="sw-action" data-tone="turquoise" disabled={saving || commercialBusy || !canSave} onClick={() => void save("both")}>Salvar</button>
-              <button type="button" className="sw-primary" disabled={saving || commercialBusy || !canSave || !nextAfterSave} onClick={() => void save("both", true)}>Salvar e próximo <ArrowRight size={15}/></button>
-              <button type="button" className="sw-action" data-tone="blue" disabled={saving || commercialBusy || !following} onClick={() => following && choose(following.id)}>{pendingImages || commercialPending ? "Pular fornecedor" : "Próximo"}</button>
+              <button type="button" className="sw-action" data-tone="slate" disabled={saving || commercialBusy || cropActive || !previous} onClick={() => previous && choose(previous.id)}><ArrowLeft size={15}/> Anterior</button>
+              <button type="button" className="sw-action" data-tone="turquoise" disabled={saving || commercialBusy || cropActive || !canSave} onClick={() => void save("both")}>Salvar</button>
+              <button type="button" className="sw-primary" disabled={saving || commercialBusy || cropActive || !canSave || !nextAfterSave} onClick={() => void save("both", true)}>Salvar e próximo <ArrowRight size={15}/></button>
+              <button type="button" className="sw-action" data-tone="blue" disabled={saving || commercialBusy || cropActive || !following} onClick={() => following && choose(following.id)}>{pendingImages || commercialPending ? "Pular fornecedor" : "Próximo"}</button>
             </div>
-            <p role="status">{saving || commercialBusy ? "Salvando…" : pendingImages ? "Recortes confirmados aguardando salvamento" : commercialPending ? "Dados comerciais aguardando salvamento" : position >= 0 ? `${position + 1} de ${visible.length}` : "Fornecedor fora do filtro"}</p>
+            <p role="status">{saving || commercialBusy ? "Salvando…" : cropActive ? "Recorte em edição no card" : pendingImages ? "Recortes confirmados aguardando salvamento" : commercialPending ? "Dados comerciais aguardando salvamento" : position >= 0 ? `${position + 1} de ${visible.length}` : "Fornecedor fora do filtro"}</p>
           </div>
           <div className="smw-identity">
             <div className="smw-identity-top"><div><p className="smw-eyebrow">FORNECEDOR SELECIONADO</p><h2>{selected.nome_loja}</h2><p className="smw-muted text-sm">{selected.codigo_fornecedor ?? "Sem código"} · {selected.categoria?.trim()}</p></div>
@@ -228,11 +234,11 @@ export default function SupplierMediaAdmin({ importSamples }: { importSamples?: 
             onPending={setCommercialPending} onBusy={setCommercialBusy}
             supplier={{ ...selected, Whatsapp: selected.Whatsapp ?? null, Endereco: selected.Endereco ?? null }}/>
           <div className="smw-editors">
-            {([{ kind: "logo", image: logo, change: setLogo, label: "Salvar logo" }, { kind: "mockup", image: mockup, change: setMockup, label: "Salvar mockup" }] as const).map(item => <div key={selected.id + item.kind} className="smw-image-panel">
+            {([{ kind: "logo", image: logo, change: setLogo }, { kind: "mockup", image: mockup, change: setMockup }] as const).map(item => <div key={selected.id + item.kind} className="smw-image-panel">
               <SupplierImageEditor ref={item.kind === "logo" ? logoEditor : mockupEditor} supplierId={selected.id} kind={item.kind} current={selected[item.kind === "logo" ? "logo_url" : "mockup_url"]}
-                draft={item.image} onChange={item.change} disabled={saving || commercialBusy} onRemove={WRITE_ENABLED ? () => void removeImage(item.kind) : undefined}/>
-              <div className="sw-line smw-image-action"><button type="button" className="sw-action" data-tone="emerald" disabled={!WRITE_ENABLED || saving || commercialBusy || !item.image}
-                onClick={() => void save(item.kind)}>{item.label}</button></div>
+                draft={item.image} onChange={item.change} onCropActivity={onCropActivity} disabled={saving || commercialBusy}
+                onRemove={WRITE_ENABLED ? () => void removeImage(item.kind) : undefined}
+                onSave={() => void save(item.kind)} saveDisabled={!WRITE_ENABLED}/>
             </div>)}
           </div>
           {(logo || mockup) && <div className="smw-reuse">
