@@ -8,7 +8,7 @@ import type { ImageDraft, ImageKind } from "./supplier-image-crop";
 import { SupplierCropModal } from "./SupplierCropModal";
 import { loadSavedSupplierImage } from "./supplier-image-source";
 
-export function SupplierImageEditor({ kind, draft, current, onChange, disabled, supplierId, onRemove }: {
+export function SupplierImageEditor({ kind, draft, current, onChange, disabled, supplierId, onRemove, loadCurrent }: {
   supplierId: number;
   kind: ImageKind;
   draft: ImageDraft | null;
@@ -16,6 +16,7 @@ export function SupplierImageEditor({ kind, draft, current, onChange, disabled, 
   onChange: (draft: ImageDraft | null) => void;
   disabled: boolean;
   onRemove?: () => void;
+  loadCurrent?: (signal: AbortSignal) => Promise<HTMLImageElement>;
 }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const pasteZone = useRef<HTMLDivElement>(null);
@@ -40,7 +41,7 @@ export function SupplierImageEditor({ kind, draft, current, onChange, disabled, 
     controller.current = new AbortController();
     setReading(true);
     try {
-      const image = await loadSavedSupplierImage(supplierId, kind, controller.current.signal);
+      const image = await (loadCurrent ? loadCurrent(controller.current.signal) : loadSavedSupplierImage(supplierId, kind, controller.current.signal));
       if (token === sequence.current) setEditDraft({ ...newDraft(image, kind), sourceURL: current });
     } catch (error) {
       if (token === sequence.current) setEditError(error instanceof Error ? error.message : "Não foi possível abrir a imagem.");

@@ -1,0 +1,388 @@
+import { useCallback, useEffect, useRef, useState } from "react";
+import { ArrowLeft, ArrowRight, ExternalLink, Plus } from "lucide-react";
+import { SupplierImageEditor } from "@/components/admin/SupplierImageEditor";
+import type { ImageDraft, ImageKind } from "@/components/admin/supplier-image-crop";
+import { commercialFields, fieldLabels, instagramURL, normalize, requiredFields, statuses, urlForResearch } from "./records";
+import type { Candidate, CatalogField, CatalogRecord, Draft } from "./records";
+import { emptyPreferences, privatePreview, publishDrafts, readWorkspace, uploadDraftImage, workspace } from "./api";
+import type { Inspection, Preferences } from "./api";
+import { exportSuppliers } from "./files";
+import { ImportSuppliers } from "./ImportSuppliers";
+import "./supplier-workspace.css";
+
+const tabs = [
+  ["catalog", "Cadastrados"], ["import", "Importar listas"], ["queue", "Em preparação"],
+  ["duplicate", "Duplicados"], ["approved", "Aprovados"], ["published", "Publicados"], ["discarded", "Descartados"],
+] as const;
+const planned = ["Moda Feminina", "Moda Masculina", "Moda Infantil", "Moda Íntima", "Moda Fitness", "Calçados de Jaú", "Moda em Serrana", "Calçados de Birigui"];
+const imageTypes = ["logo", "mockup"] as const;
+const labels: Record<string, string> = { import: "Importado", save: "Salvo", approve: "Aprovado", discard: "Descartado", review: "Duplicidade revisada", publish: "Publicado", update_catalog: "Catálogo atualizado" };
+const editable = (row: Draft) => !["published", "discarded"].includes(row.status);
+function group(row: Draft) {
+  return row.status === "confirmed" ? "duplicate" : ["approved", "discarded", "duplicate", "published"].includes(row.status) ? row.status : "queue";
+}
+function changeImage(draft: Draft, kind: ImageKind, path: string) {
+  return { ...draft, [kind === "logo" ? "logo_url" : "mockup_url"]: path };
+}
+
+function DraftImage({ row, kind, draft, disabled, change, remove }: {
+  row: Draft; kind: ImageKind; draft: ImageDraft | null; disabled: boolean;
+  change: (image: ImageDraft | null) => void; remove: () => void;
+}) {
+  const path = kind === "logo" ? row.logo_url : row.mockup_url;
+  const [preview, setPreview] = useState<{ path: string; url: string } | null>(null);
+  const [error, setError] = useState(false);
+  useEffect(() => {
+    if (!path) return;
+    const active = { value: true };
+    void privatePreview(path).then(url => { if (active.value) setPreview({ path, url }); }, () => { if (active.value) setError(true); });
+    return () => { active.value = false; };
+  }, [path]);
+  return <div>
+    <SupplierImageEditor supplierId={0} kind={kind} current={preview?.path === path ? preview.url : null}
+      draft={draft} onChange={change} disabled={disabled} onRemove={remove} loadCurrent={async signal => {
+        const url = await privatePreview(path);
+        const response = await fetch(url, { signal });
+        if (!response.ok) throw new Error("Não foi possível carregar a imagem privada.");
+        const object = URL.createObjectURL(await response.blob());
+        try {
+          const image = new Image(); image.src = object; await image.decode(); return image;
+        } finally { URL.revokeObjectURL(object); }
+      }}/>
+    {error && preview?.path !== path && path && <p role="alert">Não foi possível carregar a prévia privada. Reabra o cadastro para tentar novamente.</p>}
+    {path && preview?.path !== path && !disabled && <button type="button" onClick={remove}>Remover referência do rascunho</button>}
+  </div>;
+}
+
+export function SupplierWorkspace({ catalog, catalogSelection, children }: { catalog: Partial<CatalogRecord>[]; catalogSelection: Partial<CatalogRecord>[]; children: React.ReactNode }) {
+  const [rows, setRows] = useState<Draft[]>([]);
+  const [categories, setCategories] = useState<string[]>([]);
+  const [prefs, setPrefs] = useState(emptyPreferences);
+  const [ready, setReady] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [message, setMessage] = useState("");
+  const [loadError, setLoadError] = useState("");
+  const [current, setCurrent] = useState<Draft | null>(null);
+  const [images, setImages] = useState<Record<ImageKind, ImageDraft | null>>({ logo: null, mockup: null });
+  const [phase, setPhase] = useState<"pending" | "saving" | "saved" | "error">("saved");
+  const [inspection, setInspection] = useState<Inspection | null>(null);
+  const [batch, setBatch] = useState<string[]>([]);
+  const [settingsError, setSettingsError] = useState(false);
+  const latest = useRef<Draft | null>(null);
+  const persisted = useRef<Draft | null>(null);
+  const imageRef = useRef(images);
+  const revision = useRef(0);
+  const pending = useRef(false);
+  const inFlight = useRef<Promise<boolean> | null>(null);
+  const preferencesQueue = useRef(Promise.resolve());
+  const lookup = [...new Set([...categories, ...planned, ...catalog.map(row => row.categoria?.trim()).filter((value): value is string => !!value)])].sort((a,b) => a.localeCompare(b, "pt-BR"));
+
+  const load = useCallback(async (restore = false) => {
+    try {
+      const data = await readWorkspace();
+      setRows(data.drafts); setCategories(data.categories); setReady(true); setLoadError("");
+      if (restore) {
+        const next = { ...emptyPreferences, ...data.settings };
+        setPrefs(next);
+        select(data.drafts.find(row => row.id === next.selected) ?? null);
+      }
+      return data.drafts;
+    } catch (error) {
+      setLoadError(error instanceof Error ? error.message : "Não foi possível carregar a área de preparação.");
+      return null;
+    }
+  }, []);
+  useEffect(() => {
+    let active = true;
+    void Promise.resolve().then(() => { if (active) void load(true); });
+    return () => { active = false; };
+  }, [load]);
+  useEffect(() => {
+    if (!ready) return;
+    const scheduled = window.setTimeout(() => {
+      preferencesQueue.current = preferencesQueue.current.then(async () => {
+        try { await workspace("preferences", prefs); setSettingsError(false); } catch { setSettingsError(true); }
+      });
+    }, 400);
+    return () => window.clearTimeout(scheduled);
+  }, [prefs, ready]);
+
+  function select(row: Draft | null) {
+    persisted.current = row; latest.current = row; pending.current = false;
+    imageRef.current = { logo: null, mockup: null };
+    setImages(imageRef.current); setCurrent(row); setPhase("saved"); setInspection(null);
+  }
+  useEffect(() => {
+    if (!current?.id) return;
+    let active = true;
+    void workspace<Inspection>("inspect", { id: current.id }).then(data => {
+      if (active) setInspection(data);
+    }, error => { if (active) setMessage(error.message); });
+    return () => { active = false; };
+  }, [current?.id, current?.version]);
+  useEffect(() => {
+    const warn = (event: BeforeUnloadEvent) => { if (pending.current || inFlight.current) { event.preventDefault(); event.returnValue = ""; } };
+    window.addEventListener("beforeunload", warn);
+    return () => window.removeEventListener("beforeunload", warn);
+  }, []);
+  function edit(row: Draft) {
+    revision.current++; pending.current = true; latest.current = row; setCurrent(row); setPhase("pending");
+  }
+  function editImage(kind: ImageKind, image: ImageDraft | null) {
+    if (!latest.current) return;
+    imageRef.current = { ...imageRef.current, [kind]: image };
+    setImages(imageRef.current);
+    edit(latest.current);
+  }
+
+  const save = useCallback(async (): Promise<boolean> => {
+    if (inFlight.current && !await inFlight.current) return false;
+    if (!pending.current || !latest.current || !persisted.current) return true;
+    if (inFlight.current) return inFlight.current;
+    const row = latest.current;
+    const version = persisted.current.version;
+    const stamp = revision.current;
+    const media = imageRef.current;
+    setPhase("saving"); setMessage("");
+    const request = (async () => {
+      try {
+        const instagram = row.Instagram_url.trim() && instagramURL(row.Instagram_url);
+        if (row.Instagram_url.trim() && !instagram) throw new Error("Informe um perfil válido do Instagram.");
+        let fields = { ...row, Instagram_url: instagram || "" };
+        for (const kind of imageTypes) {
+          if (media[kind]) fields = changeImage(fields, kind, await uploadDraftImage(row.id, kind, media[kind]));
+        }
+        const saved = await workspace<Draft>("save", { id: row.id, version, fields });
+        persisted.current = saved;
+        setRows(previous => previous.map(item => item.id === saved.id ? saved : item));
+        if (stamp === revision.current && latest.current?.id === saved.id) {
+          latest.current = saved; pending.current = false;
+          imageRef.current = { logo: null, mockup: null };
+          setImages(imageRef.current); setCurrent(saved); setPhase("saved");
+        } else setPhase("pending");
+        return true;
+      } catch (error) {
+        setMessage(error instanceof Error ? error.message : "Falha ao salvar. Tente novamente.");
+        setPhase("error"); return false;
+      }
+    })();
+    inFlight.current = request;
+    try { return await request; } finally { inFlight.current = null; }
+  }, []);
+  useEffect(() => {
+    if (phase !== "pending") return;
+    const timer = window.setTimeout(() => void save(), 900);
+    return () => window.clearTimeout(timer);
+  }, [phase, current, images, save]);
+  async function flush() {
+    while (pending.current || inFlight.current) { if (!await save()) return false; }
+    return true;
+  }
+
+  async function open(row: Draft | null, tab = prefs.tab) {
+    if (busy || !await flush()) return;
+    const target = row?.id === persisted.current?.id ? persisted.current : row;
+    select(target ?? null);
+    setPrefs(previous => ({ ...previous, selected: target?.id ?? "", tab }));
+  }
+  async function run(action: string, payload: object = {}) {
+    if (busy) return false;
+    setBusy(true); setMessage("");
+    try {
+      if (!await flush() || !persisted.current) return false;
+      const row = persisted.current;
+      const saved = await workspace<Draft>(action, { ...payload, id: row.id, version: row.version });
+      setRows(previous => previous.map(item => item.id === saved.id ? saved : item)); select(saved);
+      setPrefs(previous => ({ ...previous, tab: group(saved), selected: saved.id }));
+      return true;
+    } catch (error) {
+      setMessage(error instanceof Error ? error.message : "Operação indisponível."); return false;
+    } finally { setBusy(false); }
+  }
+  async function importRows(items: object[]) {
+    if (busy) return false;
+    setBusy(true); setMessage("");
+    try {
+      const ids = await workspace<string[]>("import", items);
+      const updated = await load();
+      const first = updated?.find(row => row.id === ids[0]);
+      if (first) {
+        select(first);
+        setPrefs({ ...emptyPreferences, selected: first.id, tab: group(first) });
+      }
+      setMessage(`${ids.length} cadastro(s) enviado(s) para preparação.`);
+      return true;
+    } catch (error) {
+      setMessage(error instanceof Error ? error.message : "Falha ao importar os cadastros."); return false;
+    } finally { setBusy(false); }
+  }
+  async function publish(selection: Draft[]) {
+    const items = selection.filter(row => row.status === "approved");
+    if (!items.length) return;
+    setBusy(true); setMessage("");
+    try {
+      if (!await flush()) return;
+      await workspace("publication_check", {
+        ids: items.map(row => row.id),
+        versions: Object.fromEntries(items.map(row => [row.id, row.version])),
+      });
+      const categoryNames = [...new Set(items.map(row => row.categoria))].join(", ");
+      if (!window.confirm(`Publicar ${items.length} fornecedor(es) no catálogo oficial?
+Categorias: ${categoryNames}.
+Cadastros incompletos, duplicidades bloqueantes e referências pendentes: 0.
+Serão criados ${items.length} registros com códigos próprios.`)) return;
+      const result = await publishDrafts(items);
+      const updated = await load();
+      const row = updated?.find(item => item.id === items[0].id);
+      if (row) select(row);
+      setBatch([]);
+      setPrefs(previous => ({ ...previous, tab: "published", selected: row?.id ?? "" }));
+      setMessage(`${result.length} fornecedor(es) publicado(s).`);
+    } catch (error) { setMessage(error instanceof Error ? error.message : "Falha na publicação. Confira a lista antes de repetir."); }
+    finally { setBusy(false); }
+  }
+
+  const needle = normalize(prefs.search);
+  const visible = rows.filter(row => group(row) === prefs.tab
+    && (!prefs.category || normalize(row.categoria) === normalize(prefs.category))
+    && (!prefs.status || row.status === prefs.status)
+    && (!prefs.missing || !row[prefs.missing as CatalogField]?.trim())
+    && (!needle || [row.nome_loja,row.Instagram_url,row.codigo_fornecedor,row.source].some(value => normalize(value).includes(needle))));
+  const index = visible.findIndex(row => row.id === current?.id);
+  const next = visible[index + 1];
+  const previous = index > 0 ? visible[index - 1] : null;
+  const locked = busy || !current || !editable(current);
+  const publishAllowed = import.meta.env.VITE_SUPPLIER_WORKSPACE_PUBLISH === "true";
+  const selectedBatch = rows.filter(row => batch.includes(row.id) && row.status === "approved");
+  const catalogProfiles = new Set(catalog.flatMap(row => {
+    const profile = row.Instagram_url && instagramURL(row.Instagram_url);
+    return profile ? [profile] : [];
+  }));
+  function filters(nextPrefs: Partial<Preferences>) {
+    setPrefs(previous => ({ ...previous, ...nextPrefs }));
+  }
+  function exports(format: "csv" | "xlsx", report = false, scope: "filtered" | "all" = "filtered") {
+    const data = scope === "all" ? [...catalog, ...rows.filter(row => row.status !== "published")] : prefs.tab === "catalog" ? catalogSelection : visible;
+    const sanitized = data.map(row => {
+      if (!("status" in row)) return row;
+      const { published_id, logo_url, mockup_url } = row as Draft;
+      return published_id ? catalog.find(item => "id" in item && item.id === published_id) ?? row : { ...row, logo_url: "", mockup_url: "" };
+    });
+    void exportSuppliers(sanitized, format, report ? [
+      ["Nome", "Instagram", "Origem", "Situação", "Pendências", "Exceção"],
+      ...visible.map(row => [row.nome_loja,row.Instagram_url,row.source,statuses[row.status],requiredFields.filter(field => !row[field]).map(field => fieldLabels[field]).join(", "),row.exception_reason]),
+    ] : undefined).catch(() => setMessage("Não foi possível gerar a planilha."));
+  }
+
+  return <>
+    <nav aria-label="Área do gerenciador" className="sw-tabs">{tabs.map(([tab, title]) => <button type="button" key={tab}
+      aria-current={prefs.tab === tab ? "page" : undefined} disabled={busy || (!ready && tab !== "catalog")}
+      onClick={() => { if (prefs.tab !== tab) void open(rows.find(row => row.id === prefs.selected && group(row) === tab) ?? null, tab); }}>
+      {title}{tab === "catalog" ? ` (${catalog.length})` : tab !== "import" && ` (${rows.filter(row => group(row) === tab).length})`}
+    </button>)}</nav>
+    {loadError && <p role="status" className="sw-feedback">{loadError} <button type="button" onClick={() => void load(!ready)}>Tentar novamente</button></p>}
+    {settingsError && <p role="status">Não foi possível salvar as preferências desta sessão.</p>}
+    {message && <p role="status" className="sw-feedback">{message}</p>}
+    {prefs.tab === "catalog" && <>
+      <div className="sw-line"><button type="button" onClick={() => exports("xlsx")}>Excel do catálogo filtrado</button><button type="button" onClick={() => exports("csv")}>CSV do catálogo filtrado</button></div>
+      {children}
+    </>}
+    {ready && <div className="sw-line sw-exports"><button type="button" onClick={() => exports("xlsx",false,"all")}>Exportar todos em Excel</button><button type="button" onClick={() => exports("csv",false,"all")}>Exportar todos em CSV</button></div>}
+    {prefs.tab === "import" && <ImportSuppliers categories={lookup} catalog={catalogProfiles} drafts={rows} busy={busy} onImport={importRows}/>}
+    {prefs.tab !== "catalog" && prefs.tab !== "import" && ready && <>
+      <div className="sw-filters">
+        <label>Buscar<input value={prefs.search} placeholder="Nome, Instagram, código ou origem" onChange={event => filters({ search: event.target.value })}/></label>
+        <label>Categoria<select value={prefs.category} onChange={event => filters({ category: event.target.value })}><option value="">Todas</option>{lookup.map(category => <option key={category}>{category}</option>)}</select></label>
+        <label>Situação<select value={prefs.status} onChange={event => filters({ status: event.target.value })}><option value="">Todas</option>{Object.entries(statuses).map(([value,label]) => <option key={value} value={value}>{label}</option>)}</select></label>
+        <label>Campo pendente<select value={prefs.missing} onChange={event => filters({ missing: event.target.value })}><option value="">Todos</option>{requiredFields.map(field => <option key={field} value={field}>{fieldLabels[field]}</option>)}</select></label>
+      </div>
+      <div className="sw-line">
+        <button type="button" disabled={busy} onClick={async () => { if (await flush()) await importRows([{ source: "Manual" }]); }}><Plus size={16}/> Cadastro manual</button>
+        <button type="button" onClick={() => exports("xlsx")}>Excel da seleção</button>
+        <button type="button" onClick={() => exports("csv")}>CSV da seleção</button>
+        <button type="button" onClick={() => exports("xlsx",true)}>Relatório administrativo</button>
+        {prefs.tab === "approved" && <button className="sw-primary" type="button" disabled={busy || !publishAllowed || !selectedBatch.length} onClick={() => void publish(selectedBatch)}>Publicar fornecedores aprovados ({selectedBatch.length})</button>}
+      </div>
+      {!publishAllowed && prefs.tab === "approved" && <p>Publicação indisponível neste ambiente.</p>}
+      <div className="smw-workbench sw-workbench">
+        <aside className="smw-list">
+          <div className="smw-list-heading"><h2>Fila</h2><span>{visible.length}</span></div>
+          <div className="smw-list-scroll">
+            {!visible.length && <p className="smw-muted p-3">Nenhum fornecedor neste filtro.</p>}
+            {visible.map(row => <div className="sw-list-row" key={row.id}>
+              {prefs.tab === "approved" && <input type="checkbox" checked={batch.includes(row.id)} aria-label={`Selecionar ${row.nome_loja}`} onChange={event => setBatch(current => event.target.checked ? [...current,row.id] : current.filter(id => id !== row.id))}/>}
+              <button className="smw-supplier" type="button" disabled={busy} aria-pressed={row.id === current?.id} onClick={() => void open(row)}>
+                <strong>{row.nome_loja || row.Instagram_url.split("/")[3] || "Cadastro sem nome"}</strong>
+                <span>{row.categoria || "Sem categoria"} · {statuses[row.status]}</span>
+                <span>{requiredFields.filter(field => !row[field]).length} pendências · Logo {row.logo_url ? "✓" : "–"} · Mockup {row.mockup_url ? "✓" : "–"}</span>
+              </button>
+            </div>)}
+          </div>
+        </aside>
+        {!current ? <section className="smw-empty"><h2>Selecione um fornecedor da fila</h2></section> : <section className="smw-detail sw-detail">
+          <div className="sw-sticky">
+            <div className="sw-line">
+              <button aria-label="Anterior" type="button" disabled={busy || !previous} onClick={() => void open(previous)}><ArrowLeft size={15}/> Anterior</button>
+              <button type="button" disabled={locked || phase === "saving"} onClick={() => void flush()}>Salvar</button>
+              <button className="sw-primary" type="button" disabled={locked || !next} onClick={() => void open(next)}>Salvar e próximo <ArrowRight size={15}/></button>
+              <button type="button" disabled={busy || !next} onClick={() => void open(next)}>Pular fornecedor</button>
+              <button type="button" disabled={locked || current.status === "approved"} onClick={() => void run("approve")}>Aprovar cadastro</button>
+              {current.status === "approved" && <button type="button" disabled={busy || !publishAllowed} onClick={() => void publish([current])}>Publicar fornecedor</button>}
+            </div>
+            <p role="status">{index >= 0 ? `${index + 1} de ${visible.length} · ` : ""}{statuses[current.status]} · {{ pending: "Alterações pendentes", saving: "Salvando…", saved: "Salvo", error: "Erro ao salvar" }[phase]}</p>
+          </div>
+          <p className="smw-muted">Origem {current.source} {current.source_location && `· ${current.source_location}`}</p>
+          <div className="sw-form">
+            {[...commercialFields, "codigo_fornecedor", "website", "exception_reason", "source_notes"].map(field => {
+              const key = field as keyof Draft & ("website" | "exception_reason" | "source_notes" | CatalogField);
+              return <label key={key}>{({ website:"Site comercial", exception_reason:"Justificativa de exceção para endereço ou WhatsApp", source_notes:"Fontes e notas da pesquisa" } as Record<string,string>)[key] ?? fieldLabels[key as CatalogField]}
+                <input value={current[key]} disabled={locked} maxLength={key === "source_notes" ? 4000 : 600} list={key === "categoria" ? "sw-edit-categories" : undefined}
+                  onChange={event => edit({ ...(latest.current ?? current), [key]: event.target.value })}/></label>;
+            })}
+          </div>
+          <datalist id="sw-edit-categories">{lookup.map(category => <option key={category} value={category}/>)}</datalist>
+          <Research row={current} onMessage={setMessage}/>
+          <div className="smw-editors">{imageTypes.map(kind => <DraftImage key={`${current.id}-${kind}`} kind={kind} row={current} draft={images[kind]} disabled={locked}
+            change={image => editImage(kind,image)} remove={() => { editImage(kind,null); edit(changeImage(latest.current ?? current,kind,"")); }}/>)}</div>
+          {inspection && inspection.matches.length > 0 && <section className="sw-duplicates"><h2>Possíveis duplicidades</h2>
+            {inspection.matches.map(candidate => <Compare key={candidate.key} row={current} candidate={candidate} disabled={locked || !publishAllowed}
+              update={fields => {
+                if (window.confirm("Atualizar os campos selecionados no catálogo oficial?")) void run("update_catalog", { catalog_id: Number(candidate.key.split(":")[1]), expected: candidate.record, fields });
+              }}/>)}
+            <div className="sw-line">{[["existing","Manter cadastro existente"],["confirmed","Confirmar duplicidade"],["distinct","Não é duplicado"],["later","Analisar depois"]].map(([decision,label]) => <button type="button" disabled={locked} key={decision}
+              onClick={() => void run("review",{ decision, matches: inspection.matches })}>{label}</button>)}</div>
+          </section>}
+          <details><summary>Histórico de alterações</summary><ul>{inspection?.history.map(event => <li key={event.id}>{labels[event.action] ?? event.action} · {new Date(event.created_at).toLocaleString("pt-BR")}</li>)}</ul></details>
+          <button type="button" className="sw-danger" disabled={locked} onClick={() => { if (window.confirm("Descartar este rascunho e manter seu histórico?")) void run("discard"); }}>Descartar novo registro</button>
+        </section>}
+      </div>
+    </>}
+  </>;
+}
+
+function Research({ row, onMessage }: { row: Draft; onMessage: (message: string) => void }) {
+  const instagram = instagramURL(row.Instagram_url);
+  const query = encodeURIComponent(row.nome_loja || row.Instagram_url);
+  const website = urlForResearch(row.website);
+  const links = [["Abrir Instagram", instagram], ["Pesquisar no Google", query && `https://www.google.com/search?q=${query}`],
+    ["Consultar Google Maps", query && `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(row.Endereco || row.nome_loja || row.Instagram_url)}`], ["Abrir site comercial", website]];
+  return <div className="sw-line sw-research">{links.map(([text,url]) => url && <a key={text} href={url} target="_blank" rel="noopener noreferrer">{text} <ExternalLink size={12}/></a>)}
+    {(["Instagram_url","Whatsapp","Endereco"] as const).map(field => row[field] && <button type="button" key={field} onClick={() => void navigator.clipboard.writeText(row[field]).then(
+      () => onMessage(`${fieldLabels[field]} copiado.`), () => onMessage("Não foi possível copiar."),
+    )}>Copiar {fieldLabels[field]}</button>)}</div>;
+}
+function Compare({ row, candidate, disabled, update }: { row: Draft; candidate: Candidate; disabled: boolean; update: (fields: string[]) => void }) {
+  const [fields, setFields] = useState<string[]>([]);
+  return <article className="sw-batch">
+    <strong>{candidate.exact ? "Correspondência exata" : "Possível duplicidade"} · {candidate.source}</strong>
+    <p>{candidate.fields.map(field => fieldLabels[field as CatalogField]).join(", ")}</p>
+    <div className="sw-compare">
+      <div><strong>Novo cadastro</strong>{commercialFields.map(field => <p key={field}>{fieldLabels[field]} · {row[field] || "—"}</p>)}</div>
+      <div><strong>Registro encontrado</strong>{commercialFields.map(field => <p key={field}>{fieldLabels[field]} · {candidate.record[field] || "—"}</p>)}</div>
+    </div>
+    {candidate.key.startsWith("catalog:") && !disabled && <div className="sw-line">
+      {(["nome_loja","Whatsapp","Endereco"] as const).map(field => <label key={field}><input type="checkbox" checked={fields.includes(field)} disabled={!row[field] || row[field] === candidate.record[field]} onChange={event => setFields(current => event.target.checked ? [...current,field] : current.filter(item => item !== field))}/> {fieldLabels[field]}</label>)}
+      <button type="button" disabled={!fields.length} onClick={() => update(fields)}>Atualizar campos selecionados</button>
+    </div>}
+  </article>;
+}

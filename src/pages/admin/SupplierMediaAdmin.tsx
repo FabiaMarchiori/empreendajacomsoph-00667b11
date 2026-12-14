@@ -12,6 +12,7 @@ import { exportImage, newDraft } from "@/components/admin/supplier-image-crop";
 import type { ImageDraft, ImageKind } from "@/components/admin/supplier-image-crop";
 import { categoryKey, categoryOptions, linkedSuppliers, searchText, supplierMediaWritesEnabled } from "./supplier-media";
 import type { Supplier } from "./supplier-media";
+import { SupplierWorkspace } from "@/features/supplier-workspace/SupplierWorkspace";
 
 type ImagePatch = { logo_url?: string; mockup_url?: string };
 const WRITE_ENABLED = typeof window !== "undefined" && import.meta.env.PROD &&
@@ -25,15 +26,23 @@ function profile(value: string | null) {
   return null;
 }
 const missing = (url: string | null) => !url?.trim();
-const fields = "id,nome_loja,codigo_fornecedor,categoria,Instagram_url,logo_url,mockup_url";
-async function getSuppliers(): Promise<Supplier[]> {
-  const rows: Supplier[] = [];
+const fields = "id,nome_loja,codigo_fornecedor,categoria,Instagram_url,logo_url,mockup_url,Whatsapp,Endereco";
+type ManagedSupplier = Supplier & { Whatsapp: string | null; Endereco: string | null };
+async function getSuppliers(): Promise<ManagedSupplier[]> {
+  const rows: ManagedSupplier[] = [];
   for (let start = 0; ; start += 500) {
     const { data, error } = await supabase.from("fornecedores").select(fields).order("id").range(start, start + 499);
     if (error) throw error;
     rows.push(...data);
     if (data.length < 500) return rows;
   }
+}
+function exportRow(row: ManagedSupplier) {
+  return {
+    ...row, nome_loja: row.nome_loja ?? "", Whatsapp: row.Whatsapp ?? "", Endereco: row.Endereco ?? "",
+    Instagram_url: row.Instagram_url ?? "", categoria: row.categoria ?? "", logo_url: row.logo_url ?? "",
+    mockup_url: row.mockup_url ?? "", codigo_fornecedor: row.codigo_fornecedor ?? "",
+  };
 }
 function exportBackup(rows: Supplier[]) {
   const blob = new Blob([JSON.stringify({ date: new Date().toISOString(), rows: rows.map(({ id, codigo_fornecedor, nome_loja, logo_url, mockup_url }) => ({ id, codigo_fornecedor, nome_loja, logo_url, mockup_url })) }, null, 2)], { type: "application/json" });
@@ -61,7 +70,7 @@ export default function SupplierMediaAdmin() {
   const targets = selected ? (allLinked ? linked : [selected]) : [];
   const categories = categoryOptions(rows);
   const needle = searchText(search);
-  const visible = rows.filter(row => (!category || categoryKey(row.categoria) === category) && (!needle || [row.nome_loja, row.codigo_fornecedor].some(value => searchText(value).includes(needle))) && (filter === "all" || (filter === "logo" && missing(row.logo_url)) || (filter === "mockup" && missing(row.mockup_url)) || (filter === "complete" && !missing(row.logo_url) && !missing(row.mockup_url)))).sort((a,b) => (a.nome_loja ?? "").localeCompare(b.nome_loja ?? "", "pt-BR") || a.id-b.id);
+  const visible = rows.filter(row => (!category || categoryKey(row.categoria) === category) && (!needle || [row.nome_loja, row.codigo_fornecedor, row.Instagram_url].some(value => searchText(value).includes(needle))) && (filter === "all" || (filter === "logo" && missing(row.logo_url)) || (filter === "mockup" && missing(row.mockup_url)) || (filter === "complete" && !missing(row.logo_url) && !missing(row.mockup_url)))).sort((a,b) => (a.nome_loja ?? "").localeCompare(b.nome_loja ?? "", "pt-BR") || a.id-b.id);
   function choose(id: number | null) {
     if (saving || (logo || mockup) && !window.confirm("Descartar os recortes ainda não salvos?")) return;
     setSelectedId(id); setLogo(null); setMockup(null); setAllLinked(true);
@@ -147,10 +156,11 @@ export default function SupplierMediaAdmin() {
         <div>
           <Link to="/conta" className="smw-back"><ArrowLeft size={15}/> Conta / Plano</Link>
           <p className="smw-eyebrow"><ShieldCheck size={15}/> ÁREA ADMINISTRATIVA</p>
-          <h1>Gerenciador de Imagens</h1>
-          <p className="smw-subtitle">Cadastre e substitua logos e mockups dos fornecedores.</p>
+          <h1>Gerenciador de Fornecedores</h1>
+          <p className="smw-subtitle">Organize a fila de novos fornecedores e gerencie as imagens do catálogo.</p>
         </div>
       </header>
+      <SupplierWorkspace catalog={rows.map(exportRow)} catalogSelection={visible.map(exportRow)}>
       <p role="status" className="smw-notice">{WRITE_ENABLED ? "Catálogo real conectado. Confira os registros antes de salvar." : "Modo de validação · Teste os recortes e as prévias. Salvamento real desativado."}</p>
       <div className="smw-stats">
         {([{label:"Registros",value:rows.length,icon:Store,tone:"blue"},{label:"Sem logo",value:rows.filter(r=>missing(r.logo_url)).length,icon:Image,tone:"pink"},{label:"Sem mockup",value:rows.filter(r=>missing(r.mockup_url)).length,icon:Smartphone,tone:"violet"},{label:"Completos",value:complete,icon:CheckCircle2,tone:"green"}] as const).map(s=><div key={s.label} className="smw-stat" data-tone={s.tone}><span className="smw-stat-icon"><s.icon size={22}/></span><div><strong>{s.value}</strong><span>{s.label}</span></div></div>)}
@@ -196,6 +206,7 @@ export default function SupplierMediaAdmin() {
       </div>
       {backup.length>0 && <button className="text-cyan-200 underline text-sm" onClick={()=>exportBackup(backup)}>Baixar backup dos endereços anteriores desta sessão</button>}
       <p className="smw-footer">Apenas a área recortada é enviada em WebP. As imagens antigas são preservadas. Use somente conteúdo público do perfil.</p>
+      </SupplierWorkspace>
     </div>
   </main>;
 }

@@ -1,0 +1,25 @@
+# Gerenciador de Fornecedores
+
+A rota `/admin/imagens-fornecedores` conserva a autorização e o editor de mídias existentes. O cadastro editorial e os rascunhos usam a RPC `public.supplier_workspace`. A autenticação do gerenciador é conferida também no banco por conta confirmada e `is_admin()`. A RPC é invocadora e delega a uma função em schema privado. O catálogo usa as mesmas colunas comerciais e a sequência existente. A migração cria somente estruturas administrativas e políticas do bucket privado.
+
+| Estrutura | Função |
+| --- | --- |
+| `supplier_admin.drafts` | Dados comerciais, origem, estado, versão, revisão de duplicidades e vínculo com o catálogo |
+| `supplier_admin.events` | Histórico de importação, edição, revisão e publicação |
+| `supplier_admin.preferences` | Último registro selecionado e filtros da conta |
+| `supplier-draft-images` | Cópias WebP privadas, em caminhos exclusivos. Prévia assinada de curta duração |
+| Pasta `workspace/` em `supplier-images` | Cópias definitivas criadas após confirmação explícita, com referências no catálogo |
+
+O salvamento confere a versão do registro e mantém a edição local em caso de falha. A publicação confere novamente versão, categorias, imagens e possíveis duplicidades. A inserção e o vínculo são transacionais no PostgreSQL. O upload e a inserção acontecem em serviços diferentes. Uma falha depois da cópia definitiva pode deixar um arquivo sem referência no prefixo `workspace/`. O retry usa o mesmo caminho e o reconciliador futuro deve conferir as referências do catálogo antes de remover qualquer arquivo. Mantêm-se as mídias anteriores.
+
+## Teste isolado
+
+Use um PostgreSQL descartável com as tabelas sintéticas de `fixture.sql`. A fixture usa nomes dos papéis padrão da Supabase e deve rodar apenas no banco isolado. Execute, na ordem, a fixture, a migração `20261214114555_supplier_workspace.sql` e `workspace.sql`, com `psql -v ON_ERROR_STOP=1`. O teste abre uma transação e faz rollback. Para o frontend, use `npm ci`, `npm run build` e execute os testes Vitest da área de fornecedores. O preview com a sessão de demonstração usa dados sintéticos.
+
+Os PDFs textuais e anotações embutidas são lidos localmente. PDFs sem texto ou links exigem tratamento separado. A pesquisa assistida abre fontes externas, e as informações e respectivas fontes ficam a cargo da revisão administrativa.
+
+## Ativação futura
+
+Antes de qualquer mudança em produção, confirme o backup manual restaurável da estrutura, dos dados e das permissões, além da preservação das referências de mídia. Valide em um projeto Supabase isolado com Storage e PostgREST reais. Aplique a migração somente após autorização. A flag `VITE_SUPPLIER_WORKSPACE_PUBLISH=true` habilita as ações explícitas de publicação e atualização de campos do catálogo no frontend. Ative-a somente no ambiente aprovado e mantenha-a desligada em previews ligados ao catálogo real.
+
+Para reversão imediata, desative essa flag e restaure o deploy frontend anterior. Examine o histórico para qualquer reversão autorizada de registros publicados. Retenha tabelas administrativas e arquivos até concluir a conciliação.

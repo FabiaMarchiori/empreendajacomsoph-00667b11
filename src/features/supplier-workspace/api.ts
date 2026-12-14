@@ -1,0 +1,50 @@
+import type { SupabaseClient } from "@supabase/supabase-js";
+import { supabase } from "@/integrations/supabase/client";
+import { exportImage } from "@/components/admin/supplier-image-crop";
+import type { ImageDraft, ImageKind } from "@/components/admin/supplier-image-crop";
+import type { Candidate, Draft } from "./records";
+
+export type Preferences = { selected: string; search: string; category: string; missing: string; status: string; tab: string };
+export type Inspection = { matches: Candidate[]; history: { id: number; action: string; created_at: string }[] };
+export const emptyPreferences: Preferences = { selected: "", search: "", category: "", missing: "", status: "", tab: "catalog" };
+
+export async function workspace<T>(action: string, payload: unknown = {}): Promise<T> {
+  const { data, error } = await (supabase as unknown as SupabaseClient).rpc("supplier_workspace", { action, payload });
+  if (error) throw new Error(error.code === "PGRST202" ? "A área de preparação ainda não está disponível neste ambiente." : error.message);
+  return data as T;
+}
+export function readWorkspace() {
+  return workspace<{ drafts: Draft[]; settings: Preferences | null; categories: string[] }>("load");
+}
+
+const privateImages = supabase.storage.from("supplier-draft-images");
+const publicImages = supabase.storage.from("supplier-images");
+export async function privatePreview(path: string) {
+  const { data, error } = await privateImages.createSignedUrl(path, 120);
+  if (error) throw error;
+  return data.signedUrl;
+}
+export async function uploadDraftImage(id: string, kind: ImageKind, image: ImageDraft) {
+  const blob = await exportImage(image, kind);
+  const path = `${id}/${kind}-${crypto.randomUUID()}.webp`;
+  const { error } = await privateImages.upload(path, blob, { contentType: "image/webp", upsert: false });
+  if (error) throw error;
+  return path;
+}
+export async function publishDrafts(rows: Draft[]) {
+  const ids = rows.map(row => row.id);
+  const versions = Object.fromEntries(rows.map(row => [row.id, row.version]));
+  await workspace("publication_check", { ids, versions });
+  for (const draft of rows.filter(row => row.status === "approved")) {
+    for (const path of [draft.logo_url, draft.mockup_url]) {
+      const target = `workspace/${path}`;
+      const { data: existing } = await publicImages.exists(target);
+      if (existing) continue;
+      const { data, error } = await privateImages.download(path);
+      if (error) throw error;
+      const { error: uploadError } = await publicImages.upload(target, data, { contentType: "image/webp", upsert: false });
+      if (uploadError && !(await publicImages.exists(target)).data) throw uploadError;
+    }
+  }
+  return workspace<{ id: number; code: string }[]>("publish", { ids, versions });
+}
