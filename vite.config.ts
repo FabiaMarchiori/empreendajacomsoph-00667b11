@@ -56,7 +56,11 @@ export default defineConfig(({ mode }) => ({
       overlay: false,
     },
   },
-  define: supplierDemo ? { "import.meta.env.VITE_SUPPLIER_WORKSPACE_PUBLISH": JSON.stringify("true") } : {},
+  build: supplierDemo ? { assetsInlineLimit: 0 } : {},
+  define: supplierDemo ? {
+    "import.meta.env.VITE_SUPPLIER_WORKSPACE_PUBLISH": JSON.stringify("true"),
+    "import.meta.env.VITE_SUPPLIER_LOCAL_DEMO": JSON.stringify("true"),
+  } : { "import.meta.env.VITE_SUPPLIER_LOCAL_DEMO": JSON.stringify("false") },
   plugins: [
     supplierDemo && supplierDemoPlugin(),
     react(),

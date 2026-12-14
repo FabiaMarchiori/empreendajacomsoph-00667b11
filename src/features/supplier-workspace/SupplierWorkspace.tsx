@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { ArrowLeft, ArrowRight, ExternalLink, Plus } from "lucide-react";
+import { ArrowLeft, ArrowRight, BadgeCheck, ClipboardList, Copy, ExternalLink, FileUp, Plus, Send, Store, Trash2 } from "lucide-react";
 import { SupplierImageEditor } from "@/components/admin/SupplierImageEditor";
 import type { ImageDraft, ImageKind } from "@/components/admin/supplier-image-crop";
 import { commercialFields, fieldLabels, instagramURL, normalize, requiredFields, statuses, urlForResearch } from "./records";
@@ -11,8 +11,8 @@ import { ImportSuppliers } from "./ImportSuppliers";
 import "./supplier-workspace.css";
 
 const tabs = [
-  ["catalog", "Cadastrados"], ["import", "Importar listas"], ["queue", "Em preparação"],
-  ["duplicate", "Duplicados"], ["approved", "Aprovados"], ["published", "Publicados"], ["discarded", "Descartados"],
+  ["catalog", "Cadastrados", Store], ["import", "Importar listas", FileUp], ["queue", "Em preparação", ClipboardList],
+  ["duplicate", "Duplicados", Copy], ["approved", "Aprovados", BadgeCheck], ["published", "Publicados", Send], ["discarded", "Descartados", Trash2],
 ] as const;
 const planned = ["Moda Feminina", "Moda Masculina", "Moda Infantil", "Moda Íntima", "Moda Fitness", "Calçados de Jaú", "Moda em Serrana", "Calçados de Birigui"];
 const imageTypes = ["logo", "mockup"] as const;
@@ -135,7 +135,7 @@ export function SupplierWorkspace({ catalog, catalogSelection, children }: { cat
     edit(latest.current);
   }
 
-  const save = useCallback(async (): Promise<boolean> => {
+  const save = useCallback(async (onlyImage?: ImageKind): Promise<boolean> => {
     if (inFlight.current && !await inFlight.current) return false;
     if (!pending.current || !latest.current || !persisted.current) return true;
     if (inFlight.current) return inFlight.current;
@@ -143,22 +143,26 @@ export function SupplierWorkspace({ catalog, catalogSelection, children }: { cat
     const version = persisted.current.version;
     const stamp = revision.current;
     const media = imageRef.current;
+    const savingKinds = onlyImage ? [onlyImage] : imageTypes;
     setPhase("saving"); setMessage("");
     const request = (async () => {
       try {
         const instagram = row.Instagram_url.trim() && instagramURL(row.Instagram_url);
         if (row.Instagram_url.trim() && !instagram) throw new Error("Informe um perfil válido do Instagram.");
         let fields = { ...row, Instagram_url: instagram || "" };
-        for (const kind of imageTypes) {
+        for (const kind of savingKinds) {
           if (media[kind]) fields = changeImage(fields, kind, await uploadDraftImage(row.id, kind, media[kind]));
         }
         const saved = await workspace<Draft>("save", { id: row.id, version, fields });
         persisted.current = saved;
         setRows(previous => previous.map(item => item.id === saved.id ? saved : item));
         if (stamp === revision.current && latest.current?.id === saved.id) {
-          latest.current = saved; pending.current = false;
-          imageRef.current = { logo: null, mockup: null };
-          setImages(imageRef.current); setCurrent(saved); setPhase("saved");
+          const remaining = { ...media };
+          for (const kind of savingKinds) remaining[kind] = null;
+          latest.current = saved;
+          pending.current = Boolean(remaining.logo || remaining.mockup);
+          imageRef.current = remaining;
+          setImages(remaining); setCurrent(saved); setPhase(pending.current ? "pending" : "saved");
         } else setPhase("pending");
         return true;
       } catch (error) {
@@ -274,20 +278,34 @@ Serão criados ${items.length} registros com códigos próprios.`)) return;
     ] : undefined).catch(() => setMessage("Não foi possível gerar a planilha."));
   }
 
+  const importCount = new Set(rows.map(row => row.source).filter(source => source && source !== "Manual" && source !== "Cadastro manual")).size;
   return <>
-    <nav aria-label="Área do gerenciador" className="sw-tabs">{tabs.map(([tab, title]) => <button type="button" key={tab}
+    <nav aria-label="Área do gerenciador" className="sw-tabs">{tabs.map(([tab, title, Icon]) => <button type="button" key={tab} data-section={tab}
       aria-current={prefs.tab === tab ? "page" : undefined} disabled={busy || (!ready && tab !== "catalog")}
       onClick={() => { if (prefs.tab !== tab) void open(rows.find(row => row.id === prefs.selected && group(row) === tab) ?? null, tab); }}>
-      {title}{tab === "catalog" ? ` (${catalog.length})` : tab !== "import" && ` (${rows.filter(row => group(row) === tab).length})`}
+      <Icon size={17} aria-hidden="true" />
+      <span>{title}</span>
+      <span className="sw-tab-count" aria-hidden="true" title={tab === "import" ? "Origens distintas importadas" : undefined}>
+        {tab === "catalog" ? catalog.length : !ready ? "–" : tab === "import" ? importCount : rows.filter(row => group(row) === tab).length}
+      </span>
     </button>)}</nav>
     {loadError && <p role="status" className="sw-feedback">{loadError} <button type="button" onClick={() => void load(!ready)}>Tentar novamente</button></p>}
     {settingsError && <p role="status">Não foi possível salvar as preferências desta sessão.</p>}
     {message && <p role="status" className="sw-feedback">{message}</p>}
-    {prefs.tab === "catalog" && <>
-      <div className="sw-line"><button type="button" onClick={() => exports("xlsx")}>Excel do catálogo filtrado</button><button type="button" onClick={() => exports("csv")}>CSV do catálogo filtrado</button></div>
-      {children}
-    </>}
-    {ready && <div className="sw-line sw-exports"><button type="button" onClick={() => exports("xlsx",false,"all")}>Exportar todos em Excel</button><button type="button" onClick={() => exports("csv",false,"all")}>Exportar todos em CSV</button></div>}
+    {(ready || prefs.tab === "catalog") && <details className="sw-export-menu">
+      <summary>Exportar planilhas</summary>
+      <div className="sw-line">
+        {prefs.tab === "catalog" && <>
+          <button type="button" onClick={() => exports("xlsx")}>Excel do catálogo filtrado</button>
+          <button type="button" onClick={() => exports("csv")}>CSV do catálogo filtrado</button>
+        </>}
+        {ready && <>
+          <button type="button" onClick={() => exports("xlsx",false,"all")}>Exportar todos em Excel</button>
+          <button type="button" onClick={() => exports("csv",false,"all")}>Exportar todos em CSV</button>
+        </>}
+      </div>
+    </details>}
+    {prefs.tab === "catalog" && children}
     {prefs.tab === "import" && <ImportSuppliers categories={lookup} catalog={catalogProfiles} drafts={rows} busy={busy} onImport={importRows}/>}
     {prefs.tab !== "catalog" && prefs.tab !== "import" && ready && <>
       <div className="sw-filters">
@@ -320,12 +338,12 @@ Serão criados ${items.length} registros com códigos próprios.`)) return;
           </div>
         </aside>
         {!current ? <section className="smw-empty"><h2>Selecione um fornecedor da fila</h2></section> : <section className="smw-detail sw-detail">
-          <div className="sw-sticky">
+          <div className="sw-sticky" role="group" aria-label="Ações da preparação">
             <div className="sw-line">
               <button aria-label="Anterior" type="button" disabled={busy || !previous} onClick={() => void open(previous)}><ArrowLeft size={15}/> Anterior</button>
               <button type="button" disabled={locked || phase === "saving"} onClick={() => void flush()}>Salvar</button>
               <button className="sw-primary" type="button" disabled={locked || !next} onClick={() => void open(next)}>Salvar e próximo <ArrowRight size={15}/></button>
-              <button type="button" disabled={busy || !next} onClick={() => void open(next)}>Pular fornecedor</button>
+              <button type="button" disabled={busy || !next} onClick={() => void open(next)}>{phase === "saved" ? "Próximo" : "Pular fornecedor"}</button>
               <button type="button" disabled={locked || current.status === "approved"} onClick={() => void run("approve")}>Aprovar cadastro</button>
               {current.status === "approved" && <button type="button" disabled={busy || !publishAllowed} onClick={() => void publish([current])}>Publicar fornecedor</button>}
             </div>
@@ -342,8 +360,12 @@ Serão criados ${items.length} registros com códigos próprios.`)) return;
           </div>
           <datalist id="sw-edit-categories">{lookup.map(category => <option key={category} value={category}/>)}</datalist>
           <Research row={current} onMessage={setMessage}/>
-          <div className="smw-editors">{imageTypes.map(kind => <DraftImage key={`${current.id}-${kind}`} kind={kind} row={current} draft={images[kind]} disabled={locked}
-            change={image => editImage(kind,image)} remove={() => { editImage(kind,null); edit(changeImage(latest.current ?? current,kind,"")); }}/>)}</div>
+          <div className="smw-editors">{imageTypes.map(kind => <div key={`${current.id}-${kind}`} className="smw-image-panel">
+            <DraftImage kind={kind} row={current} draft={images[kind]} disabled={locked}
+              change={image => editImage(kind,image)} remove={() => { editImage(kind,null); edit(changeImage(latest.current ?? current,kind,"")); }}/>
+            <div className="sw-line smw-image-action"><button type="button" disabled={locked || phase === "saving" || !images[kind]}
+              onClick={() => void save(kind)}>{kind === "logo" ? "Salvar logo" : "Salvar mockup"}</button></div>
+          </div>)}</div>
           {inspection && inspection.matches.length > 0 && <section className="sw-duplicates"><h2>Possíveis duplicidades</h2>
             {inspection.matches.map(candidate => <Compare key={candidate.key} row={current} candidate={candidate} disabled={locked || !publishAllowed}
               update={fields => {

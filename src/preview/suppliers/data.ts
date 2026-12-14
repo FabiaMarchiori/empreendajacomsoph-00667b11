@@ -11,6 +11,7 @@ type State = {
   drafts: DemoDraft[];
   settings: Preferences | null;
   history: Record<string, Inspection["history"]>;
+  examplesAdded?: boolean;
 };
 type Payload = {
   id?: string | number;
@@ -24,7 +25,7 @@ type Payload = {
   matches?: Candidate[];
 };
 const key = "supplier-preview-44-data-v1";
-const categories = ["BOLSAS, MOCHILAS E MALAS", "Moda Fitness"];
+const categories = ["BOLSAS, MOCHILAS E MALAS", "Moda Fitness", "Papelaria criativa", "Decoração", "Acessórios"];
 const blank = Object.fromEntries(catalogColumns.map(field => [field, ""])) as CatalogRecord;
 const date = () => new Date().toISOString();
 
@@ -39,8 +40,7 @@ function draft(fields: Partial<Draft> = {}): DemoDraft {
 
 export function read(): State {
   const saved = localStorage.getItem(key);
-  if (saved) return JSON.parse(saved) as State;
-  const state: State = {
+  const state: State = saved ? JSON.parse(saved) as State : {
     catalog: [{
       ...blank, id: 1, created_at: date(), nome_loja: "Ateliê de Exemplo",
       categoria: categories[0], codigo_fornecedor: "F001", Instagram_url: "https://www.instagram.com/atelie_exemplo/",
@@ -54,11 +54,44 @@ export function read(): State {
     settings: null,
     history: {},
   };
+  if (state.examplesAdded) return state;
+  const catalogExamples = [
+    ["Oficina de Papel", categories[2], "oficina_papel_demo", true, true],
+    ["Casa das Formas", categories[3], "casa_formas_demo", false, true],
+    ["Linha Ativa", categories[1], "linha_ativa_demo", true, false],
+    ["Acessórios Aurora", categories[4], "aurora_demo", true, true],
+    ["Estúdio Horizonte", categories[0], "horizonte_demo", true, true],
+  ] as const;
+  const newCatalog = catalogExamples.map(([nome_loja, categoria, handle, logo, mockup], i) => ({
+    ...blank, id: 10001 + i, created_at: date(), nome_loja, categoria,
+    codigo_fornecedor: `F${10001 + i}`, Instagram_url: `https://www.instagram.com/${handle}/`,
+    logo_url: logo ? sampleImage : "", mockup_url: mockup ? sampleImage : "",
+  }));
+  state.catalog.push(...newCatalog);
+  const approved = draft({
+    nome_loja: "Papelaria Ponto de Cor", categoria: categories[2], source: "Papelaria · amostra",
+    Instagram_url: "https://www.instagram.com/ponto_cor_demo/", Whatsapp: "00000000001",
+    Endereco: "Rua de Exemplo · localização fictícia",
+  });
+  const published: DemoDraft = { ...draft({
+    nome_loja: newCatalog[4].nome_loja, categoria: newCatalog[4].categoria, Instagram_url: newCatalog[4].Instagram_url,
+    codigo_fornecedor: newCatalog[4].codigo_fornecedor,
+    source: "Bolsas · amostra",
+    logo_url: "fixtures/logo.webp", mockup_url: "fixtures/mockup.webp",
+  }), status: "published", published_id: newCatalog[4].id, published_at: date(), approved_at: date() };
+  state.drafts.push(
+    { ...draft({ nome_loja: "Morada Criativa", categoria: categories[3], source: "Decoração · amostra" }), status: "incomplete" },
+    { ...draft({ nome_loja: "Aurora Acessórios", categoria: categories[4], Instagram_url: newCatalog[3].Instagram_url, source: "Acessórios · amostra" }), status: "duplicate" },
+    { ...approved, status: "approved", approved_at: date(), logo_url: "fixtures/logo.webp", mockup_url: "fixtures/mockup.webp" },
+    published,
+    { ...draft({ nome_loja: "Rascunho de Papelaria", categoria: categories[2], source: "Papelaria · amostra" }), status: "discarded" },
+  );
+  state.examplesAdded = true;
   save(state);
   return state;
 }
 
-function save(state: State) { localStorage.setItem(key, JSON.stringify(state)); }
+export function save(state: State) { localStorage.setItem(key, JSON.stringify(state)); }
 
 function candidates(state: State, row: DemoDraft): Candidate[] {
   const catalog = state.catalog.filter(item => item.id !== row.published_id).map(record => ({ key: `catalog:${record.id}`, source: "Catálogo demonstrativo", record }));

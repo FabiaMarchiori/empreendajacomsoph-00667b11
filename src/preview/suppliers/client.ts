@@ -1,6 +1,6 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { Database } from "@/integrations/supabase/types";
-import { demoWorkspace, read } from "./data";
+import { demoWorkspace, read, save } from "./data";
 import { imageBlob, putImage } from "./media";
 
 const user = {
@@ -24,24 +24,60 @@ async function objectUrl(key: string) {
   return url;
 }
 
-function table(name: string) {
-  const run = async (start: number, end: number) => {
+type MediaPatch = Partial<Record<"logo_url" | "mockup_url", string | null>>;
+
+function table(name: string, patch?: MediaPatch) {
+  const matches: ((row: Record<string, unknown>) => boolean)[] = [];
+  let first = false;
+  let start = 0;
+  let end = Number.MAX_SAFE_INTEGER;
+
+  async function run() {
     if (name !== "fornecedores") return ok([]);
     try {
-      const rows = read().catalog.slice(start, end + 1);
-      return ok(await Promise.all(rows.map(async row => ({
-        ...row,
-        logo_url: row.logo_url.startsWith("supplier-images/") ? await objectUrl(row.logo_url) : row.logo_url,
-        mockup_url: row.mockup_url.startsWith("supplier-images/") ? await objectUrl(row.mockup_url) : row.mockup_url,
-      }))));
+      const state = read();
+      const selected = state.catalog.slice(start, end + 1);
+      const result = [];
+      for (const row of selected) {
+        const values = {
+          ...row,
+          logo_url: row.logo_url.startsWith("supplier-images/") ? await objectUrl(row.logo_url) : row.logo_url,
+          mockup_url: row.mockup_url.startsWith("supplier-images/") ? await objectUrl(row.mockup_url) : row.mockup_url,
+        };
+        if (!matches.every(match => match(values))) continue;
+        if (patch) {
+          for (const field of ["logo_url", "mockup_url"] as const) {
+            if (!(field in patch)) continue;
+            const url = patch[field];
+            const path = url ? [...urls.entries()].find(([, value]) => value === url)?.[0] : "";
+            if (path == null || (path && !path.startsWith("supplier-images/"))) throw new Error("Imagem fora do catálogo demonstrativo.");
+            row[field] = path;
+          }
+        }
+        result.push({ ...values, ...patch });
+      }
+      if (patch) save(state);
+      return ok(first ? result[0] ?? null : result);
     } catch (error) { return fail(error); }
+  }
+
+  const query = {
+    select: () => query,
+    order: () => query,
+    range: (from: number, to: number) => { start = from; end = to; return query; },
+    eq: (field: string, value: unknown) => { matches.push(row => row[field] === value); return query; },
+    in: (field: string, values: unknown[]) => { matches.push(row => values.includes(row[field])); return query; },
+    single: () => { first = true; return query; },
+    update: (values: MediaPatch) => table(name, values),
+    then: <T,>(resolve: (result: Awaited<ReturnType<typeof run>>) => T) => run().then(resolve),
   };
-  return { select: () => ({ order: () => ({ range: run }) }) };
+  return query;
 }
 
 function storage(bucket: string) {
   const key = (path: string) => `${bucket}/${path}`;
   return {
+    getPublicUrl: (path: string) => ({ data: { publicUrl: urls.get(key(path)) ?? "" } }),
     createSignedUrl: async (path: string) => {
       try { return ok({ signedUrl: await objectUrl(key(path)) }); } catch (error) { return fail(error); }
     },
@@ -49,6 +85,7 @@ function storage(bucket: string) {
       try {
         if (blob.type !== "image/webp" || blob.size > 12 * 1024 * 1024) throw new Error("Use uma imagem WebP de até 12 MB.");
         await putImage(key(path), blob);
+        if (bucket === "supplier-images") await objectUrl(key(path));
         return ok({ path });
       } catch (error) { return fail(error); }
     },

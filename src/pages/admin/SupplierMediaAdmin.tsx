@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
-import { ArrowLeft, ArrowRight, CheckCircle2, Image, Images, Instagram, Search, ShieldCheck, Smartphone, Store } from "lucide-react";
+import { ArrowLeft, ArrowRight, CheckCircle2, Image, Images, Instagram, Search, Smartphone } from "lucide-react";
 import "./supplier-media-workspace.css";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/AuthContext";
@@ -16,8 +16,10 @@ import { CatalogDetailsEditor } from "@/features/supplier-workspace/CatalogDetai
 import { SupplierWorkspace } from "@/features/supplier-workspace/SupplierWorkspace";
 
 type ImagePatch = { logo_url?: string; mockup_url?: string };
-const WRITE_ENABLED = typeof window !== "undefined" && import.meta.env.PROD &&
-  supplierMediaWritesEnabled(import.meta.env.VITE_SUPPLIER_MEDIA_WRITES, window.location.origin);
+const DEMO_WRITES = import.meta.env.VITE_SUPPLIER_LOCAL_DEMO === "true" &&
+  typeof window !== "undefined" && window.location.hostname === "deploy-preview-44--appempreendajacomsoph.netlify.app";
+const WRITE_ENABLED = DEMO_WRITES || (typeof window !== "undefined" && import.meta.env.PROD &&
+  supplierMediaWritesEnabled(import.meta.env.VITE_SUPPLIER_MEDIA_WRITES, window.location.origin));
 
 function profile(value: string | null) {
   try {
@@ -72,18 +74,26 @@ export default function SupplierMediaAdmin() {
   const categories = categoryOptions(rows);
   const needle = searchText(search);
   const visible = rows.filter(row => (!category || categoryKey(row.categoria) === category) && (!needle || [row.nome_loja, row.codigo_fornecedor, row.Instagram_url].some(value => searchText(value).includes(needle))) && (filter === "all" || (filter === "logo" && missing(row.logo_url)) || (filter === "mockup" && missing(row.mockup_url)) || (filter === "complete" && !missing(row.logo_url) && !missing(row.mockup_url)))).sort((a,b) => (a.nome_loja ?? "").localeCompare(b.nome_loja ?? "", "pt-BR") || a.id-b.id);
+  const position = visible.findIndex(row => row.id === selectedId);
+  const previous = position > 0 ? visible[position - 1] : undefined;
+  const following = visible[position + 1];
+  const saveTargets = new Set(targets.map(row => row.id));
+  const nextAfterSave = [...visible.slice(position + 1), ...visible.slice(0, Math.max(0, position))]
+    .find(row => !saveTargets.has(row.id));
+  const pendingImages = Boolean(logo || mockup);
+
   function choose(id: number | null) {
     if (saving || (logo || mockup) && !window.confirm("Descartar os recortes ainda não salvos?")) return;
     setSelectedId(id); setLogo(null); setMockup(null); setAllLinked(true);
   }
   async function save(kind: ImageKind | "both", next = false) {
-    if (saving || !WRITE_ENABLED || !selected || !targets.length) return;
+    if (saving || !WRITE_ENABLED || !selected || !targets.length || (next && !nextAfterSave)) return;
     const requested: { kind: ImageKind; draft: ImageDraft }[] = [];
     if ((kind === "logo" || kind === "both") && logo) requested.push({ kind: "logo", draft: logo });
     if ((kind === "mockup" || kind === "both") && mockup) requested.push({ kind: "mockup", draft: mockup });
     if (!requested.length) return;
     if (next && ((logo && !requested.some(x => x.kind === "logo")) || (mockup && !requested.some(x => x.kind === "mockup")))) return;
-    if (!window.confirm("Salvar " + requested.map(x => x.kind === "logo" ? "logotipo" : "mockup").join(" e ") + " de " + (selected.nome_loja ?? "fornecedor") + " em " + targets.length + " registro(s) reais?")) return;
+    if (!window.confirm("Salvar " + requested.map(x => x.kind === "logo" ? "logotipo" : "mockup").join(" e ") + " de " + (selected.nome_loja ?? "fornecedor") + " em " + targets.length + (DEMO_WRITES ? " registro(s) fictício(s) neste navegador?" : " registro(s) reais?"))) return;
     setSaving(true);
     const ids = targets.map(row => row.id);
     try {
@@ -112,9 +122,7 @@ export default function SupplierMediaAdmin() {
       if (patch.mockup_url) setMockup(null);
       toast.success("Imagens atualizadas em " + ids.length + " registro(s).");
       if (next) {
-        const position = visible.findIndex(row => row.id === selected.id);
-        const candidates = [...visible.slice(position + 1), ...visible.slice(0, Math.max(0, position))];
-        setSelectedId(candidates.find(row => !ids.includes(row.id))?.id ?? null);
+        setSelectedId(nextAfterSave?.id ?? null);
         setAllLinked(true);
       }
     } catch (error) {
@@ -128,7 +136,7 @@ export default function SupplierMediaAdmin() {
     const original = selected[field];
     if (!original) return;
     const label = kind === "logo" ? "logo" : "mockup";
-    if (!window.confirm("Remover o " + label + " cadastrado de " + selected.nome_loja + " (registro #" + selected.id + ")? Apenas este registro será alterado no catálogo real. O arquivo anterior será preservado.")) return;
+    if (!window.confirm("Remover o " + label + " cadastrado de " + selected.nome_loja + " (registro #" + selected.id + (DEMO_WRITES ? ")? A alteração é local à demonstração." : ")? Apenas este registro será alterado no catálogo real. O arquivo anterior será preservado."))) return;
     setSaving(true);
     try {
       if (!await verifySupplierMediaPermission()) throw new Error("Operação não autorizada.");
@@ -156,15 +164,14 @@ export default function SupplierMediaAdmin() {
       <header className="smw-header">
         <div>
           <Link to="/conta" className="smw-back"><ArrowLeft size={15}/> Conta / Plano</Link>
-          <p className="smw-eyebrow"><ShieldCheck size={15}/> ÁREA ADMINISTRATIVA</p>
           <h1>Gerenciador de Fornecedores</h1>
-          <p className="smw-subtitle">Organize a fila de novos fornecedores e gerencie as imagens do catálogo.</p>
+          <p className="smw-subtitle">Acompanhe o catálogo, as imagens e a preparação de fornecedores.</p>
         </div>
       </header>
       <SupplierWorkspace catalog={rows.map(exportRow)} catalogSelection={visible.map(exportRow)}>
-      <p role="status" className="smw-notice">{WRITE_ENABLED ? "Catálogo real conectado. Confira os registros antes de salvar." : "Modo de validação · Teste os recortes e as prévias. Salvamento real desativado."}</p>
+      <p role="status" className="smw-notice">{DEMO_WRITES ? "Catálogo demonstrativo · Edições de imagens salvas neste navegador." : WRITE_ENABLED ? "Catálogo oficial · Confira os registros antes de salvar." : "Modo de validação · Recortes e prévias disponíveis."}</p>
       <div className="smw-stats">
-        {([{label:"Registros",value:rows.length,icon:Store,tone:"blue"},{label:"Sem logo",value:rows.filter(r=>missing(r.logo_url)).length,icon:Image,tone:"pink"},{label:"Sem mockup",value:rows.filter(r=>missing(r.mockup_url)).length,icon:Smartphone,tone:"violet"},{label:"Completos",value:complete,icon:CheckCircle2,tone:"green"}] as const).map(s=><div key={s.label} className="smw-stat" data-tone={s.tone}><span className="smw-stat-icon"><s.icon size={22}/></span><div><strong>{s.value}</strong><span>{s.label}</span></div></div>)}
+        {([{label:"Sem logo",value:rows.filter(r=>missing(r.logo_url)).length,icon:Image,tone:"pink"},{label:"Sem mockup",value:rows.filter(r=>missing(r.mockup_url)).length,icon:Smartphone,tone:"violet"},{label:"Completos",value:complete,icon:CheckCircle2,tone:"green"}] as const).map(s=><div key={s.label} className="smw-stat" data-tone={s.tone}><span className="smw-stat-icon"><s.icon size={22}/></span><div><strong>{s.value}</strong><span>{s.label}</span></div></div>)}
       </div>
       <div className="smw-filters">
         <label>Buscar fornecedor<span className="smw-search"><Search size={17}/><input value={search} onChange={event=>setSearch(event.target.value)} placeholder="Nome ou código" /></span></label>
@@ -186,6 +193,15 @@ export default function SupplierMediaAdmin() {
           </div>
         </aside>
         {selected ? <section className="smw-detail">
+          <div className="sw-sticky" role="group" aria-label="Ações do catálogo">
+            <div className="sw-line">
+              <button type="button" disabled={saving || !previous} onClick={() => previous && choose(previous.id)}><ArrowLeft size={15}/> Anterior</button>
+              <button type="button" disabled={!WRITE_ENABLED || saving || !pendingImages} onClick={() => void save("both")}>Salvar</button>
+              <button type="button" className="sw-primary" disabled={!WRITE_ENABLED || saving || !pendingImages || !nextAfterSave} onClick={() => void save("both", true)}>Salvar e próximo <ArrowRight size={15}/></button>
+              <button type="button" disabled={saving || !following} onClick={() => following && choose(following.id)}>{pendingImages ? "Pular fornecedor" : "Próximo"}</button>
+            </div>
+            <p role="status">{saving ? "Salvando…" : pendingImages ? "Recortes pendentes" : position >= 0 ? `${position + 1} de ${visible.length}` : "Fornecedor fora do filtro"}</p>
+          </div>
           <div className="smw-identity">
             <div className="smw-identity-top"><div><p className="smw-eyebrow">FORNECEDOR SELECIONADO</p><h2>{selected.nome_loja}</h2><p className="smw-muted text-sm">{selected.codigo_fornecedor ?? "Sem código"} · {selected.categoria?.trim()}</p></div>
               {instagram && <a className="smw-instagram" href={instagram.href} target="_blank" rel="noopener noreferrer"><Instagram size={17}/> Abrir Instagram <ArrowRight size={14}/></a>}
@@ -195,15 +211,18 @@ export default function SupplierMediaAdmin() {
           </div>
           <CatalogDetailsEditor key={selected.id} supplier={{ ...selected, Whatsapp: selected.Whatsapp ?? null, Endereco: selected.Endereco ?? null }}/>
           <div className="smw-editors">
-            <SupplierImageEditor key={selected.id+"logo"} supplierId={selected.id} kind="logo" current={selected.logo_url} draft={logo} onChange={setLogo} disabled={saving} onRemove={WRITE_ENABLED ? ()=>void removeImage("logo") : undefined}/>
-            <SupplierImageEditor key={selected.id+"mockup"} supplierId={selected.id} kind="mockup" current={selected.mockup_url} draft={mockup} onChange={setMockup} disabled={saving} onRemove={WRITE_ENABLED ? ()=>void removeImage("mockup") : undefined}/>
+            {([{ kind: "logo", image: logo, change: setLogo, label: "Salvar logo" }, { kind: "mockup", image: mockup, change: setMockup, label: "Salvar mockup" }] as const).map(item => <div key={selected.id + item.kind} className="smw-image-panel">
+              <SupplierImageEditor supplierId={selected.id} kind={item.kind} current={selected[item.kind === "logo" ? "logo_url" : "mockup_url"]}
+                draft={item.image} onChange={item.change} disabled={saving} onRemove={WRITE_ENABLED ? () => void removeImage(item.kind) : undefined}/>
+              <div className="sw-line smw-image-action"><button type="button" disabled={!WRITE_ENABLED || saving || !item.image}
+                onClick={() => void save(item.kind)}>{item.label}</button></div>
+            </div>)}
           </div>
           {(logo || mockup) && <div className="smw-reuse">
             {mockup && <button className="underline text-cyan-200" disabled={saving} onClick={()=>setLogo(newDraft(mockup.image))}>Usar print do mockup para a logo</button>}
             {logo && <button className="underline text-cyan-200" disabled={saving} onClick={()=>setMockup(newDraft(logo.image,"mockup"))}>Usar print da logo para o mockup</button>}
           </div>}
-          <div className="smw-actions">{([{kind:"logo",label:"Salvar logo",disabled:!logo},{kind:"mockup",label:"Salvar mockup",disabled:!mockup},{kind:"both",label:"Salvar imagens",disabled:!logo&&!mockup}] as const).map(b=><button key={b.kind} disabled={!WRITE_ENABLED||saving||b.disabled} onClick={()=>void save(b.kind)}>{b.label}</button>)}<button className="smw-next" disabled={!WRITE_ENABLED||saving||(!logo&&!mockup)} onClick={()=>void save("both",true)}>Salvar e próximo <ArrowRight size={15}/></button></div>
-          {saving && <p role="status">Salvando…</p>}
+
         </section> : <section className="smw-empty"><Images size={48} strokeWidth={1.4}/><h2>Selecione um fornecedor</h2><p>Escolha um registro da lista para visualizar, cadastrar ou substituir suas imagens.</p></section>}
       </div>
       {backup.length>0 && <button className="text-cyan-200 underline text-sm" onClick={()=>exportBackup(backup)}>Baixar backup dos endereços anteriores desta sessão</button>}

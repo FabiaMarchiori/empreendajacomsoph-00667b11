@@ -1,3 +1,5 @@
+import sampleImage from "./imagem-teste.webp?url";
+
 const database = () => new Promise<IDBDatabase>((resolve, reject) => {
   const request = indexedDB.open("supplier-preview-44-media", 1);
   request.onupgradeneeded = () => request.result.createObjectStore("images");
@@ -18,6 +20,12 @@ async function run<T>(mode: IDBTransactionMode, action: (store: IDBObjectStore) 
 }
 
 export function imageBlob(key: string): Promise<Blob | undefined> {
+  if (/^supplier-draft-images\/fixtures\/(?:logo|mockup)\.webp$/.test(key)) {
+    return fetch(sampleImage).then(response => {
+      if (!response.ok) throw new Error("Imagem de exemplo indisponível.");
+      return response.blob();
+    });
+  }
   return run("readonly", store => store.get(key));
 }
 
