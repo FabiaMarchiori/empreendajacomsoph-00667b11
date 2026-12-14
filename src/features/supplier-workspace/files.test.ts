@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { csvRows, makeSupplierCsv } from "./files";
+import readExcel from "read-excel-file/node";
+import { supplierXlsx } from "./xlsx";
 import { catalogColumns, extractedProfiles, instagramURL } from "./records";
 
 describe("supplier import and export", () => {
@@ -8,6 +10,12 @@ describe("supplier import and export", () => {
       .toEqual(["https://www.instagram.com/duo.fitness_01/", "https://www.instagram.com/revisao_loja/"]);
     expect(instagramURL("https://instagram.com/stories/loja/")).toBeNull();
     expect(instagramURL("https://instagram.com.outro.test/loja")).toBeNull();
+  });
+  it("writes Excel cells as exact text, including zeros, formulas and XML metacharacters", async () => {
+    const rows = [Array.from(catalogColumns), ["=1+1","000004","Rua A & B <3>","","","","","F001"]];
+    const [sheet] = await readExcel(Buffer.from(supplierXlsx(rows)));
+    expect(sheet.data[0]).toEqual(catalogColumns);
+    expect(sheet.data[1]).toEqual(["=1+1","000004","Rua A & B <3>",null,null,null,null,"F001"]);
   });
   it("preserves zeros and quoted fields and escapes spreadsheet formulas in CSV", () => {
     const csv = makeSupplierCsv([Array.from(catalogColumns), ["=1+1","00123","Rua A, 2\nSala \"1\"","https://instagram.com/loja/","Bolsas","","","F001"]]);

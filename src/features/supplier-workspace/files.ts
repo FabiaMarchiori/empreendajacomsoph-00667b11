@@ -111,13 +111,11 @@ export function makeSupplierCsv(rows: string[][]) {
 export async function exportSuppliers(records: Partial<CatalogRecord>[], format: "csv" | "xlsx", report?: string[][]) {
   const rows = report ?? [Array.from(catalogColumns), ...records.map(record => catalogColumns.map(field => record[field] ?? ""))];
   const name = report ? "relatorio-administrativo" : "fornecedores";
-  if (format === "xlsx") {
-    const { default: writeExcel } = await import("write-excel-file/browser");
-    await writeExcel(rows.map(row => row.map(value => ({ value, type: String })))).toFile(`${name}.xlsx`);
-    return;
-  }
-  const url = URL.createObjectURL(new Blob([makeSupplierCsv(rows)], { type: "text/csv;charset=utf-8" }));
+  const file = format === "xlsx"
+    ? new Blob([new Uint8Array((await import("./xlsx")).supplierXlsx(rows))], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" })
+    : new Blob([makeSupplierCsv(rows)], { type: "text/csv;charset=utf-8" });
+  const url = URL.createObjectURL(file);
   const anchor = document.createElement("a");
-  anchor.href = url; anchor.download = `${name}.csv`; anchor.click();
+  anchor.href = url; anchor.download = `${name}.${format}`; anchor.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
