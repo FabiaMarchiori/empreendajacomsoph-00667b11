@@ -12,6 +12,7 @@ type State = {
   settings: Preferences | null;
   history: Record<string, Inspection["history"]>;
   examplesAdded?: boolean;
+  reviewTransferred?: boolean;
 };
 type Payload = {
   id?: string | number;
@@ -25,7 +26,10 @@ type Payload = {
   matches?: Candidate[];
   items?: Partial<Draft>[];
 };
-const key = "supplier-preview-44-data-v1";
+export const privateReview = Boolean(import.meta.env.VITE_SUPPLIER_REVIEW_HOST);
+const key = privateReview ? "supplier-private-bolsas-review-v1" : "supplier-preview-44-data-v1";
+const batchId = "55af9971-5fb8-4601-99da-9d179bbdc1b3";
+const reviewPreferences: Preferences = { selected: "", search: "", category: "", missing: "", status: "", tab: "queue" };
 const categories = ["BOLSAS, MOCHILAS E MALAS", "Moda Fitness", "Papelaria criativa", "Decoração", "Acessórios"];
 const blank = Object.fromEntries(catalogColumns.map(field => [field, ""])) as CatalogRecord;
 const date = () => new Date().toISOString();
@@ -39,8 +43,41 @@ function draft(fields: Partial<Draft> = {}): DemoDraft {
   };
 }
 
+export const reviewSource = "Lista--Bolsas--RF.pdf";
+
+export function isReviewSource(value: string) {
+  return /^lista[- _]+bolsas[- _]+rf(?: \([0-9]+\))?\.pdf$/i.test(value.trim());
+}
+
+export async function initializeReview() {
+  if (!privateReview || location.hostname !== import.meta.env.VITE_SUPPLIER_REVIEW_HOST) {
+    throw new Error("A conferência só abre no ambiente protegido.");
+  }
+  if (localStorage.getItem(key)) return;
+  const response = await fetch("/__supplier_review_seed", { cache: "no-store" });
+  if (!response.ok) throw new Error("Não foi possível abrir a cópia de conferência.");
+  const input = await response.json() as {
+    catalog: (Pick<CatalogRow, "id" | "nome_loja" | "Instagram_url" | "codigo_fornecedor" | "categoria">)[];
+    profiles: { handle: string; pages: number[] }[];
+  };
+  const catalog = input.catalog.map(item => ({ ...blank, created_at: date(), ...item }));
+  const catalogHandles = new Set(catalog.map(row => instagramHandle(row.Instagram_url)));
+  const drafts = input.profiles.filter(item => item.handle !== "rastrosfemininos").map(item => {
+    const found = catalogHandles.has(item.handle);
+    return { ...draft({
+      Instagram_url: `https://www.instagram.com/${item.handle}/`,
+      categoria: categories[0], source: reviewSource, source_location: `Página ${item.pages[0]}`, source_batch: batchId,
+    }), status: found ? "duplicate" as const : "pending" as const };
+  });
+  if (catalog.length !== 417 || drafts.length !== 90 || drafts.filter(row => row.status === "duplicate").length !== 33) {
+    throw new Error("A cópia de conferência não corresponde ao lote validado.");
+  }
+  save({ catalog, drafts, settings: reviewPreferences, history: {}, examplesAdded: true });
+}
+
 export function read(): State {
   const saved = localStorage.getItem(key);
+  if (!saved && privateReview) throw new Error("Abra a conferência pelo ambiente protegido.");
   const state: State = saved ? JSON.parse(saved) as State : {
     catalog: [{
       ...blank, id: 1, created_at: date(), nome_loja: "Ateliê de Exemplo",
@@ -94,6 +131,50 @@ export function read(): State {
 
 export function save(state: State) { localStorage.setItem(key, JSON.stringify(state)); }
 
+export function validateTransfer(drafts: Draft[]) {
+  const state = read();
+  if (!privateReview || state.reviewTransferred) throw new Error("Este ambiente já recebeu uma transferência.");
+  if (state.drafts.some(row => row.version > 0)) {
+    throw new Error("Já há edições nesta conferência. Preserve-as antes de transferir outro arquivo.");
+  }
+  const previous = new Map<string, Draft>();
+  const ids = new Set<string>();
+  const allowed = new Set(state.drafts.map(row => instagramHandle(row.Instagram_url)));
+  for (const row of drafts) {
+    if (!row || typeof row.source !== "string" || !isReviewSource(row.source) || typeof row.Instagram_url !== "string") {
+      throw new Error("A transferência contém um rascunho fora do lote de Bolsas.");
+    }
+    const handle = instagramHandle(row.Instagram_url);
+    if (!handle || !allowed.has(handle)) continue;
+    if (previous.has(handle) || ids.has(row.id)) {
+      throw new Error("Há rascunhos repetidos no arquivo. A conferência foi preservada para evitar sobrescrever preenchimentos.");
+    }
+    ids.add(row.id);
+    previous.set(handle, row);
+  }
+  return { state, previous };
+}
+
+export function mergeReview(drafts: Draft[]) {
+  const { state, previous } = validateTransfer(drafts);
+  state.drafts = state.drafts.map(row => {
+    const old = previous.get(instagramHandle(row.Instagram_url) ?? "");
+    if (!old) return row;
+    const copy = { ...row };
+    for (const field of [...catalogColumns, "source_notes", "website", "exception_reason"] as const) {
+      if (typeof old[field] === "string") copy[field] = old[field];
+    }
+    return {
+      ...copy, id: old.id, version: old.version, Instagram_url: row.Instagram_url,
+      status: row.status, source_location: typeof old.source_location === "string" ? old.source_location : row.source_location,
+    };
+  });
+  state.settings = reviewPreferences;
+  state.reviewTransferred = true;
+  save(state);
+  return previous.size;
+}
+
 function candidates(state: State, row: DemoDraft): Candidate[] {
   const catalog = state.catalog.filter(item => item.id !== row.published_id).map(record => ({ key: `catalog:${record.id}`, source: "Catálogo demonstrativo", source_batch: null, record }));
   const queue = state.drafts.filter(item => item.id !== row.id && !["published", "discarded", "confirmed"].includes(item.status))
@@ -146,6 +227,9 @@ function verifyPublish(state: State, row: DemoDraft, versions?: Record<string, n
 export async function demoWorkspace(action: string, value: unknown) {
   const state = read();
   const payload = value as Payload;
+  if (privateReview && ["import", "edit_catalog", "update_catalog", "publish", "publication_check"].includes(action)) {
+    throw new Error("O catálogo e o lote são fixos no ambiente de conferência.");
+  }
   switch (action) {
     case "load": return { drafts: state.drafts, settings: state.settings, categories };
     case "preferences":

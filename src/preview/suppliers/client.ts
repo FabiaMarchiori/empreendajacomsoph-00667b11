@@ -1,6 +1,6 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { Database } from "@/integrations/supabase/types";
-import { demoWorkspace, read, save } from "./data";
+import { demoWorkspace, privateReview, read, save } from "./data";
 import { imageBlob, putImage } from "./media";
 
 const user = {
@@ -41,6 +41,7 @@ function table(name: string, patch?: MediaPatch) {
   async function run() {
     if (name !== "fornecedores") return ok([]);
     try {
+      if (privateReview && patch) throw new Error("A cópia do catálogo é somente leitura.");
       const state = read();
       const selected = state.catalog.slice(start, end + 1);
       const result = [];
@@ -89,6 +90,7 @@ function storage(bucket: string) {
     },
     upload: async (path: string, blob: Blob) => {
       try {
+        if (privateReview && bucket !== "supplier-draft-images") throw new Error("Somente imagens de rascunho podem ser salvas.");
         if (blob.type !== "image/webp" || blob.size > 12 * 1024 * 1024) throw new Error("Use uma imagem WebP de até 12 MB.");
         await putImage(key(path), blob);
         if (bucket === "supplier-images") await objectUrl(key(path));

@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import { ArrowLeft, ArrowRight, BadgeCheck, ClipboardList, Copy, ExternalLink, FileUp, Plus, Send, Store, Trash2 } from "lucide-react";
 import { SupplierImageEditor } from "@/components/admin/SupplierImageEditor";
 import type { ImageDraft, ImageKind } from "@/components/admin/supplier-image-crop";
-import { commercialFields, fieldLabels, instagramURL, normalize, requiredFields, statuses, urlForResearch } from "./records";
+import { commercialFields, fieldLabels, instagramHandle, instagramURL, normalize, requiredFields, statuses, urlForResearch } from "./records";
 import type { Candidate, CatalogField, CatalogRecord, Draft, ImportResult, ImportTotals } from "./records";
 import { emptyPreferences, privatePreview, publishDrafts, readWorkspace, uploadDraftImage, workspace } from "./api";
 import type { Inspection, Preferences } from "./api";
@@ -56,11 +56,12 @@ function DraftImage({ row, kind, draft, disabled, change, remove, save, onCropAc
   </div>;
 }
 
-export function SupplierWorkspace({ catalog, catalogSelection, importSamples, catalogCropActive, children }: {
+export function SupplierWorkspace({ catalog, catalogSelection, importSamples, catalogCropActive, reviewOnly = false, children }: {
   catalog: Partial<CatalogRecord>[];
   catalogSelection: Partial<CatalogRecord>[];
   importSamples?: ReactNode;
   catalogCropActive: boolean;
+  reviewOnly?: boolean;
   children: ReactNode;
 }) {
   const [rows, setRows] = useState<Draft[]>([]);
@@ -297,11 +298,13 @@ Serão criados ${items.length} registros com códigos próprios.`)) return;
   }
 
   const needle = normalize(prefs.search);
-  const visible = rows.filter(row => group(row) === prefs.tab
-    && (!prefs.category || normalize(row.categoria) === normalize(prefs.category))
+  const profileNeedle = instagramHandle(needle);
+  const filteredRows = rows.filter(row => (!prefs.category || normalize(row.categoria) === normalize(prefs.category))
     && (!prefs.status || row.status === prefs.status)
     && (!prefs.missing || !row[prefs.missing as CatalogField]?.trim())
-    && (!needle || [row.nome_loja,row.Instagram_url,row.codigo_fornecedor,row.source].some(value => normalize(value).includes(needle))));
+    && (!needle || [row.nome_loja,row.Instagram_url,row.codigo_fornecedor,row.source].some(value => normalize(value).includes(needle))
+      || (profileNeedle !== null && Boolean(instagramHandle(row.Instagram_url)?.includes(profileNeedle)))));
+  const visible = filteredRows.filter(row => group(row) === prefs.tab);
   const index = visible.findIndex(row => row.id === current?.id);
   const next = visible[index + 1];
   const previous = index > 0 ? visible[index - 1] : null;
@@ -330,13 +333,13 @@ Serão criados ${items.length} registros com códigos próprios.`)) return;
 
   const importCount = new Set(rows.map(row => row.source).filter(source => source && source !== "Manual" && source !== "Cadastro manual")).size;
   return <>
-    <nav aria-label="Área do gerenciador" className="sw-tabs">{tabs.map(([tab, title, Icon]) => <button type="button" key={tab} data-section={tab}
+    <nav aria-label="Área do gerenciador" className="sw-tabs">{tabs.filter(([tab]) => !reviewOnly || tab !== "import").map(([tab, title, Icon]) => <button type="button" key={tab} data-section={tab}
       aria-current={prefs.tab === tab ? "page" : undefined} disabled={busy || cropActive || catalogCropActive || (!ready && tab !== "catalog")}
       onClick={() => { if (prefs.tab !== tab) void open(rows.find(row => row.id === prefs.selected && group(row) === tab) ?? null, tab); }}>
       <Icon size={16} aria-hidden="true" />
       <span>{title}</span>
       <span className="sw-tab-count" aria-hidden="true" title={tab === "import" ? "Origens distintas importadas" : undefined}>
-        {tab === "catalog" ? catalog.length : !ready ? "–" : tab === "import" ? importCount : rows.filter(row => group(row) === tab).length}
+        {tab === "catalog" ? catalogSelection.length : !ready ? "–" : tab === "import" ? importCount : filteredRows.filter(row => group(row) === tab).length}
       </span>
     </button>)}</nav>
     {loadError && <p role="status" className="sw-feedback">{loadError} <button type="button" onClick={() => void load(!ready)}>Tentar novamente</button></p>}
@@ -377,7 +380,7 @@ Serão criados ${items.length} registros com códigos próprios.`)) return;
         <label>Campo pendente<select value={prefs.missing} onChange={event => filters({ missing: event.target.value })}><option value="">Todos</option>{requiredFields.map(field => <option key={field} value={field}>{fieldLabels[field]}</option>)}</select></label>
       </div>
       <div className="sw-line">
-        <button type="button" className="sw-action" data-tone="turquoise" disabled={busy} onClick={async () => { if (await flush()) await importRows([{ source: "Manual" }]); }}><Plus size={16}/> Cadastro manual</button>
+        {!reviewOnly && <button type="button" className="sw-action" data-tone="turquoise" disabled={busy} onClick={async () => { if (await flush()) await importRows([{ source: "Manual" }]); }}><Plus size={16}/> Cadastro manual</button>}
         <button type="button" className="sw-action" data-tone="emerald" onClick={() => exports("xlsx")}>Excel da seleção</button>
         <button type="button" className="sw-action" data-tone="blue" onClick={() => exports("csv")}>CSV da seleção</button>
         <button type="button" className="sw-action" data-tone="violet" onClick={() => exports("xlsx",true)}>Relatório administrativo</button>

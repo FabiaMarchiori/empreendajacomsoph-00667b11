@@ -10,6 +10,10 @@ const shareImagePath = "/social-empreendaja-v2.png";
 const supplierDemo = process.env.CONTEXT === "deploy-preview" && process.env.REVIEW_ID === "44"
   && previewOrigin === "https://deploy-preview-44--appempreendajacomsoph.netlify.app";
 
+const reviewHost = !process.env.CONTEXT && process.env.SUPPLIER_REVIEW_HOST;
+const supplierReview = typeof reviewHost === "string" && /^[a-z0-9-]+--3000--preview\.chatgpt\.site$/.test(reviewHost);
+const localSupplierWorkspace = supplierDemo || supplierReview;
+
 function supplierDemoPlugin(): Plugin {
   let output: string;
   return {
@@ -64,13 +68,17 @@ export default defineConfig(({ mode }) => ({
       overlay: false,
     },
   },
-  build: supplierDemo ? { assetsInlineLimit: 0 } : {},
-  define: supplierDemo ? {
-    "import.meta.env.VITE_SUPPLIER_WORKSPACE_PUBLISH": JSON.stringify("true"),
+  build: localSupplierWorkspace ? { assetsInlineLimit: 0 } : {},
+  define: localSupplierWorkspace ? {
+    "import.meta.env.VITE_SUPPLIER_WORKSPACE_PUBLISH": JSON.stringify(supplierDemo ? "true" : "false"),
+    "import.meta.env.VITE_SUPPLIER_REVIEW_HOST": JSON.stringify(supplierReview ? reviewHost : ""),
     "import.meta.env.VITE_SUPPLIER_LOCAL_DEMO": JSON.stringify("true"),
-  } : { "import.meta.env.VITE_SUPPLIER_LOCAL_DEMO": JSON.stringify("false") },
+  } : {
+    "import.meta.env.VITE_SUPPLIER_LOCAL_DEMO": JSON.stringify("false"),
+    "import.meta.env.VITE_SUPPLIER_REVIEW_HOST": JSON.stringify(""),
+  },
   plugins: [
-    supplierDemo && supplierDemoPlugin(),
+    localSupplierWorkspace && supplierDemoPlugin(),
     react(),
     mode === "development" && componentTagger(),
     typeof previewOrigin === "string" && /^https:\/\/deploy-preview-\d+--appempreendajacomsoph\.netlify\.app$/.test(previewOrigin) && {

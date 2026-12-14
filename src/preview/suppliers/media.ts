@@ -32,3 +32,11 @@ export function imageBlob(key: string): Promise<Blob | undefined> {
 export function putImage(key: string, blob: Blob) {
   return run("readwrite", store => store.add(blob, key));
 }
+
+export function restoreDraftImages(images: Map<string, Blob>) {
+  if (!images.size) return Promise.resolve();
+  return run("readwrite", store => {
+    for (const [key, blob] of images) store.put(blob, key);
+    return store.count();
+  });
+}
