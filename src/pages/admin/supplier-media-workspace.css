@@ -118,7 +118,7 @@
   padding: clamp(14px, 2vw, 32px); align-content: start; border-radius: 0;
 }
 .smw-crop-modal[data-fullscreen="true"] .smw-crop-actions {
-  position: sticky; bottom: 0; padding: 8px; margin-inline: -8px; background: #10253b;
+  position: sticky; z-index: 1; bottom: 0; padding: 8px; margin-inline: -8px; background: #10253b;
 }
 .smw-crop-modal[data-fullscreen="true"] .smw-crop-stage[data-kind="mockup"] canvas {
   height: min(54dvh, 560px); max-width: 100%; object-fit: contain;
@@ -129,5 +129,13 @@
 @media (min-width: 760px) {
   .smw-crop-modal[data-fullscreen="true"] .smw-crop-workbench {
     grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); align-items: start;
+  }
+}
+@media (max-width: 759px) {
+  .smw-crop-modal[data-fullscreen="true"] .smw-crop-stage[data-kind="mockup"] canvas {
+    height: min(36dvh, 360px);
+  }
+  .smw-crop-modal[data-fullscreen="true"] .smw-crop-stage[data-kind="logo"] canvas {
+    width: min(100%, 36dvh, 360px);
   }
 }
