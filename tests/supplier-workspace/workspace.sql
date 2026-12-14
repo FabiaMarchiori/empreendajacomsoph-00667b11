@@ -50,8 +50,12 @@ begin
       'categoria',category,'Whatsapp',case when dupe_id=first_id then '00123456789' else '00987654321' end,'Endereco','Rua '||dupe_id,'logo_url',images[1],'mockup_url',images[2]);
     saved:=public.supplier_workspace('save',jsonb_build_object('id',dupe_id,'version',0,'fields',fields));
     if saved->>'status'<>'preparing' then raise exception 'Draft was not prepared'; end if;
-    begin perform public.supplier_workspace('save',jsonb_build_object('id',dupe_id,'version',0,'fields',fields)); raise exception 'Stale write was allowed';
-    exception when serialization_failure then null; end;
+    begin perform public.supplier_workspace('save',jsonb_build_object('id',dupe_id,'version',0,'fields',fields || jsonb_build_object('nome_loja','Sobrescrita obsoleta'))); raise exception 'Stale write was allowed';
+    exception when sqlstate 'PT409' then null; end;
+    if not exists (
+      select 1 from jsonb_array_elements(public.supplier_workspace('load')->'drafts') row
+      where row->>'id'=dupe_id::text and row->>'nome_loja'=fields->>'nome_loja' and row->>'version'='1'
+    ) then raise exception 'The current draft changed after a stale save'; end if;
     perform public.supplier_workspace('approve',jsonb_build_object('id',dupe_id,'version',1));
   end loop;
   perform public.supplier_workspace('publication_check',jsonb_build_object('ids',array[first_id,second_id],'versions',jsonb_build_object(first_id,2,second_id,2)));
@@ -68,7 +72,7 @@ begin
       'id',1,'expected',jsonb_build_object('nome_loja','Histórica','Whatsapp',null,'Endereco',null,
       'Instagram_url','https://www.instagram.com/historica/','categoria',null),'fields','{}'::jsonb));
     raise exception 'Stale catalog edit was allowed';
-  exception when serialization_failure then null; end;
+  exception when sqlstate 'PT409' then null; end;
   reset role;
   if (select count(*) from public.fornecedores)<>4 or (select count(*) from public.fornecedores where codigo_fornecedor='F999')<>2 then raise exception 'Existing records changed'; end if;
 end $$;

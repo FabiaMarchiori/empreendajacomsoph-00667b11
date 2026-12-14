@@ -10,7 +10,16 @@ export const emptyPreferences: Preferences = { selected: "", search: "", categor
 
 export async function workspace<T>(action: string, payload: unknown = {}): Promise<T> {
   const { data, error } = await (supabase as unknown as SupabaseClient).rpc("supplier_workspace", { action, payload });
-  if (error) throw new Error(error.code === "PGRST202" ? "A área de preparação ainda não está disponível neste ambiente." : error.message);
+  if (error) {
+    if (error.code === "PGRST202") throw new Error("A área de preparação ainda não está disponível neste ambiente.");
+    if (action === "save" && error.code === "PT409") {
+      throw new Error("Este rascunho foi atualizado em outra sessão. Suas alterações continuam nesta tela. Abra o mesmo rascunho em outra aba e compare as versões antes de refazer a edição na mais recente.");
+    }
+    if (action === "save" && !error.code && /fetch|network|load failed/i.test(error.message)) {
+      throw new Error("A conexão falhou. Suas alterações continuam nesta tela. Quando a conexão voltar, clique em Salvar para tentar novamente.");
+    }
+    throw new Error(error.message);
+  }
   return data as T;
 }
 export function readWorkspace() {

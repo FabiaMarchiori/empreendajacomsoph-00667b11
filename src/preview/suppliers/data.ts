@@ -189,7 +189,10 @@ export async function demoWorkspace(action: string, value: unknown) {
   const row = state.drafts.find(item => item.id === payload.id);
   if (!row) throw new Error("Rascunho indisponível.");
   if (action === "inspect") return { matches: candidates(state, row), history: state.history[row.id] ?? [] };
-  if (payload.version !== row.version || ["published", "discarded"].includes(row.status)) throw new Error("O rascunho mudou. Atualize a lista.");
+  if (payload.version !== row.version) {
+    throw Object.assign(new Error("O rascunho foi atualizado em outra sessão."), { code: "PT409" });
+  }
+  if (["published", "discarded"].includes(row.status)) throw new Error("Este rascunho foi encerrado.");
 
   if (action === "save") {
     const fields = payload.fields as Partial<DemoDraft>;

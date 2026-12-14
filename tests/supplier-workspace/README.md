@@ -27,3 +27,11 @@ Para reversão imediata, desative essa flag e restaure o deploy frontend anterio
 ## Deploy Preview da PR #44
 
 O Netlify gera uma página demonstrativa quando o contexto é `deploy-preview`, o número da PR é 44 e a origem é a esperada para essa PR. O Vite usa uma entrada separada, um cliente local sem credenciais e mídias e PDFs sintéticos. Rascunhos e preferências ficam no armazenamento do navegador, e as imagens ficam no IndexedDB do preview. A página inclui links para baixar as amostras. A regra de build não se aplica à produção nem aos outros previews.
+
+## Backup e pendências de validação
+
+O [roteiro de backup manual e restauração](BACKUP.md) cobre o banco, as permissões, os objetos do Storage e as imagens externas do catálogo. O ensaio anterior com a fixture comprovou a restauração de dados, RLS e quatro mídias em PostgreSQL e Storage reais. O backup de produção depende das credenciais administrativas obtidas pela responsável diretamente no painel.
+
+A comparação da PR com a `main` encontrou as mesmas duas falhas da área jurídica. A instalação limpa na `main` também apontou divergência entre `package.json` e o lockfile para `@lovable.dev/vite-plugin-hmr-gate`. O job do ERP falhou por resolução DNS do host do Supabase. Esses itens ficam fora da correção de salvamento.
+
+O alerta crítico [GHSA-ghv9-86vm-4v8m](https://github.com/advisories/GHSA-ghv9-86vm-4v8m) cobre `cross-spawn` nas versões `>=7.0.0 <7.1.0`. A versão `7.0.6` já consta dos dois lockfiles. É uma dependência transitiva na cadeia Tailwind → Sucrase → Glob → foreground-child. A condição do alerta envolve subprocessos de arquivos em lote no Windows. O Gerenciador não chama o pacote e o código de navegador não inicia subprocessos. Isso não elimina a aplicabilidade do alerta a ferramentas de build que executem esses subprocessos no Windows.

@@ -11,7 +11,13 @@ const user = {
 };
 const session = { user, access_token: "sessao-local-de-demonstracao" };
 const ok = <T,>(data: T) => ({ data, error: null });
-const fail = (error: unknown) => ({ data: null, error: { message: error instanceof Error ? error.message : "Operação indisponível." } });
+const fail = (error: unknown) => ({
+  data: null,
+  error: {
+    message: error instanceof Error ? error.message : "Operação indisponível.",
+    code: error instanceof Error && "code" in error && typeof error.code === "string" ? error.code : "",
+  },
+});
 const urls = new Map<string, string>();
 
 async function objectUrl(key: string) {

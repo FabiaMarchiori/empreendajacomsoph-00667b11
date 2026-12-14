@@ -122,7 +122,7 @@ begin
       'Instagram_url',f."Instagram_url",'categoria',f.categoria) into strict before_row
       from public.fornecedores f where f.id=catalog_id;
     if before_row is distinct from payload->'expected' then
-      raise exception 'O fornecedor mudou após abrir a edição.' using errcode='40001';
+      raise exception 'O fornecedor mudou após abrir a edição.' using errcode='PT409';
     end if;
     item:=before_row || (payload->'fields');
     if coalesce(trim(item->>'nome_loja'),'')='' then raise exception 'Informe o nome da loja.'; end if;
@@ -193,7 +193,7 @@ begin
         continue;
       end if;
       if d.version is distinct from (payload->'versions'->>d.id::text)::integer then
-        raise exception 'Um cadastro mudou após a confirmação. Confira a fila antes de publicar.' using errcode='40001';
+        raise exception 'Um cadastro mudou após a confirmação. Confira a fila antes de publicar.' using errcode='PT409';
       end if;
       if d.status<>'approved' or not exists(select 1 from public.categorias c where trim(c.categoria)=d.categoria) then
         raise exception 'Somente cadastros aprovados em categorias existentes podem ser publicados.';
@@ -235,7 +235,7 @@ begin
       from (select h.action,h.detail,h.created_at,h.id from supplier_admin.events h where h.draft_id=d.id order by h.id desc limit 40) e));
   end if;
   if d.version is distinct from (payload->>'version')::integer then
-    raise exception 'O rascunho mudou em outra sessão. Recarregue antes de salvar.' using errcode='40001';
+    raise exception 'O rascunho foi atualizado em outra sessão.' using errcode='PT409';
   end if;
   if d.status in ('published','discarded') then raise exception 'Cadastro já encerrado.'; end if;
   before_row:=to_jsonb(d);
