@@ -1,13 +1,16 @@
+import { useAuth } from "@/contexts/AuthContext";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { useRecentRecords } from "@/hooks/useRecentRecords";
-import { cleanCategory, isRecent } from "@/lib/novidades";
+import { supplierCategories, supplierCategorySlug } from "@/lib/supplierCategories";
+import { isRecent } from "@/lib/novidades";
 
 export interface SupabaseSupplier {
   id: number;
   nome_loja: string;
   categoria: string;
   categorySlug: string;
+  categorias?: string[];
   Whatsapp: string | null;
   Instagram_url: string | null;
   Endereco: string | null;
@@ -18,21 +21,12 @@ export interface SupabaseSupplier {
   isNew: boolean;
 }
 
-function toSlug(name: string): string {
-  return name
-    .toLowerCase()
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .replace(/[^a-z0-9\s-]/g, "")
-    .trim()
-    .replace(/\s+/g, "-");
-}
-
 export function useSupabaseSuppliers(categorySlug?: string) {
+  const { user } = useAuth();
   const result = useQuery({
-    queryKey: ["supabase-suppliers", categorySlug],
+    queryKey: ["supabase-suppliers", categorySlug, user?.id],
+    enabled: Boolean(user),
     queryFn: async () => {
-      // Query the table directly to get ALL rows (each row = supplier+category pair)
       const query = supabase
         .from("fornecedores")
         .select("*")
@@ -42,11 +36,16 @@ export function useSupabaseSuppliers(categorySlug?: string) {
       const { data, error } = await query;
       if (error) throw error;
 
-      const mapped = (data || []).map((s) => ({
+      return (data ?? []).flatMap((s): SupabaseSupplier[] => {
+        const categorias = supplierCategories(s);
+        const categoria = categorySlug ? categorias.find(name => supplierCategorySlug(name) === categorySlug) : categorias[0];
+        if (categorySlug && !categoria) return [];
+        return [{
         id: s.id,
         nome_loja: s.nome_loja || "Sem nome",
-        categoria: cleanCategory(s.categoria),
-        categorySlug: toSlug(cleanCategory(s.categoria)),
+        categoria: categoria ?? "",
+        categorySlug: supplierCategorySlug(categoria ?? ""),
+        categorias,
         Whatsapp: s.Whatsapp,
         Instagram_url: s.Instagram_url,
         Endereco: s.Endereco,
@@ -55,12 +54,8 @@ export function useSupabaseSuppliers(categorySlug?: string) {
         codigo_fornecedor: s.codigo_fornecedor ?? null,
         created_at: s.created_at ?? null,
         isNew: isRecent(s.created_at),
-      })) as SupabaseSupplier[];
-
-      if (categorySlug) {
-        return mapped.filter((s) => s.categorySlug === categorySlug);
-      }
-      return mapped;
+        }];
+      });
     },
   });
   const data = useRecentRecords(result.data);
@@ -68,9 +63,10 @@ export function useSupabaseSuppliers(categorySlug?: string) {
 }
 
 export function useSupabaseSupplierById(id: string | number | undefined) {
+  const { user } = useAuth();
   return useQuery({
-    queryKey: ["supabase-supplier", id],
-    enabled: !!id,
+    queryKey: ["supabase-supplier", id, user?.id],
+    enabled: Boolean(id && user),
     queryFn: async () => {
       const numId = typeof id === "string" ? parseInt(id, 10) : id;
       const { data, error } = await supabase

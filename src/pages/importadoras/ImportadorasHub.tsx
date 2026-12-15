@@ -138,8 +138,7 @@ export default function ImportadorasHub() {
           ))}
         </dl>
         <p className="importadoras-hub-count-note">
-          O total de Importadoras corresponde aos registros do catálogo,
-          incluindo repetições entre categorias.
+          Cada cadastro do catálogo conta uma vez, mesmo quando aparece em várias categorias.
         </p>
       </div>
 

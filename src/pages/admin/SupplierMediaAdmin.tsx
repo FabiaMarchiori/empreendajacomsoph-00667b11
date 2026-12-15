@@ -1,3 +1,4 @@
+import { supplierCategories } from "@/lib/supplierCategories";
 import type { ImportTotals } from "@/features/supplier-workspace/records";
 import { useCallback, useRef, useState } from "react";
 import type { ReactNode } from "react";
@@ -31,7 +32,7 @@ function profile(value: string | null) {
   return null;
 }
 const missing = (url: string | null) => !url?.trim();
-const fields = "id,nome_loja,codigo_fornecedor,categoria,Instagram_url,logo_url,mockup_url,Whatsapp,Endereco";
+const fields = "id,nome_loja,codigo_fornecedor,categoria,categorias_adicionais,Instagram_url,logo_url,mockup_url,Whatsapp,Endereco";
 type ManagedSupplier = Supplier & { Whatsapp: string | null; Endereco: string | null };
 async function getSuppliers(): Promise<ManagedSupplier[]> {
   const rows: ManagedSupplier[] = [];
@@ -45,7 +46,7 @@ async function getSuppliers(): Promise<ManagedSupplier[]> {
 function exportRow(row: ManagedSupplier) {
   return {
     ...row, nome_loja: row.nome_loja ?? "", Whatsapp: row.Whatsapp ?? "", Endereco: row.Endereco ?? "",
-    Instagram_url: row.Instagram_url ?? "", categoria: row.categoria ?? "", logo_url: row.logo_url ?? "",
+    Instagram_url: row.Instagram_url ?? "", categoria: row.categoria ?? "", categorias_adicionais: row.categorias_adicionais, logo_url: row.logo_url ?? "",
     mockup_url: row.mockup_url ?? "", codigo_fornecedor: row.codigo_fornecedor ?? "",
   };
 }
@@ -85,7 +86,7 @@ export default function SupplierMediaAdmin({ importSamples, transfer, privateRev
   const targets = selected ? (allLinked ? linked : [selected]) : [];
   const categories = categoryOptions(rows);
   const needle = searchText(search);
-  const visible = rows.filter(row => (!category || categoryKey(row.categoria) === category) && (!needle || [row.nome_loja, row.codigo_fornecedor, row.Instagram_url].some(value => searchText(value).includes(needle))) && (filter === "all" || (filter === "logo" && missing(row.logo_url)) || (filter === "mockup" && missing(row.mockup_url)) || (filter === "complete" && !missing(row.logo_url) && !missing(row.mockup_url)))).sort((a,b) => (a.nome_loja ?? "").localeCompare(b.nome_loja ?? "", "pt-BR") || a.id-b.id);
+  const visible = rows.filter(row => (!category || supplierCategories(row).some(name => categoryKey(name) === category)) && (!needle || [row.nome_loja, row.codigo_fornecedor, row.Instagram_url].some(value => searchText(value).includes(needle))) && (filter === "all" || (filter === "logo" && missing(row.logo_url)) || (filter === "mockup" && missing(row.mockup_url)) || (filter === "complete" && !missing(row.logo_url) && !missing(row.mockup_url)))).sort((a,b) => (a.nome_loja ?? "").localeCompare(b.nome_loja ?? "", "pt-BR") || a.id-b.id);
   const position = visible.findIndex(row => row.id === selectedId);
   const previous = position > 0 ? visible[position - 1] : undefined;
   const following = visible[position + 1];
@@ -210,7 +211,7 @@ export default function SupplierMediaAdmin({ importSamples, transfer, privateRev
             {!visible.length && <p className="smw-muted p-3 text-sm">Nenhum registro encontrado.</p>}
             {visible.map(row=><button type="button" disabled={saving || cropActive} aria-pressed={row.id===selectedId} key={row.id} onClick={()=>choose(row.id)} className="smw-supplier">
               <strong>{row.nome_loja || "Sem nome"}</strong>
-              <span className="smw-supplier-category">{row.codigo_fornecedor ?? "Sem código"} · {categories.find(c=>c.value===categoryKey(row.categoria))?.label ?? "Sem categoria"}</span>
+              <span className="smw-supplier-category">{row.codigo_fornecedor ?? "Sem código"} · {supplierCategories(row).join(" · ") || "Sem categoria"}</span>
               <span className="smw-statuses"><span data-ok={!missing(row.logo_url)}>Logo {missing(row.logo_url)?"pendente":"OK"}</span><span data-ok={!missing(row.mockup_url)}>Mockup {missing(row.mockup_url)?"pendente":"OK"}</span></span>
             </button>)}
           </div>
@@ -226,7 +227,7 @@ export default function SupplierMediaAdmin({ importSamples, transfer, privateRev
             <p role="status">{saving || commercialBusy ? "Salvando…" : cropActive ? "Recorte em edição no card" : pendingImages ? "Recortes confirmados aguardando salvamento" : commercialPending ? "Dados comerciais aguardando salvamento" : position >= 0 ? `${position + 1} de ${visible.length}` : "Fornecedor fora do filtro"}</p>
           </div>
           <div className="smw-identity">
-            <div className="smw-identity-top"><div><p className="smw-eyebrow">FORNECEDOR SELECIONADO</p><h2>{selected.nome_loja}</h2><p className="smw-muted text-sm">{selected.codigo_fornecedor ?? "Sem código"} · {selected.categoria?.trim()}</p></div>
+            <div className="smw-identity-top"><div><p className="smw-eyebrow">FORNECEDOR SELECIONADO</p><h2>{selected.nome_loja}</h2><p className="smw-muted text-sm">{selected.codigo_fornecedor ?? "Sem código"} · {supplierCategories(selected).join(" · ")}</p></div>
               {instagram && <a className="smw-instagram sw-action" data-tone="magenta" href={instagram.href} target="_blank" rel="noopener noreferrer"><Instagram size={17}/> Abrir Instagram <ArrowRight size={14}/></a>}
             </div>
             {linked.length>1 ? <label className="smw-linked"><input type="checkbox" className="accent-cyan-400" checked={allLinked} disabled={saving} onChange={event=>setAllLinked(event.target.checked)} /> Atualizar todos os {linked.length} registros vinculados</label> : <p className="smw-muted text-xs mt-2">Atualização individual · registro #{selected.id}</p>}

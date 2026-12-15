@@ -1,6 +1,7 @@
+import { supplierCategories } from "@/lib/supplierCategories";
 import type { Database } from "@/integrations/supabase/types";
 
-export type Supplier = Pick<Database["public"]["Tables"]["fornecedores"]["Row"], "id" | "nome_loja" | "codigo_fornecedor" | "categoria" | "Instagram_url" | "logo_url" | "mockup_url">;
+export type Supplier = Pick<Database["public"]["Tables"]["fornecedores"]["Row"], "id" | "nome_loja" | "codigo_fornecedor" | "categoria" | "Instagram_url" | "logo_url" | "mockup_url"> & { categorias_adicionais?: string[] };
 const productionOrigins = new Set([
   "https://app.empreendajacomsoph.com.br",
   "https://appempreendajacomsoph.netlify.app",
@@ -17,10 +18,10 @@ export function categoryKey(value: string | null) {
 }
 export function categoryOptions(rows: Supplier[]) {
   const options = new Map<string, string>();
-  for (const row of rows) {
-    const key = categoryKey(row.categoria);
+  for (const name of rows.flatMap(supplierCategories)) {
+    const key = categoryKey(name);
     if (!key) continue;
-    const label = (row.categoria ?? "").trim().replace(/\s+/g, " ").toLocaleUpperCase("pt-BR");
+    const label = name.trim().replace(/\s+/g, " ").toLocaleUpperCase("pt-BR");
     const previous = options.get(key);
     // Prefer the accented spelling when otherwise equivalent.
     if (!previous || label.normalize("NFD").length - label.length > previous.normalize("NFD").length - previous.length) options.set(key, label);

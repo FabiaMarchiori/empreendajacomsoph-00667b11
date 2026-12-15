@@ -1,3 +1,4 @@
+import { supplierCategories } from "@/lib/supplierCategories";
 import { catalogColumns, extractedProfiles, instagramURL, normalize } from "./records";
 import type { CatalogRecord, ImportedContact } from "./records";
 
@@ -129,7 +130,7 @@ export function makeSupplierCsv(rows: string[][]) {
   return "\uFEFF" + rows.map(row => row.map(value => `"${spreadsheetText(value).replace(/"/g, '""')}"`).join(",")).join("\r\n");
 }
 export async function exportSuppliers(records: Partial<CatalogRecord>[], format: "csv" | "xlsx", report?: string[][]) {
-  const rows = report ?? [Array.from(catalogColumns), ...records.map(record => catalogColumns.map(field => record[field] ?? ""))];
+  const rows = report ?? [Array.from(catalogColumns), ...records.map(record => catalogColumns.map(field => field === "categoria" ? supplierCategories(record).join(" | ") : record[field] ?? ""))];
   const name = report ? "relatorio-administrativo" : "fornecedores";
   const file = format === "xlsx"
     ? new Blob([new Uint8Array((await import("./xlsx")).supplierXlsx(rows))], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" })

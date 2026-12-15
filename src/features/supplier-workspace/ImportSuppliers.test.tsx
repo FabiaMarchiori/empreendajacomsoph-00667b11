@@ -22,7 +22,9 @@ describe("ImportSuppliers", () => {
     expect(readSupplierFile).toHaveBeenCalledWith(file, expect.any(Function));
     const confirm = screen.getByRole("button", { name: "Confirmar importação" });
     expect(confirm).toBeDisabled();
-    fireEvent.change(screen.getByRole("combobox", { name: "Categoria do arquivo" }), { target: { value: "Moda Infantil" } });
+    fireEvent.click(screen.getByText("Selecione as categorias", { exact: true }));
+    fireEvent.click(screen.getByLabelText("Moda Infantil", { exact: true }));
+    fireEvent.click(screen.getByLabelText("Bolsas", { exact: true }));
     expect(confirm).toBeEnabled();
     fireEvent.click(screen.getByRole("button", { name: "Desmarcar todos" }));
     expect(screen.getByText("2 encontrados · 0 selecionados")).toBeVisible();
@@ -30,7 +32,7 @@ describe("ImportSuppliers", () => {
     fireEvent.click(screen.getByRole("button", { name: "Selecionar todos" }));
     fireEvent.click(confirm);
     await waitFor(() => expect(onImport).toHaveBeenCalledWith([first, second].map(contact => ({
-      ...contact, categoria: "Moda Infantil", source: file.name, source_location: contact.location, source_batch: expect.any(String),
+      ...contact, categoria: "Moda Infantil", categorias_adicionais: ["Bolsas"], source: file.name, source_location: contact.location, source_batch: expect.any(String),
     }))));
     await waitFor(() => expect(screen.queryByRole("heading", { name: file.name })).not.toBeInTheDocument());
   });

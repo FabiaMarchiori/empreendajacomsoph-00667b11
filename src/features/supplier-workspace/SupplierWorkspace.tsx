@@ -8,6 +8,8 @@ import type { Candidate, CatalogField, CatalogRecord, Draft, ImportResult, Impor
 import { emptyPreferences, privatePreview, publishDrafts, readWorkspace, uploadDraftImage, workspace } from "./api";
 import type { Inspection, Preferences } from "./api";
 import { exportSuppliers } from "./files";
+import { categorySelection, supplierCategories } from "@/lib/supplierCategories";
+import { SupplierCategoryPicker } from "./SupplierCategoryPicker";
 import { ImportSuppliers } from "./ImportSuppliers";
 import { OfficialBagsTransfer } from "./OfficialBagsTransfer";
 import "./supplier-workspace.css";
@@ -93,7 +95,7 @@ export function SupplierWorkspace({ catalog, catalogSelection, importSamples, ca
   const inFlight = useRef<Promise<boolean> | null>(null);
   const preferencesQueue = useRef(Promise.resolve());
   const categoryNames = new Map<string, string>();
-  for (const name of [...categories, ...catalog.map(row => row.categoria ?? ""), ...planned]) {
+  for (const name of [...categories, ...catalog.flatMap(supplierCategories), ...rows.flatMap(supplierCategories), ...planned]) {
     const label = name.trim();
     const key = normalize(label);
     if (key && !categoryNames.has(key)) categoryNames.set(key, label);
@@ -290,7 +292,7 @@ export function SupplierWorkspace({ catalog, catalogSelection, importSamples, ca
         ids: items.map(row => row.id),
         versions: Object.fromEntries(items.map(row => [row.id, row.version])),
       });
-      const categoryNames = [...new Set(items.map(row => row.categoria))].join(", ");
+      const categoryNames = [...new Set(items.flatMap(supplierCategories))].join(", ");
       if (!window.confirm(`Publicar ${items.length} fornecedor(es) no catálogo oficial?
 Categorias: ${categoryNames}.
 Cadastros incompletos, duplicidades bloqueantes e referências pendentes: 0.
@@ -308,7 +310,7 @@ Serão criados ${items.length} registros com códigos próprios.`)) return;
 
   const needle = normalize(prefs.search);
   const profileNeedle = instagramHandle(needle);
-  const filteredRows = rows.filter(row => (!prefs.category || normalize(row.categoria) === normalize(prefs.category))
+  const filteredRows = rows.filter(row => (!prefs.category || supplierCategories(row).some(name => normalize(name) === normalize(prefs.category)))
     && (!prefs.status || row.status === prefs.status)
     && (!prefs.missing || !row[prefs.missing as CatalogField]?.trim())
     && (!needle || [row.nome_loja,row.Instagram_url,row.codigo_fornecedor,row.source].some(value => normalize(value).includes(needle))
@@ -415,7 +417,7 @@ Serão criados ${items.length} registros com códigos próprios.`)) return;
               <button className="smw-supplier" type="button" disabled={busy} aria-pressed={row.id === current?.id}
                 data-card-tone={draftStage(row) === "duplicate" ? "coral" : !missingDraftFields(row).length ? "emerald" : "blue"} onClick={() => void open(row)}>
                 <strong>{row.nome_loja || row.Instagram_url.split("/")[3] || "Cadastro sem nome"}</strong>
-                <span>{row.categoria || "Sem categoria"} · {draftStatusLabel(row)}</span>
+                <span>{supplierCategories(row).join(" · ") || "Sem categoria"} · {draftStatusLabel(row)}</span>
                 <span>{missingDraftFields(row).length} pendências · Logo {row.logo_url ? "✓" : "–"} · Mockup {row.mockup_url ? "✓" : "–"}</span>
               </button>
             </div>)}
@@ -438,12 +440,14 @@ Serão criados ${items.length} registros com códigos próprios.`)) return;
           <div className="sw-form">
             {[...commercialFields, "codigo_fornecedor", "website", "exception_reason", "source_notes"].map(field => {
               const key = field as keyof Draft & ("website" | "exception_reason" | "source_notes" | CatalogField);
+              if (key === "categoria") return <SupplierCategoryPicker key={key} options={lookup}
+                selected={supplierCategories(current)} disabled={locked}
+                onChange={labels => edit({ ...(latest.current ?? current), ...categorySelection(labels, current.categoria) })}/>;
               return <label key={key}>{({ website:"Site comercial", exception_reason:"Justificativa de exceção para endereço ou WhatsApp", source_notes:"Fontes e notas da pesquisa" } as Record<string,string>)[key] ?? fieldLabels[key as CatalogField]}
-                <input value={current[key]} disabled={locked} maxLength={key === "source_notes" ? 4000 : 600} list={key === "categoria" ? "sw-edit-categories" : undefined}
+                <input value={current[key]} disabled={locked} maxLength={key === "source_notes" ? 4000 : 600}
                   onChange={event => edit({ ...(latest.current ?? current), [key]: event.target.value })}/></label>;
             })}
           </div>
-          <datalist id="sw-edit-categories">{lookup.map(category => <option key={category} value={category}/>)}</datalist>
           <div className="smw-editors">{imageTypes.map(kind => <div key={`${current.id}-${kind}`} className="smw-image-panel">
             <DraftImage kind={kind} row={current} draft={images[kind]} disabled={locked || phase === "saving"}
               onCropActivity={onCropActivity} save={() => void save(kind)}

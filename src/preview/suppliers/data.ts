@@ -35,7 +35,7 @@ const key = designReview ? "supplier-preview-46-data-v1" : privateReview ? "supp
 const batchId = "55af9971-5fb8-4601-99da-9d179bbdc1b3";
 const reviewPreferences: Preferences = { selected: "", search: "", category: "", missing: "", status: "", tab: "queue" };
 const categories = ["BOLSAS, MOCHILAS E MALAS", "Moda Fitness", "Papelaria criativa", "Decoração", "Acessórios"];
-const blank = Object.fromEntries(catalogColumns.map(field => [field, ""])) as CatalogRecord;
+const blank = Object.fromEntries(catalogColumns.map(field => [field, ""])) as Record<CatalogField, string>;
 const date = () => new Date().toISOString();
 
 function draft(fields: Partial<Draft> = {}): DemoDraft {
@@ -295,8 +295,8 @@ export async function demoWorkspace(action: string, value: unknown) {
         const paths = { logo_url: `supplier-images/workspace/${row.logo_url}`, mockup_url: `supplier-images/workspace/${row.mockup_url}` };
         if (!(await imageBlob(paths.logo_url)) || !(await imageBlob(paths.mockup_url))) throw new Error("Salve as imagens antes de publicar.");
         const code = `F${String(id).padStart(3, "0")}`;
-        const fields = Object.fromEntries(catalogColumns.map(field => [field, row[field]])) as CatalogRecord;
-        state.catalog.push({ ...fields, ...paths, id, codigo_fornecedor: code, created_at: date() });
+        const fields = Object.fromEntries(catalogColumns.map(field => [field, row[field]])) as Record<CatalogField, string>;
+        state.catalog.push({ ...fields, categorias_adicionais: row.categorias_adicionais, ...paths, id, codigo_fornecedor: code, created_at: date() });
         Object.assign(row, { status: "published", published_id: id, published_at: date(), codigo_fornecedor: code, version: row.version + 1 });
         event(state, row.id, "publish");
       }
@@ -310,6 +310,7 @@ export async function demoWorkspace(action: string, value: unknown) {
       }
       const fields = payload.fields as Partial<CatalogRecord>;
       for (const field of commercialFields) if (field in fields) row[field] = fields[field] ?? "";
+      if (fields.categorias_adicionais) row.categorias_adicionais = fields.categorias_adicionais;
       save(state);
       return row;
     }
@@ -329,6 +330,7 @@ export async function demoWorkspace(action: string, value: unknown) {
     const edited = Object.fromEntries(allowed.map(field => [field, fields[field] ?? ""]));
     if ([...commercialFields, "codigo_fornecedor"].some(field => row[field] !== edited[field])) row.reviewed = [];
     Object.assign(row, edited);
+    if (fields.categorias_adicionais) row.categorias_adicionais = fields.categorias_adicionais;
     row.approved_at = null;
     row.status = needsReview(state, row) ? "duplicate" : ready(row) ? "preparing" : "incomplete";
   } else if (action === "approve") {

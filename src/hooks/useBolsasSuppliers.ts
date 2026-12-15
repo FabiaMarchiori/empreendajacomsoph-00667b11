@@ -1,7 +1,8 @@
+import { useAuth } from "@/contexts/AuthContext";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 
-const NICHO_CATEGORIA = "BOLSAS, MOCHILAS E MALAS";
+import { BAGS_CATEGORY } from "@/lib/supplierCategories";
 
 export interface BolsasSupplier {
   id: number;
@@ -16,20 +17,22 @@ export interface BolsasSupplier {
 }
 
 export function useBolsasSuppliers() {
+  const { user } = useAuth();
   return useQuery({
-    queryKey: ["bolsas-suppliers"],
+    queryKey: ["bolsas-suppliers", user?.id],
+    enabled: Boolean(user),
     queryFn: async () => {
       const { data, error } = await supabase
         .from("fornecedores")
         .select("*")
-        .eq("categoria", NICHO_CATEGORIA)
+        .or(`categoria.eq."${BAGS_CATEGORY}",categorias_adicionais.cs.{"${BAGS_CATEGORY}"}`)
         .not("nome_loja", "is", null)
         .order("nome_loja");
       if (error) throw error;
 
       // Deduplica por nome (caso existam linhas repetidas)
       const map = new Map<string, BolsasSupplier & { allIds: number[] }>();
-      for (const s of (data || []) as any[]) {
+      for (const s of data ?? []) {
         const key = (s.nome_loja || "")
           .toLowerCase()
           .normalize("NFD")
@@ -42,7 +45,7 @@ export function useBolsasSuppliers() {
           map.set(key, {
             id: s.id,
             nome_loja: s.nome_loja || "Sem nome",
-            categoria: s.categoria,
+            categoria: BAGS_CATEGORY,
             Whatsapp: s.Whatsapp,
             Instagram_url: s.Instagram_url,
             Endereco: s.Endereco,

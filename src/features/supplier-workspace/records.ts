@@ -1,6 +1,6 @@
 export const catalogColumns = ["nome_loja", "Whatsapp", "Endereco", "Instagram_url", "categoria", "logo_url", "mockup_url", "codigo_fornecedor"] as const;
 export type CatalogField = typeof catalogColumns[number];
-export type CatalogRecord = Record<CatalogField, string>;
+export type CatalogRecord = Record<CatalogField, string> & { categorias_adicionais?: string[] };
 export const fieldLabels: Record<CatalogField, string> = {
   nome_loja: "Nome da loja", Whatsapp: "WhatsApp", Endereco: "Endereço", Instagram_url: "Instagram",
   categoria: "Categoria", logo_url: "Logotipo", mockup_url: "Mockup", codigo_fornecedor: "Código",
