@@ -337,8 +337,8 @@ Serão criados ${items.length} registros com códigos próprios.`)) return;
       return published_id ? catalog.find(item => "id" in item && item.id === published_id) ?? row : { ...row, logo_url: "", mockup_url: "" };
     });
     void exportSuppliers(sanitized, format, report ? [
-      ["Nome", "Instagram", "Origem", "Situação", "Pendências", "Exceção"],
-      ...visible.map(row => [row.nome_loja,row.Instagram_url,row.source,draftStatusLabel(row),missingDraftFields(row).map(field => fieldLabels[field]).join(", "),row.exception_reason]),
+      ["Nome", "Instagram", "Categorias", "Origem", "Situação", "Pendências", "Exceção"],
+      ...visible.map(row => [row.nome_loja,row.Instagram_url,supplierCategories(row).join(" | "),row.source,draftStatusLabel(row),missingDraftFields(row).map(field => fieldLabels[field]).join(", "),row.exception_reason]),
     ] : undefined).catch(() => setMessage("Não foi possível gerar a planilha."));
   }
 

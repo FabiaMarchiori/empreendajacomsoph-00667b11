@@ -104,7 +104,7 @@ export function read(): State {
     ["Acessórios Aurora", categories[4], "aurora_demo", true, true],
     ["Estúdio Horizonte", categories[0], "horizonte_demo", true, true],
   ] as const;
-  const newCatalog = catalogExamples.map(([nome_loja, categoria, handle, logo, mockup], i) => ({
+  const newCatalog: CatalogRow[] = catalogExamples.map(([nome_loja, categoria, handle, logo, mockup], i) => ({
     ...blank, id: 10001 + i, created_at: date(), nome_loja, categoria,
     codigo_fornecedor: `F${10001 + i}`, Instagram_url: `https://www.instagram.com/${handle}/`,
     logo_url: logo ? sampleImage : "", mockup_url: mockup ? sampleImage : "",
@@ -138,6 +138,10 @@ export function read(): State {
       logo_url: "fixtures/logo.webp", mockup_url: "fixtures/mockup.webp",
       source: "Lote de Bolsas · demonstração",
     }), status: "preparing" };
+    if (import.meta.env.VITE_SUPPLIER_DEMO_HOST?.startsWith("deploy-preview-48--")) {
+      newCatalog[0].categorias_adicionais = [categories[0]];
+      ready.categorias_adicionais = [categories[4]];
+    }
     selected.source = ready.source;
     state.drafts.splice(1, 0, ready);
     if (duplicate) duplicate.source = ready.source;

@@ -41,19 +41,19 @@ export function useSupabaseSuppliers(categorySlug?: string) {
         const categoria = categorySlug ? categorias.find(name => supplierCategorySlug(name) === categorySlug) : categorias[0];
         if (categorySlug && !categoria) return [];
         return [{
-        id: s.id,
-        nome_loja: s.nome_loja || "Sem nome",
-        categoria: categoria ?? "",
-        categorySlug: supplierCategorySlug(categoria ?? ""),
-        categorias,
-        Whatsapp: s.Whatsapp,
-        Instagram_url: s.Instagram_url,
-        Endereco: s.Endereco,
-        logo_url: s.logo_url,
-        mockup_url: s.mockup_url,
-        codigo_fornecedor: s.codigo_fornecedor ?? null,
-        created_at: s.created_at ?? null,
-        isNew: isRecent(s.created_at),
+          id: s.id,
+          nome_loja: s.nome_loja || "Sem nome",
+          categoria: categoria ?? "",
+          categorySlug: supplierCategorySlug(categoria ?? ""),
+          categorias,
+          Whatsapp: s.Whatsapp,
+          Instagram_url: s.Instagram_url,
+          Endereco: s.Endereco,
+          logo_url: s.logo_url,
+          mockup_url: s.mockup_url,
+          codigo_fornecedor: s.codigo_fornecedor ?? null,
+          created_at: s.created_at ?? null,
+          isNew: isRecent(s.created_at),
         }];
       });
     },
