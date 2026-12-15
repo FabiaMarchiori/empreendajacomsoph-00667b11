@@ -4,7 +4,8 @@ import { linkedSuppliers, categoryKey, categoryOptions, supplierMediaWritesEnabl
 import type { Database } from "@/integrations/supabase/types";
 type Supplier = Database["public"]["Tables"]["fornecedores"]["Row"];
 function row(id: number, patch: Partial<Supplier> = {}): Supplier {
-  return { id, nome_loja: "Loja Exemplo", codigo_fornecedor: "F001", categoria: "A", Instagram_url: "https://www.instagram.com/exemplo/", logo_url: null, mockup_url: null, created_at: "2026-01-01", Endereco: null, Whatsapp: null, ...patch };
+  return {
+    categorias_adicionais: [], id, nome_loja: "Loja Exemplo", codigo_fornecedor: "F001", categoria: "A", Instagram_url: "https://www.instagram.com/exemplo/", logo_url: null, mockup_url: null, created_at: "2026-01-01", Endereco: null, Whatsapp: null, ...patch };
 }
 describe("supplier media association", () => {
   it("includes the same verified supplier across categories", () => {

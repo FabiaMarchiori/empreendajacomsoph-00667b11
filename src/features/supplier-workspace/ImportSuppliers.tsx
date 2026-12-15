@@ -1,13 +1,15 @@
 import { useRef, useState } from "react";
 import type { ReactNode } from "react";
 import { Upload } from "lucide-react";
+import { categorySelection } from "@/lib/supplierCategories";
+import { SupplierCategoryPicker } from "./SupplierCategoryPicker";
 import { readSupplierFile } from "./files";
 import { extractedProfiles, instagramURL } from "./records";
 import type { Draft, ImportedContact } from "./records";
 
 const IMPORT_LIMIT = 2000;
 
-type Batch = { id: string; fromFile: boolean; name: string; category: string; contacts: ImportedContact[]; excluded: string[]; pages: number; progress: string; note: string };
+type Batch = { id: string; fromFile: boolean; name: string; categories: string[]; contacts: ImportedContact[]; excluded: string[]; pages: number; progress: string; note: string };
 
 const contactKey = (contact: ImportedContact) => contact.Instagram_url || contact.location;
 
@@ -30,7 +32,7 @@ export function ImportSuppliers({ categories, catalog, drafts, onImport, busy, s
     setBatches(current => current.map(batch => batch.id === id ? { ...batch, ...update } : batch));
   }
   function empty(name: string, fromFile = false): Batch {
-    return { id: crypto.randomUUID(), name, fromFile, category: "", contacts: [], excluded: [], pages: 0, progress: "", note: "" };
+    return { id: crypto.randomUUID(), name, fromFile, categories: [], contacts: [], excluded: [], pages: 0, progress: "", note: "" };
   }
   async function files(input: File[]) {
     if (reading || busy || !input.length) return;
@@ -69,15 +71,15 @@ export function ImportSuppliers({ categories, catalog, drafts, onImport, busy, s
     return { batch, unique, selected, excluded };
   });
   const selectedCount = reviewed.reduce((sum, { selected }) => sum + selected.length, 0);
-  const missingCategory = reviewed.some(({ batch, selected }) => selected.length && !batch.category);
+  const missingCategory = reviewed.some(({ batch, selected }) => selected.length && !batch.categories.length);
   const confirmationHint = reading ? "Aguarde a leitura dos arquivos."
-    : missingCategory ? "Selecione a categoria de cada arquivo com perfis marcados."
+    : missingCategory ? "Selecione pelo menos uma categoria para cada arquivo com perfis marcados."
     : selectedCount > IMPORT_LIMIT ? "Selecione até 2.000 perfis por importação."
     : !selectedCount ? "Selecione os perfis que deseja importar." : "";
 
   async function confirm() {
     const rows = reviewed.flatMap(({ batch, selected }) => selected.map(([, contact]) => ({
-      ...contact, categoria: batch.category, source: batch.name, source_location: contact.location, source_batch: batch.fromFile ? batch.id : null,
+      ...contact, ...categorySelection(batch.categories), source: batch.name, source_location: contact.location, source_batch: batch.fromFile ? batch.id : null,
     })));
     if (await onImport(rows)) setBatches([]);
   }
@@ -109,10 +111,8 @@ export function ImportSuppliers({ categories, catalog, drafts, onImport, busy, s
       <p role="status">{batch.progress}{batch.pages > 0 && ` · ${batch.pages} páginas ou abas`}</p>
       {batch.note && <p role={batch.progress === "Erro" ? "alert" : undefined}>{batch.note}</p>}
       {unique.size > 0 && <>
-        <label>Categoria do arquivo<select required value={batch.category} disabled={busy} onChange={event => patch(batch.id, { category: event.target.value })}>
-          <option value="">Selecione a categoria</option>
-          {categories.map(category => <option key={category} value={category}>{category}</option>)}
-        </select></label>
+        <SupplierCategoryPicker options={categories} selected={batch.categories} disabled={busy}
+          onChange={labels => patch(batch.id, { categories: labels })}/>
         <div className="sw-line sw-profile-actions">
           <p role="status">{unique.size} encontrados · {selected.length} selecionados</p>
           <button type="button" disabled={busy || selected.length === unique.size} onClick={() => patch(batch.id, { excluded: [] })}>Selecionar todos</button>

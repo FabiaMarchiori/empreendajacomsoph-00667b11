@@ -5,7 +5,7 @@ const { join } = require("node:path");
 module.exports = {
   onPreBuild({ netlifyConfig }) {
     const reviewId = process.env.REVIEW_ID;
-    if (process.env.CONTEXT !== "deploy-preview" || !["44", "46", "47"].includes(reviewId) ||
+    if (process.env.CONTEXT !== "deploy-preview" || !["44", "46", "47", "48"].includes(reviewId) ||
       process.env.DEPLOY_PRIME_URL !== `https://deploy-preview-${reviewId}--appempreendajacomsoph.netlify.app`) return;
 
     // This preview uses browser-local fixtures and needs no server functions.

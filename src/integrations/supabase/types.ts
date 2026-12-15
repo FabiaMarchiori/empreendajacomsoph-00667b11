@@ -212,6 +212,7 @@ export type Database = {
       fornecedores: {
         Row: {
           categoria: string | null
+          categorias_adicionais: string[]
           codigo_fornecedor: string | null
           created_at: string
           Endereco: string | null
@@ -225,6 +226,7 @@ export type Database = {
         ComputedFields: never
         Insert: {
           categoria?: string | null
+          categorias_adicionais?: string[]
           codigo_fornecedor?: string | null
           created_at?: string
           Endereco?: string | null
@@ -237,6 +239,7 @@ export type Database = {
         }
         Update: {
           categoria?: string | null
+          categorias_adicionais?: string[]
           codigo_fornecedor?: string | null
           created_at?: string
           Endereco?: string | null

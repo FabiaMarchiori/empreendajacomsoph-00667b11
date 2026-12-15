@@ -34,15 +34,13 @@ export default function ImportadorasBusca({ embedded = false }: { embedded?: boo
     const key = normalize(s.nome_loja);
     const existing = dedupMap.get(key);
     if (existing) {
-      if (s.categoria && !existing.categorias.includes(s.categoria)) {
-        existing.categorias.push(s.categoria);
-      }
+      existing.categorias = [...new Set([...existing.categorias, ...(s.categorias ?? (s.categoria ? [s.categoria] : []))])];
       if (!existing.allIds.includes(s.id)) existing.allIds.push(s.id);
       if (s.isNew) existing.isNew = true;
     } else {
       dedupMap.set(key, {
         ...s,
-        categorias: s.categoria ? [s.categoria] : [],
+        categorias: s.categorias ?? (s.categoria ? [s.categoria] : []),
         allIds: [s.id],
       });
     }
