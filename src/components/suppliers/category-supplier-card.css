@@ -248,3 +248,9 @@
     right: calc(130% + 4px);
   }
 }
+
+.supplier-pilot .supplier-category-skeleton {
+  border-color: #f2d9c426;
+  background: linear-gradient(145deg, #26384e, #101f2f);
+  box-shadow: none;
+}

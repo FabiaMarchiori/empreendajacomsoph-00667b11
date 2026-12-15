@@ -1,3 +1,4 @@
+import { ProgressiveSupplierItems } from "@/components/suppliers/ProgressiveSupplierItems";
 import { PilotSupplierCategory } from "@/components/suppliers/PilotSupplierCategory";
 import { isSupplierCardPilot } from "@/components/suppliers/category-presentation";
 import { motion } from "framer-motion";
@@ -16,7 +17,8 @@ export default function ImportadorasNicho() {
   const navigate = useNavigate();
   const [search, setSearch] = useState("");
   const { toggle, isFavorite } = useSupabaseFavorites();
-  const { data: categories } = useSupabaseCategories();
+  const premiumCards = isSupplierCardPilot(slug);
+  const { data: categories } = useSupabaseCategories(!premiumCards);
   const { data: suppliers, isLoading, error } = useSupabaseSuppliers(slug);
 
   const category = categories?.find((c) => c.slug === slug);
@@ -27,7 +29,7 @@ export default function ImportadorasNicho() {
   const title = ["games-e-acessorios", "eletronicos"].includes(slug ?? "")
     ? category?.categoria || "Categoria"
     : header?.title || category?.categoria || "Categoria";
-  if (isSupplierCardPilot(slug)) {
+  if (premiumCards) {
     return <PilotSupplierCategory slug={slug!} title={title} suppliers={suppliers} isLoading={isLoading} error={error} isFavorite={isFavorite} onToggleFavorite={toggle} />;
   }
   const words = title.split(" ");
@@ -109,12 +111,10 @@ export default function ImportadorasNicho() {
           transition={{ delay: 0.15 }}
           className="importadoras-nicho-grid"
         >
-          {filtered.map((s, i) => (
+          <ProgressiveSupplierItems key={JSON.stringify([slug, search])} items={filtered} itemKey={s => s.id} render={(s, i) => (
             <motion.div
-              key={s.id}
               initial={{ opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}
-              transition={{ delay: i * 0.03 }}
               className="importadoras-nicho-supplier"
             >
               <SupplierCircle
@@ -123,11 +123,12 @@ export default function ImportadorasNicho() {
                 code={s.codigo_fornecedor || undefined}
                 isNew={s.isNew}
                 logo={s.logo_url || undefined}
+                imageLoading={i < 3 ? "eager" : "lazy"}
                 isFavorite={isFavorite(s.id)}
                 onToggleFavorite={() => toggle(s.id)}
               />
             </motion.div>
-          ))}
+          )} />
         </motion.div>
       )}
     </div>

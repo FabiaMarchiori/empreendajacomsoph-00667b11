@@ -3,6 +3,7 @@ import { Loader2 } from "lucide-react";
 import { useState } from "react";
 import { useBolsasSuppliers } from "@/hooks/useBolsasSuppliers";
 import { matchesSupplier } from "@/lib/supplierSearch";
+import { ProgressiveSupplierItems } from "@/components/suppliers/ProgressiveSupplierItems";
 import { SupplierCircle } from "@/components/SupplierCircle";
 import { useSupabaseFavorites } from "@/hooks/useSupabaseFavorites";
 import { BolsasListingLayout } from "@/components/bolsas/BolsasListingLayout";
@@ -53,25 +54,24 @@ export default function BolsasLista() {
           transition={{ delay: 0.15 }}
           className="bolsas-listing-grid"
         >
-          {filtered.map((s, i) => (
+          <ProgressiveSupplierItems key={search} items={filtered} itemKey={s => s.allIds.join("-")} render={(s, index) => (
             <motion.div
               className="bolsas-listing-supplier"
-              key={s.allIds.join("-")}
               initial={{ opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}
-              transition={{ delay: i * 0.03 }}
             >
               <SupplierCircle
                 id={String(s.id)}
                 name={s.nome_loja}
                 code={s.codigo_fornecedor || undefined}
                 logo={s.logo_url || undefined}
+                imageLoading={index < 3 ? "eager" : "lazy"}
                 isFavorite={s.allIds.some((id) => isFavorite(id))}
                 onToggleFavorite={() => toggle(s.id)}
                 basePath="/fornecedores/bolsas-mochilas-malas"
               />
             </motion.div>
-          ))}
+          )} />
         </motion.div>
       )}
     </BolsasListingLayout>
