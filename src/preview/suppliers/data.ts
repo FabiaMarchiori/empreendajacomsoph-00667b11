@@ -134,7 +134,7 @@ export function read(): State {
     const ready: DemoDraft = { ...draft({
       nome_loja: "Ateliê Maré Azul", categoria: categories[0],
       Instagram_url: "https://www.instagram.com/mare_azul_demo/", Whatsapp: "00000000002",
-      Endereco: "Rua de Exemplo · endereço fictício",
+      Endereco: "Alameda das Marés, 42 · endereço fictício",
       logo_url: "fixtures/logo.webp", mockup_url: "fixtures/mockup.webp",
       source: "Lote de Bolsas · demonstração",
     }), status: "preparing" };
