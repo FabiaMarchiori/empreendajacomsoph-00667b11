@@ -131,13 +131,13 @@ export function read(): State {
   if (designReview) {
     const selected = state.drafts[0];
     const duplicate = state.drafts.find(row => row.status === "duplicate");
-    const ready = draft({
+    const ready: DemoDraft = { ...draft({
       nome_loja: "Ateliê Maré Azul", categoria: categories[0],
       Instagram_url: "https://www.instagram.com/mare_azul_demo/", Whatsapp: "00000000002",
-      Endereco: "Rua de Exemplo · endereço fictício", status: "preparing",
+      Endereco: "Rua de Exemplo · endereço fictício",
       logo_url: "fixtures/logo.webp", mockup_url: "fixtures/mockup.webp",
       source: "Lote de Bolsas · demonstração",
-    });
+    }), status: "preparing" };
     selected.source = ready.source;
     state.drafts.splice(1, 0, ready);
     if (duplicate) duplicate.source = ready.source;
