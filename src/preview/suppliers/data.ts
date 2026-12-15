@@ -145,8 +145,10 @@ export function read(): State {
     selected.source = ready.source;
     state.drafts.splice(1, 0, ready);
     if (duplicate) duplicate.source = ready.source;
-    if (import.meta.env.VITE_SUPPLIER_DEMO_HOST?.startsWith("deploy-preview-50--")) {
-      for (let index = 1; index <= 9; index++) {
+    const demoHost = import.meta.env.VITE_SUPPLIER_DEMO_HOST ?? "";
+    const extraRows = demoHost.startsWith("deploy-preview-51--") ? 31 : demoHost.startsWith("deploy-preview-50--") ? 9 : 0;
+    if (extraRows) {
+      for (let index = 1; index <= extraRows; index++) {
         for (const status of ["preparing", "approved"] as const) {
           state.drafts.push({
             ...ready, id: crypto.randomUUID(), status,
