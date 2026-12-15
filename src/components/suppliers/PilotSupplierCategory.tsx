@@ -1,12 +1,12 @@
 import { officialSupplierHeroes } from "./official-heroes";
 import { useMemo, useState, type CSSProperties } from "react";
-import { ArrowLeft, Grid2X2, Heart, Loader2, Search, SlidersHorizontal, Sparkles } from "lucide-react";
+import { ArrowLeft, Grid2X2, Heart, Search, SlidersHorizontal, Sparkles } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import type { SupabaseSupplier } from "@/hooks/useSupabaseSuppliers";
-import { useRecentRecords } from "@/hooks/useRecentRecords";
 import { matchesSupplier } from "@/lib/supplierSearch";
 import "./supplier-mobile-pair-test.css";
 import { SupplierCategoryHero } from "./SupplierCategoryHero";
+import { ProgressiveSupplierItems } from "./ProgressiveSupplierItems";
 import { CategorySupplierCard } from "./CategorySupplierCard";
 import { createSupplierPresentations, distributeSupplierTones, getSupplierCategoryPresentation } from "./category-presentation";
 
@@ -38,9 +38,8 @@ export function PilotSupplierCategory({ slug, title, suppliers, isLoading, error
   const [search, setSearch] = useState("");
   const [filter, setFilter] = useState<"all" | "favorites" | "new">("all");
   const [sort, setSort] = useState("name");
-  const liveSuppliers = useRecentRecords(suppliers);
   const presentations = useMemo(() => createSupplierPresentations(slug, suppliers ?? []), [slug, suppliers]);
-  const filtered = (liveSuppliers ?? []).filter(s =>
+  const filtered = (suppliers ?? []).filter(s =>
     matchesSupplier(s, search) && (filter !== "favorites" || isFavorite(s.id)) && (filter !== "new" || s.isNew)
   ).sort((a, b) => sort === "recent"
     ? (Date.parse(b.created_at ?? "") || 0) - (Date.parse(a.created_at ?? "") || 0) || a.id - b.id
@@ -77,14 +76,19 @@ export function PilotSupplierCategory({ slug, title, suppliers, isLoading, error
           </select>
         </label>
       </div>
-      {isLoading && <div className="importadoras-nicho-state" role="status"><Loader2 className="h-6 w-6 text-primary animate-spin" /><span>Carregando importadoras...</span></div>}
+      {isLoading && <div className="supplier-pilot-results" role="status">
+        <span className="sr-only">Carregando importadoras...</span>
+        <div aria-hidden="true" className="supplier-pilot-grid">
+          {[0, 1, 2, 3, 4, 5].map(index => <div key={index} className="category-supplier-card supplier-category-skeleton" />)}
+        </div>
+      </div>}
       {!isLoading && error && <p className="importadoras-nicho-state" role="alert">Erro ao carregar importadoras. Tente novamente.</p>}
       {!isLoading && !error && filtered.length === 0 && <div className="importadoras-nicho-state" role="status"><p>Nenhum fornecedor encontrado com os filtros selecionados. <button type="button" className="supplier-pilot-empty-action" onClick={() => { setFilter("all"); setSearch(""); }}>Limpar filtros</button></p></div>}
       {!isLoading && !error && filtered.length > 0 && <div className="supplier-pilot-results"><div className="supplier-pilot-grid">
-        {filtered.map((s, index) => {
+        <ProgressiveSupplierItems key={JSON.stringify([slug, search, filter, sort])} items={filtered} itemKey={s => s.id} render={(s, index) => {
           const presentation = presentations.get(s.id);
           return presentation?.illustration ? <CategorySupplierCard officialIndex={index} key={s.id} supplier={s} category={displayTitle} tone={tones.get(s.id) ?? presentation.tone} illustration={presentation.illustration} isFavorite={isFavorite(s.id)} isNew={s.isNew} onToggleFavorite={onToggleFavorite} /> : null;
-        })}
+        }} />
       </div></div>}
     </div>
   );

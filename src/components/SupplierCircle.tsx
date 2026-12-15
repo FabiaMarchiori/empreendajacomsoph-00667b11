@@ -13,9 +13,10 @@ interface SupplierCircleProps {
   basePath?: string;
   code?: string;
   isNew?: boolean;
+  imageLoading?: "eager" | "lazy";
 }
 
-export function SupplierCircle({ id, name, logo, isFavorite, onToggleFavorite, code, isNew, basePath = "/fornecedores/importadoras-25" }: SupplierCircleProps) {
+export function SupplierCircle({ id, name, logo, isFavorite, onToggleFavorite, code, isNew, imageLoading, basePath = "/fornecedores/importadoras-25" }: SupplierCircleProps) {
   const navigate = useNavigate();
 
   return (
@@ -35,7 +36,7 @@ export function SupplierCircle({ id, name, logo, isFavorite, onToggleFavorite, c
         onClick={() => navigate(`${basePath}/fornecedor/${id}`)}
         className="h-20 w-20 sm:h-24 sm:w-24 lg:h-28 lg:w-28 rounded-full border-[3px] border-primary/30 hover:border-primary/60 bg-card flex items-center justify-center overflow-hidden transition-all duration-200 group-hover:shadow-glow-sm group-hover:scale-105"
       >
-        <SupplierLogo name={name} logo={logo} />
+        <SupplierLogo name={name} logo={logo} loading={imageLoading} />
       </button>
       {isNew && <NewBadge topInset={onToggleFavorite ? -6 : 0} />}
       <span className="text-xs text-white text-center leading-tight max-w-[90px] truncate">{name}</span>

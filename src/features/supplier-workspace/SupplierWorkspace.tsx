@@ -1,3 +1,4 @@
+import { useQueryClient } from "@tanstack/react-query";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import { ArrowLeft, ArrowRight, BadgeCheck, ChartNoAxesColumn, ClipboardList, Copy, ExternalLink, FileSpreadsheet, FileUp, History, Instagram, List, ListChecks, MapPin, Plus, Search, Send, Store, Trash2 } from "lucide-react";
@@ -73,6 +74,11 @@ export function SupplierWorkspace({ catalog, catalogSelection, importSamples, ca
   reviewOnly?: boolean;
   children: ReactNode;
 }) {
+  const queryClient = useQueryClient();
+  function refreshSupplierLists() {
+    void queryClient.invalidateQueries({ queryKey: ["supabase-suppliers"] });
+    void queryClient.invalidateQueries({ queryKey: ["bolsas-suppliers"] });
+  }
   const [rows, setRows] = useState<Draft[]>([]);
   const [categories, setCategories] = useState<string[]>([]);
   const [prefs, setPrefs] = useState(emptyPreferences);
@@ -304,6 +310,7 @@ Categorias: ${categoryNames}.
 Cadastros incompletos, duplicidades bloqueantes e referências pendentes: 0.
 Serão criados ${items.length} registros com códigos próprios.`)) return;
       const result = await publishDrafts(items);
+      refreshSupplierLists();
       const updated = await load();
       const row = updated?.find(item => item.id === items[0].id);
       if (row) select(row);
@@ -358,6 +365,7 @@ Categorias: ${categoriesInBatch || "—"}.`)) return;
         const status = updated?.find(row => row.id === failure.id)?.status;
         if (status === "published" || (action === "approve" && status === "approved")) processed.add(failure.id);
       }
+      if (action === "publish" && processed.size) refreshSupplierLists();
       const skipped = pending.filter(row => !processed.has(row.id));
       const editedId = persisted.current?.id;
       if (processed.size && !skipped.length) {

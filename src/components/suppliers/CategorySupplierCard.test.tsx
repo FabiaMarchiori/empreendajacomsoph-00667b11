@@ -3,7 +3,7 @@ import { MemoryRouter } from 'react-router-dom';
 import { describe, expect, it, vi } from 'vitest';
 import type { SupabaseSupplier } from '@/hooks/useSupabaseSuppliers';
 import { CategorySupplierCard } from './CategorySupplierCard';
-const supplier:SupabaseSupplier={id:42,nome_loja:'Loja real',codigo_fornecedor:'F0042',categoria:'Bolsas',categorySlug:'bolsas-mochilas-e-malas',logo_url:null,mockup_url:null,Whatsapp:null,Instagram_url:null,Endereco:null,created_at:null,isNew:false};
+const supplier:SupabaseSupplier={id:42,nome_loja:'Loja real',codigo_fornecedor:'F0042',categoria:'Bolsas',categorySlug:'bolsas-mochilas-e-malas',logo_url:null,Whatsapp:null,Instagram_url:null,Endereco:null,created_at:null,isNew:false};
 const illustration={src:'/approved.webp',retina:'/approved-640.webp',label:'Bolsa',family:'handbag'};
 describe('commercial supplier card',()=>{
  it('preserves the profile URL and unavailable contacts without invented descriptions',()=>{

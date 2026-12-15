@@ -5,7 +5,7 @@ import type { SupabaseSupplier } from '@/hooks/useSupabaseSuppliers';
 import { SupplierDirectoryGrid } from './SupplierDirectoryGrid';
 import { createDirectoryPresentations } from './directory-presentation';
 import { createSupplierPresentations, distributeSupplierTones } from './category-presentation';
-const supplier = (id:number, name:string, slug='bolsas-mochilas-e-malas'):SupabaseSupplier => ({id,nome_loja:name,categorySlug:slug,categoria:'Bolsas',codigo_fornecedor:`F${id}`,logo_url:null,mockup_url:null,Whatsapp:null,Instagram_url:null,Endereco:null,created_at:null,isNew:false});
+const supplier = (id:number, name:string, slug='bolsas-mochilas-e-malas'):SupabaseSupplier => ({id,nome_loja:name,categorySlug:slug,categoria:'Bolsas',codigo_fornecedor:`F${id}`,logo_url:null,Whatsapp:null,Instagram_url:null,Endereco:null,created_at:null,isNew:false});
 const catalog=[supplier(244,'ALEX MALAS'),supplier(67,'ALVARO ATACADÃO'),supplier(56,'AMANDA MALAS')];
 describe('shared directory cards',()=>{
  it('uses the exact full-category artwork and default tones, independent of catalog order',()=>{

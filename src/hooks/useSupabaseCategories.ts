@@ -1,9 +1,11 @@
+import { useMemo } from "react";
+import { useSupplierCatalog } from "./useSupabaseSuppliers";
+import { supplierListCache } from "./supplier-list-query";
 import { useAuth } from "@/contexts/AuthContext";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { useRecentRecords } from "@/hooks/useRecentRecords";
-import { isRecent } from "@/lib/novidades";
-import { supplierCategories, supplierCategorySlug } from "@/lib/supplierCategories";
+import { supplierCategorySlug } from "@/lib/supplierCategories";
 
 export interface SupabaseCategory {
   id: number;
@@ -27,48 +29,41 @@ const temporarilyHiddenCategorySlugs = new Set([
   "produtos-shopee",
 ]);
 
-export function useSupabaseCategories() {
+export function useSupabaseCategories(enabled = true) {
   const { user } = useAuth();
-  const result = useQuery({
+  const catalog = useSupplierCatalog();
+  const categories = useQuery({
     queryKey: ["supabase-categories", user?.id],
-    enabled: Boolean(user),
-    queryFn: async () => {
-      // Fetch categories
-      const { data: cats, error: catError } = await supabase
-        .from("categorias")
-        .select("*")
-        .order("categoria");
-
-      if (catError) throw catError;
-
-      // Fetch ALL supplier rows to count per category accurately
-      const { data: suppliers, error: supError } = await supabase
-        .from("fornecedores")
-        .select("categoria, categorias_adicionais")
-        .not("nome_loja", "is", null);
-
-      if (supError) throw supError;
-
-      // Count suppliers per category
-      const countMap: Record<string, number> = {};
-      (suppliers || []).forEach((s) => {
-        for (const name of supplierCategories(s)) {
-          const slug = supplierCategorySlug(name);
-          countMap[slug] = (countMap[slug] || 0) + 1;
-        }
-      });
-
-      return (cats || []).map((c) => ({
-        id: c.id,
-        categoria: c.categoria,
-        imagem_url: c.imagem_url,
-        slug: supplierCategorySlug(c.categoria),
-        count: countMap[supplierCategorySlug(c.categoria)] || 0,
-        isNew: isRecent(c.created_at),
-        created_at: c.created_at,
-      })).filter((category) => !temporarilyHiddenCategorySlugs.has(category.slug)) as SupabaseCategory[];
+    enabled: enabled && Boolean(user),
+    ...supplierListCache,
+    queryFn: async ({ signal }) => {
+      const { data, error } = await supabase.from("categorias")
+        .select("id,categoria,imagem_url,created_at")
+        .order("categoria").abortSignal(signal);
+      if (error) throw error;
+      return data ?? [];
     },
   });
-  const data = useRecentRecords(result.data);
-  return { ...result, data };
+  const selection = useMemo(() => {
+    if (!catalog.data || !categories.data) return undefined;
+    const counts = new Map<string, number>();
+    for (const supplier of catalog.data) {
+      for (const name of supplier.categorias) {
+        const slug = supplierCategorySlug(name);
+        counts.set(slug, (counts.get(slug) ?? 0) + 1);
+      }
+    }
+    return categories.data.flatMap(category => {
+      const slug = supplierCategorySlug(category.categoria);
+      return temporarilyHiddenCategorySlugs.has(slug) ? [] : [{ ...category, slug, count: counts.get(slug) ?? 0 }];
+    });
+  }, [catalog.data, categories.data]);
+  const data: SupabaseCategory[] | undefined = useRecentRecords(selection);
+  const error = categories.error ?? catalog.error;
+  return {
+    data,
+    error,
+    isLoading: categories.isLoading || catalog.isLoading,
+    isSuccess: categories.isSuccess && catalog.isSuccess,
+  };
 }

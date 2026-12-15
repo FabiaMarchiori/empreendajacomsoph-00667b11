@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { Heart, Loader2 } from "lucide-react";
 import { useBolsasSuppliers } from "@/hooks/useBolsasSuppliers";
+import { ProgressiveSupplierItems } from "@/components/suppliers/ProgressiveSupplierItems";
 import { SupplierCircle } from "@/components/SupplierCircle";
 import { useSupabaseFavorites } from "@/hooks/useSupabaseFavorites";
 import { BolsasListingLayout } from "@/components/bolsas/BolsasListingLayout";
@@ -62,19 +63,20 @@ export default function BolsasFavoritos() {
           animate={{ opacity: 1 }}
           className="bolsas-listing-grid"
         >
-          {favSuppliers.map((s) => (
-            <div className="bolsas-listing-supplier" key={s.allIds.join("-")}>
+          <ProgressiveSupplierItems items={favSuppliers} itemKey={s => s.allIds.join("-")} render={(s, index) => (
+            <div className="bolsas-listing-supplier">
               <SupplierCircle
                 id={String(s.id)}
                 name={s.nome_loja}
                 code={s.codigo_fornecedor || undefined}
                 logo={s.logo_url || undefined}
+                imageLoading={index < 3 ? "eager" : "lazy"}
                 isFavorite={s.allIds.some((id) => isFavorite(id))}
                 onToggleFavorite={() => toggle(s.id)}
                 basePath="/fornecedores/bolsas-mochilas-malas"
               />
             </div>
-          ))}
+          )} />
         </motion.div>
       )}
     </BolsasListingLayout>

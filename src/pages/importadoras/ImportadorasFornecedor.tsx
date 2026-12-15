@@ -210,6 +210,7 @@ export default function ImportadorasFornecedor() {
             src={supplier.mockup_url}
             alt={`Imagem de ${name}`}
             loading="lazy"
+            decoding="async"
           />
         </motion.figure>
       ) : (
