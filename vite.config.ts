@@ -7,8 +7,9 @@ import { componentTagger } from "lovable-tagger";
 const previewOrigin = process.env.CONTEXT === "deploy-preview" ? process.env.DEPLOY_PRIME_URL : undefined;
 const shareImagePath = "/social-empreendaja-v2.png";
 
-const supplierDemo = process.env.CONTEXT === "deploy-preview" && process.env.REVIEW_ID === "44"
-  && previewOrigin === "https://deploy-preview-44--appempreendajacomsoph.netlify.app";
+const reviewId = process.env.REVIEW_ID ?? "";
+const supplierDemo = ["44", "46"].includes(reviewId)
+  && previewOrigin === `https://deploy-preview-${reviewId}--appempreendajacomsoph.netlify.app`;
 
 const reviewHost = !process.env.CONTEXT && process.env.SUPPLIER_REVIEW_HOST;
 const supplierReview = typeof reviewHost === "string" && /^[a-z0-9-]+--3000--preview\.chatgpt\.site$/.test(reviewHost);
@@ -73,8 +74,11 @@ export default defineConfig(({ mode }) => ({
     "import.meta.env.VITE_SUPPLIER_WORKSPACE_PUBLISH": JSON.stringify(supplierDemo ? "true" : "false"),
     "import.meta.env.VITE_SUPPLIER_REVIEW_HOST": JSON.stringify(supplierReview ? reviewHost : ""),
     "import.meta.env.VITE_SUPPLIER_LOCAL_DEMO": JSON.stringify("true"),
+    "import.meta.env.VITE_SUPPLIER_DEMO_HOST": JSON.stringify(supplierDemo ? `deploy-preview-${reviewId}--appempreendajacomsoph.netlify.app` : ""),
+    "import.meta.env.VITE_SUPPLIER_DESIGN_REVIEW": JSON.stringify(supplierDemo && reviewId === "46"),
   } : {
     "import.meta.env.VITE_SUPPLIER_LOCAL_DEMO": JSON.stringify("false"),
+    "import.meta.env.VITE_SUPPLIER_DEMO_HOST": JSON.stringify(""),
     "import.meta.env.VITE_SUPPLIER_REVIEW_HOST": JSON.stringify(""),
   },
   plugins: [

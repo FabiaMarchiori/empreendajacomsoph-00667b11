@@ -27,7 +27,11 @@ type Payload = {
   items?: Partial<Draft>[];
 };
 export const privateReview = Boolean(import.meta.env.VITE_SUPPLIER_REVIEW_HOST);
-const key = privateReview ? "supplier-private-bolsas-review-v1" : "supplier-preview-44-data-v1";
+const designReview = import.meta.env.VITE_SUPPLIER_DESIGN_REVIEW === true;
+export const designReviewTotals: ImportTotals | undefined = designReview
+  ? { imported: 3, new: 2, catalog: 1, between_files: 0, drafts: 0, possible: 0 }
+  : undefined;
+const key = designReview ? "supplier-preview-46-data-v1" : privateReview ? "supplier-private-bolsas-review-v1" : "supplier-preview-44-data-v1";
 const batchId = "55af9971-5fb8-4601-99da-9d179bbdc1b3";
 const reviewPreferences: Preferences = { selected: "", search: "", category: "", missing: "", status: "", tab: "queue" };
 const categories = ["BOLSAS, MOCHILAS E MALAS", "Moda Fitness", "Papelaria criativa", "Decoração", "Acessórios"];
@@ -124,6 +128,22 @@ export function read(): State {
     published,
     { ...draft({ nome_loja: "Rascunho de Papelaria", categoria: categories[2], source: "Papelaria · amostra" }), status: "discarded" },
   );
+  if (designReview) {
+    const selected = state.drafts[0];
+    const duplicate = state.drafts.find(row => row.status === "duplicate");
+    const ready: DemoDraft = { ...draft({
+      nome_loja: "Ateliê Maré Azul", categoria: categories[0],
+      Instagram_url: "https://www.instagram.com/mare_azul_demo/", Whatsapp: "00000000002",
+      Endereco: "Rua de Exemplo · endereço fictício",
+      logo_url: "fixtures/logo.webp", mockup_url: "fixtures/mockup.webp",
+      source: "Lote de Bolsas · demonstração",
+    }), status: "preparing" };
+    selected.source = ready.source;
+    state.drafts.splice(1, 0, ready);
+    if (duplicate) duplicate.source = ready.source;
+    state.settings = { ...reviewPreferences, selected: selected.id };
+    state.history[selected.id] = [{ id: 1, action: "import", created_at: selected.created_at }];
+  }
   state.examplesAdded = true;
   save(state);
   return state;

@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
-import { ArrowLeft, ArrowRight, BadgeCheck, ClipboardList, Copy, ExternalLink, FileUp, Plus, Send, Store, Trash2 } from "lucide-react";
+import { ArrowLeft, ArrowRight, BadgeCheck, ChartNoAxesColumn, ClipboardList, Copy, ExternalLink, FileSpreadsheet, FileUp, History, Instagram, List, MapPin, Plus, Search, Send, Store, Trash2 } from "lucide-react";
 import { SupplierImageEditor } from "@/components/admin/SupplierImageEditor";
 import type { ImageDraft, ImageKind } from "@/components/admin/supplier-image-crop";
 import { commercialFields, fieldLabels, instagramHandle, instagramURL, normalize, requiredFields, statuses, urlForResearch } from "./records";
@@ -59,10 +59,11 @@ function DraftImage({ row, kind, draft, disabled, change, remove, save, onCropAc
   </div>;
 }
 
-export function SupplierWorkspace({ catalog, catalogSelection, importSamples, catalogCropActive, reviewOnly = false, children }: {
+export function SupplierWorkspace({ catalog, catalogSelection, importSamples, catalogCropActive, reviewOnly = false, demoImportTotals, children }: {
   catalog: Partial<CatalogRecord>[];
   catalogSelection: Partial<CatalogRecord>[];
   importSamples?: ReactNode;
+  demoImportTotals?: ImportTotals;
   catalogCropActive: boolean;
   reviewOnly?: boolean;
   children: ReactNode;
@@ -73,7 +74,7 @@ export function SupplierWorkspace({ catalog, catalogSelection, importSamples, ca
   const [ready, setReady] = useState(false);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
-  const [importTotals, setImportTotals] = useState<ImportTotals | null>(null);
+  const [importTotals, setImportTotals] = useState<ImportTotals | null>(demoImportTotals ?? null);
   const [loadError, setLoadError] = useState("");
   const [current, setCurrent] = useState<Draft | null>(null);
   const [images, setImages] = useState<Record<ImageKind, ImageDraft | null>>({ logo: null, mockup: null });
@@ -351,8 +352,8 @@ Serão criados ${items.length} registros com códigos próprios.`)) return;
     {loadError && <p role="status" className="sw-feedback">{loadError} <button type="button" onClick={() => void load(!ready)}>Tentar novamente</button></p>}
     {settingsError && <p role="status">Não foi possível salvar as preferências desta sessão.</p>}
     {message && <p role="status" className="sw-feedback">{message}</p>}
-    {importTotals && <details className="sw-export-menu" open>
-      <summary>Resumo da última importação</summary>
+    {importTotals && <details className="sw-export-menu sw-import-summary" open>
+      <summary className="sw-satin"><ChartNoAxesColumn size={16} aria-hidden="true"/>Resumo da última importação</summary>
       <ul>
         <li>Contatos importados · {importTotals.imported}</li>
         <li>Novos, sem correspondências · {importTotals.new}</li>
@@ -365,8 +366,8 @@ Serão criados ${items.length} registros com códigos próprios.`)) return;
       </ul>
       <p>As contagens de duplicados podem se sobrepor quando um contato coincide com mais de uma origem.</p>
     </details>}
-    {(ready || prefs.tab === "catalog") && <details className="sw-export-menu">
-      <summary>Exportar planilhas</summary>
+    {(ready || prefs.tab === "catalog") && <details className="sw-export-menu sw-export-sheets">
+      <summary className="sw-satin"><FileSpreadsheet size={16} aria-hidden="true"/>Exportar planilhas</summary>
       <div className="sw-line">
         {prefs.tab === "catalog" && <>
           <button type="button" className="sw-action" data-tone="emerald" onClick={() => exports("xlsx")}>Excel do catálogo filtrado</button>
@@ -397,12 +398,13 @@ Serão criados ${items.length} registros com códigos próprios.`)) return;
       {!publishAllowed && prefs.tab === "approved" && <p>Publicação indisponível neste ambiente.</p>}
       <div className="smw-workbench sw-workbench">
         <aside className="smw-list">
-          <div className="smw-list-heading"><h2>Fila</h2><span>{visible.length}</span></div>
+          <div className="smw-list-heading sw-satin"><h2><List size={17} aria-hidden="true"/>Fila</h2><span>{visible.length}</span></div>
           <div className="smw-list-scroll">
             {!visible.length && <p className="smw-muted p-3">Nenhum fornecedor neste filtro.</p>}
             {visible.map(row => <div className="sw-list-row" key={row.id}>
               {prefs.tab === "approved" && <input type="checkbox" checked={batch.includes(row.id)} aria-label={`Selecionar ${row.nome_loja}`} onChange={event => setBatch(current => event.target.checked ? [...current,row.id] : current.filter(id => id !== row.id))}/>}
-              <button className="smw-supplier" type="button" disabled={busy} aria-pressed={row.id === current?.id} onClick={() => void open(row)}>
+              <button className="smw-supplier" type="button" disabled={busy} aria-pressed={row.id === current?.id}
+                data-card-tone={group(row) === "duplicate" ? "coral" : requiredFields.every(field => row[field]?.trim()) ? "emerald" : "blue"} onClick={() => void open(row)}>
                 <strong>{row.nome_loja || row.Instagram_url.split("/")[3] || "Cadastro sem nome"}</strong>
                 <span>{row.categoria || "Sem categoria"} · {statuses[row.status]}</span>
                 <span>{requiredFields.filter(field => !row[field]).length} pendências · Logo {row.logo_url ? "✓" : "–"} · Mockup {row.mockup_url ? "✓" : "–"}</span>
@@ -423,6 +425,7 @@ Serão criados ${items.length} registros com códigos próprios.`)) return;
             <p role="status">{index >= 0 ? `${index + 1} de ${visible.length} · ` : ""}{statuses[current.status]} · {{ pending: "Alterações pendentes", saving: "Salvando…", saved: "Dados salvos", error: "Erro ao salvar" }[phase]}{cropActive ? " · Recorte em edição no card" : (images.logo || images.mockup) && " · Recortes confirmados aguardando salvamento"}</p>
           </div>
           <p className="smw-muted">Origem {current.source} {current.source_location && `· ${current.source_location}`}</p>
+          <Research row={current} onMessage={setMessage}/>
           <div className="sw-form">
             {[...commercialFields, "codigo_fornecedor", "website", "exception_reason", "source_notes"].map(field => {
               const key = field as keyof Draft & ("website" | "exception_reason" | "source_notes" | CatalogField);
@@ -432,7 +435,6 @@ Serão criados ${items.length} registros com códigos próprios.`)) return;
             })}
           </div>
           <datalist id="sw-edit-categories">{lookup.map(category => <option key={category} value={category}/>)}</datalist>
-          <Research row={current} onMessage={setMessage}/>
           <div className="smw-editors">{imageTypes.map(kind => <div key={`${current.id}-${kind}`} className="smw-image-panel">
             <DraftImage kind={kind} row={current} draft={images[kind]} disabled={locked || phase === "saving"}
               onCropActivity={onCropActivity} save={() => void save(kind)}
@@ -446,7 +448,7 @@ Serão criados ${items.length} registros com códigos próprios.`)) return;
             <div className="sw-line">{[["existing","Manter cadastro existente"],["confirmed","Confirmar duplicidade"],["distinct","Não é duplicado"],["later","Analisar depois"]].map(([decision,label]) => <button type="button" disabled={locked || (decision === "distinct" && inspection.matches.some(candidate => candidate.exact))} key={decision}
               onClick={() => void run("review",{ decision, matches: inspection.matches })}>{label}</button>)}</div>
           </section>}
-          <details><summary>Histórico de alterações</summary><ul>{inspection?.history.map(event => <li key={event.id}>{labels[event.action] ?? event.action} · {new Date(event.created_at).toLocaleString("pt-BR")}</li>)}</ul></details>
+          <details className="sw-history"><summary className="sw-satin"><History size={16} aria-hidden="true"/>Histórico de alterações</summary><ul>{inspection?.history.map(event => <li key={event.id}>{labels[event.action] ?? event.action} · {new Date(event.created_at).toLocaleString("pt-BR")}</li>)}</ul></details>
           <button type="button" className="sw-danger sw-action" data-tone="coral" disabled={locked} onClick={() => { if (window.confirm("Descartar este rascunho e manter seu histórico?")) void run("discard"); }}>Descartar novo registro</button>
         </section>}
       </div>
@@ -459,16 +461,38 @@ function Research({ row, onMessage }: { row: Draft; onMessage: (message: string)
   const query = encodeURIComponent(row.nome_loja || row.Instagram_url);
   const website = urlForResearch(row.website);
   const links = [
-    { text: "Abrir Instagram", url: instagram, tone: "magenta" },
-    { text: "Pesquisar no Google", url: query && `https://www.google.com/search?q=${query}`, tone: "blue" },
-    { text: "Consultar Google Maps", url: query && `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(row.Endereco || row.nome_loja || row.Instagram_url)}`, tone: "emerald" },
-    { text: "Abrir site comercial", url: website },
+    { text: "Abrir Instagram", url: instagram, tone: "magenta", Icon: Instagram },
+    { text: "Pesquisar no Google", url: query && `https://www.google.com/search?q=${query}`, tone: "blue", Icon: Search },
+    { text: "Consultar Google Maps", url: query && `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(row.Endereco || row.nome_loja || row.Instagram_url)}`, tone: "emerald", Icon: MapPin },
+    { text: "Abrir site comercial", url: website, Icon: ExternalLink },
   ];
-  return <div className="sw-line sw-research">{links.map(({ text, url, tone }) => url && <a className={tone && "sw-action"} data-tone={tone} key={text} href={url} target="_blank" rel="noopener noreferrer">{text} <ExternalLink size={12}/></a>)}
-    {(["Instagram_url","Whatsapp","Endereco"] as const).map(field => row[field] && <button type="button" className={field === "Instagram_url" ? "sw-action" : undefined} data-tone={field === "Instagram_url" ? "violet" : undefined} key={field} onClick={() => void navigator.clipboard.writeText(row[field]).then(
+  const copy = (field: "Instagram_url" | "Whatsapp" | "Endereco") =>
+    void navigator.clipboard.writeText(row[field]).then(
       () => onMessage(`${fieldLabels[field]} copiado.`), () => onMessage("Não foi possível copiar."),
-    )}>Copiar {fieldLabels[field]}</button>)}</div>;
+    );
+  const searchLinks = links.slice(0, 3);
+  const websiteLink = links[3];
+  const researchLink = ({ text, url, tone, Icon }: (typeof links)[number]) => url &&
+    <a className="sw-action" data-tone={tone ?? "blue"} key={text} href={url} target="_blank" rel="noopener noreferrer">
+      <Icon size={15} aria-hidden="true"/>{text}
+    </a>;
+
+  return <div className="sw-research">
+    <div className="sw-line sw-research-main">
+      {searchLinks.map(researchLink)}
+      {row.Instagram_url && <button type="button" className="sw-action" data-tone="violet" onClick={() => copy("Instagram_url")}>
+        <Copy size={15} aria-hidden="true"/> Copiar Instagram
+      </button>}
+    </div>
+    {(websiteLink.url || row.Whatsapp || row.Endereco) && <div className="sw-line">
+      {researchLink(websiteLink)}
+      {(["Whatsapp", "Endereco"] as const).map(field => row[field] && <button type="button" className="sw-action" data-tone="slate" key={field} onClick={() => copy(field)}>
+        <Copy size={15} aria-hidden="true"/> Copiar {fieldLabels[field]}
+      </button>)}
+    </div>}
+  </div>;
 }
+
 function Compare({ row, candidate, disabled, update }: { row: Draft; candidate: Candidate; disabled: boolean; update: (fields: string[]) => void }) {
   const [fields, setFields] = useState<string[]>([]);
   return <article className="sw-batch">

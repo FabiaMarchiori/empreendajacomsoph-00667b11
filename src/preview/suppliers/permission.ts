@@ -3,7 +3,7 @@ import { imageBlob } from "./media";
 import { getCatalogImage } from "./data";
 
 export async function verifySupplierMediaPermission(): Promise<boolean> {
-  return location.hostname === "deploy-preview-44--appempreendajacomsoph.netlify.app";
+  return location.hostname === import.meta.env.VITE_SUPPLIER_DEMO_HOST;
 }
 
 export async function loadSavedSupplierImage(id: number, kind: "logo" | "mockup", signal: AbortSignal): Promise<HTMLImageElement> {
