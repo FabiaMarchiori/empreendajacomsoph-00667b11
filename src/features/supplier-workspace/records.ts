@@ -36,6 +36,28 @@ export type Candidate = {
 };
 export type ImportedContact = Partial<CatalogRecord> & { Instagram_url: string; location: string };
 export const requiredFields = catalogColumns.filter(field => field !== "codigo_fornecedor");
+
+export function missingDraftFields(row: Draft) {
+  const hasException = Boolean(row.exception_reason?.trim());
+  return requiredFields.filter(field =>
+    !row[field]?.trim() && !(hasException && (field === "Whatsapp" || field === "Endereco"))
+  );
+}
+
+export function draftStage(row: Draft) {
+  switch (row.status) {
+    case "confirmed":
+    case "duplicate":
+      return "duplicate";
+    case "approved":
+    case "published":
+    case "discarded":
+      return row.status;
+    default:
+      return missingDraftFields(row).length ? "queue" : "finished";
+  }
+}
+
 const reserved = new Set(["accounts", "about", "api", "challenge", "developer", "direct", "directory", "explore", "legal", "p", "reel", "reels", "share", "stories", "tv", "web"]);
 
 export type ImportTotals = {
