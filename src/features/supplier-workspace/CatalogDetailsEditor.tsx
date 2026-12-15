@@ -74,8 +74,8 @@ export const CatalogDetailsEditor = forwardRef<CatalogDetailsHandle, {
     <div className="sw-line">
       {form ? <>
         <button type="button" className="sw-primary" disabled={busy || disabled} onClick={() => void save()}>Salvar dados comerciais</button>
-        <button type="button" disabled={busy || disabled} onClick={() => setForm(null)}>Fechar edição comercial</button>
-      </> : <button type="button" disabled={busy || disabled} onClick={() => void start()}>Editar dados comerciais</button>}
+        <button type="button" className="sw-action" data-tone="slate" disabled={busy || disabled} onClick={() => setForm(null)}>Fechar edição comercial</button>
+      </> : <button type="button" className="sw-action" data-tone="blue" disabled={busy || disabled} onClick={() => void start()}>Editar dados comerciais</button>}
     </div>
     {message && <p role="status">{message}</p>}
     {form && <div className="sw-form">

@@ -145,6 +145,19 @@ export function read(): State {
     selected.source = ready.source;
     state.drafts.splice(1, 0, ready);
     if (duplicate) duplicate.source = ready.source;
+    if (import.meta.env.VITE_SUPPLIER_DEMO_HOST?.startsWith("deploy-preview-50--")) {
+      for (let index = 1; index <= 9; index++) {
+        for (const status of ["preparing", "approved"] as const) {
+          state.drafts.push({
+            ...ready, id: crypto.randomUUID(), status,
+            nome_loja: `${status === "approved" ? "Papelaria" : "Ateliê"} de Exemplo ${index}`,
+            Instagram_url: `https://www.instagram.com/soph_demo_${status}_${index}/`,
+            Whatsapp: `00000000${status === "approved" ? "3" : "4"}0${index}`,
+            Endereco: `Endereço fictício ${index} para ${status === "approved" ? "Papelaria" : "Ateliê"}`,
+          });
+        }
+      }
+    }
     state.settings = { ...reviewPreferences, selected: selected.id };
     state.history[selected.id] = [{ id: 1, action: "import", created_at: selected.created_at }];
   }
