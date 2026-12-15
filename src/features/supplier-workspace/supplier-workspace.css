@@ -176,3 +176,13 @@
   .sw-tabs button:last-child { grid-column: 1 / -1; }
   .sw-sticky button { min-height: 40px; }
 }
+
+.sw-transfer-control {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  min-height: 36px; padding: 5px 10px; border-radius: 9px; cursor: pointer;
+  font-size: 13px; font-weight: 650; text-align: left;
+}
+.sw-bags-transfer > summary { list-style: none; }
+.sw-bags-transfer > summary::-webkit-details-marker { display: none; }
+.sw-bags-transfer-content { display: flex; align-items: flex-start; flex-direction: column; gap: 6px; margin-top: 8px; }
+.sw-bags-transfer-content p { font-size: 13px; color: #d4e1ed; }

@@ -9,6 +9,7 @@ import { emptyPreferences, privatePreview, publishDrafts, readWorkspace, uploadD
 import type { Inspection, Preferences } from "./api";
 import { exportSuppliers } from "./files";
 import { ImportSuppliers } from "./ImportSuppliers";
+import { OfficialBagsTransfer } from "./OfficialBagsTransfer";
 import "./supplier-workspace.css";
 
 const tabs = [
@@ -16,8 +17,10 @@ const tabs = [
   ["duplicate", "Duplicados", Copy], ["approved", "Aprovados", BadgeCheck], ["published", "Publicados", Send], ["discarded", "Descartados", Trash2],
 ] as const;
 const planned = ["Moda Feminina", "Moda Masculina", "Moda Infantil", "Moda Íntima", "Moda Fitness", "Calçados de Jaú", "Moda em Serrana", "Calçados de Birigui"];
+const officialWorkspace = typeof window !== "undefined" && import.meta.env.PROD &&
+  window.location.origin === "https://app.empreendajacomsoph.com.br";
 const imageTypes = ["logo", "mockup"] as const;
-const labels: Record<string, string> = { import: "Importado", save: "Salvo", approve: "Aprovado", discard: "Descartado", review: "Duplicidade revisada", publish: "Publicado", update_catalog: "Catálogo atualizado" };
+const labels: Record<string, string> = { import: "Importado", restore_bags: "Rascunho transferido", save: "Salvo", approve: "Aprovado", discard: "Descartado", review: "Duplicidade revisada", publish: "Publicado", update_catalog: "Catálogo atualizado" };
 const editable = (row: Draft) => !["published", "discarded"].includes(row.status);
 function group(row: Draft) {
   return row.status === "confirmed" ? "duplicate" : ["approved", "discarded", "duplicate", "published"].includes(row.status) ? row.status : "queue";
@@ -333,6 +336,8 @@ Serão criados ${items.length} registros com códigos próprios.`)) return;
 
   const importCount = new Set(rows.map(row => row.source).filter(source => source && source !== "Manual" && source !== "Cadastro manual")).size;
   return <>
+    {ready && officialWorkspace && import.meta.env.VITE_SUPPLIER_BAGS_TRANSFER === "true" &&
+      <OfficialBagsTransfer onRestored={() => void load()}/>}
     <nav aria-label="Área do gerenciador" className="sw-tabs">{tabs.filter(([tab]) => !reviewOnly || tab !== "import").map(([tab, title, Icon]) => <button type="button" key={tab} data-section={tab}
       aria-current={prefs.tab === tab ? "page" : undefined} disabled={busy || cropActive || catalogCropActive || (!ready && tab !== "catalog")}
       onClick={() => { if (prefs.tab !== tab) void open(rows.find(row => row.id === prefs.selected && group(row) === tab) ?? null, tab); }}>

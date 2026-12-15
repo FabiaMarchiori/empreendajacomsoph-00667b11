@@ -55,6 +55,24 @@ for insert to authenticated with check (
   and name ~ '^[0-9a-f-]{36}/(logo|mockup)-[0-9a-f-]{36}\.webp$'
 );
 
+-- Only the workspace account can manage the reserved publication prefix.
+-- Authenticated reads allow successful retries after an upload was already committed.
+create policy "Supplier workspace owner can verify published images" on storage.objects
+for select to authenticated using (
+  bucket_id='supplier-images' and starts_with(name,'workspace/') and (select supplier_admin.can_manage())
+);
+create policy "Supplier workspace restricts published image inserts" on storage.objects
+as restrictive for insert to authenticated with check (
+  bucket_id<>'supplier-images' or not starts_with(name,'workspace/') or (select supplier_admin.can_manage())
+);
+create policy "Supplier workspace restricts published image updates" on storage.objects
+as restrictive for update to authenticated
+using (bucket_id<>'supplier-images' or not starts_with(name,'workspace/') or (select supplier_admin.can_manage()))
+with check (bucket_id<>'supplier-images' or not starts_with(name,'workspace/') or (select supplier_admin.can_manage()));
+create policy "Supplier workspace restricts published image deletes" on storage.objects
+as restrictive for delete to authenticated
+using (bucket_id<>'supplier-images' or not starts_with(name,'workspace/') or (select supplier_admin.can_manage()));
+
 create function supplier_admin.instagram(value text) returns text language sql immutable
 set search_path = '' as $$
   with normalized as (
@@ -102,6 +120,88 @@ set search_path = '' as $$
   select coalesce(jsonb_agg(jsonb_build_object('key',key,'exact',fields && array['Instagram_url','codigo_fornecedor'],'fields',fields,'record',record,'source',source,'source_batch',source_batch) order by key),'[]')
   from hits where cardinality(fields)>0;
 $$;
+
+create function supplier_admin.restore_bags(items jsonb, check_only boolean) returns jsonb
+language plpgsql set search_path = '' as $$
+declare
+  item jsonb;
+  d supplier_admin.drafts;
+  target_id uuid;
+  batch_id uuid := gen_random_uuid();
+  handle text;
+  prior_handles text[] := '{}';
+  new_ids uuid[] := '{}';
+  all_ids uuid[] := '{}';
+  candidate_list jsonb;
+  kind text;
+  image_path text;
+  already integer := 0;
+  queued integer := 0;
+  duplicates integer := 0;
+  catalog_matches integer := 0;
+  possible_matches integer := 0;
+begin
+  if jsonb_typeof(items) is distinct from 'array' then raise exception 'Arquivo de rascunhos inválido.'; end if;
+  if jsonb_array_length(items) not between 1 and 200 then raise exception 'Transfira de 1 a 200 rascunhos de Bolsas por vez.'; end if;
+  perform pg_advisory_xact_lock(14743, 1);
+  for item in select value from jsonb_array_elements(items) loop
+    handle := supplier_admin.instagram(item->>'Instagram_url');
+    if handle is null or coalesce(trim(item->>'source'), '') !~* '^lista[- _]+bolsas[- _]+rf( \([0-9]+\))?\.pdf$' then
+      raise exception 'Há um perfil inválido ou fora do lote de Bolsas.';
+    end if;
+    if handle = 'rastrosfemininos' then continue; end if;
+    target_id := (item->>'id')::uuid;
+    if target_id is null or target_id=any(all_ids) or handle=any(prior_handles) then
+      raise exception 'O arquivo contém rascunhos inválidos ou repetidos.';
+    end if;
+    all_ids := array_append(all_ids,target_id);
+    prior_handles := array_append(prior_handles,handle);
+    if exists(select 1 from supplier_admin.drafts where id=target_id) then
+      if not exists(select 1 from supplier_admin.events e where e.draft_id=target_id and e.action='restore_bags') then
+        raise exception 'Um identificador do arquivo já pertence a outro rascunho. Nenhum cadastro foi sobrescrito.' using errcode='PT409';
+      end if;
+      already := already+1;
+      continue;
+    end if;
+    new_ids := array_append(new_ids,target_id);
+    foreach kind in array array['logo','mockup'] loop
+      image_path := coalesce(item->>(kind||'_url'),'');
+      if image_path='' then continue; end if;
+      if image_path !~ ('^'||target_id::text||'/'||kind||'-[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}\.webp$') then
+        raise exception 'Uma referência de imagem não pertence ao rascunho.';
+      end if;
+      if not check_only and not exists(select 1 from storage.objects where bucket_id='supplier-draft-images' and name=image_path) then
+        raise exception 'Uma das imagens ainda não está disponível no Storage privado.';
+      end if;
+    end loop;
+    if check_only then continue; end if;
+    insert into supplier_admin.drafts(id,nome_loja,"Whatsapp","Endereco","Instagram_url",categoria,codigo_fornecedor,
+      logo_url,mockup_url,website,source,source_location,source_notes,exception_reason,source_batch)
+    values(target_id,coalesce(item->>'nome_loja',''),coalesce(item->>'Whatsapp',''),coalesce(item->>'Endereco',''),
+      'https://www.instagram.com/'||handle||'/',coalesce(item->>'categoria',''),coalesce(item->>'codigo_fornecedor',''),
+      coalesce(item->>'logo_url',''),coalesce(item->>'mockup_url',''),coalesce(item->>'website',''),item->>'source',
+      coalesce(item->>'source_location',''),coalesce(item->>'source_notes',''),coalesce(item->>'exception_reason',''),batch_id);
+  end loop;
+  if not check_only then
+    foreach target_id in array new_ids loop
+      select * into strict d from supplier_admin.drafts where id=target_id;
+      candidate_list := supplier_admin.matches(d);
+      if exists(select 1 from jsonb_array_elements(candidate_list) m where (m->>'exact')::boolean) then
+        update supplier_admin.drafts set status='duplicate' where id=d.id;
+        duplicates := duplicates+1;
+        if exists(select 1 from jsonb_array_elements(candidate_list) m where (m->>'exact')::boolean and m->>'key' like 'catalog:%') then
+          catalog_matches := catalog_matches+1;
+        end if;
+      else
+        queued := queued+1;
+        if candidate_list<>'[]' then possible_matches := possible_matches+1; end if;
+      end if;
+      insert into supplier_admin.events(draft_id,actor,action,detail)
+      values(d.id,auth.uid(),'restore_bags',jsonb_build_object('matches',candidate_list));
+    end loop;
+  end if;
+  return jsonb_build_object('ids',new_ids,'already',already,'queued',queued,'duplicates',duplicates,'catalog',catalog_matches,'possible',possible_matches);
+end; $$;
 
 create function supplier_admin.run(action text, payload jsonb) returns jsonb
 language plpgsql security definer set search_path = '' as $$
@@ -168,6 +268,8 @@ begin
     insert into supplier_admin.preferences values (auth.uid(),payload)
       on conflict(user_id) do update set settings=excluded.settings;
     return '{}'::jsonb;
+  elsif action in ('restore_bags_check','restore_bags') then
+    return supplier_admin.restore_bags(payload->'items',action='restore_bags_check');
   elsif action='import' then
     import_items:=case when jsonb_typeof(payload)='object' then payload->'items' else payload end;
     if jsonb_typeof(import_items) is distinct from 'array' then raise exception 'Lista de importação inválida.'; end if;

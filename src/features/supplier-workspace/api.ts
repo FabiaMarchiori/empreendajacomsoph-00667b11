@@ -1,3 +1,4 @@
+import { bagsDrafts, bagsTransferImages, draftStoragePath, readBagsTransfer } from "./bags-transfer";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { supabase } from "@/integrations/supabase/client";
 import { exportImage } from "@/components/admin/supplier-image-crop";
@@ -56,4 +57,35 @@ export async function publishDrafts(rows: Draft[]) {
     }
   }
   return workspace<{ id: number; code: string }[]>("publish", { ids, versions });
+}
+
+type BagsRestore = { ids: string[]; already: number; queued: number; duplicates: number; catalog: number; possible: number };
+export async function transferBags(file: File) {
+  const transfer = await readBagsTransfer(file);
+  const drafts = bagsDrafts(transfer);
+  if (!drafts.length || drafts.length > 200) {
+    throw new Error("O arquivo deve conter de 1 a 200 contatos de Bolsas.");
+  }
+  const items = drafts.map(row => {
+    const fields = ["id", "nome_loja", "Whatsapp", "Endereco", "Instagram_url", "categoria", "codigo_fornecedor",
+      "logo_url", "mockup_url", "website", "source", "source_location", "source_notes", "exception_reason"] as const;
+    return Object.fromEntries(fields.map(field => [field, typeof row[field] === "string" ? row[field] : ""]));
+  });
+  const images = bagsTransferImages(transfer, drafts);
+  const { ids } = await workspace<BagsRestore>("restore_bags_check", { items });
+  const pending = new Set(ids);
+  for (const [key, blob] of images) {
+    const path = draftStoragePath(key);
+    if (!pending.has(path.split("/")[0])) continue;
+    const { error } = await privateImages.upload(path, blob, { contentType: "image/webp", upsert: false });
+    if (!error) continue;
+    const { data } = await privateImages.download(path);
+    if (!data || data.size !== blob.size) throw new Error("Uma imagem não pôde ser copiada para os rascunhos. Tente novamente.");
+    const existing = new Uint8Array(await data.arrayBuffer());
+    const replacement = new Uint8Array(await blob.arrayBuffer());
+    if (!existing.every((byte, index) => byte === replacement[index])) {
+      throw new Error("Já existe uma imagem diferente para este rascunho. O arquivo existente foi preservado.");
+    }
+  }
+  return workspace<BagsRestore>("restore_bags", { items });
 }

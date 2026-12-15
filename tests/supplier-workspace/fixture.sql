@@ -15,6 +15,10 @@ create table storage.objects(id uuid primary key default gen_random_uuid(),bucke
 alter table storage.objects enable row level security;
 grant usage on schema storage to anon,authenticated;
 grant select,insert on storage.objects to anon,authenticated;
+create policy "Synthetic existing supplier image uploads" on storage.objects
+for insert to authenticated with check (bucket_id='supplier-images' and public.is_admin());
+create policy "Synthetic existing public supplier images" on storage.objects
+for select to anon using (bucket_id='supplier-images');
 insert into auth.users values ('10000000-0000-4000-8000-000000000001','fasilva73@hotmail.com',now()),('10000000-0000-4000-8000-000000000002','ordinary@example.test',now()),('10000000-0000-4000-8000-000000000003','otheradmin@example.test',now());
 insert into public.profiles values ('10000000-0000-4000-8000-000000000001',true),('10000000-0000-4000-8000-000000000002',false),('10000000-0000-4000-8000-000000000003',true);
 insert into public.categorias values ('BOLSAS, MOCHILAS E MALAS');

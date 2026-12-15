@@ -14,7 +14,7 @@ O salvamento confere a versão do registro e mantém a edição local em caso de
 
 ## Teste isolado
 
-Use um PostgreSQL descartável com as tabelas sintéticas de `fixture.sql`. A fixture usa nomes dos papéis padrão da Supabase e deve rodar apenas no banco isolado. Execute, na ordem, a fixture, a migração `20261214114555_supplier_workspace.sql` e `workspace.sql`, com `psql -v ON_ERROR_STOP=1`. O teste abre uma transação e faz rollback. Para o frontend, use `npm ci`, `npm run build` e execute os testes Vitest da área de fornecedores. O preview com a sessão de demonstração usa dados sintéticos.
+Use um PostgreSQL descartável com as tabelas sintéticas de `fixture.sql`. A fixture usa nomes dos papéis padrão da Supabase e deve rodar apenas no banco isolado. Execute, na ordem, a fixture, a migração `20261214114555_supplier_workspace.sql` e os testes `workspace.sql` e `transfer.sql`, com `psql -v ON_ERROR_STOP=1`. O teste abre uma transação e faz rollback. Para o frontend, use `npm ci`, `npm run build` e execute os testes Vitest da área de fornecedores. O preview com a sessão de demonstração usa dados sintéticos.
 
 Os PDFs textuais e anotações embutidas são lidos localmente. PDFs sem texto ou links exigem tratamento separado. A pesquisa assistida abre fontes externas, e as informações e respectivas fontes ficam a cargo da revisão administrativa.
 
@@ -23,6 +23,12 @@ Os PDFs textuais e anotações embutidas são lidos localmente. PDFs sem texto o
 Antes de qualquer mudança em produção, confirme o backup manual restaurável da estrutura, dos dados e das permissões, além da preservação das referências de mídia. Valide em um projeto Supabase isolado com Storage e PostgREST reais. Aplique a migração somente após autorização. A flag `VITE_SUPPLIER_WORKSPACE_PUBLISH=true` habilita as ações explícitas de publicação e atualização de campos do catálogo no frontend. Ative-a somente no ambiente aprovado e mantenha-a desligada em previews ligados ao catálogo real.
 
 Para reversão imediata, desative essa flag e restaure o deploy frontend anterior. Examine o histórico para qualquer reversão autorizada de registros publicados. Retenha tabelas administrativas e arquivos até concluir a conciliação.
+
+## Transferência temporária do lote de Bolsas
+
+No gerenciador oficial, abra **Transferir rascunhos de Bolsas** e selecione **Importar rascunhos do Preview #44**. Use o arquivo `Rascunhos-Bolsas-PR44.json` exportado no navegador onde os dados foram preenchidos. O servidor reclassifica perfis com base no catálogo, exclui `@rastrosfemininos` e deixa os registros e imagens no espaço administrativo. A operação preserva as imagens copiadas, confirma os caminhos no bucket privado e pode ser repetida sem sobrescrever rascunhos. Correspondências exatas ficam em **Duplicados**. Correspondências possíveis ainda exigem revisão antes de aprovar. A transferência nunca chama a publicação.
+
+O botão temporário depende de `VITE_SUPPLIER_BAGS_TRANSFER=true` e do domínio oficial. Após recuperar o lote, remova a flag para ocultar o botão, mantendo os rascunhos transferidos. Em caso de falha de conexão, repita com o mesmo arquivo. Arquivos que chegaram ao bucket privado antes da falha são reutilizados somente quando o conteúdo é idêntico.
 
 ## Deploy Preview da PR #44
 
