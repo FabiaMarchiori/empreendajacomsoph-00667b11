@@ -22,6 +22,7 @@ const planned = ["Moda Feminina", "Moda Masculina", "Moda Infantil", "Moda Ínti
 const officialWorkspace = typeof window !== "undefined" && import.meta.env.PROD &&
   window.location.origin === "https://app.empreendajacomsoph.com.br";
 type BatchAction = "approve" | "publish";
+type BatchStage = "finished" | "approved";
 type BatchResult = { action: BatchAction; processed: number; skipped: { id: string; name: string; reason: string }[] };
 const draftName = (row: Draft) => row.nome_loja || row.Instagram_url.split("/")[3] || "Cadastro sem nome";
 
@@ -89,7 +90,7 @@ export function SupplierWorkspace({ catalog, catalogSelection, importSamples, ca
   const cropActive = cropActivity.logo || cropActivity.mockup;
   const [phase, setPhase] = useState<"pending" | "saving" | "saved" | "error">("saved");
   const [inspection, setInspection] = useState<Inspection | null>(null);
-  const [batch, setBatch] = useState<string[]>([]);
+  const [batch, setBatch] = useState<Record<BatchStage, string[]>>({ finished: [], approved: [] });
   const [batchResult, setBatchResult] = useState<BatchResult | null>(null);
   const [settingsError, setSettingsError] = useState(false);
   const latest = useRef<Draft | null>(null);
@@ -306,7 +307,7 @@ Serão criados ${items.length} registros com códigos próprios.`)) return;
       const updated = await load();
       const row = updated?.find(item => item.id === items[0].id);
       if (row) select(row);
-      setBatch([]);
+      setBatch(previous => ({ ...previous, approved: [] }));
       setPrefs(previous => ({ ...previous, tab: "published", selected: row?.id ?? "" }));
       setMessage(`${result.length} fornecedor(es) publicado(s).`);
     } catch (error) { setMessage(error instanceof Error ? error.message : "Falha na publicação. Confira a lista antes de repetir."); }
@@ -317,6 +318,7 @@ Serão criados ${items.length} registros com códigos próprios.`)) return;
     if (busy || !selection.length) return;
     const verb = action === "approve" ? "Aprovar" : "Publicar";
     const destination = action === "publish" ? " no catálogo oficial" : "";
+    const expectedStage = action === "approve" ? "finished" : "approved";
     const categoriesInBatch = [...new Set(selection.flatMap(supplierCategories))].join(", ");
     if (!window.confirm(`${verb} ${selection.length} fornecedor(es) selecionado(s)${destination}?
 Categorias: ${categoriesInBatch || "—"}.`)) return;
@@ -333,7 +335,6 @@ Categorias: ${categoriesInBatch || "—"}.`)) return;
       const processed = new Set<string>();
       const approved = new Map<string, Draft>();
       const pending: BatchResult["skipped"] = [];
-      const expectedStage = action === "approve" ? "finished" : "approved";
       for (const selected of selection) {
         const row = persisted.current?.id === selected.id ? persisted.current : selected;
         try {
@@ -368,7 +369,7 @@ Categorias: ${categoriesInBatch || "—"}.`)) return;
         select(null);
         setPrefs(previous => ({ ...previous, selected: "" }));
       }
-      setBatch(previous => previous.filter(id => !processed.has(id)));
+      setBatch(previous => ({ ...previous, [expectedStage]: previous[expectedStage].filter(id => !processed.has(id)) }));
       setBatchResult({ action, processed: processed.size, skipped });
     } finally { setBusy(false); }
   }
@@ -386,12 +387,16 @@ Categorias: ${categoriesInBatch || "—"}.`)) return;
   const previous = index > 0 ? visible[index - 1] : null;
   const locked = busy || !current || !editable(current);
   const publishAllowed = import.meta.env.VITE_SUPPLIER_WORKSPACE_PUBLISH === "true";
-  const batchTab = prefs.tab === "finished" || prefs.tab === "approved";
-  const selectedBatch = batchTab ? visible.filter(row => batch.includes(row.id)) : [];
+  const batchStage = prefs.tab === "finished" || prefs.tab === "approved" ? prefs.tab : null;
+  const checkedIds = batchStage ? batch[batchStage] : [];
+  const selectedBatch = visible.filter(row => checkedIds.includes(row.id));
   const allVisibleSelected = visible.length > 0 && selectedBatch.length === visible.length;
+  function updateBatchSelection(update: (ids: string[]) => string[]) {
+    if (batchStage) setBatch(previous => ({ ...previous, [batchStage]: update(previous[batchStage]) }));
+  }
   function toggleVisibleBatch() {
     const visibleIds = new Set(visible.map(row => row.id));
-    setBatch(previous => allVisibleSelected
+    updateBatchSelection(previous => allVisibleSelected
       ? previous.filter(id => !visibleIds.has(id))
       : [...new Set([...previous, ...visibleIds])]);
   }
@@ -485,7 +490,7 @@ Categorias: ${categoriesInBatch || "—"}.`)) return;
         <button type="button" className="sw-action" data-tone="emerald" onClick={() => exports("xlsx")}>Excel da seleção</button>
         <button type="button" className="sw-action" data-tone="blue" onClick={() => exports("csv")}>CSV da seleção</button>
         <button type="button" className="sw-action" data-tone="violet" onClick={() => exports("xlsx",true)}>Relatório administrativo</button>
-        {batchTab && <button type="button" className="sw-action" data-tone="slate" disabled={busy || !visible.length}
+        {batchStage && <button type="button" className="sw-action" data-tone="slate" disabled={busy || !visible.length}
           onClick={toggleVisibleBatch}>{allVisibleSelected ? "Desmarcar todos" : "Selecionar todos"}</button>}
         {prefs.tab === "finished" && <button type="button" className="sw-action" data-tone="emerald" disabled={busy || !selectedBatch.length}
           onClick={() => void processBatch("approve", selectedBatch)}><BadgeCheck size={15} aria-hidden="true"/> Aprovar selecionados ({selectedBatch.length})</button>}
@@ -499,7 +504,10 @@ Categorias: ${categoriesInBatch || "—"}.`)) return;
           <div className="smw-list-scroll">
             {!visible.length && <p className="smw-muted p-3">Nenhum fornecedor neste filtro.</p>}
             {visible.map(row => <div className="sw-list-row" key={row.id}>
-              {batchTab && <input type="checkbox" checked={batch.includes(row.id)} disabled={busy} aria-label={`Selecionar ${draftName(row)}`} onChange={event => setBatch(current => event.target.checked ? [...current,row.id] : current.filter(id => id !== row.id))}/>}
+              {batchStage && <input type="checkbox" checked={checkedIds.includes(row.id)} disabled={busy} aria-label={`Selecionar ${draftName(row)}`} onChange={event => {
+                const checked = event.target.checked;
+                updateBatchSelection(ids => checked ? [...ids, row.id] : ids.filter(id => id !== row.id));
+              }}/>}
               <button className="smw-supplier" type="button" disabled={busy} aria-pressed={row.id === current?.id}
                 data-card-tone={draftStage(row) === "duplicate" ? "coral" : !missingDraftFields(row).length ? "emerald" : "blue"} onClick={() => void open(row)}>
                 <strong>{draftName(row)}</strong>
