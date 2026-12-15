@@ -1,3 +1,4 @@
+import type { ImportTotals } from "@/features/supplier-workspace/records";
 import { useCallback, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
@@ -18,7 +19,7 @@ import { SupplierWorkspace } from "@/features/supplier-workspace/SupplierWorkspa
 
 type ImagePatch = { logo_url?: string; mockup_url?: string };
 const DEMO_WRITES = import.meta.env.VITE_SUPPLIER_LOCAL_DEMO === "true" &&
-  typeof window !== "undefined" && window.location.hostname === "deploy-preview-44--appempreendajacomsoph.netlify.app";
+  typeof window !== "undefined" && window.location.hostname === import.meta.env.VITE_SUPPLIER_DEMO_HOST;
 const WRITE_ENABLED = DEMO_WRITES || (typeof window !== "undefined" && import.meta.env.PROD &&
   supplierMediaWritesEnabled(import.meta.env.VITE_SUPPLIER_MEDIA_WRITES, window.location.origin));
 
@@ -55,7 +56,7 @@ function exportBackup(rows: Supplier[]) {
   anchor.href = url; anchor.download = "backup-imagens-fornecedores.json"; anchor.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
-export default function SupplierMediaAdmin({ importSamples, transfer, privateReview = false }: { importSamples?: ReactNode; transfer?: ReactNode; privateReview?: boolean }) {
+export default function SupplierMediaAdmin({ importSamples, transfer, privateReview = false, demoImportTotals }: { importSamples?: ReactNode; transfer?: ReactNode; privateReview?: boolean; demoImportTotals?: ImportTotals }) {
   const { user } = useAuth();
   const client = useQueryClient();
   const query = useQuery({ queryKey: ["admin-supplier-media", user?.id], queryFn: getSuppliers, gcTime: 0, staleTime: 0 });
@@ -183,14 +184,14 @@ export default function SupplierMediaAdmin({ importSamples, transfer, privateRev
     <div className="smw-shell">
       <header className="smw-header">
         <div>
-          <Link to="/conta" className="smw-back"><ArrowLeft size={15}/> Conta / Plano</Link>
+          <Link to="/conta" className="smw-back sw-satin"><ArrowLeft size={15}/> Conta / Plano</Link>
           <h1>Gerenciador de Fornecedores</h1>
           <p className="smw-subtitle">Acompanhe o catálogo, as imagens e a preparação de fornecedores.</p>
           {(DEMO_WRITES || privateReview) && <p className="smw-demo-label">{privateReview ? "Conferência privada · lote de Bolsas · catálogo em cópia de leitura" : "Ambiente demonstrativo"}</p>}
         </div>
       </header>
       {transfer}
-      <SupplierWorkspace reviewOnly={privateReview} catalogCropActive={cropActive} catalog={rows.map(exportRow)} catalogSelection={visible.map(exportRow)} importSamples={importSamples}>
+      <SupplierWorkspace reviewOnly={privateReview} catalogCropActive={cropActive} catalog={rows.map(exportRow)} catalogSelection={visible.map(exportRow)} importSamples={importSamples} demoImportTotals={demoImportTotals}>
       {!DEMO_WRITES && !privateReview && <p role="status" className="smw-notice">{WRITE_ENABLED ? "Catálogo oficial · Confira os registros antes de salvar." : "Modo de validação · Recortes e prévias disponíveis."}</p>}
       <div className="smw-stats">
         {([{label:"Sem logo",value:rows.filter(r=>missing(r.logo_url)).length,icon:Image,tone:"pink"},{label:"Sem mockup",value:rows.filter(r=>missing(r.mockup_url)).length,icon:Smartphone,tone:"violet"},{label:"Completos",value:complete,icon:CheckCircle2,tone:"green"}] as const).map(s=><div key={s.label} className="smw-stat" data-tone={s.tone}><span className="smw-stat-icon"><s.icon size={22}/></span><div><strong>{s.value}</strong><span>{s.label}</span></div></div>)}

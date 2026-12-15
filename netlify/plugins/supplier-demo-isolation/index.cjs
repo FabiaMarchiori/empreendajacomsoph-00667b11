@@ -4,8 +4,9 @@ const { join } = require("node:path");
 
 module.exports = {
   onPreBuild({ netlifyConfig }) {
-    if (process.env.CONTEXT !== "deploy-preview" || process.env.REVIEW_ID !== "44" ||
-      process.env.DEPLOY_PRIME_URL !== "https://deploy-preview-44--appempreendajacomsoph.netlify.app") return;
+    const reviewId = process.env.REVIEW_ID;
+    if (process.env.CONTEXT !== "deploy-preview" || !["44", "46"].includes(reviewId) ||
+      process.env.DEPLOY_PRIME_URL !== `https://deploy-preview-${reviewId}--appempreendajacomsoph.netlify.app`) return;
 
     // This preview uses browser-local fixtures and needs no server functions.
     const empty = mkdtempSync(join(tmpdir(), "supplier-preview-functions-"));
