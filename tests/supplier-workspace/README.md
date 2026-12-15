@@ -18,11 +18,11 @@ Use um PostgreSQL descartável com as tabelas sintéticas de `fixture.sql`. A fi
 
 Os PDFs textuais e anotações embutidas são lidos localmente. PDFs sem texto ou links exigem tratamento separado. A pesquisa assistida abre fontes externas, e as informações e respectivas fontes ficam a cargo da revisão administrativa.
 
-## Ativação futura
+## Ativação e reversão
 
-Antes de qualquer mudança em produção, confirme o backup manual restaurável da estrutura, dos dados e das permissões, além da preservação das referências de mídia. Valide em um projeto Supabase isolado com Storage e PostgREST reais. Aplique a migração somente após autorização. A flag `VITE_SUPPLIER_WORKSPACE_PUBLISH=true` habilita as ações explícitas de publicação e atualização de campos do catálogo no frontend. Ative-a somente no ambiente aprovado e mantenha-a desligada em previews ligados ao catálogo real.
+Valide a migração em uma instância isolada com Storage e PostgREST reais. Compare a contagem e a assinatura dos registros do catálogo antes e depois. Aplique a migração somente após autorização. A flag `VITE_SUPPLIER_WORKSPACE_PUBLISH=true` habilita as ações explícitas de publicação e atualização de campos do catálogo na interface oficial.
 
-Para reversão imediata, desative essa flag e restaure o deploy frontend anterior. Examine o histórico para qualquer reversão autorizada de registros publicados. Retenha tabelas administrativas e arquivos até concluir a conciliação.
+Para reverter a ativação, execute [rollback.sql](rollback.sql) como administrador do banco. O script desativa os dois pontos de entrada da RPC, retira as políticas novas do Storage e preserva rascunhos, mídias, histórico e catálogo. Em seguida, restaure o deploy anterior do Netlify. Confira que a conta administrativa não acessa mais a RPC nem grava em `supplier-draft-images`, e que a leitura das imagens existentes continua disponível. Se algum fornecedor tiver sido publicado manualmente antes da reversão, use o histórico para conferir suas referências antes de qualquer intervenção. A reativação requer uma migração posterior que restaure apenas os grants e as políticas retiradas.
 
 ## Transferência temporária do lote de Bolsas
 
