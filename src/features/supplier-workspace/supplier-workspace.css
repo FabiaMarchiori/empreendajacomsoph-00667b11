@@ -294,3 +294,15 @@
 .sw-category-choices label { display: flex; align-items: center; gap: 8px; min-height: 30px; }
 .supplier-media-workspace .sw-category-choices input { flex: 0 0 auto; width: auto; accent-color: #e8899b; }
 .sw-category-picker :is(summary,input):focus-visible { outline: 2px solid var(--sw-champagne); outline-offset: 2px; }
+
+.sw-batch-result {
+  padding: 12px;
+  border: 1px solid var(--sw-edge);
+  border-radius: 12px;
+  background: var(--sw-surface);
+  color: var(--sw-blue-pearl);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.sw-batch-result p { margin: 4px 0; }
+.sw-batch-result ul { list-style: disc; padding-inline-start: 18px; }

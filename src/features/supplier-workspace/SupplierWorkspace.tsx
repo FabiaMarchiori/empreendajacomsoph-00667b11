@@ -21,6 +21,11 @@ const tabs = [
 const planned = ["Moda Feminina", "Moda Masculina", "Moda Infantil", "Moda Íntima", "Moda Fitness", "Calçados de Jaú", "Moda em Serrana", "Calçados de Birigui"];
 const officialWorkspace = typeof window !== "undefined" && import.meta.env.PROD &&
   window.location.origin === "https://app.empreendajacomsoph.com.br";
+type BatchAction = "approve" | "publish";
+type BatchStage = "finished" | "approved";
+type BatchResult = { action: BatchAction; processed: number; skipped: { id: string; name: string; reason: string }[] };
+const draftName = (row: Draft) => row.nome_loja || row.Instagram_url.split("/")[3] || "Cadastro sem nome";
+
 const imageTypes = ["logo", "mockup"] as const;
 const labels: Record<string, string> = { import: "Importado", restore_bags: "Rascunho transferido", save: "Salvo", approve: "Aprovado", discard: "Descartado", review: "Duplicidade revisada", publish: "Publicado", update_catalog: "Catálogo atualizado" };
 const editable = (row: Draft) => !["published", "discarded"].includes(row.status);
@@ -85,7 +90,8 @@ export function SupplierWorkspace({ catalog, catalogSelection, importSamples, ca
   const cropActive = cropActivity.logo || cropActivity.mockup;
   const [phase, setPhase] = useState<"pending" | "saving" | "saved" | "error">("saved");
   const [inspection, setInspection] = useState<Inspection | null>(null);
-  const [batch, setBatch] = useState<string[]>([]);
+  const [batch, setBatch] = useState<Record<BatchStage, string[]>>({ finished: [], approved: [] });
+  const [batchResult, setBatchResult] = useState<BatchResult | null>(null);
   const [settingsError, setSettingsError] = useState(false);
   const latest = useRef<Draft | null>(null);
   const persisted = useRef<Draft | null>(null);
@@ -301,11 +307,71 @@ Serão criados ${items.length} registros com códigos próprios.`)) return;
       const updated = await load();
       const row = updated?.find(item => item.id === items[0].id);
       if (row) select(row);
-      setBatch([]);
+      setBatch(previous => ({ ...previous, approved: [] }));
       setPrefs(previous => ({ ...previous, tab: "published", selected: row?.id ?? "" }));
       setMessage(`${result.length} fornecedor(es) publicado(s).`);
     } catch (error) { setMessage(error instanceof Error ? error.message : "Falha na publicação. Confira a lista antes de repetir."); }
     finally { setBusy(false); }
+  }
+
+  async function processBatch(action: BatchAction, selection: Draft[]) {
+    if (busy || !selection.length) return;
+    const verb = action === "approve" ? "Aprovar" : "Publicar";
+    const destination = action === "publish" ? " no catálogo oficial" : "";
+    const expectedStage = action === "approve" ? "finished" : "approved";
+    const categoriesInBatch = [...new Set(selection.flatMap(supplierCategories))].join(", ");
+    if (!window.confirm(`${verb} ${selection.length} fornecedor(es) selecionado(s)${destination}?
+Categorias: ${categoriesInBatch || "—"}.`)) return;
+
+    setBusy(true); setMessage(""); setBatchResult(null);
+    try {
+      if (!await flush()) {
+        setBatchResult({ action, processed: 0, skipped: selection.map(row => ({
+          id: row.id, name: draftName(row), reason: "Conclua o salvamento do cadastro em edição e tente novamente.",
+        })) });
+        return;
+      }
+
+      const processed = new Set<string>();
+      const approved = new Map<string, Draft>();
+      const pending: BatchResult["skipped"] = [];
+      for (const selected of selection) {
+        const row = persisted.current?.id === selected.id ? persisted.current : selected;
+        try {
+          if (draftStage(row) !== expectedStage) throw new Error("O cadastro mudou de etapa. Confira sua situação.");
+          if (action === "approve") {
+            const saved = await workspace<Draft>("approve", { id: row.id, version: row.version });
+            approved.set(row.id, saved);
+          } else {
+            await publishDrafts([row]);
+          }
+          processed.add(row.id);
+        } catch (error) {
+          pending.push({ id: row.id, name: draftName(row),
+            reason: error instanceof Error ? error.message : "A operação não pôde ser confirmada." });
+        }
+      }
+
+      if (approved.size) setRows(previous => previous.map(row => approved.get(row.id) ?? row));
+      const updated = await load();
+      for (const failure of pending) {
+        const status = updated?.find(row => row.id === failure.id)?.status;
+        if (status === "published" || (action === "approve" && status === "approved")) processed.add(failure.id);
+      }
+      const skipped = pending.filter(row => !processed.has(row.id));
+      const editedId = persisted.current?.id;
+      if (processed.size && !skipped.length) {
+        const selectedId = editedId && processed.has(editedId) ? editedId : processed.values().next().value;
+        const saved = updated?.find(row => row.id === selectedId) ?? (selectedId ? approved.get(selectedId) : undefined);
+        select(saved ?? null);
+        setPrefs(previous => ({ ...previous, selected: saved?.id ?? "", tab: action === "approve" ? "approved" : "published" }));
+      } else if (editedId && processed.has(editedId)) {
+        select(null);
+        setPrefs(previous => ({ ...previous, selected: "" }));
+      }
+      setBatch(previous => ({ ...previous, [expectedStage]: previous[expectedStage].filter(id => !processed.has(id)) }));
+      setBatchResult({ action, processed: processed.size, skipped });
+    } finally { setBusy(false); }
   }
 
   const needle = normalize(prefs.search);
@@ -321,7 +387,19 @@ Serão criados ${items.length} registros com códigos próprios.`)) return;
   const previous = index > 0 ? visible[index - 1] : null;
   const locked = busy || !current || !editable(current);
   const publishAllowed = import.meta.env.VITE_SUPPLIER_WORKSPACE_PUBLISH === "true";
-  const selectedBatch = rows.filter(row => batch.includes(row.id) && row.status === "approved");
+  const batchStage = prefs.tab === "finished" || prefs.tab === "approved" ? prefs.tab : null;
+  const checkedIds = batchStage ? batch[batchStage] : [];
+  const selectedBatch = visible.filter(row => checkedIds.includes(row.id));
+  const allVisibleSelected = visible.length > 0 && selectedBatch.length === visible.length;
+  function updateBatchSelection(update: (ids: string[]) => string[]) {
+    if (batchStage) setBatch(previous => ({ ...previous, [batchStage]: update(previous[batchStage]) }));
+  }
+  function toggleVisibleBatch() {
+    const visibleIds = new Set(visible.map(row => row.id));
+    updateBatchSelection(previous => allVisibleSelected
+      ? previous.filter(id => !visibleIds.has(id))
+      : [...new Set([...previous, ...visibleIds])]);
+  }
   const catalogProfiles = new Set(catalog.flatMap(row => {
     const profile = row.Instagram_url && instagramURL(row.Instagram_url);
     return profile ? [profile] : [];
@@ -363,6 +441,14 @@ Serão criados ${items.length} registros com códigos próprios.`)) return;
     {loadError && <p role="status" className="sw-feedback">{loadError} <button type="button" onClick={() => void load(!ready)}>Tentar novamente</button></p>}
     {settingsError && <p role="status">Não foi possível salvar as preferências desta sessão.</p>}
     {message && <p role="status" className="sw-feedback">{message}</p>}
+    {batchResult && <section className="sw-batch-result" role="status">
+      <strong>{batchResult.action === "approve" ? "Aprovação concluída" : "Publicação concluída"}</strong>
+      <p>{batchResult.processed} de {batchResult.processed + batchResult.skipped.length} cadastro(s) {batchResult.action === "approve" ? "aprovado(s)" : "publicado(s)"}.</p>
+      {!!batchResult.skipped.length && <>
+        <p>Cadastros não processados ou sem confirmação</p>
+        <ul>{batchResult.skipped.map(row => <li key={row.id}><strong>{row.name}</strong> · {row.reason}</li>)}</ul>
+      </>}
+    </section>}
     {importTotals && <details className="sw-export-menu sw-import-summary" open>
       <summary className="sw-satin"><ChartNoAxesColumn size={16} aria-hidden="true"/>Resumo da última importação</summary>
       <ul>
@@ -404,7 +490,12 @@ Serão criados ${items.length} registros com códigos próprios.`)) return;
         <button type="button" className="sw-action" data-tone="emerald" onClick={() => exports("xlsx")}>Excel da seleção</button>
         <button type="button" className="sw-action" data-tone="blue" onClick={() => exports("csv")}>CSV da seleção</button>
         <button type="button" className="sw-action" data-tone="violet" onClick={() => exports("xlsx",true)}>Relatório administrativo</button>
-        {prefs.tab === "approved" && <button className="sw-primary" type="button" disabled={busy || !publishAllowed || !selectedBatch.length} onClick={() => void publish(selectedBatch)}>Publicar fornecedores aprovados ({selectedBatch.length})</button>}
+        {batchStage && <button type="button" className="sw-action" data-tone="slate" disabled={busy || !visible.length}
+          onClick={toggleVisibleBatch}>{allVisibleSelected ? "Desmarcar todos" : "Selecionar todos"}</button>}
+        {prefs.tab === "finished" && <button type="button" className="sw-action" data-tone="emerald" disabled={busy || !selectedBatch.length}
+          onClick={() => void processBatch("approve", selectedBatch)}><BadgeCheck size={15} aria-hidden="true"/> Aprovar selecionados ({selectedBatch.length})</button>}
+        {prefs.tab === "approved" && <button className="sw-primary" type="button" disabled={busy || !publishAllowed || !selectedBatch.length}
+          onClick={() => void processBatch("publish", selectedBatch)}>Publicar fornecedores aprovados ({selectedBatch.length})</button>}
       </div>
       {!publishAllowed && prefs.tab === "approved" && <p>Publicação indisponível neste ambiente.</p>}
       <div className="smw-workbench sw-workbench">
@@ -413,10 +504,13 @@ Serão criados ${items.length} registros com códigos próprios.`)) return;
           <div className="smw-list-scroll">
             {!visible.length && <p className="smw-muted p-3">Nenhum fornecedor neste filtro.</p>}
             {visible.map(row => <div className="sw-list-row" key={row.id}>
-              {prefs.tab === "approved" && <input type="checkbox" checked={batch.includes(row.id)} aria-label={`Selecionar ${row.nome_loja}`} onChange={event => setBatch(current => event.target.checked ? [...current,row.id] : current.filter(id => id !== row.id))}/>}
+              {batchStage && <input type="checkbox" checked={checkedIds.includes(row.id)} disabled={busy} aria-label={`Selecionar ${draftName(row)}`} onChange={event => {
+                const checked = event.target.checked;
+                updateBatchSelection(ids => checked ? [...ids, row.id] : ids.filter(id => id !== row.id));
+              }}/>}
               <button className="smw-supplier" type="button" disabled={busy} aria-pressed={row.id === current?.id}
                 data-card-tone={draftStage(row) === "duplicate" ? "coral" : !missingDraftFields(row).length ? "emerald" : "blue"} onClick={() => void open(row)}>
-                <strong>{row.nome_loja || row.Instagram_url.split("/")[3] || "Cadastro sem nome"}</strong>
+                <strong>{draftName(row)}</strong>
                 <span>{supplierCategories(row).join(" · ") || "Sem categoria"} · {draftStatusLabel(row)}</span>
                 <span>{missingDraftFields(row).length} pendências · Logo {row.logo_url ? "✓" : "–"} · Mockup {row.mockup_url ? "✓" : "–"}</span>
               </button>
