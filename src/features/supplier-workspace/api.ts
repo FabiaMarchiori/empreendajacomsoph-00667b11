@@ -13,6 +13,9 @@ export async function workspace<T>(action: string, payload: unknown = {}): Promi
   const { data, error } = await (supabase as unknown as SupabaseClient).rpc("supplier_workspace", { action, payload });
   if (error) {
     if (error.code === "PGRST202") throw new Error("A área de preparação ainda não está disponível neste ambiente.");
+    if (action === "import" && (error.code === "57014" || !error.code || /^5\d\d$/.test(error.code))) {
+      throw new Error("Não foi possível confirmar a importação. Os arquivos continuam selecionados. Tente novamente.");
+    }
     if (action === "save" && error.code === "PT409") {
       throw new Error("Este rascunho foi atualizado em outra sessão. Suas alterações continuam nesta tela. Abra o mesmo rascunho em outra aba e compare as versões antes de refazer a edição na mais recente.");
     }

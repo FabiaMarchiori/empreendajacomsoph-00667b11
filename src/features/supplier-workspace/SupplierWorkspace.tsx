@@ -247,7 +247,7 @@ export function SupplierWorkspace({ catalog, catalogSelection, importSamples, ca
   }
   async function importRows(items: object[]) {
     if (busy) return false;
-    setBusy(true); setMessage("");
+    setBusy(true); setMessage(""); setImportTotals(null);
     try {
       const { ids, totals } = await workspace<ImportResult>("import", { items });
       setImportTotals(totals);
@@ -268,10 +268,11 @@ export function SupplierWorkspace({ catalog, catalogSelection, importSamples, ca
       setMessage([
         queued.length && `${queued.length} cadastro(s) enviado(s) para preparação.`,
         duplicates && `${duplicates} cadastro(s) enviado(s) para revisar em Duplicados.`,
+        totals.skipped && `${totals.skipped} perfil(is) já importado(s) neste lote.`,
       ].filter(Boolean).join(" "));
       return true;
     } catch (error) {
-      setMessage(error instanceof Error ? error.message : "Falha ao importar os cadastros."); return false;
+      setMessage(error instanceof Error ? `Falha ao importar. ${error.message}` : "Falha ao importar os cadastros. Os arquivos continuam selecionados."); return false;
     } finally { setBusy(false); }
   }
   async function publish(selection: Draft[]) {
@@ -359,6 +360,8 @@ Serão criados ${items.length} registros com códigos próprios.`)) return;
         <li>Duplicados entre arquivos · {importTotals.between_files}</li>
         <li>Duplicados com rascunhos · {importTotals.drafts}</li>
         <li>Possíveis duplicidades, sem correspondência exata · {importTotals.possible}</li>
+        {!!importTotals.editorial && <li>Perfis editoriais excluídos · {importTotals.editorial}</li>}
+        {!!importTotals.skipped && <li>Perfis já importados no lote · {importTotals.skipped}</li>}
       </ul>
       <p>As contagens de duplicados podem se sobrepor quando um contato coincide com mais de uma origem.</p>
     </details>}
