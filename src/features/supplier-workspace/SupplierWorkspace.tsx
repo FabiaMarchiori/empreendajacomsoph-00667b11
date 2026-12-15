@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
-import { ArrowLeft, ArrowRight, BadgeCheck, ChartNoAxesColumn, ClipboardList, Copy, ExternalLink, FileSpreadsheet, FileUp, History, Instagram, List, MapPin, Plus, Search, Send, Store, Trash2 } from "lucide-react";
+import { ArrowLeft, ArrowRight, BadgeCheck, ChartNoAxesColumn, ClipboardList, Copy, ExternalLink, FileSpreadsheet, FileUp, History, Instagram, List, ListChecks, MapPin, Plus, Search, Send, Store, Trash2 } from "lucide-react";
 import { SupplierImageEditor } from "@/components/admin/SupplierImageEditor";
 import type { ImageDraft, ImageKind } from "@/components/admin/supplier-image-crop";
-import { commercialFields, fieldLabels, instagramHandle, instagramURL, normalize, requiredFields, statuses, urlForResearch } from "./records";
+import { commercialFields, draftStage, fieldLabels, instagramHandle, instagramURL, missingDraftFields, normalize, requiredFields, statuses, urlForResearch } from "./records";
 import type { Candidate, CatalogField, CatalogRecord, Draft, ImportResult, ImportTotals } from "./records";
 import { emptyPreferences, privatePreview, publishDrafts, readWorkspace, uploadDraftImage, workspace } from "./api";
 import type { Inspection, Preferences } from "./api";
@@ -14,7 +14,7 @@ import "./supplier-workspace.css";
 
 const tabs = [
   ["catalog", "Cadastrados", Store], ["import", "Importar listas", FileUp], ["queue", "Em preparação", ClipboardList],
-  ["duplicate", "Duplicados", Copy], ["approved", "Aprovados", BadgeCheck], ["published", "Publicados", Send], ["discarded", "Descartados", Trash2],
+  ["finished", "Finalizados", ListChecks], ["duplicate", "Duplicados", Copy], ["approved", "Aprovados", BadgeCheck], ["published", "Publicados", Send], ["discarded", "Descartados", Trash2],
 ] as const;
 const planned = ["Moda Feminina", "Moda Masculina", "Moda Infantil", "Moda Íntima", "Moda Fitness", "Calçados de Jaú", "Moda em Serrana", "Calçados de Birigui"];
 const officialWorkspace = typeof window !== "undefined" && import.meta.env.PROD &&
@@ -22,9 +22,7 @@ const officialWorkspace = typeof window !== "undefined" && import.meta.env.PROD 
 const imageTypes = ["logo", "mockup"] as const;
 const labels: Record<string, string> = { import: "Importado", restore_bags: "Rascunho transferido", save: "Salvo", approve: "Aprovado", discard: "Descartado", review: "Duplicidade revisada", publish: "Publicado", update_catalog: "Catálogo atualizado" };
 const editable = (row: Draft) => !["published", "discarded"].includes(row.status);
-function group(row: Draft) {
-  return row.status === "confirmed" ? "duplicate" : ["approved", "discarded", "duplicate", "published"].includes(row.status) ? row.status : "queue";
-}
+const draftStatusLabel = (row: Draft) => draftStage(row) === "finished" ? "Finalizado" : statuses[row.status];
 function changeImage(draft: Draft, kind: ImageKind, path: string) {
   return { ...draft, [kind === "logo" ? "logo_url" : "mockup_url"]: path };
 }
@@ -108,8 +106,10 @@ export function SupplierWorkspace({ catalog, catalogSelection, importSamples, ca
       setRows(data.drafts); setCategories(data.categories); setReady(true); setLoadError("");
       if (restore) {
         const next = { ...emptyPreferences, ...data.settings };
-        setPrefs(next);
-        select(data.drafts.find(row => row.id === next.selected) ?? null);
+        const selected = data.drafts.find(row => row.id === next.selected);
+        const stage = selected && draftStage(selected);
+        setPrefs(stage && (next.tab === "queue" || next.tab === "finished") ? { ...next, tab: stage } : next);
+        select(selected ?? null);
       }
       return data.drafts;
     } catch (error) {
@@ -180,8 +180,12 @@ export function SupplierWorkspace({ catalog, catalogSelection, importSamples, ca
         const saved = await workspace<Draft>("save", { id: row.id, version: base.version, fields });
         persisted.current = saved;
         setRows(previous => previous.map(item => item.id === saved.id ? saved : item));
-        if (group(saved) === "duplicate") {
-          setPrefs(previous => previous.tab === "queue" && previous.selected === saved.id ? { ...previous, tab: "duplicate" } : previous);
+        const previousStage = draftStage(base);
+        const stage = draftStage(saved);
+        if (stage !== previousStage) {
+          setPrefs(previous => previous.tab === previousStage && previous.selected === saved.id
+            ? { ...previous, tab: stage }
+            : previous);
         }
 
         const remaining = { ...imageRef.current };
@@ -240,7 +244,7 @@ export function SupplierWorkspace({ catalog, catalogSelection, importSamples, ca
       const row = persisted.current;
       const saved = await workspace<Draft>(action, { ...payload, id: row.id, version: row.version });
       setRows(previous => previous.map(item => item.id === saved.id ? saved : item)); select(saved);
-      setPrefs(previous => ({ ...previous, tab: group(saved), selected: saved.id }));
+      setPrefs(previous => ({ ...previous, tab: draftStage(saved), selected: saved.id }));
       return true;
     } catch (error) {
       setMessage(error instanceof Error ? error.message : "Operação indisponível."); return false;
@@ -259,13 +263,13 @@ export function SupplierWorkspace({ catalog, catalogSelection, importSamples, ca
       }
       const addedIds = new Set(ids);
       const added = updated.filter(row => addedIds.has(row.id));
-      const queued = added.filter(row => group(row) === "queue");
+      const queued = added.filter(row => draftStage(row) === "queue");
       const first = queued[0] ?? added[0];
       if (first) {
         select(first);
-        setPrefs({ ...emptyPreferences, selected: first.id, tab: group(first) });
+        setPrefs({ ...emptyPreferences, selected: first.id, tab: draftStage(first) });
       }
-      const duplicates = added.length - queued.length;
+      const duplicates = added.filter(row => draftStage(row) === "duplicate").length;
       setMessage([
         queued.length && `${queued.length} cadastro(s) enviado(s) para preparação.`,
         duplicates && `${duplicates} cadastro(s) enviado(s) para revisar em Duplicados.`,
@@ -309,7 +313,7 @@ Serão criados ${items.length} registros com códigos próprios.`)) return;
     && (!prefs.missing || !row[prefs.missing as CatalogField]?.trim())
     && (!needle || [row.nome_loja,row.Instagram_url,row.codigo_fornecedor,row.source].some(value => normalize(value).includes(needle))
       || (profileNeedle !== null && Boolean(instagramHandle(row.Instagram_url)?.includes(profileNeedle)))));
-  const visible = filteredRows.filter(row => group(row) === prefs.tab);
+  const visible = filteredRows.filter(row => draftStage(row) === prefs.tab);
   const index = visible.findIndex(row => row.id === current?.id);
   const next = visible[index + 1];
   const previous = index > 0 ? visible[index - 1] : null;
@@ -332,21 +336,26 @@ Serão criados ${items.length} registros com códigos próprios.`)) return;
     });
     void exportSuppliers(sanitized, format, report ? [
       ["Nome", "Instagram", "Origem", "Situação", "Pendências", "Exceção"],
-      ...visible.map(row => [row.nome_loja,row.Instagram_url,row.source,statuses[row.status],requiredFields.filter(field => !row[field]).map(field => fieldLabels[field]).join(", "),row.exception_reason]),
+      ...visible.map(row => [row.nome_loja,row.Instagram_url,row.source,draftStatusLabel(row),missingDraftFields(row).map(field => fieldLabels[field]).join(", "),row.exception_reason]),
     ] : undefined).catch(() => setMessage("Não foi possível gerar a planilha."));
   }
 
   const importCount = new Set(rows.map(row => row.source).filter(source => source && source !== "Manual" && source !== "Cadastro manual")).size;
+  const stageCounts = rows.reduce<Partial<Record<ReturnType<typeof draftStage>, number>>>((counts, row) => {
+    const stage = draftStage(row);
+    counts[stage] = (counts[stage] ?? 0) + 1;
+    return counts;
+  }, {});
   return <>
     {ready && officialWorkspace && import.meta.env.VITE_SUPPLIER_BAGS_TRANSFER === "true" &&
       <OfficialBagsTransfer onRestored={() => void load()}/>}
-    <nav aria-label="Área do gerenciador" className="sw-tabs">{tabs.filter(([tab]) => !reviewOnly || tab !== "import").map(([tab, title, Icon]) => <button type="button" key={tab} data-section={tab}
+    <nav aria-label="Área do gerenciador" className="sw-tabs">{tabs.filter(([tab]) => !reviewOnly || tab !== "import").map(([tab, title, Icon]) => <button type="button" key={tab} data-section={tab} className={tab === "finished" ? "sw-satin" : undefined}
       aria-current={prefs.tab === tab ? "page" : undefined} disabled={busy || cropActive || catalogCropActive || (!ready && tab !== "catalog")}
-      onClick={() => { if (prefs.tab !== tab) void open(rows.find(row => row.id === prefs.selected && group(row) === tab) ?? null, tab); }}>
+      onClick={() => { if (prefs.tab !== tab) void open(rows.find(row => row.id === prefs.selected && draftStage(row) === tab) ?? null, tab); }}>
       <Icon size={16} aria-hidden="true" />
       <span>{title}</span>
       <span className="sw-tab-count" aria-hidden="true" title={tab === "import" ? "Origens distintas importadas" : undefined}>
-        {tab === "catalog" ? catalogSelection.length : !ready ? "–" : tab === "import" ? importCount : filteredRows.filter(row => group(row) === tab).length}
+        {tab === "catalog" ? catalog.length : !ready ? "–" : tab === "import" ? importCount : (stageCounts[tab] ?? 0)}
       </span>
     </button>)}</nav>
     {loadError && <p role="status" className="sw-feedback">{loadError} <button type="button" onClick={() => void load(!ready)}>Tentar novamente</button></p>}
@@ -404,10 +413,10 @@ Serão criados ${items.length} registros com códigos próprios.`)) return;
             {visible.map(row => <div className="sw-list-row" key={row.id}>
               {prefs.tab === "approved" && <input type="checkbox" checked={batch.includes(row.id)} aria-label={`Selecionar ${row.nome_loja}`} onChange={event => setBatch(current => event.target.checked ? [...current,row.id] : current.filter(id => id !== row.id))}/>}
               <button className="smw-supplier" type="button" disabled={busy} aria-pressed={row.id === current?.id}
-                data-card-tone={group(row) === "duplicate" ? "coral" : requiredFields.every(field => row[field]?.trim()) ? "emerald" : "blue"} onClick={() => void open(row)}>
+                data-card-tone={draftStage(row) === "duplicate" ? "coral" : !missingDraftFields(row).length ? "emerald" : "blue"} onClick={() => void open(row)}>
                 <strong>{row.nome_loja || row.Instagram_url.split("/")[3] || "Cadastro sem nome"}</strong>
-                <span>{row.categoria || "Sem categoria"} · {statuses[row.status]}</span>
-                <span>{requiredFields.filter(field => !row[field]).length} pendências · Logo {row.logo_url ? "✓" : "–"} · Mockup {row.mockup_url ? "✓" : "–"}</span>
+                <span>{row.categoria || "Sem categoria"} · {draftStatusLabel(row)}</span>
+                <span>{missingDraftFields(row).length} pendências · Logo {row.logo_url ? "✓" : "–"} · Mockup {row.mockup_url ? "✓" : "–"}</span>
               </button>
             </div>)}
           </div>
@@ -422,7 +431,7 @@ Serão criados ${items.length} registros com códigos próprios.`)) return;
               <button type="button" className="sw-action" data-tone="emerald" disabled={locked || current.status === "approved"} onClick={() => void run("approve")}>Aprovar cadastro</button>
               {current.status === "approved" && <button type="button" disabled={busy || !publishAllowed} onClick={() => void publish([current])}>Publicar fornecedor</button>}
             </div>
-            <p role="status">{index >= 0 ? `${index + 1} de ${visible.length} · ` : ""}{statuses[current.status]} · {{ pending: "Alterações pendentes", saving: "Salvando…", saved: "Dados salvos", error: "Erro ao salvar" }[phase]}{cropActive ? " · Recorte em edição no card" : (images.logo || images.mockup) && " · Recortes confirmados aguardando salvamento"}</p>
+            <p role="status">{index >= 0 ? `${index + 1} de ${visible.length} · ` : ""}{draftStatusLabel(persisted.current ?? current)} · {{ pending: "Alterações pendentes", saving: "Salvando…", saved: "Dados salvos", error: "Erro ao salvar" }[phase]}{cropActive ? " · Recorte em edição no card" : (images.logo || images.mockup) && " · Recortes confirmados aguardando salvamento"}</p>
           </div>
           <p className="smw-muted">Origem {current.source} {current.source_location && `· ${current.source_location}`}</p>
           <Research row={current} onMessage={setMessage}/>

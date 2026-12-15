@@ -118,7 +118,7 @@
 
 .sw-tabs {
   display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 6px;
   padding-bottom: 6px;
   border-bottom: 1px solid #2d4159;
@@ -151,6 +151,18 @@
 .sw-tabs [data-section="published"] { --section-top: #863b6f; --section-base: #56274f; --section-edge: #ffc2e2; }
 .sw-tabs [data-section="discarded"] { --section-top: #455e79; --section-base: #273b53; --section-edge: #bfcee3; }
 .sw-tabs button > svg { color: var(--section-edge); }
+.sw-tabs [data-section="finished"] {
+  --section-edge: var(--sw-ink);
+}
+.sw-tabs [data-section="finished"] .sw-tab-count {
+  background: #ffffff70;
+  border: 1px solid #765f73;
+}
+.sw-tabs [data-section="finished"][aria-current="page"] {
+  outline: 1px solid var(--sw-champagne);
+  outline-offset: 1px;
+}
+
 .sw-tabs button[aria-current="page"] {
   border-color: var(--section-edge);
   box-shadow: 0 0 0 1px var(--section-edge), 0 5px 12px #030b1680, inset 0 1px #ffffff30;
@@ -250,16 +262,12 @@
 .smw-image-panel { min-width: 0; }
 .smw-image-action { margin-top: 6px; justify-content: flex-end; }
 
-@media (max-width: 1040px) {
-  .sw-tabs { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-}
 @media (max-width: 650px) {
   .sw-tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .sw-tabs button { min-height: 44px; padding-inline: 7px; gap: 4px; }
 }
 @media (max-width: 560px) {
   .sw-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .sw-tabs button:last-child { grid-column: 1 / -1; }
   .sw-sticky button { min-height: 40px; }
 }
 
