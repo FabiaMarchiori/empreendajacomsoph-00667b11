@@ -351,7 +351,7 @@ Serão criados ${items.length} registros com códigos próprios.`)) return;
     {loadError && <p role="status" className="sw-feedback">{loadError} <button type="button" onClick={() => void load(!ready)}>Tentar novamente</button></p>}
     {settingsError && <p role="status">Não foi possível salvar as preferências desta sessão.</p>}
     {message && <p role="status" className="sw-feedback">{message}</p>}
-    {importTotals && <details className="sw-export-menu" open>
+    {importTotals && <details className="sw-export-menu sw-import-summary" open>
       <summary>Resumo da última importação</summary>
       <ul>
         <li>Contatos importados · {importTotals.imported}</li>
@@ -365,7 +365,7 @@ Serão criados ${items.length} registros com códigos próprios.`)) return;
       </ul>
       <p>As contagens de duplicados podem se sobrepor quando um contato coincide com mais de uma origem.</p>
     </details>}
-    {(ready || prefs.tab === "catalog") && <details className="sw-export-menu">
+    {(ready || prefs.tab === "catalog") && <details className="sw-export-menu sw-export-sheets">
       <summary>Exportar planilhas</summary>
       <div className="sw-line">
         {prefs.tab === "catalog" && <>
@@ -446,7 +446,7 @@ Serão criados ${items.length} registros com códigos próprios.`)) return;
             <div className="sw-line">{[["existing","Manter cadastro existente"],["confirmed","Confirmar duplicidade"],["distinct","Não é duplicado"],["later","Analisar depois"]].map(([decision,label]) => <button type="button" disabled={locked || (decision === "distinct" && inspection.matches.some(candidate => candidate.exact))} key={decision}
               onClick={() => void run("review",{ decision, matches: inspection.matches })}>{label}</button>)}</div>
           </section>}
-          <details><summary>Histórico de alterações</summary><ul>{inspection?.history.map(event => <li key={event.id}>{labels[event.action] ?? event.action} · {new Date(event.created_at).toLocaleString("pt-BR")}</li>)}</ul></details>
+          <details className="sw-history"><summary>Histórico de alterações</summary><ul>{inspection?.history.map(event => <li key={event.id}>{labels[event.action] ?? event.action} · {new Date(event.created_at).toLocaleString("pt-BR")}</li>)}</ul></details>
           <button type="button" className="sw-danger sw-action" data-tone="coral" disabled={locked} onClick={() => { if (window.confirm("Descartar este rascunho e manter seu histórico?")) void run("discard"); }}>Descartar novo registro</button>
         </section>}
       </div>

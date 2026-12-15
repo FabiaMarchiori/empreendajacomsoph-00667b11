@@ -7,7 +7,7 @@
 .smw-subtitle,.smw-muted{color:#b6c8d8}.smw-subtitle{font-size:14px;line-height:1.35}
 .smw-demo-label{color:#b6c8d8;font-size:12px;line-height:1.35;margin-top:3px}
 .smw-header-icon{display:grid;place-items:center;flex-shrink:0;width:62px;height:62px;border:1px solid #3c929c;border-radius:20px;background:#134251;color:#7ce6ec}
-.smw-notice{margin:0;border-left:3px solid #d6ad61;background:#3c30243d;color:#f5d99e;padding:8px 12px;border-radius:7px;font-size:12px}
+.smw-notice{margin:0;border:1px solid #58758f;background:#1c354f;color:#d6ebfb;padding:8px 12px;border-radius:7px;font-size:12px}
 .smw-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .smw-stat{display:flex;align-items:center;gap:8px;min-width:0;padding:4px 8px;border:1px solid #285064;border-radius:14px;background:linear-gradient(135deg,#12354c,#0d2236)}
 .smw-stat-icon{display:grid;place-items:center;flex:0 0 32px;height:32px;border-radius:12px;color:#99dfff;background:#1f5371}
@@ -23,7 +23,7 @@
 .smw-list-scroll{overflow:auto;max-height:clamp(300px,66vh,680px);padding:7px;scrollbar-width:thin;scrollbar-color:#426777 #0d2438}
 .smw-supplier{display:flex;flex-direction:column;text-align:left;width:100%;min-width:0;gap:4px;padding:11px 9px;border:1px solid transparent;border-bottom-color:#20394b;border-radius:8px;cursor:pointer}
 .smw-supplier:hover{background:#173449}.smw-supplier[aria-pressed=true]{background:linear-gradient(100deg,#123b50,#0c283c);border-color:#45b4c6;box-shadow:inset 3px 0 #53deea}.smw-supplier strong{font-size:13px;line-height:1.35;overflow-wrap:anywhere}
-.smw-supplier-category{font-size:10px;line-height:1.4;color:#b2c4d2;overflow-wrap:anywhere}.smw-statuses{display:flex;gap:5px;flex-wrap:wrap;margin-top:3px}.smw-statuses span{font-size:10px;color:#f3ce95;background:#654e353a;padding:3px 6px;border-radius:5px}.smw-statuses [data-ok=true]{background:#1d6a5145;color:#a6eacb}
+.smw-supplier-category{font-size:10px;line-height:1.4;color:#b2c4d2;overflow-wrap:anywhere}.smw-statuses{display:flex;gap:5px;flex-wrap:wrap;margin-top:3px}.smw-statuses span{font-size:10px;color:#f7e4ea;background:#35415c;padding:3px 6px;border-radius:5px}.smw-statuses [data-ok=true]{background:#1d6a5145;color:#a6eacb}
 .smw-detail{display:flex;flex-direction:column;gap:12px;min-width:0}.smw-identity{padding:16px}.smw-identity-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.smw-identity h2{font-size:19px;line-height:1.3;font-weight:700;margin:4px 0;overflow-wrap:anywhere}.smw-instagram{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:10px;padding:10px 12px;font-size:12px;font-weight:600}.smw-linked{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:12px}
 .smw-editors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}.smw-reuse{display:flex;flex-wrap:wrap;gap:12px;font-size:12px}
 .smw-empty{min-height:300px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:24px;gap:12px;color:#a8c9da}.smw-empty svg{color:#5ac5cf}.smw-empty h2{font-size:18px;font-weight:700;color:#e8f4fc}.smw-empty p{max-width:340px;font-size:13px}
@@ -42,7 +42,7 @@
 /* Premium dashboard tones: concentrated color on cards, neutral editing surfaces. */
 .smw-stat{position:relative;overflow:hidden;isolation:isolate;border-color:rgba(var(--smw-accent),.48);background:radial-gradient(ellipse at 9% 0%,rgba(var(--smw-accent),.38),transparent 80%),linear-gradient(130deg,var(--smw-start),var(--smw-end));box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 5px 16px #020e1d38}
 .smw-stat[data-tone=blue]{--smw-accent:95,191,255;--smw-start:#18518a;--smw-end:#102b4b}
-.smw-stat[data-tone=pink]{--smw-accent:255,133,187;--smw-start:#71305e;--smw-end:#3c1f47}
+.smw-stat[data-tone=pink]{--smw-accent:247,190,207;--smw-start:#43516e;--smw-end:#26364f}
 .smw-stat[data-tone=violet]{--smw-accent:199,160,255;--smw-start:#543d8c;--smw-end:#2d254d}
 .smw-stat[data-tone=green]{--smw-accent:92,237,190;--smw-start:#176a59;--smw-end:#123b3c}
 .smw-stat-icon,.smw-stat[data-tone] .smw-stat-icon{background:rgba(var(--smw-accent),.18);border:1px solid rgba(var(--smw-accent),.32);color:rgb(var(--smw-accent))}
