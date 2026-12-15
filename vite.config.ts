@@ -8,7 +8,7 @@ const previewOrigin = process.env.CONTEXT === "deploy-preview" ? process.env.DEP
 const shareImagePath = "/social-empreendaja-v2.png";
 
 const reviewId = process.env.REVIEW_ID ?? "";
-const supplierDemo = ["44", "46", "47", "48", "49", "50"].includes(reviewId)
+const supplierDemo = ["44", "46", "47", "48", "49", "50", "51"].includes(reviewId)
   && previewOrigin === `https://deploy-preview-${reviewId}--appempreendajacomsoph.netlify.app`;
 
 const reviewHost = !process.env.CONTEXT && process.env.SUPPLIER_REVIEW_HOST;
@@ -75,7 +75,7 @@ export default defineConfig(({ mode }) => ({
     "import.meta.env.VITE_SUPPLIER_REVIEW_HOST": JSON.stringify(supplierReview ? reviewHost : ""),
     "import.meta.env.VITE_SUPPLIER_LOCAL_DEMO": JSON.stringify("true"),
     "import.meta.env.VITE_SUPPLIER_DEMO_HOST": JSON.stringify(supplierDemo ? `deploy-preview-${reviewId}--appempreendajacomsoph.netlify.app` : ""),
-    "import.meta.env.VITE_SUPPLIER_DESIGN_REVIEW": JSON.stringify(supplierDemo && ["46", "47", "48", "49", "50"].includes(reviewId)),
+    "import.meta.env.VITE_SUPPLIER_DESIGN_REVIEW": JSON.stringify(supplierDemo && ["46", "47", "48", "49", "50", "51"].includes(reviewId)),
   } : {
     "import.meta.env.VITE_SUPPLIER_LOCAL_DEMO": JSON.stringify("false"),
     "import.meta.env.VITE_SUPPLIER_DEMO_HOST": JSON.stringify(""),

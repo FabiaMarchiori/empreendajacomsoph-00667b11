@@ -388,17 +388,27 @@ Categorias: ${categoriesInBatch || "—"}.`)) return;
   const locked = busy || !current || !editable(current);
   const publishAllowed = import.meta.env.VITE_SUPPLIER_WORKSPACE_PUBLISH === "true";
   const batchStage = prefs.tab === "finished" || prefs.tab === "approved" ? prefs.tab : null;
-  const checkedIds = batchStage ? batch[batchStage] : [];
-  const selectedBatch = filteredQueue.filter(row => checkedIds.includes(row.id));
-  const allVisibleSelected = filteredQueue.length > 0 && selectedBatch.length === filteredQueue.length;
-  function updateBatchSelection(update: (ids: string[]) => string[]) {
-    if (batchStage) setBatch(previous => ({ ...previous, [batchStage]: update(previous[batchStage]) }));
+  const checkedIds = new Set(batchStage ? batch[batchStage] : []);
+  const queueIds = new Set(filteredQueue.map(row => row.id));
+  const selectedBatch = batchStage ? filteredQueue.filter(row => checkedIds.has(row.id)) : [];
+  const allQueueSelected = queueIds.size > 0 && selectedBatch.length === queueIds.size;
+  function updateBatchSelection(update: (ids: Set<string>) => void) {
+    if (!batchStage) return;
+    setBatch(previous => {
+      const ids = new Set(previous[batchStage]);
+      update(ids);
+      return { ...previous, [batchStage]: [...ids] };
+    });
   }
-  function toggleVisibleBatch() {
-    const visibleIds = new Set(filteredQueue.map(row => row.id));
-    updateBatchSelection(previous => allVisibleSelected
-      ? previous.filter(id => !visibleIds.has(id))
-      : [...new Set([...previous, ...visibleIds])]);
+  function toggleFilteredBatch() {
+    if (!queueIds.size) return;
+    updateBatchSelection(ids => {
+      const remove = [...queueIds].every(id => ids.has(id));
+      for (const id of queueIds) {
+        if (remove) ids.delete(id);
+        else ids.add(id);
+      }
+    });
   }
   const catalogProfiles = new Set(catalog.flatMap(row => {
     const profile = row.Instagram_url && instagramURL(row.Instagram_url);
@@ -485,28 +495,39 @@ Categorias: ${categoriesInBatch || "—"}.`)) return;
         <label>Situação<select value={prefs.status} onChange={event => filters({ status: event.target.value })}><option value="">Todas</option>{Object.entries(statuses).map(([value,label]) => <option key={value} value={value}>{label}</option>)}</select></label>
         <label>Campo pendente<select value={prefs.missing} onChange={event => filters({ missing: event.target.value })}><option value="">Todos</option>{requiredFields.map(field => <option key={field} value={field}>{fieldLabels[field]}</option>)}</select></label>
       </div>
-      <div className="sw-line">
+      <div className="sw-line" role="group" aria-label="Ferramentas administrativas">
         {!reviewOnly && <button type="button" className="sw-action" data-tone="turquoise" disabled={busy} onClick={async () => { if (await flush()) await importRows([{ source: "Manual" }]); }}><Plus size={16}/> Cadastro manual</button>}
         <button type="button" className="sw-action" data-tone="emerald" onClick={() => exports("xlsx")}>Excel da seleção</button>
         <button type="button" className="sw-action" data-tone="blue" onClick={() => exports("csv")}>CSV da seleção</button>
         <button type="button" className="sw-action" data-tone="violet" onClick={() => exports("xlsx",true)}>Relatório administrativo</button>
-        {batchStage && <button type="button" className="sw-satin" disabled={busy || !filteredQueue.length}
-          onClick={toggleVisibleBatch}>{allVisibleSelected ? "Desmarcar todos" : "Selecionar todos"}</button>}
-        {prefs.tab === "finished" && <button type="button" className="sw-action" data-tone="emerald" disabled={busy || !selectedBatch.length}
-          onClick={() => void processBatch("approve", selectedBatch)}><BadgeCheck size={15} aria-hidden="true"/> Aprovar selecionados ({selectedBatch.length})</button>}
-        {prefs.tab === "approved" && <button className="sw-primary" type="button" disabled={busy || !publishAllowed || !selectedBatch.length}
-          onClick={() => void processBatch("publish", selectedBatch)}>Publicar fornecedores aprovados ({selectedBatch.length})</button>}
       </div>
       {!publishAllowed && prefs.tab === "approved" && <p>Publicação indisponível neste ambiente.</p>}
+      {batchStage && <div className="sw-line sw-batch-toolbar" role="group" aria-label="Ações em lote">
+        <button type="button" className="sw-satin" disabled={busy || !queueIds.size} onClick={toggleFilteredBatch}>
+          <ListChecks size={15} aria-hidden="true"/> {allQueueSelected ? "Desmarcar todos" : "Selecionar todos"}
+        </button>
+        <span className="sw-batch-count" role="status">{selectedBatch.length} de {queueIds.size} selecionados</span>
+        {batchStage === "finished" ?
+          <button type="button" className="sw-action" data-tone="emerald" disabled={busy || !selectedBatch.length}
+            onClick={() => void processBatch("approve", selectedBatch)}><BadgeCheck size={15} aria-hidden="true"/> Aprovar selecionados ({selectedBatch.length})</button> :
+          <button className="sw-primary" type="button" disabled={busy || !publishAllowed || !selectedBatch.length}
+            onClick={() => void processBatch("publish", selectedBatch)}><Send size={15} aria-hidden="true"/> Publicar fornecedores aprovados ({selectedBatch.length})</button>}
+        {!queueIds.size && (prefs.search || prefs.category || prefs.status || prefs.missing) &&
+          <button type="button" className="sw-action" data-tone="blue"
+            onClick={() => filters({ search: "", category: "", status: "", missing: "" })}>Limpar filtros</button>}
+      </div>}
       <div className="smw-workbench sw-workbench">
         <aside className="smw-list">
           <div className="smw-list-heading sw-satin"><h2><List size={17} aria-hidden="true"/>Fila</h2><span>{filteredQueue.length}</span></div>
           <div className="smw-list-scroll">
             {!filteredQueue.length && <p className="smw-muted p-3">Nenhum fornecedor neste filtro.</p>}
             {filteredQueue.map(row => <div className="sw-list-row" key={row.id}>
-              {batchStage && <input type="checkbox" checked={checkedIds.includes(row.id)} disabled={busy} aria-label={`Selecionar ${draftName(row)}`} onChange={event => {
+              {batchStage && <input type="checkbox" checked={checkedIds.has(row.id)} disabled={busy} aria-label={`Selecionar ${draftName(row)}`} onChange={event => {
                 const checked = event.target.checked;
-                updateBatchSelection(ids => checked ? [...ids, row.id] : ids.filter(id => id !== row.id));
+                updateBatchSelection(ids => {
+                  if (checked) ids.add(row.id);
+                  else ids.delete(row.id);
+                });
               }}/>}
               <button className="smw-supplier" type="button" disabled={busy} aria-pressed={row.id === current?.id}
                 data-card-tone={draftStage(row) === "duplicate" ? "coral" : !missingDraftFields(row).length ? "emerald" : "blue"} onClick={() => void open(row)}>
