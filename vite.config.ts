@@ -74,7 +74,7 @@ export default defineConfig(({ mode }) => ({
     "import.meta.env.VITE_SUPPLIER_WORKSPACE_PUBLISH": JSON.stringify(supplierDemo ? "true" : "false"),
     "import.meta.env.VITE_SUPPLIER_REVIEW_HOST": JSON.stringify(supplierReview ? reviewHost : ""),
     "import.meta.env.VITE_SUPPLIER_LOCAL_DEMO": JSON.stringify("true"),
-    "import.meta.env.VITE_SUPPLIER_DEMO_HOST": JSON.stringify(supplierDemo ? new URL(previewOrigin!).hostname : ""),
+    "import.meta.env.VITE_SUPPLIER_DEMO_HOST": JSON.stringify(supplierDemo ? `deploy-preview-${reviewId}--appempreendajacomsoph.netlify.app` : ""),
     "import.meta.env.VITE_SUPPLIER_DESIGN_REVIEW": JSON.stringify(supplierDemo && reviewId === "46"),
   } : {
     "import.meta.env.VITE_SUPPLIER_LOCAL_DEMO": JSON.stringify("false"),
