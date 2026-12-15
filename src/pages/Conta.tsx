@@ -173,8 +173,8 @@ export default function ContaPage() {
             <div className="flex items-center gap-3 flex-1 min-w-0">
               <div className="flex shrink-0 items-center justify-center w-14 h-14 rounded-xl bg-cyan-500/15 border border-cyan-300/20"><Images className="h-7 w-7 text-cyan-200" aria-hidden="true" /></div>
               <div className="min-w-0">
-                <h3 className="text-white font-semibold">Gerenciador de Imagens dos Fornecedores</h3>
-                <p className="text-sm text-slate-200 mt-1">Cadastre e substitua logos e mockups em um só lugar.</p>
+                <h3 className="text-white font-semibold">Gerenciador de Fornecedores</h3>
+                <p className="text-sm text-slate-200 mt-1">Gerencie cadastros, logos e mockups em um só lugar.</p>
               </div>
             </div>
             <button type="button" onClick={() => navigate("/admin/imagens-fornecedores")} className="inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 bg-[#E0F2F9] text-[#0B3045] font-semibold text-sm hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300">

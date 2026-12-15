@@ -1,0 +1,4 @@
+/* The Netlify preview injects this overlay outside the app. */
+body > div[data-netlify-deploy-id][data-netlify-site-id] {
+  display: none !important;
+}
