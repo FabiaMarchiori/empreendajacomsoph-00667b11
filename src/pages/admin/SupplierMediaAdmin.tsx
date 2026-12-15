@@ -203,7 +203,7 @@ export default function SupplierMediaAdmin({ importSamples, transfer, privateRev
         <label>Situação<select value={filter} onChange={event=>setFilter(event.target.value)}><option value="all">Todos</option><option value="logo">Sem logotipo</option><option value="mockup">Sem mockup</option><option value="complete">Cadastro completo</option></select></label>
       </div>
       {query.isPending && <p role="status">Carregando fornecedores…</p>}
-      {query.isError && <p role="alert">Não foi possível carregar o catálogo. <button className="underline" onClick={()=>void query.refetch()}>Tentar novamente</button></p>}
+      {query.isError && <p role="alert">Não foi possível carregar o catálogo. <button className="sw-action" data-tone="blue" onClick={()=>void query.refetch()}>Tentar novamente</button></p>}
       <div className="smw-workbench">
         <aside className="smw-list">
           <div className="smw-list-heading"><h2>Fornecedores</h2><span>{visible.length}</span></div>
@@ -245,13 +245,13 @@ export default function SupplierMediaAdmin({ importSamples, transfer, privateRev
             </div>)}
           </div>
           {(logo || mockup) && <div className="smw-reuse">
-            {mockup && <button className="underline text-cyan-200" disabled={saving || commercialBusy} onClick={() => logoEditor.current?.openCrop(newDraft(mockup.image))}>Usar print do mockup para a logo</button>}
-            {logo && <button className="underline text-cyan-200" disabled={saving || commercialBusy} onClick={() => mockupEditor.current?.openCrop(newDraft(logo.image,"mockup"))}>Usar print da logo para o mockup</button>}
+            {mockup && <button className="sw-action" data-tone="violet" disabled={saving || commercialBusy} onClick={() => logoEditor.current?.openCrop(newDraft(mockup.image))}>Usar print do mockup para a logo</button>}
+            {logo && <button className="sw-action" data-tone="violet" disabled={saving || commercialBusy} onClick={() => mockupEditor.current?.openCrop(newDraft(logo.image,"mockup"))}>Usar print da logo para o mockup</button>}
           </div>}
 
         </section> : <section className="smw-empty"><Images size={48} strokeWidth={1.4}/><h2>Selecione um fornecedor</h2><p>Escolha um registro da lista para visualizar, cadastrar ou substituir suas imagens.</p></section>}
       </div>
-      {backup.length>0 && <button className="text-cyan-200 underline text-sm" onClick={()=>exportBackup(backup)}>Baixar backup dos endereços anteriores desta sessão</button>}
+      {backup.length>0 && <button className="sw-action text-sm" data-tone="blue" onClick={()=>exportBackup(backup)}>Baixar backup dos endereços anteriores desta sessão</button>}
       <p className="smw-footer">Apenas a área recortada é enviada em WebP. As imagens antigas são preservadas. Use somente conteúdo público do perfil.</p>
       </SupplierWorkspace>
     </div>

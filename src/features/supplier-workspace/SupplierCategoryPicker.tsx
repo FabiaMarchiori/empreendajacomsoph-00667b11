@@ -11,7 +11,7 @@ export function SupplierCategoryPicker({ options, selected, onChange, disabled }
   return <fieldset className="sw-category-picker" disabled={disabled}>
     <legend>Categorias</legend>
     <details>
-      <summary><ListFilter size={16} aria-hidden="true"/>{selected.length ? selected.join(" · ") : "Selecione as categorias"}</summary>
+      <summary className="sw-action" data-tone="blue"><ListFilter size={16} aria-hidden="true"/>{selected.length ? selected.join(" · ") : "Selecione as categorias"}</summary>
       <div className="sw-category-choices">
         {choices.map(label => {
           const key = supplierCategorySlug(label);

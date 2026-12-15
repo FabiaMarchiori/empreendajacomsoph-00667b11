@@ -39,17 +39,10 @@
 @media(max-width:700px){.smw-workbench{grid-template-columns:minmax(0,1fr)}.smw-list-scroll{max-height:220px}.smw-stats{grid-template-columns:repeat(3,minmax(0,1fr))}.smw-stat{padding-inline:5px;gap:4px}.smw-stat-icon{flex-basis:22px;height:22px}.smw-stat-icon svg{width:16px}.smw-filters{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;padding:10px}.smw-filters label:first-child{grid-column:1/-1}.smw-header-icon{width:46px;height:46px;border-radius:14px}.smw-header-icon svg{width:25px}}
 @media(max-width:420px){.smw-editors{grid-template-columns:minmax(0,1fr)}.smw-preview{min-height:155px}.smw-header-icon{display:none}}
 
-/* Premium dashboard tones: concentrated color on cards, neutral editing surfaces. */
-.smw-stat{position:relative;overflow:hidden;isolation:isolate;border-color:rgba(var(--smw-accent),.48);background:radial-gradient(ellipse at 9% 0%,rgba(var(--smw-accent),.38),transparent 80%),linear-gradient(130deg,var(--smw-start),var(--smw-end));box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 5px 16px #020e1d38}
-.smw-stat[data-tone=blue]{--smw-accent:95,191,255;--smw-start:#18518a;--smw-end:#102b4b}
-.smw-stat[data-tone=pink]{--smw-accent:247,190,207;--smw-start:#43516e;--smw-end:#26364f}
-.smw-stat[data-tone=violet]{--smw-accent:199,160,255;--smw-start:#543d8c;--smw-end:#2d254d}
-.smw-stat[data-tone=green]{--smw-accent:92,237,190;--smw-start:#176a59;--smw-end:#123b3c}
-.smw-stat-icon,.smw-stat[data-tone] .smw-stat-icon{background:rgba(var(--smw-accent),.18);border:1px solid rgba(var(--smw-accent),.32);color:rgb(var(--smw-accent))}
-.smw-stat div span{color:#eef5fc}
+/* Keep the editing surfaces dark and apply satin color to their controls. */
+.smw-stat-icon,.smw-stat[data-tone] .smw-stat-icon{background:#ffffff54;color:inherit}
+.smw-stat div span,.smw-supplier .smw-supplier-category{color:inherit}
 .smw-identity{background:linear-gradient(118deg,#16465a 0%,#103044 55%,#0d2438 100%);border-color:#367589}
-.smw-list-heading{background:linear-gradient(115deg,#15435b,#102c43)}
-.smw-supplier[aria-pressed=true]{background:linear-gradient(115deg,#1c5468,#12354c);border-color:#5ac9d3}
 .smw-editor {
   --smw-editor-accent: 89,222,226;
   background: linear-gradient(145deg, #176475 0%, #134053 44%, #0d2438 100%);
@@ -94,7 +87,7 @@
 /* Automatic portrait fit with a reversible crop mode. */
 .smw-fit-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
 .smw-fit-options button{min-height:34px;padding:7px 5px;border:1px solid #53667d;border-radius:7px;background:#1a3046;color:#e4edf7;font-size:11px;font-weight:600;line-height:1.2}
-.smw-fit-options button[aria-pressed=true]{background:#e0f2f9;border-color:#e0f2f9;color:#0b3045}
+.smw-fit-options button[aria-pressed=true]{outline:1px solid #f2d9c4;outline-offset:1px}
 
 
 .smw-inline-crop, .smw-crop-workbench { display: grid; gap: 9px; min-width: 0; }
@@ -109,7 +102,7 @@
 .smw-inline-crop .smw-crop-reset { min-height: 30px; }
 .smw-crop-actions { flex-wrap: wrap; gap: 6px; }
 .smw-crop-actions button { min-height: 36px; padding: 5px 10px; }
-.smw-crop-actions .smw-crop-confirm { background: #f2d9c4; color: #081421; }
+
 .smw-crop-actions button:focus-visible, .smw-crop-stage canvas:focus-visible {
   outline: 2px solid #f2d9c4; outline-offset: 2px;
 }

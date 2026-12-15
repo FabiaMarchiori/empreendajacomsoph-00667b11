@@ -60,7 +60,7 @@ function DraftImage({ row, kind, draft, disabled, change, remove, save, onCropAc
         } finally { URL.revokeObjectURL(object); }
       }}/>
     {error && preview?.path !== path && path && <p role="alert">Não foi possível carregar a prévia privada. Reabra o cadastro para tentar novamente.</p>}
-    {path && preview?.path !== path && !disabled && <button type="button" onClick={remove}>Remover referência do rascunho</button>}
+    {path && preview?.path !== path && !disabled && <button type="button" className="sw-action" data-tone="coral" onClick={remove}>Remover referência do rascunho</button>}
   </div>;
 }
 
@@ -381,21 +381,21 @@ Categorias: ${categoriesInBatch || "—"}.`)) return;
     && (!prefs.missing || !row[prefs.missing as CatalogField]?.trim())
     && (!needle || [row.nome_loja,row.Instagram_url,row.codigo_fornecedor,row.source].some(value => normalize(value).includes(needle))
       || (profileNeedle !== null && Boolean(instagramHandle(row.Instagram_url)?.includes(profileNeedle)))));
-  const visible = filteredRows.filter(row => draftStage(row) === prefs.tab);
-  const index = visible.findIndex(row => row.id === current?.id);
-  const next = visible[index + 1];
-  const previous = index > 0 ? visible[index - 1] : null;
+  const filteredQueue = filteredRows.filter(row => draftStage(row) === prefs.tab);
+  const index = filteredQueue.findIndex(row => row.id === current?.id);
+  const next = filteredQueue[index + 1];
+  const previous = index > 0 ? filteredQueue[index - 1] : null;
   const locked = busy || !current || !editable(current);
   const publishAllowed = import.meta.env.VITE_SUPPLIER_WORKSPACE_PUBLISH === "true";
   const batchStage = prefs.tab === "finished" || prefs.tab === "approved" ? prefs.tab : null;
   const checkedIds = batchStage ? batch[batchStage] : [];
-  const selectedBatch = visible.filter(row => checkedIds.includes(row.id));
-  const allVisibleSelected = visible.length > 0 && selectedBatch.length === visible.length;
+  const selectedBatch = filteredQueue.filter(row => checkedIds.includes(row.id));
+  const allVisibleSelected = filteredQueue.length > 0 && selectedBatch.length === filteredQueue.length;
   function updateBatchSelection(update: (ids: string[]) => string[]) {
     if (batchStage) setBatch(previous => ({ ...previous, [batchStage]: update(previous[batchStage]) }));
   }
   function toggleVisibleBatch() {
-    const visibleIds = new Set(visible.map(row => row.id));
+    const visibleIds = new Set(filteredQueue.map(row => row.id));
     updateBatchSelection(previous => allVisibleSelected
       ? previous.filter(id => !visibleIds.has(id))
       : [...new Set([...previous, ...visibleIds])]);
@@ -408,7 +408,7 @@ Categorias: ${categoriesInBatch || "—"}.`)) return;
     setPrefs(previous => ({ ...previous, ...nextPrefs }));
   }
   function exports(format: "csv" | "xlsx", report = false, scope: "filtered" | "all" = "filtered") {
-    const data = scope === "all" ? [...catalog, ...rows.filter(row => row.status !== "published")] : prefs.tab === "catalog" ? catalogSelection : visible;
+    const data = scope === "all" ? [...catalog, ...rows.filter(row => row.status !== "published")] : prefs.tab === "catalog" ? catalogSelection : filteredQueue;
     const sanitized = data.map(row => {
       if (!("status" in row)) return row;
       const { published_id, logo_url, mockup_url } = row as Draft;
@@ -416,7 +416,7 @@ Categorias: ${categoriesInBatch || "—"}.`)) return;
     });
     void exportSuppliers(sanitized, format, report ? [
       ["Nome", "Instagram", "Categorias", "Origem", "Situação", "Pendências", "Exceção"],
-      ...visible.map(row => [row.nome_loja,row.Instagram_url,supplierCategories(row).join(" | "),row.source,draftStatusLabel(row),missingDraftFields(row).map(field => fieldLabels[field]).join(", "),row.exception_reason]),
+      ...filteredQueue.map(row => [row.nome_loja,row.Instagram_url,supplierCategories(row).join(" | "),row.source,draftStatusLabel(row),missingDraftFields(row).map(field => fieldLabels[field]).join(", "),row.exception_reason]),
     ] : undefined).catch(() => setMessage("Não foi possível gerar a planilha."));
   }
 
@@ -438,7 +438,7 @@ Categorias: ${categoriesInBatch || "—"}.`)) return;
         {tab === "catalog" ? catalog.length : !ready ? "–" : tab === "import" ? importCount : (stageCounts[tab] ?? 0)}
       </span>
     </button>)}</nav>
-    {loadError && <p role="status" className="sw-feedback">{loadError} <button type="button" onClick={() => void load(!ready)}>Tentar novamente</button></p>}
+    {loadError && <p role="status" className="sw-feedback">{loadError} <button type="button" className="sw-action" data-tone="blue" onClick={() => void load(!ready)}>Tentar novamente</button></p>}
     {settingsError && <p role="status">Não foi possível salvar as preferências desta sessão.</p>}
     {message && <p role="status" className="sw-feedback">{message}</p>}
     {batchResult && <section className="sw-batch-result" role="status">
@@ -490,7 +490,7 @@ Categorias: ${categoriesInBatch || "—"}.`)) return;
         <button type="button" className="sw-action" data-tone="emerald" onClick={() => exports("xlsx")}>Excel da seleção</button>
         <button type="button" className="sw-action" data-tone="blue" onClick={() => exports("csv")}>CSV da seleção</button>
         <button type="button" className="sw-action" data-tone="violet" onClick={() => exports("xlsx",true)}>Relatório administrativo</button>
-        {batchStage && <button type="button" className="sw-action" data-tone="slate" disabled={busy || !visible.length}
+        {batchStage && <button type="button" className="sw-satin" disabled={busy || !filteredQueue.length}
           onClick={toggleVisibleBatch}>{allVisibleSelected ? "Desmarcar todos" : "Selecionar todos"}</button>}
         {prefs.tab === "finished" && <button type="button" className="sw-action" data-tone="emerald" disabled={busy || !selectedBatch.length}
           onClick={() => void processBatch("approve", selectedBatch)}><BadgeCheck size={15} aria-hidden="true"/> Aprovar selecionados ({selectedBatch.length})</button>}
@@ -500,10 +500,10 @@ Categorias: ${categoriesInBatch || "—"}.`)) return;
       {!publishAllowed && prefs.tab === "approved" && <p>Publicação indisponível neste ambiente.</p>}
       <div className="smw-workbench sw-workbench">
         <aside className="smw-list">
-          <div className="smw-list-heading sw-satin"><h2><List size={17} aria-hidden="true"/>Fila</h2><span>{visible.length}</span></div>
+          <div className="smw-list-heading sw-satin"><h2><List size={17} aria-hidden="true"/>Fila</h2><span>{filteredQueue.length}</span></div>
           <div className="smw-list-scroll">
-            {!visible.length && <p className="smw-muted p-3">Nenhum fornecedor neste filtro.</p>}
-            {visible.map(row => <div className="sw-list-row" key={row.id}>
+            {!filteredQueue.length && <p className="smw-muted p-3">Nenhum fornecedor neste filtro.</p>}
+            {filteredQueue.map(row => <div className="sw-list-row" key={row.id}>
               {batchStage && <input type="checkbox" checked={checkedIds.includes(row.id)} disabled={busy} aria-label={`Selecionar ${draftName(row)}`} onChange={event => {
                 const checked = event.target.checked;
                 updateBatchSelection(ids => checked ? [...ids, row.id] : ids.filter(id => id !== row.id));
@@ -525,9 +525,9 @@ Categorias: ${categoriesInBatch || "—"}.`)) return;
               <button className="sw-primary" type="button" disabled={locked || cropActive || !next} onClick={() => void open(next)}>Salvar e próximo <ArrowRight size={15}/></button>
               <button type="button" className="sw-action" data-tone="blue" disabled={busy || cropActive || !next} onClick={() => void open(next)}>{phase === "saved" ? "Próximo" : "Pular fornecedor"}</button>
               <button type="button" className="sw-action" data-tone="emerald" disabled={locked || current.status === "approved"} onClick={() => void run("approve")}>Aprovar cadastro</button>
-              {current.status === "approved" && <button type="button" disabled={busy || !publishAllowed} onClick={() => void publish([current])}>Publicar fornecedor</button>}
+              {current.status === "approved" && <button type="button" className="sw-primary" disabled={busy || !publishAllowed} onClick={() => void publish([current])}>Publicar fornecedor</button>}
             </div>
-            <p role="status">{index >= 0 ? `${index + 1} de ${visible.length} · ` : ""}{draftStatusLabel(persisted.current ?? current)} · {{ pending: "Alterações pendentes", saving: "Salvando…", saved: "Dados salvos", error: "Erro ao salvar" }[phase]}{cropActive ? " · Recorte em edição no card" : (images.logo || images.mockup) && " · Recortes confirmados aguardando salvamento"}</p>
+            <p role="status">{index >= 0 ? `${index + 1} de ${filteredQueue.length} · ` : ""}{draftStatusLabel(persisted.current ?? current)} · {{ pending: "Alterações pendentes", saving: "Salvando…", saved: "Dados salvos", error: "Erro ao salvar" }[phase]}{cropActive ? " · Recorte em edição no card" : (images.logo || images.mockup) && " · Recortes confirmados aguardando salvamento"}</p>
           </div>
           <p className="smw-muted">Origem {current.source} {current.source_location && `· ${current.source_location}`}</p>
           <Research row={current} onMessage={setMessage}/>
@@ -552,7 +552,7 @@ Categorias: ${categoriesInBatch || "—"}.`)) return;
               update={fields => {
                 if (window.confirm("Atualizar os campos selecionados no catálogo oficial?")) void run("update_catalog", { catalog_id: Number(candidate.key.split(":")[1]), expected: candidate.record, fields });
               }}/>)}
-            <div className="sw-line">{[["existing","Manter cadastro existente"],["confirmed","Confirmar duplicidade"],["distinct","Não é duplicado"],["later","Analisar depois"]].map(([decision,label]) => <button type="button" disabled={locked || (decision === "distinct" && inspection.matches.some(candidate => candidate.exact))} key={decision}
+            <div className="sw-line">{[["existing","Manter cadastro existente"],["confirmed","Confirmar duplicidade"],["distinct","Não é duplicado"],["later","Analisar depois"]].map(([decision,label]) => <button type="button" className="sw-action" data-tone={decision === "confirmed" ? "coral" : decision === "distinct" ? "emerald" : "blue"} disabled={locked || (decision === "distinct" && inspection.matches.some(candidate => candidate.exact))} key={decision}
               onClick={() => void run("review",{ decision, matches: inspection.matches })}>{label}</button>)}</div>
           </section>}
           <details className="sw-history"><summary className="sw-satin"><History size={16} aria-hidden="true"/>Histórico de alterações</summary><ul>{inspection?.history.map(event => <li key={event.id}>{labels[event.action] ?? event.action} · {new Date(event.created_at).toLocaleString("pt-BR")}</li>)}</ul></details>
@@ -611,7 +611,7 @@ function Compare({ row, candidate, disabled, update }: { row: Draft; candidate: 
     </div>
     {candidate.key.startsWith("catalog:") && !disabled && <div className="sw-line">
       {(["nome_loja","Whatsapp","Endereco"] as const).map(field => <label key={field}><input type="checkbox" checked={fields.includes(field)} disabled={!row[field] || row[field] === candidate.record[field]} onChange={event => setFields(current => event.target.checked ? [...current,field] : current.filter(item => item !== field))}/> {fieldLabels[field]}</label>)}
-      <button type="button" disabled={!fields.length} onClick={() => update(fields)}>Atualizar campos selecionados</button>
+      <button type="button" className="sw-action" data-tone="turquoise" disabled={!fields.length} onClick={() => update(fields)}>Atualizar campos selecionados</button>
     </div>}
   </article>;
 }

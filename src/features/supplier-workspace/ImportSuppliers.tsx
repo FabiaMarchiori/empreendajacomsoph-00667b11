@@ -88,7 +88,7 @@ export function ImportSuppliers({ categories, catalog, drafts, onImport, busy, s
     <div className="smw-drop sw-file-drop" onDragOver={event => event.preventDefault()} onDrop={event => {
       event.preventDefault(); void files(Array.from(event.dataTransfer.files));
     }}>
-      <button type="button" disabled={reading || busy} onClick={() => fileInput.current?.click()}>
+      <button type="button" className="sw-action" data-tone="turquoise" disabled={reading || busy} onClick={() => fileInput.current?.click()}>
         <Upload size={17} aria-hidden="true"/> Selecionar arquivos do computador
       </button>
       <small>Arraste ou selecione PDFs, Excel ou CSV.</small>
@@ -98,15 +98,15 @@ export function ImportSuppliers({ categories, catalog, drafts, onImport, busy, s
     </div>
     {samples && <p className="smw-muted">A comparação de duplicidades usa apenas o catálogo demonstrativo.</p>}
     {samples && <details className="sw-export-menu">
-      <summary>Arquivos de exemplo</summary>
+      <summary className="sw-action" data-tone="blue">Arquivos de exemplo</summary>
       {samples}
     </details>}
     <label>Lista de perfis<textarea value={pasted} placeholder="@loja ou https://www.instagram.com/loja/" onChange={event => setPasted(event.target.value)} maxLength={100000}/></label>
-    <button type="button" disabled={!pasted.trim() || reading || busy} onClick={pasteList}>Ler lista colada</button>
+    <button type="button" className="sw-action" data-tone="blue" disabled={!pasted.trim() || reading || busy} onClick={pasteList}>Ler lista colada</button>
     {reviewed.map(({ batch, unique, selected, excluded }) => <section className="sw-batch" key={batch.id}>
       <div className="sw-line">
         <h2>{batch.name}</h2>
-        <button type="button" disabled={reading || busy} onClick={() => setBatches(current => current.filter(item => item.id !== batch.id))}>Remover arquivo</button>
+        <button type="button" className="sw-action" data-tone="coral" disabled={reading || busy} onClick={() => setBatches(current => current.filter(item => item.id !== batch.id))}>Remover arquivo</button>
       </div>
       <p role="status">{batch.progress}{batch.pages > 0 && ` · ${batch.pages} páginas ou abas`}</p>
       {batch.note && <p role={batch.progress === "Erro" ? "alert" : undefined}>{batch.note}</p>}
@@ -115,8 +115,8 @@ export function ImportSuppliers({ categories, catalog, drafts, onImport, busy, s
           onChange={labels => patch(batch.id, { categories: labels })}/>
         <div className="sw-line sw-profile-actions">
           <p role="status">{unique.size} encontrados · {selected.length} selecionados</p>
-          <button type="button" disabled={busy || selected.length === unique.size} onClick={() => patch(batch.id, { excluded: [] })}>Selecionar todos</button>
-          <button type="button" disabled={busy || !selected.length} onClick={() => patch(batch.id, { excluded: [...unique.keys()] })}>Desmarcar todos</button>
+          <button type="button" className="sw-satin" disabled={busy || selected.length === unique.size} onClick={() => patch(batch.id, { excluded: [] })}>Selecionar todos</button>
+          <button type="button" className="sw-action" data-tone="slate" disabled={busy || !selected.length} onClick={() => patch(batch.id, { excluded: [...unique.keys()] })}>Desmarcar todos</button>
         </div>
         <p>Desmarque perfis editoriais antes de confirmar a importação.</p>
         <div className="sw-profiles" role="region" aria-label={`Perfis de ${batch.name}`} tabIndex={0}>
