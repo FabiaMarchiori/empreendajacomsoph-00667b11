@@ -14,7 +14,7 @@ O salvamento confere a versão do registro e mantém a edição local em caso de
 
 ## Teste isolado
 
-Use um PostgreSQL descartável com as tabelas sintéticas de `fixture.sql`. A fixture usa nomes dos papéis padrão da Supabase e deve rodar apenas no banco isolado. Execute, na ordem, a fixture, a migração `20261214114555_supplier_workspace.sql` e os testes `workspace.sql` e `transfer.sql`, com `psql -v ON_ERROR_STOP=1`. O teste abre uma transação e faz rollback. Para o frontend, use `npm ci`, `npm run build` e execute os testes Vitest da área de fornecedores. O preview com a sessão de demonstração usa dados sintéticos.
+Use um PostgreSQL descartável com as tabelas sintéticas de `fixture.sql`. A fixture usa nomes dos papéis padrão da Supabase e deve rodar apenas no banco isolado. Execute, na ordem, a fixture, a migração `20261215114503_supplier_workspace.sql` e os testes `workspace.sql` e `transfer.sql`, com `psql -v ON_ERROR_STOP=1`. O teste abre uma transação e faz rollback. Para o frontend, use `npm ci`, `npm run build` e execute os testes Vitest da área de fornecedores. O preview com a sessão de demonstração usa dados sintéticos.
 
 Os PDFs textuais e anotações embutidas são lidos localmente. PDFs sem texto ou links exigem tratamento separado. A pesquisa assistida abre fontes externas, e as informações e respectivas fontes ficam a cargo da revisão administrativa.
 
