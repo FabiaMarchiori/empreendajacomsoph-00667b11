@@ -45,6 +45,8 @@ export type ImportTotals = {
   between_files: number;
   drafts: number;
   possible: number;
+  skipped?: number;
+  editorial?: number;
 };
 
 export type ImportResult = { ids: string[]; totals: ImportTotals };
