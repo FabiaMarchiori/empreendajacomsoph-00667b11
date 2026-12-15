@@ -261,3 +261,21 @@
 }
 .sw-batch-result p { margin: 4px 0; }
 .sw-batch-result ul { list-style: disc; padding-inline-start: 18px; }
+
+.sw-batch-toolbar {
+  gap: 8px;
+  padding: 7px;
+  border: 1px solid var(--sw-edge);
+  border-radius: 11px;
+  background: var(--sw-surface);
+}
+.sw-batch-count {
+  padding: 0 4px;
+  color: var(--sw-blue-pearl);
+  font-size: 13px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 560px) {
+  .sw-batch-toolbar > :is(button[data-tone="emerald"], .sw-primary) { flex-basis: 100%; }
+}
