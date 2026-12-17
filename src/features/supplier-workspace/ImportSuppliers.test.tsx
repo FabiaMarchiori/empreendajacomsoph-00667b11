@@ -6,10 +6,35 @@ import { readSupplierFile } from "./files";
 vi.mock("./files", () => ({ readSupplierFile: vi.fn() }));
 
 describe("ImportSuppliers", () => {
+  it("shows page-based percentages and reads selected files in order", async () => {
+    const first = new File(["%PDF-"], "Praia.pdf");
+    const second = new File(["%PDF-"], "Fitness.pdf");
+    type Parsed = Awaited<ReturnType<typeof readSupplierFile>>;
+    let finishFirst: (value: Parsed) => void;
+    const pending = new Promise<Parsed>(resolve => { finishFirst = resolve; });
+    vi.mocked(readSupplierFile).mockReset()
+      .mockImplementationOnce((_file, progress) => { progress(1, 4); return pending; })
+      .mockImplementationOnce(async (_file, progress) => {
+        progress(1, 1);
+        return { contacts: [], pages: 1, note: "" };
+      });
+    render(<ImportSuppliers categories={["Bolsas"]} catalog={new Set()} drafts={[]} onImport={vi.fn()} busy={false}/>);
+    fireEvent.change(screen.getByLabelText("Arquivos para importar"), { target: { files: [first, second] } });
+
+    expect(await screen.findByText("Lendo páginas 1/4 · 25%")).toBeVisible();
+    expect(screen.getByRole("progressbar", { name: "Leitura de Praia.pdf" })).toHaveValue(25);
+    expect(screen.getByText("Aguardando leitura")).toBeVisible();
+    expect(readSupplierFile).toHaveBeenCalledTimes(1);
+
+    finishFirst({ contacts: [], pages: 4, note: "" });
+    await waitFor(() => expect(screen.getByRole("progressbar", { name: "Leitura de Fitness.pdf" })).toHaveValue(100));
+    expect(readSupplierFile).toHaveBeenNthCalledWith(2, second, expect.any(Function));
+  });
+
   it("keeps the selected filename and counts separate from category readiness", async () => {
     const first = { Instagram_url: "https://www.instagram.com/loja_um/", location: "Página 1" };
     const second = { Instagram_url: "https://www.instagram.com/loja_dois/", location: "Página 2" };
-    vi.mocked(readSupplierFile).mockResolvedValue({
+    vi.mocked(readSupplierFile).mockReset().mockResolvedValue({
       contacts: [first, second, { ...first, location: "Página 3" }], pages: 3, note: "",
     });
     const onImport = vi.fn().mockResolvedValue(true);

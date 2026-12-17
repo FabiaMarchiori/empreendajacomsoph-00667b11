@@ -4,6 +4,9 @@ import type { CatalogRecord, ImportedContact } from "./records";
 
 type Cell = string | number | boolean | Date | null | undefined;
 const MAX_ROWS = 10000;
+const PDF_MAX_MB = 100;
+const SPREADSHEET_MAX_MB = 15;
+const PDF_RANGE_BYTES = 256 * 1024;
 export function csvRows(text: string): string[][] {
   const delimiter = text.split(/\r?\n/, 1)[0].includes(";") ? ";" : ",";
   const rows: string[][] = [];
@@ -64,8 +67,11 @@ function checkWorkbook(buffer: ArrayBuffer) {
   throw new Error("Estrutura do Excel inválida ou acima do limite.");
 }
 export async function readSupplierFile(file: File, progress: (done: number, total: number) => void) {
-  if (!file.size || file.size > 15 * 1024 * 1024) throw new Error("Selecione um arquivo de até 15 MB.");
   const extension = file.name.split(".").pop()?.toLowerCase();
+  if (extension !== "pdf" && extension !== "xlsx" && extension !== "csv") throw new Error("Selecione um PDF, Excel .xlsx ou CSV.");
+  if (!file.size) throw new Error("O arquivo selecionado está vazio.");
+  const maxMb = extension === "pdf" ? PDF_MAX_MB : SPREADSHEET_MAX_MB;
+  if (file.size > maxMb * 1024 * 1024) throw new Error(`Selecione um arquivo de até ${maxMb} MB.`);
   const signature = new Uint8Array(await file.slice(0, 5).arrayBuffer());
   if (extension === "csv") {
     if (signature.includes(0)) throw new Error("CSV inválido. Use UTF-8.");
@@ -81,18 +87,38 @@ export async function readSupplierFile(file: File, progress: (done: number, tota
     progress(sheets.length, sheets.length);
     return { contacts: sheets.flatMap(sheet => contactsFromRows(sheet.data, sheet.sheet)), pages: sheets.length, note: "" };
   }
-  if (extension !== "pdf") throw new Error("Selecione um PDF, Excel .xlsx ou CSV.");
   const header = new TextDecoder().decode(await file.slice(0, 1024).arrayBuffer());
   if (!header.includes("%PDF-")) throw new Error("O arquivo selecionado não é um PDF válido.");
 
-  const [{ getDocument, GlobalWorkerOptions, InvalidPDFException, PasswordException }, { default: worker }] =
+  const [{ getDocument, GlobalWorkerOptions, InvalidPDFException, PasswordException, PDFDataRangeTransport }, { default: worker }] =
     await Promise.all([
       import("pdfjs-dist/legacy/build/pdf.mjs"),
       import("pdfjs-dist/legacy/build/pdf.worker.min.mjs?url"),
-    ]).catch(() => { throw new Error("O leitor de PDF não carregou. Atualize o preview e tente novamente."); });
+    ]).catch(() => { throw new Error("O leitor de PDF não carregou. Atualize a página e tente novamente."); });
   GlobalWorkerOptions.workerSrc = worker;
-  const task = getDocument({ data: await file.arrayBuffer(), useSystemFonts: false, useWasm: false });
-  try {
+  let rejectRead: (error: Error) => void;
+  const readFailure = new Promise<never>((_, reject) => { rejectRead = reject; });
+  class LocalPdfRange extends PDFDataRangeTransport {
+    private active = true;
+
+    requestDataRange(begin: number, end: number) {
+      void file.slice(begin, end).arrayBuffer().then(buffer => {
+        if (this.active) this.onDataRange(begin, new Uint8Array(buffer));
+      }).catch(() => {
+        if (this.active) rejectRead(new Error("Não foi possível ler o arquivo no dispositivo. Selecione uma cópia local e tente novamente."));
+      });
+    }
+
+    abort() { this.active = false; }
+  }
+
+  const range = new LocalPdfRange(file.size, new Uint8Array(0));
+  const task = getDocument({
+    range, rangeChunkSize: PDF_RANGE_BYTES,
+    disableStream: true, disableAutoFetch: true, useSystemFonts: false, useWasm: false,
+  });
+
+  async function extractPdf() {
     const pdf = await task.promise;
     if (pdf.numPages > 300) throw new Error("Divida o PDF em arquivos de até 300 páginas.");
     let hasText = false;
@@ -118,11 +144,18 @@ export async function readSupplierFile(file: File, progress: (done: number, tota
       ? contacts.length ? "" : "Nenhum perfil do Instagram foi encontrado no texto ou nos links do PDF."
       : "Este PDF não tem texto extraível. Foram verificados os links clicáveis. Para páginas digitalizadas, use um PDF com texto pesquisável.";
     return { contacts, pages: pdf.numPages, note };
+  }
+
+  try {
+    return await Promise.race([extractPdf(), readFailure]);
   } catch (error) {
     if (error instanceof PasswordException) throw new Error("O PDF está protegido por senha. Abra o arquivo e exporte uma cópia sem senha para importar.");
     if (error instanceof InvalidPDFException) throw new Error("O PDF está incompleto ou corrompido. Baixe ou exporte o arquivo novamente.");
     throw error;
-  } finally { await task.destroy(); }
+  } finally {
+    range.abort();
+    await task.destroy();
+  }
 }
 
 const spreadsheetText = (value: string) => /^[\s\uFEFF]*[=+\-@]|^[\t\r\n]/.test(value) ? `'${value}` : value;

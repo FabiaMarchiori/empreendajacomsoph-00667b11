@@ -9,7 +9,7 @@ import type { Draft, ImportedContact } from "./records";
 
 const IMPORT_LIMIT = 2000;
 
-type Batch = { id: string; fromFile: boolean; name: string; categories: string[]; contacts: ImportedContact[]; excluded: string[]; pages: number; progress: string; note: string };
+type Batch = { id: string; fromFile: boolean; name: string; categories: string[]; contacts: ImportedContact[]; excluded: string[]; pages: number; progress: string; percent?: number; note: string };
 
 const contactKey = (contact: ImportedContact) => contact.Instagram_url || contact.location;
 
@@ -43,10 +43,14 @@ export function ImportSuppliers({ categories, catalog, drafts, onImport, busy, s
       for (const [index, file] of input.entries()) {
         const id = next[index].id;
         try {
-          patch(id, { progress: "Lendo…" });
-          const parsed = await readSupplierFile(file, (done, total) => patch(id, { progress: `Lendo ${done}/${total}` }));
+          const isPdf = /\.pdf$/i.test(file.name);
+          patch(id, { progress: "Lendo…", percent: isPdf ? 0 : undefined });
+          const parsed = await readSupplierFile(file, (done, total) => patch(id, {
+            progress: isPdf ? `Lendo páginas ${done}/${total}` : `Lendo ${done}/${total}`,
+            percent: isPdf && total > 0 ? Math.floor(done * 100 / total) : undefined,
+          }));
           patch(id, { ...parsed, progress: parsed.contacts.length ? "Leitura concluída" : "Nenhum perfil encontrado" });
-        } catch (error) { patch(id, { progress: "Erro", note: error instanceof Error ? error.message : "Arquivo inválido." }); }
+        } catch (error) { patch(id, { progress: "Erro", percent: undefined, note: error instanceof Error ? error.message : "Arquivo inválido." }); }
       }
     } finally { setReading(false); }
   }
@@ -91,7 +95,7 @@ export function ImportSuppliers({ categories, catalog, drafts, onImport, busy, s
       <button type="button" className="sw-action" data-tone="turquoise" disabled={reading || busy} onClick={() => fileInput.current?.click()}>
         <Upload size={17} aria-hidden="true"/> Selecionar arquivos do computador
       </button>
-      <small>Arraste ou selecione PDFs, Excel ou CSV.</small>
+      <small>Arraste ou selecione PDFs de até 100 MB por arquivo, Excel ou CSV.</small>
       <input ref={fileInput} type="file" aria-label="Arquivos para importar" hidden multiple accept=".pdf,.xlsx,.csv" disabled={reading || busy} onChange={event => {
         void files(Array.from(event.target.files ?? [])); event.target.value = "";
       }}/>
@@ -108,7 +112,8 @@ export function ImportSuppliers({ categories, catalog, drafts, onImport, busy, s
         <h2>{batch.name}</h2>
         <button type="button" className="sw-action" data-tone="coral" disabled={reading || busy} onClick={() => setBatches(current => current.filter(item => item.id !== batch.id))}>Remover arquivo</button>
       </div>
-      <p role="status">{batch.progress}{batch.pages > 0 && ` · ${batch.pages} páginas ou abas`}</p>
+      <p role="status">{batch.progress}{batch.percent !== undefined && ` · ${batch.percent}%`}{batch.pages > 0 && ` · ${batch.pages} páginas ou abas`}</p>
+      {batch.percent !== undefined && <progress className="sw-pdf-progress" aria-label={`Leitura de ${batch.name}`} max={100} value={batch.percent} />}
       {batch.note && <p role={batch.progress === "Erro" ? "alert" : undefined}>{batch.note}</p>}
       {unique.size > 0 && <>
         <SupplierCategoryPicker options={categories} selected={batch.categories} disabled={busy}
