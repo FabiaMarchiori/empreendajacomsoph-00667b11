@@ -1,3 +1,4 @@
+import { brasCategoryTitle } from "@/lib/brasSupplierCategories";
 import { ProgressiveSupplierItems } from "@/components/suppliers/ProgressiveSupplierItems";
 import { PilotSupplierCategory } from "@/components/suppliers/PilotSupplierCategory";
 import { isSupplierCardPilot } from "@/components/suppliers/category-presentation";
@@ -26,9 +27,9 @@ export default function ImportadorasNicho() {
     s.nome_loja.toLowerCase().includes(search.toLowerCase()),
   );
   const header = getCategoryHeader(slug);
-  const title = ["games-e-acessorios", "eletronicos"].includes(slug ?? "")
-    ? category?.categoria || "Categoria"
-    : header?.title || category?.categoria || "Categoria";
+  const brasTitle = brasCategoryTitle(slug ?? "");
+  const useStoredTitle = ["games-e-acessorios", "eletronicos"].includes(slug ?? "");
+  const title = brasTitle ?? ((useStoredTitle ? category?.categoria : header?.title ?? category?.categoria) || "Categoria");
   if (premiumCards) {
     return <PilotSupplierCategory slug={slug!} title={title} suppliers={suppliers} isLoading={isLoading} error={error} isFavorite={isFavorite} onToggleFavorite={toggle} />;
   }
@@ -44,14 +45,14 @@ export default function ImportadorasNicho() {
       >
         <button
           type="button"
-          onClick={() => navigate("/fornecedores/importadoras-25/categorias")}
+          onClick={() => navigate(brasTitle ? "/fornecedores" : "/fornecedores/importadoras-25/categorias")}
           className="importadoras-nicho-back"
-          aria-label="Voltar para Categorias"
+          aria-label={brasTitle ? "Voltar para Central de Fornecedores" : "Voltar para Categorias"}
         >
           <ArrowLeft size={23} />
         </button>
         <div className="importadoras-nicho-heading">
-          <p className="importadoras-nicho-eyebrow">Importadoras 25 de Março</p>
+          <p className="importadoras-nicho-eyebrow">{brasTitle ? "Fornecedores do Brás" : "Importadoras 25 de Março"}</p>
           <h1>
             {words.length > 0 && `${words.join(" ")} `}
             <span>{highlight}</span>

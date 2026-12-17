@@ -21,11 +21,11 @@ export interface SupabaseSupplier {
   isNew: boolean;
 }
 
-export function useSupplierCatalog() {
+export function useSupplierCatalog(enabled = true) {
   const { user } = useAuth();
   return useQuery({
     queryKey: ["supabase-suppliers", user?.id],
-    enabled: Boolean(user),
+    enabled: enabled && Boolean(user),
     ...supplierListCache,
     queryFn: async ({ signal }) => (await readSupplierList(signal)).map((row) => {
       const categories = supplierCategories(row);

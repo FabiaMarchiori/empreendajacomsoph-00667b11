@@ -9,7 +9,7 @@ import type { Candidate, CatalogField, CatalogRecord, Draft, ImportResult, Impor
 import { emptyPreferences, privatePreview, publishDrafts, readWorkspace, uploadDraftImage, workspace } from "./api";
 import type { Inspection, Preferences } from "./api";
 import { exportSuppliers } from "./files";
-import { categorySelection, supplierCategories } from "@/lib/supplierCategories";
+import { categorySelection, isRetiredSupplierCategory, supplierCategories, supplierCategorySlug } from "@/lib/supplierCategories";
 import { SupplierCategoryPicker } from "./SupplierCategoryPicker";
 import { ImportSuppliers } from "./ImportSuppliers";
 import { OfficialBagsTransfer } from "./OfficialBagsTransfer";
@@ -19,7 +19,7 @@ const tabs = [
   ["catalog", "Cadastrados", Store], ["import", "Importar listas", FileUp], ["queue", "Em preparação", ClipboardList],
   ["finished", "Finalizados", ListChecks], ["duplicate", "Duplicados", Copy], ["approved", "Aprovados", BadgeCheck], ["published", "Publicados", Send], ["discarded", "Descartados", Trash2],
 ] as const;
-const planned = ["Moda Feminina", "Moda Masculina", "Moda Infantil", "Moda Íntima", "Moda Fitness", "Calçados de Jaú", "Moda em Serrana", "Calçados de Birigui"];
+const otherPlannedCategories = ["Moda Íntima", "Calçados de Jaú", "Calçados de Birigui"];
 const officialWorkspace = typeof window !== "undefined" && import.meta.env.PROD &&
   window.location.origin === "https://app.empreendajacomsoph.com.br";
 type BatchAction = "approve" | "publish";
@@ -107,10 +107,10 @@ export function SupplierWorkspace({ catalog, catalogSelection, importSamples, ca
   const inFlight = useRef<Promise<boolean> | null>(null);
   const preferencesQueue = useRef(Promise.resolve());
   const categoryNames = new Map<string, string>();
-  for (const name of [...categories, ...catalog.flatMap(supplierCategories), ...rows.flatMap(supplierCategories), ...planned]) {
+  for (const name of [...categories, ...catalog.flatMap(supplierCategories), ...rows.flatMap(supplierCategories), ...otherPlannedCategories]) {
     const label = name.trim();
-    const key = normalize(label);
-    if (key && !categoryNames.has(key)) categoryNames.set(key, label);
+    const key = supplierCategorySlug(label);
+    if (key && !isRetiredSupplierCategory(label) && !categoryNames.has(key)) categoryNames.set(key, label);
   }
   const lookup = [...categoryNames.values()].sort((a, b) => a.localeCompare(b, "pt-BR"));
 
@@ -384,7 +384,7 @@ Categorias: ${categoriesInBatch || "—"}.`)) return;
 
   const needle = normalize(prefs.search);
   const profileNeedle = instagramHandle(needle);
-  const filteredRows = rows.filter(row => (!prefs.category || supplierCategories(row).some(name => normalize(name) === normalize(prefs.category)))
+  const filteredRows = rows.filter(row => (!prefs.category || supplierCategories(row).some(name => supplierCategorySlug(name) === supplierCategorySlug(prefs.category)))
     && (!prefs.status || row.status === prefs.status)
     && (!prefs.missing || !row[prefs.missing as CatalogField]?.trim())
     && (!needle || [row.nome_loja,row.Instagram_url,row.codigo_fornecedor,row.source].some(value => normalize(value).includes(needle))
@@ -499,7 +499,7 @@ Categorias: ${categoriesInBatch || "—"}.`)) return;
     {prefs.tab !== "catalog" && prefs.tab !== "import" && ready && <>
       <div className="sw-filters">
         <label>Buscar<input value={prefs.search} placeholder="Nome, Instagram, código ou origem" onChange={event => filters({ search: event.target.value })}/></label>
-        <label>Categoria<select value={categoryNames.get(normalize(prefs.category)) ?? prefs.category} onChange={event => filters({ category: event.target.value })}><option value="">Todas</option>{lookup.map(category => <option key={category}>{category}</option>)}</select></label>
+        <label>Categoria<select value={categoryNames.get(supplierCategorySlug(prefs.category)) ?? prefs.category} onChange={event => filters({ category: event.target.value })}><option value="">Todas</option>{lookup.map(category => <option key={category}>{category}</option>)}</select></label>
         <label>Situação<select value={prefs.status} onChange={event => filters({ status: event.target.value })}><option value="">Todas</option>{Object.entries(statuses).map(([value,label]) => <option key={value} value={value}>{label}</option>)}</select></label>
         <label>Campo pendente<select value={prefs.missing} onChange={event => filters({ missing: event.target.value })}><option value="">Todos</option>{requiredFields.map(field => <option key={field} value={field}>{fieldLabels[field]}</option>)}</select></label>
       </div>

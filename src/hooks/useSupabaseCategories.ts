@@ -31,7 +31,7 @@ const temporarilyHiddenCategorySlugs = new Set([
 
 export function useSupabaseCategories(enabled = true) {
   const { user } = useAuth();
-  const catalog = useSupplierCatalog();
+  const catalog = useSupplierCatalog(enabled);
   const categories = useQuery({
     queryKey: ["supabase-categories", user?.id],
     enabled: enabled && Boolean(user),
@@ -53,10 +53,15 @@ export function useSupabaseCategories(enabled = true) {
         counts.set(slug, (counts.get(slug) ?? 0) + 1);
       }
     }
-    return categories.data.flatMap(category => {
+    const visible = new Map<string, Omit<SupabaseCategory, "isNew">>();
+    for (const category of categories.data) {
       const slug = supplierCategorySlug(category.categoria);
-      return temporarilyHiddenCategorySlugs.has(slug) ? [] : [{ ...category, slug, count: counts.get(slug) ?? 0 }];
-    });
+      const count = counts.get(slug) ?? 0;
+      if (count && !temporarilyHiddenCategorySlugs.has(slug) && !visible.has(slug)) {
+        visible.set(slug, { ...category, slug, count });
+      }
+    }
+    return [...visible.values()];
   }, [catalog.data, categories.data]);
   const data: SupabaseCategory[] | undefined = useRecentRecords(selection);
   const error = categories.error ?? catalog.error;

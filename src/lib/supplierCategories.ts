@@ -7,6 +7,8 @@ export function supplierCategorySlug(name: string) {
     .replace(/[^a-z0-9\s-]/g, "").trim().replace(/\s+/g, "-");
 }
 
+export const isRetiredSupplierCategory = (name: string) => supplierCategorySlug(name) === "moda-em-serrana";
+
 export function supplierCategories({ categoria, categorias_adicionais }: SupplierCategories) {
   const categories = new Map<string, string>();
   for (const name of [categoria, ...(categorias_adicionais ?? [])]) {
