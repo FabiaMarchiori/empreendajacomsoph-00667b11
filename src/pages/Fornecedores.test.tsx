@@ -45,21 +45,21 @@ describe("Central de Fornecedores", () => {
   it("ignora o antigo parâmetro de novidades e preserva a Central normal", () => {
     access.hasEcosystemAccess = true;
     setup("/fornecedores?novos=1");
-    expect(cards()).toHaveLength(8);
+    expect(cards()).toHaveLength(13);
     expect(screen.getByRole("region", { name: "Categorias disponíveis" })).toBeVisible();
     expect(screen.queryByRole("region", { name: "Novos fornecedores" })).not.toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "Novos fornecedores" })).not.toBeInTheDocument();
     expect(screen.getByRole("searchbox", { name: "Buscar fornecedores" })).toBeVisible();
   });
 
-  it("preserva as duas categorias disponíveis e os seis anúncios de outros segmentos", () => {
+  it("preserva as duas categorias disponíveis e os onze anúncios originais", () => {
     setup();
-    expect(cards()).toHaveLength(8);
+    expect(cards()).toHaveLength(13);
     expect(document.querySelectorAll('[data-status="liberado"]')).toHaveLength(
       2,
     );
     expect(document.querySelectorAll('[data-status="em_breve"]')).toHaveLength(
-      6,
+      11,
     );
     expect(
       within(screen.getByRole("region", { name: "Categorias disponíveis" }))
@@ -72,10 +72,11 @@ describe("Central de Fornecedores", () => {
     const filters: [string, number][] = [
       ["25 de Março", 1],
       ["Bolsas, Mochilas e Malas", 1],
+      ["Moda Brás", 5],
       ["Calçados", 4],
       ["Semi-jóias", 1],
       ["Fabricantes Nacionais", 1],
-      ["Todos", 8],
+      ["Todos", 13],
     ];
     for (const [name, count] of filters) {
       const button = screen.getByRole("button", { name });
@@ -84,28 +85,40 @@ describe("Central de Fornecedores", () => {
       expect(cards()).toHaveLength(count);
     }
   });
-  it("mostra somente categorias publicadas do Brás e preserva a navegação", () => {
+  it("move a categoria com fornecedores para disponíveis, preservando a imagem original", () => {
     access.hasEcosystemAccess = true;
     categoryData.push({ slug: "moda-praia", count: 2 }, { slug: "moda-feminina", count: 1 },
       { slug: "moda-fitness", count: 0 }, { slug: "bolsas-mochilas-e-malas", count: 112 });
     setup();
     fireEvent.click(screen.getByRole("button", { name: "Moda Brás" }));
-    expect(cards().map(card => card.textContent)).toEqual(["Moda Feminina", "Moda Praia"]);
+    const available = within(screen.getByRole("region", { name: "Categorias disponíveis" }));
+    const upcoming = within(screen.getByRole("region", { name: "Próximas categorias" }));
+    expect(available.getAllByRole("heading", { level: 3 }).map(card => card.textContent)).toEqual(["Moda Feminina", "Moda Praia"]);
+    expect(upcoming.getAllByRole("heading", { level: 3 }).map(card => card.textContent)).toEqual([
+      "Moda Masculina", "Moda Infantil", "Moda Íntima", "Moda Fitness",
+    ]);
+    const female = available.getByRole("button", { name: "Moda Feminina — Acessar" });
+    expect(female.querySelector("img")).toHaveAttribute("src", expect.stringContaining("feminina"));
+    expect(screen.getAllByRole("heading", { name: "Moda Feminina", level: 3 })).toHaveLength(1);
     fireEvent.change(screen.getByRole("searchbox"), { target: { value: "PRAIA" } });
     expect(cards()).toHaveLength(1);
     fireEvent.click(cards()[0]);
     expect(screen.getByLabelText("Rota atual")).toHaveTextContent("/fornecedores/importadoras-25/categoria/moda-praia");
   });
-  it("oculta o filtro Brás quando vazio ou fora do plano exclusivo", () => {
+  it("reconhece o nome oficial de um polo calçadista sem duplicar seu anúncio", () => {
     access.hasEcosystemAccess = true;
-    const view = setup();
-    expect(screen.queryByRole("button", { name: "Moda Brás" })).not.toBeInTheDocument();
-    view.unmount();
-    access.hasEcosystemAccess = false;
-    access.hasBolsasOnly = true;
-    categoryData.push({ slug: "moda-praia", count: 1 });
+    categoryData.push({ slug: "calcados-de-jau", count: 2 });
     setup();
-    expect(screen.queryByRole("button", { name: "Moda Brás" })).not.toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Jaú — Acessar" })).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Jaú — Em breve, Avise-me" })).not.toBeInTheDocument();
+  });
+  it("mantém os anúncios do Brás e preserva a restrição do plano Bolsas", () => {
+    access.hasBolsasOnly = true;
+    categoryData.push({ slug: "moda-praia", count: 1 }, { slug: "moda-feminina", count: 1 });
+    setup();
+    fireEvent.click(screen.getByRole("button", { name: "Moda Brás" }));
+    expect(screen.getByRole("button", { name: "Moda Feminina — Em breve, Avise-me" })).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Moda Feminina — Acessar" })).not.toBeInTheDocument();
     expect(screen.queryByRole("heading", { name: "Moda Praia" })).not.toBeInTheDocument();
   });
   it("exibe resultado vazio e permite limpar a busca", () => {
@@ -122,7 +135,7 @@ describe("Central de Fornecedores", () => {
         name: "Limpar busca",
       }),
     );
-    expect(cards()).toHaveLength(8);
+    expect(cards()).toHaveLength(13);
   });
   it.each([
     ["Importadoras 25 de Março", "/fornecedores/importadoras-25"],
