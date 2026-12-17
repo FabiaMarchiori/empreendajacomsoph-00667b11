@@ -9,6 +9,7 @@ import "@/components/suppliers/central-premium.css";
 import { ProductCard } from "@/components/ProductCard";
 import { useState, type CSSProperties } from "react";
 import { useNavigate } from "react-router-dom";
+import { supplierCategorySlug } from "@/lib/supplierCategories";
 import { brasCategoryTitle } from "@/lib/brasSupplierCategories";
 import { useSupabaseCategories } from "@/hooks/useSupabaseCategories";
 import { usePlanAccess } from "@/hooks/usePlanAccess";
@@ -47,6 +48,47 @@ const suppliers = [
     icon: <CentralArtwork kind="bolsas" />,
     isPremium: true,
     route: "/fornecedores/bolsas-mochilas-malas",
+  },
+  // Moda Brás subcards
+  {
+    title: "Moda Feminina",
+    desc: "Fornecedores de moda feminina no Brás",
+    status: "em_breve" as const,
+    cat: "Moda Brás",
+    icon: <CentralArtwork kind="feminina" />,
+    isPremium: false,
+  },
+  {
+    title: "Moda Masculina",
+    desc: "Fornecedores de moda masculina no Brás",
+    status: "em_breve" as const,
+    cat: "Moda Brás",
+    icon: <CentralArtwork kind="masculina" />,
+    isPremium: false,
+  },
+  {
+    title: "Moda Infantil",
+    desc: "Fornecedores de moda infantil no Brás",
+    status: "em_breve" as const,
+    cat: "Moda Brás",
+    icon: <CentralArtwork kind="infantil" />,
+    isPremium: false,
+  },
+  {
+    title: "Moda Íntima",
+    desc: "Fornecedores de moda íntima no Brás",
+    status: "em_breve" as const,
+    cat: "Moda Brás",
+    icon: <CentralArtwork kind="intima" />,
+    isPremium: false,
+  },
+  {
+    title: "Moda Fitness",
+    desc: "Fornecedores de moda fitness no Brás",
+    status: "em_breve" as const,
+    cat: "Moda Brás",
+    icon: <CentralArtwork kind="fitness" />,
+    isPremium: false,
   },
   // Calçados subcards
   {
@@ -101,12 +143,14 @@ const suppliers = [
   },
 ];
 
-const brasArtwork: Partial<Record<string, keyof typeof artwork>> = {
-  "moda-masculina": "masculina",
-  "moda-infantil": "infantil",
-  "moda-fitness": "fitness",
-  "calcados-bras": "serrana",
+const categoryAliases: Partial<Record<string, string[]>> = {
+  "jau": ["calcados-de-jau", "calcados-jau"],
+  "nova-serrana": ["calcados-de-nova-serrana", "calcados-nova-serrana"],
+  "birigui": ["calcados-de-birigui", "calcados-birigui"],
+  "regiao-sul": ["calcados-da-regiao-sul", "calcados-regiao-sul"],
+  "semi-joias-de-limeira": ["semijoias-de-limeira", "semi-joias-limeira", "semijoias-limeira"],
 };
+const categoryRoute = (slug: string) => `/fornecedores/importadoras-25/categoria/${slug}`;
 
 export default function FornecedoresPage() {
   const [activeCategory, setActiveCategory] = useState("Todos");
@@ -115,24 +159,34 @@ export default function FornecedoresPage() {
   const { hasBolsasOnly, hasEcosystemAccess } = usePlanAccess();
 
   const { data: publishedCategories } = useSupabaseCategories(hasEcosystemAccess);
-  const brasCards = (hasEcosystemAccess ? publishedCategories ?? [] : []).flatMap(category => {
+  const published = (hasEcosystemAccess ? publishedCategories ?? [] : []).filter(category => category.count > 0);
+  const publishedSlugs = new Set(published.map(category => category.slug));
+  const scheduledCards = suppliers.map(supplier => {
+    if (supplier.route) return supplier;
+    const slug = supplierCategorySlug(supplier.title);
+    const match = [slug, ...(categoryAliases[slug] ?? [])].find(key => publishedSlugs.has(key));
+    if (!match) return supplier;
+    return { ...supplier, route: categoryRoute(match), status: "liberado" as const, isPremium: true };
+  });
+  const existingRoutes = new Set(scheduledCards.map(supplier => supplier.route));
+  const brasCards = published.flatMap(category => {
     const title = brasCategoryTitle(category.slug);
-    if (!title || !category.count) return [];
+    const route = categoryRoute(category.slug);
+    if (!title || existingRoutes.has(route)) return [];
     return [{
       title,
       desc: `${category.count} ${category.count === 1 ? "fornecedor do Brás" : "fornecedores do Brás"}`,
       status: "liberado" as const,
       cat: "Moda Brás",
-      icon: <CentralArtwork kind={brasArtwork[category.slug] ?? "feminina"} />,
+      icon: <CentralArtwork kind={category.slug === "calcados-bras" ? "serrana" : "feminina"} />,
       isPremium: true,
-      route: `/fornecedores/importadoras-25/categoria/${category.slug}`,
+      route,
     }];
   }).sort((a, b) => a.title.localeCompare(b.title, "pt-BR"));
-  const activeFilter = activeCategory === "Moda Brás" && !brasCards.length ? "Todos" : activeCategory;
 
-  const filtered = [...suppliers, ...brasCards].filter(
+  const filtered = [...scheduledCards, ...brasCards].filter(
     (s) =>
-      (activeFilter === "Todos" || s.cat === activeFilter) &&
+      (activeCategory === "Todos" || s.cat === activeCategory) &&
       s.title.toLowerCase().includes(search.toLowerCase()),
   );
 
@@ -218,11 +272,11 @@ export default function FornecedoresPage() {
         className="suppliers-central-filters"
         aria-label="Filtrar categorias de fornecedores"
       >
-        {categories.filter(category => category.key !== "Moda Brás" || brasCards.length > 0).map((category) => (
+        {categories.map((category) => (
           <button
             key={category.key}
             type="button"
-            aria-pressed={activeFilter === category.key}
+            aria-pressed={activeCategory === category.key}
             onClick={() => setActiveCategory(category.key)}
           >
             {category.label}
