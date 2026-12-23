@@ -1,9 +1,10 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import {
-  clearDeferredInstallPrompt,
   getDeferredInstallPrompt,
   getPWAEnvironment,
   getServiceWorkerDiagnostics,
+  requestPWAInstall,
+  wasPWAInstalledInDocument,
   subscribeToInstallPrompt,
   type BeforeInstallPromptEvent,
   type ServiceWorkerDiagnostics,
@@ -111,7 +112,7 @@ const buildAndroidFallback = ({
 export function useInstallPWA() {
   const environment = useMemo(() => getPWAEnvironment(), []);
   const [deferredPrompt, setDeferredPrompt] = useState<BeforeInstallPromptEvent | null>(() => getDeferredInstallPrompt());
-  const [isInstalled, setIsInstalled] = useState(environment.isStandalone);
+  const [isInstalled, setIsInstalled] = useState(() => environment.isStandalone || wasPWAInstalledInDocument());
   const [serviceWorker, setServiceWorker] = useState<ServiceWorkerDiagnostics>(defaultDiagnostics);
 
   useEffect(() => {
@@ -120,12 +121,14 @@ export function useInstallPWA() {
       setServiceWorker(diagnostics);
     };
 
-    const unsubscribe = subscribeToInstallPrompt(setDeferredPrompt);
+    const unsubscribe = subscribeToInstallPrompt((event) => {
+      setDeferredPrompt(event);
+      if (!environment.isStandalone) setIsInstalled(wasPWAInstalledInDocument());
+    });
 
     const handleInstalled = () => {
       setIsInstalled(true);
       setDeferredPrompt(null);
-      clearDeferredInstallPrompt();
     };
 
     window.addEventListener("appinstalled", handleInstalled);
@@ -164,22 +167,10 @@ export function useInstallPWA() {
   const serviceWorkerReady = serviceWorker.active || serviceWorker.ready || serviceWorker.controlling;
 
   const install = useCallback(async () => {
-    if (!deferredPrompt) {
-      return false;
-    }
-
-    await deferredPrompt.prompt();
-    const { outcome } = await deferredPrompt.userChoice;
-
-    clearDeferredInstallPrompt();
-    setDeferredPrompt(null);
-
-    if (outcome === "accepted") {
-      setIsInstalled(true);
-    }
-
+    const outcome = await requestPWAInstall();
+    if (outcome === "accepted") setIsInstalled(true);
     return outcome === "accepted";
-  }, [deferredPrompt]);
+  }, []);
 
   const desktopFallback = useMemo(
     () =>

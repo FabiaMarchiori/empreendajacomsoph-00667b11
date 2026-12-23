@@ -7,6 +7,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { AuthProvider } from "@/contexts/AuthContext";
 import { AppLayout } from "@/components/AppLayout";
 import { RouteScrollReset } from "@/components/RouteScrollReset";
+import { PWAInstallInvite } from "@/components/PWAInstallInvite";
 import LoginPage from "./pages/Login";
 import ForgotPasswordPage from "./pages/ForgotPassword";
 import ResetPasswordPage from "./pages/ResetPassword";
@@ -70,6 +71,7 @@ const App = () => (
         <Sonner />
         <BrowserRouter>
           <RouteScrollReset />
+          <PWAInstallInvite />
           <Routes>
             <Route path="/admin/imagens-fornecedores" element={<SupplierMediaAdminGate><Suspense fallback={<p role="status">Carregando…</p>}><SupplierMediaAdmin /></Suspense></SupplierMediaAdminGate>} />
             <Route path="/login" element={<LoginPage />} />
