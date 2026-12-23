@@ -23,6 +23,9 @@ export interface PWAEnvironment {
 
 let deferredInstallPrompt: BeforeInstallPromptEvent | null = null;
 let pwaInitialized = false;
+let installedInDocument = false;
+let inviteDismissed = false;
+const installDismissalKey = "empreendaja.pwa-install-dismissed";
 let registrationPromise: Promise<ServiceWorkerRegistration | null> | null = null;
 
 const promptListeners = new Set<(event: BeforeInstallPromptEvent | null) => void>();
@@ -48,8 +51,50 @@ const setDeferredInstallPrompt = (event: BeforeInstallPromptEvent | null) => {
 
 export const getDeferredInstallPrompt = () => deferredInstallPrompt;
 
-export const clearDeferredInstallPrompt = () => {
+export const wasPWAInstalledInDocument = () => installedInDocument;
+
+export const isPWAInstallInviteDismissed = () => {
+  try {
+    return inviteDismissed || window.sessionStorage.getItem(installDismissalKey) === "1";
+  } catch {
+    return inviteDismissed;
+  }
+};
+
+export const dismissPWAInstallInvite = () => {
+  inviteDismissed = true;
+  try {
+    window.sessionStorage.setItem(installDismissalKey, "1");
+  } catch {
+    // The in-memory preference still applies during navigation.
+  }
+};
+
+const markInstalled = () => {
+  installedInDocument = true;
+  inviteDismissed = false;
+  try {
+    window.sessionStorage.removeItem(installDismissalKey);
+  } catch {
+    // Storage is optional.
+  }
   setDeferredInstallPrompt(null);
+};
+
+export const requestPWAInstall = async () => {
+  const prompt = deferredInstallPrompt;
+  if (!prompt || installedInDocument || getPWAEnvironment().isStandalone) return "unavailable";
+
+  // A browser install event can be used only once across all install buttons.
+  setDeferredInstallPrompt(null);
+  try {
+    await prompt.prompt();
+    const { outcome } = await prompt.userChoice;
+    return outcome;
+  } catch {
+    // The browser may have consumed the prompt through its own UI.
+    return "unavailable";
+  }
 };
 
 export const subscribeToInstallPrompt = (
@@ -191,13 +236,21 @@ export const initializePWA = () => {
   pwaInitialized = true;
 
   window.addEventListener("beforeinstallprompt", (event) => {
-    event.preventDefault();
-    setDeferredInstallPrompt(event as BeforeInstallPromptEvent);
+    // Keep the browser's default install UI enabled. Retain the event for a user-initiated install.
+    const prompt = event as BeforeInstallPromptEvent;
+    installedInDocument = false;
+    setDeferredInstallPrompt(prompt);
+    void prompt.userChoice.then(({ outcome }) => {
+      if (outcome === "accepted") {
+        markInstalled();
+      } else {
+        dismissPWAInstallInvite();
+        if (deferredInstallPrompt === prompt) setDeferredInstallPrompt(null);
+      }
+    }).catch(() => undefined);
   });
 
-  window.addEventListener("appinstalled", () => {
-    setDeferredInstallPrompt(null);
-  });
+  window.addEventListener("appinstalled", markInstalled);
 
   void registerPWAServiceWorker();
 };

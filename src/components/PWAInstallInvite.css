@@ -1,0 +1,67 @@
+.pwa-install-invite {
+  position: fixed;
+  z-index: 45;
+  inset-inline-end: max(16px, env(safe-area-inset-right));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  width: 420px;
+  max-width: calc(100% - max(16px, env(safe-area-inset-left)) - max(16px, env(safe-area-inset-right)));
+  max-height: calc(100dvh - 32px);
+  overflow: auto;
+  padding: 18px;
+  border: 1px solid #d4a57e70;
+  border-radius: 24px;
+  background: linear-gradient(145deg, #26384e, #081421 66%);
+  box-shadow: 0 12px 34px #08142180;
+  color: #faf7f3;
+  font-family: "DM Sans", Arial, sans-serif;
+}
+.pwa-install-invite__intro {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.pwa-install-invite__intro img {
+  flex: none;
+  border-radius: 12px;
+}
+.pwa-install-invite h2 {
+  margin: 0;
+  color: #faf7f3;
+  font-size: 1rem;
+  font-weight: 750;
+  line-height: 1.25;
+}
+.pwa-install-invite p,
+.pwa-install-invite__instructions {
+  color: #f2d9c4;
+  font-size: 1rem;
+  line-height: 1.45;
+}
+.pwa-install-invite p { margin: 4px 0 0; }
+.pwa-install-invite__instructions:not(:empty) { margin-top: 12px; }
+.pwa-install-invite__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  margin-top: 14px;
+}
+.pwa-install-invite button {
+  min-height: 44px;
+  padding: 8px 13px;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: 700;
+}
+.pwa-install-invite button:focus-visible {
+  outline: 2px solid #f2d9c4;
+  outline-offset: 3px;
+}
+.pwa-install-invite__primary {
+  background: linear-gradient(112deg, #f2d9c4, #faf7f3);
+  color: #081421;
+}
+.pwa-install-invite__primary:not(:disabled):hover { background: #faf7f3; }
+.pwa-install-invite__primary:disabled { opacity: .65; }
+.pwa-install-invite__dismiss { color: #faf7f3; }
+.pwa-install-invite__dismiss:hover { background: #26384e; }
